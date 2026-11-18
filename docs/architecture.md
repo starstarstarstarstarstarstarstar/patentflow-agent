@@ -1,5 +1,23 @@
 # Architecture
 
+```mermaid
+flowchart TD
+    D[(USPTO weekly full-text XML)] -->|stream-parse| I[(Local SQLite FTS5 index)]
+    Q[/Research question/] --> P
+    subgraph Pipeline ["Pipeline (each stage persisted; failed runs resume)"]
+        P["1 Plan<br/><i>LLM: search terms, concepts, targets</i>"] --> R["2 Retrieve<br/><i>BM25 + relevance gate</i>"]
+        R --> X["3 Extract<br/><i>LLM: statement + verbatim quote + passage id</i>"]
+        X --> V["4 Verify<br/><i>code: quote, numbers, units, formulas, terms, negation</i>"]
+        V --> S["5 Synthesize<br/><i>LLM: cited sentences only, plan-derived headings</i>"]
+        S --> H["6 Human review<br/><i>accept / edit / exclude; edits re-verified</i>"]
+    end
+    I --> R
+    H --> E[/Report: MD, HTML, CSV, JSON/]
+    L[["Local model server (LM Studio)<br/>JSON-schema constrained output"]] -.-> P
+    L -.-> X
+    L -.-> S
+```
+
 PatentFlow is a bounded, explicit workflow, not an open-ended agent loop. Each stage is a plain
 function of the run state, persisted to SQLite after it finishes.
 
@@ -66,6 +84,15 @@ evaluation set includes such cases on purpose; human review is the control for t
   Ollama's OpenAI endpoint). It strips `<think>` blocks and takes the last JSON object in the
   reply, because Qwen 3.x in LM Studio writes its reasoning into `content`.
 - `complete_json()` validates against a Pydantic schema and retries with the validation error.
+- Structured output: `complete_json()` also sends the schema as `response_format: json_schema`, so
+  the server constrains decoding to valid JSON. This is what stops Qwen 3.5 from spending the whole
+  token budget "thinking" before it answers. `grammar_safe_schema()` removes `maxLength`,
+  `minLength`, `pattern` and `format` first, because LM Studio silently drops the whole grammar
+  when it sees them. Every list in a model-output schema has `maxItems`, because without a cap a
+  small model can repeat one list item until it runs out of tokens. Set
+  `PATENTFLOW_LLM_STRUCTURED_OUTPUT=false` for servers that reject `response_format`.
+- An extracted fact that fails validation (for example an over-long statement) is dropped with a
+  run warning; the rest of its batch is kept.
 - `MockLLM` is deterministic and rule-based (regex patterns for temperatures, durations,
   atmospheres, capacities, concentrations, dimensions; a materials lexicon; a formula pattern).
   It only ever quotes text from the passage it was given. It is for tests and demos.

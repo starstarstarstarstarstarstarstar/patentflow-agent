@@ -1,0 +1,18 @@
+[
+ {"id": "Q01", "tech": "Semiconductor fab", "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?", "cpc": ["H01L", "H10", "C23C"]},
+ {"id": "Q02", "tech": "Semiconductor fab", "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?", "cpc": ["H01L", "H10", "C23C"]},
+ {"id": "Q03", "tech": "Oxide semiconductors", "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?", "cpc": ["H01L", "H10"]},
+ {"id": "Q04", "tech": "Li-ion cathodes", "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?", "cpc": ["H01M", "C01"]},
+ {"id": "Q05", "tech": "Solid electrolytes", "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?", "cpc": ["H01M", "C01"]},
+ {"id": "Q06", "tech": "Battery anodes", "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?", "cpc": ["H01M", "C01", "C08"]},
+ {"id": "Q07", "tech": "Lithography", "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?", "cpc": ["G03F"]},
+ {"id": "Q08", "tech": "CMP", "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?", "cpc": ["C09G", "C09K", "H01L", "B24B"]},
+ {"id": "Q09", "tech": "Metallurgy", "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?", "cpc": ["C21", "C22", "B22F"]},
+ {"id": "Q10", "tech": "Additive manufacturing", "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?", "cpc": ["B22F", "B33Y", "C22"]},
+ {"id": "Q11", "tech": "Ceramics", "question": "What ceramic compositions and sintering temperatures are disclosed?", "cpc": ["C04", "C03", "H01G"]},
+ {"id": "Q12", "tech": "Polymers", "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?", "cpc": ["C08", "C09D", "B32B"]},
+ {"id": "Q13", "tech": "Photovoltaics", "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?", "cpc": ["H10K", "H10F", "H01L", "H02S"]},
+ {"id": "Q14", "tech": "OLED", "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?", "cpc": ["H10K", "C09K", "C07"]},
+ {"id": "Q15", "tech": "Electrocatalysis", "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?", "cpc": ["C25B", "B01J", "C01B", "H01M"]},
+ {"id": "Q16", "tech": "Nanomaterials", "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?", "cpc": ["C01B", "B82", "C08K", "H01M"]}
+]
