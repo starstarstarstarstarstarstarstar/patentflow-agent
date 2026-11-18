@@ -1,0 +1,305 @@
+"""Bounded, observable research workflow: an explicit state machine, not an agent loop.
+
+plan -> retrieve -> extract -> verify -> synthesize -> (human review) -> approve -> export
+
+Each stage is a plain function of the run, retried at most `stage_max_retries` times on
+retryable errors, and every attempt is logged. The run is saved after each stage, so a failed
+or interrupted run resumes from the first incomplete stage.
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+from collections.abc import Callable
+
+from patentflow.config import Settings
+from patentflow.llm.base import LLMClient, LLMError
+from patentflow.llm.prompts import ExtractOutput, JudgeOutput, PlanOutput, extract_prompt, \
+    judge_prompt, plan_prompt
+from patentflow.pipeline.synthesis import synthesize
+from patentflow.pipeline.verification import apply_judge, check_fact, normalize
+from patentflow.providers.base import PatentProvider
+from patentflow.providers.http import ProviderError
+from patentflow.retrieval.index import CorpusIndex
+from patentflow.schemas import (
+    ExtractedFact,
+    PatentDocument,
+    ResearchPlan,
+    ResearchRequest,
+    ResearchRun,
+    RunStatus,
+    SearchQuery,
+    Stage,
+    StageEvent,
+    SupportStatus,
+)
+from patentflow.storage.db import RunStore
+
+log = logging.getLogger(__name__)
+
+PIPELINE: list[tuple[Stage, RunStatus]] = [
+    (Stage.plan, RunStatus.planning),
+    (Stage.retrieve, RunStatus.retrieving),
+    (Stage.extract, RunStatus.extracting),
+    (Stage.verify, RunStatus.verifying),
+    (Stage.synthesize, RunStatus.synthesizing),
+]
+EXTRACTION_CUES = ["°C", "mAh/g", "wt %", "comprising", "temperature", "capacity", "heated",
+                   "calcination", "particle", "electrode", "material", "atmosphere"]
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+class StageFailed(RuntimeError):
+    pass
+
+
+class ResearchOrchestrator:
+    def __init__(self, settings: Settings, provider: PatentProvider, llm: LLMClient,
+                 store: RunStore, sleep: Callable[[float], None] = time.sleep):
+        self.s = settings
+        self.provider = provider
+        self.llm = llm
+        self.store = store
+        self._sleep = sleep
+        self.stages: dict[Stage, Callable[[ResearchRun], None]] = {
+            Stage.plan: self.stage_plan,
+            Stage.retrieve: self.stage_retrieve,
+            Stage.extract: self.stage_extract,
+            Stage.verify: self.stage_verify,
+            Stage.synthesize: self.stage_synthesize,
+        }
+
+    # ------------------------------------------------------------------ control
+    def create(self, request: ResearchRequest) -> ResearchRun:
+        run = ResearchRun(request=request, provider=self.provider.name,
+                          llm_backend=self.llm.name, llm_model=self.llm.model,
+                          is_offline_fixture=self.provider.is_offline_fixture)
+        if self.provider.is_offline_fixture:
+            run.warnings.append("This run uses the OFFLINE FIXTURE corpus, not a live search.")
+        self.store.save(run)
+        return run
+
+    def execute(self, run: ResearchRun, until: Stage = Stage.synthesize) -> ResearchRun:
+        if run.status in (RunStatus.approved,):
+            return run
+        run.error = None
+        for stage, status in PIPELINE:
+            if stage in run.completed_stages:
+                continue
+            run.status = status
+            self.store.save(run)
+            ok = self._run_stage(run, stage)
+            if not ok:
+                run.status = RunStatus.failed
+                self.store.save(run)
+                return run
+            run.completed_stages.append(stage)
+            self.store.save(run)
+            if stage == until:
+                break
+        if Stage.synthesize in run.completed_stages:
+            run.status = RunStatus.awaiting_review
+        self.store.save(run)
+        return run
+
+    def _event(self, run: ResearchRun, ev: StageEvent) -> None:
+        run.events.append(ev)
+        self.store.log_event(run.run_id, ev)
+
+    def _run_stage(self, run: ResearchRun, stage: Stage) -> bool:
+        attempts = self.s.stage_max_retries + 1
+        for attempt in range(1, attempts + 1):
+            if run.budget.steps >= self.s.max_steps:
+                self._event(run, StageEvent(stage=stage, status="failed", attempt=attempt,
+                                            message="step budget exhausted"))
+                run.error = f"step budget ({self.s.max_steps}) exhausted at {stage.value}"
+                return False
+            run.budget.steps += 1
+            t0 = time.monotonic()
+            self._event(run, StageEvent(stage=stage, status="started", attempt=attempt))
+            try:
+                self.stages[stage](run)
+            except (ProviderError, LLMError) as e:
+                ms = int((time.monotonic() - t0) * 1000)
+                retryable = getattr(e, "retryable", False) and attempt < attempts
+                self._event(run, StageEvent(stage=stage, status="retry" if retryable else
+                                            "failed", attempt=attempt, message=str(e)[:500],
+                                            duration_ms=ms))
+                if retryable:
+                    self._sleep(min(2 ** attempt, 15))
+                    continue
+                run.error = f"{stage.value} failed: {e}"
+                return False
+            except (BudgetExceeded, StageFailed) as e:
+                self._event(run, StageEvent(stage=stage, status="failed", attempt=attempt,
+                                            message=str(e)[:500]))
+                run.error = f"{stage.value} failed: {e}"
+                return False
+            finally:
+                self._sync_usage(run)
+            ms = int((time.monotonic() - t0) * 1000)
+            self._event(run, StageEvent(stage=stage, status="succeeded", attempt=attempt,
+                                        duration_ms=ms, message=self._summary(run, stage)))
+            return True
+        return False
+
+    def _sync_usage(self, run: ResearchRun) -> None:
+        run.budget.llm_calls = self.llm.calls
+        run.budget.prompt_tokens = self.llm.prompt_tokens
+        run.budget.completion_tokens = self.llm.completion_tokens
+
+    def _llm_guard(self) -> None:
+        if self.llm.calls >= self.s.max_llm_calls:
+            raise BudgetExceeded(f"model call budget ({self.s.max_llm_calls}) exhausted")
+
+    @staticmethod
+    def _summary(run: ResearchRun, stage: Stage) -> str:
+        if stage == Stage.plan and run.plan:
+            return f"{len(run.plan.search_terms)} search terms"
+        if stage == Stage.retrieve:
+            return f"{len(run.documents)} documents"
+        if stage == Stage.extract:
+            return f"{len(run.facts)} facts"
+        if stage == Stage.verify:
+            n = sum(1 for v in run.verifications.values() if v.status == SupportStatus.supported)
+            return f"{n}/{len(run.verifications)} supported"
+        if stage == Stage.synthesize and run.synthesis:
+            return f"{len(run.synthesis.themes)} themes"
+        return ""
+
+    # ------------------------------------------------------------------ stages
+    def stage_plan(self, run: ResearchRun) -> None:
+        req = run.request
+        self._llm_guard()
+        system, user = plan_prompt(req.question,
+                                   req.date_from.isoformat() if req.date_from else None,
+                                   req.date_to.isoformat() if req.date_to else None)
+        out = self.llm.complete_json(system, user, PlanOutput, retries=self.s.llm_json_retries)
+        targets = [t for t in out.extraction_targets if t in
+                   {"material", "composition", "process", "condition", "performance",
+                    "structure"}] or ["material", "composition", "process", "condition",
+                                      "performance", "structure"]
+        run.plan = ResearchPlan(
+            objective=out.objective or req.question, concepts=out.concepts,
+            search_terms=out.search_terms, required_terms=out.required_terms[:2],
+            synonyms=out.synonyms, extraction_targets=targets,
+            date_from=req.date_from, date_to=req.date_to, rationale=out.rationale)
+
+    def stage_retrieve(self, run: ResearchRun) -> None:
+        """Search on any term, then gate relevance on the plan's required terms.
+
+        Documents that contain a required term rank first. Documents that lack it but match
+        at least two distinct search terms are kept and flagged (excerpt-only text often omits
+        words such as 'sodium'). Anything else is dropped.
+        """
+        assert run.plan is not None
+        plan = run.plan
+        limit = min(run.request.max_documents, self.s.max_documents)
+        q = SearchQuery(any_terms=plan.search_terms, date_from=plan.date_from,
+                        date_to=plan.date_to, limit=min(200, limit * 4))
+        res = self.provider.search(q)
+        run.is_offline_fixture = res.is_offline_fixture
+        for w in res.warnings:
+            if w not in run.warnings:
+                run.warnings.append(w)
+        strong, weak = [], []
+        for d in res.documents:
+            text = normalize(d.title + " " + " ".join(p.text for p in d.passages))
+            has_required = all(normalize(t) in text for t in plan.required_terms)
+            matched = {t.lower() for t in plan.search_terms if normalize(t) in text}
+            if has_required:
+                strong.append(d)
+            elif len(matched) >= 2:
+                weak.append(d)
+                run.warnings.append(
+                    f"{d.publication_number}: available text does not mention "
+                    f"{', '.join(plan.required_terms)}; kept because it matches "
+                    f"{', '.join(sorted(matched))}. Check relevance.")
+        docs = (strong + weak)[:limit]
+        if not docs:
+            raise StageFailed("the provider returned no relevant documents for this plan; "
+                              "broaden the question or date range")
+        run.documents = [self._select_passages(d, plan.search_terms) for d in docs]
+
+    def _select_passages(self, doc: PatentDocument, terms: list[str]) -> PatentDocument:
+        cap = self.s.passages_per_document
+        if len(doc.passages) <= cap:
+            return doc
+        keep = [p for p in doc.passages if p.section in ("abstract", "title")]
+        keep += [p for p in doc.passages if p.section == "claims"][:10]
+        idx = CorpusIndex()
+        idx.add(doc)
+        ranked = idx.rank_passages(doc.publication_number, terms + EXTRACTION_CUES,
+                                   cap * 2)
+        by_id = {p.passage_id: p for p in doc.passages}
+        for pid in ranked:
+            if len(keep) >= cap:
+                break
+            if by_id[pid] not in keep:
+                keep.append(by_id[pid])
+        order = {p.passage_id: i for i, p in enumerate(doc.passages)}
+        keep.sort(key=lambda p: order[p.passage_id])
+        return doc.model_copy(update={"passages": keep})
+
+    def stage_extract(self, run: ResearchRun) -> None:
+        assert run.plan is not None
+        run.facts = []
+        budget_chars = max(2000, int(self.s.llm_context_length * 2.0))
+        for doc in run.documents:
+            if not doc.passages:
+                continue
+            for batch in _batches(doc.passages, budget_chars):
+                self._llm_guard()
+                payload = [{"passage_id": p.passage_id, "section": p.section, "text": p.text}
+                           for p in batch]
+                system, user = extract_prompt(run.request.question, doc.publication_number,
+                                              doc.title, payload, run.plan.extraction_targets)
+                out = self.llm.complete_json(system, user, ExtractOutput,
+                                             retries=self.s.llm_json_retries)
+                seen = {(f.passage_id, f.statement.lower()) for f in run.facts}
+                for item in out.facts:
+                    key = (item.passage_id, item.statement.lower())
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    run.facts.append(ExtractedFact(
+                        publication_number=doc.publication_number, passage_id=item.passage_id,
+                        category=item.category, statement=item.statement, quote=item.quote,
+                        value=item.value, unit=item.unit, extractor=self.llm.name))
+
+    def stage_verify(self, run: ResearchRun) -> None:
+        docs = {d.publication_number: d for d in run.documents}
+        run.verifications = {}
+        for f in run.facts:
+            v = check_fact(f, docs)
+            if self.s.use_model_judge and self.llm.name != "mock" and \
+                    v.status == SupportStatus.supported:
+                self._llm_guard()
+                passage = docs[f.publication_number].passage(f.passage_id)
+                system, user = judge_prompt(f.statement, f.quote, passage.text if passage else "")
+                try:
+                    j = self.llm.complete_json(system, user, JudgeOutput, retries=1)
+                    v = apply_judge(v, j.verdict, j.reason, self.llm.model)
+                except LLMError as e:
+                    v.warnings.append(f"model judge unavailable: {e}")
+            run.verifications[f.fact_id] = v
+
+    def stage_synthesize(self, run: ResearchRun) -> None:
+        self._llm_guard()
+        run.synthesis = synthesize(run, self.llm, retries=self.s.llm_json_retries)
+
+
+def _batches(passages: list, budget_chars: int):
+    batch, size = [], 0
+    for p in passages:
+        if batch and size + len(p.text) > budget_chars:
+            yield batch
+            batch, size = [], 0
+        batch.append(p)
+        size += len(p.text)
+    if batch:
+        yield batch

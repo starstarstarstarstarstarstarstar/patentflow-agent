@@ -20,6 +20,7 @@ from xml.etree import ElementTree as ET
 
 from patentflow.providers.base import PatentProvider
 from patentflow.retrieval.index import CorpusIndex
+from patentflow.providers.st96 import is_st96, parse_st96
 from patentflow.schemas import PatentDocument, Passage, SearchQuery, SearchResult
 
 log = logging.getLogger(__name__)
@@ -70,12 +71,24 @@ def _publication_number(country: str, number: str, kind: str, is_grant: bool) ->
     return f"{country}{number}{kind}"
 
 
-def parse_document(xml: str, source: str = "") -> PatentDocument | None:
+def parse_any(xml: str, source: str = "") -> PatentDocument | None:
+    """Parse one document in either Red Book (ST.36-based, current) or ST.96 format."""
     try:
         root = ET.fromstring(xml)
     except ET.ParseError as e:
         log.warning("skipping unparseable document in %s: %s", source, e)
         return None
+    if is_st96(root):
+        return parse_st96(root, source)
+    return parse_redbook(root, source)
+
+
+def parse_document(xml: str, source: str = "") -> PatentDocument | None:
+    return parse_any(xml, source)
+
+
+def parse_redbook(root: ET.Element, source: str = "") -> PatentDocument | None:
+    """Parse a Red Book document (us-patent-application-v4x / us-patent-grant-v4x DTDs)."""
     if root.tag == "us-patent-grant":
         bib, is_grant = root.find("us-bibliographic-data-grant"), True
     elif root.tag == "us-patent-application":
@@ -135,29 +148,56 @@ def parse_document(xml: str, source: str = "") -> PatentDocument | None:
         cpc=list(dict.fromkeys(cpc)),
         source_url=None,
         provider="uspto_bulk_xml",
-        notes=f"Parsed from USPTO bulk file {source}" if source else None,
+        notes=f"Parsed (Red Book) from USPTO bulk file {source}" if source else "Parsed (Red Book)",
         passages=passages,
     )
 
 
+def _stream_documents(lines: Iterator[str]) -> Iterator[str]:
+    """Yield one XML document at a time from a weekly file without loading it all.
+
+    Weekly files are 1-4 GB unzipped; each document starts with its own `<?xml` line.
+    """
+    buf: list[str] = []
+    for line in lines:
+        if line.lstrip().startswith("<?xml") and buf:
+            yield "".join(buf)
+            buf = []
+        buf.append(line)
+    if buf:
+        yield "".join(buf)
+
+
+def _docs_from_lines(lines: Iterator[str], source: str) -> Iterator[PatentDocument]:
+    for raw in _stream_documents(lines):
+        for chunk in split_concatenated(raw):
+            doc = parse_any(chunk, source)
+            if doc is not None:
+                yield doc
+
+
+def _iter_zip(zf: zipfile.ZipFile, source: str, depth: int = 0) -> Iterator[PatentDocument]:
+    """Weekly zips hold one big XML (APPXML) or per-document zips with XML + TIFFs (APPDT)."""
+    for name in zf.namelist():
+        low = name.lower()
+        if low.endswith(".xml"):
+            with zf.open(name) as fh:
+                yield from _docs_from_lines(io.TextIOWrapper(fh, encoding="utf-8"),
+                                            f"{source}/{name}")
+        elif low.endswith(".zip") and depth < 2:
+            with zf.open(name) as fh, zipfile.ZipFile(io.BytesIO(fh.read())) as inner:
+                yield from _iter_zip(inner, f"{source}/{name}", depth + 1)
+
+
 def iter_bulk_file(path: Path) -> Iterator[PatentDocument]:
+    """Parse a weekly bulk file (.zip or .xml), streaming."""
     path = Path(path)
     if path.suffix == ".zip":
         with zipfile.ZipFile(path) as zf:
-            for name in zf.namelist():
-                if name.endswith(".xml"):
-                    with zf.open(name) as fh:
-                        text = io.TextIOWrapper(fh, encoding="utf-8").read()
-                    yield from _iter_text(text, name)
+            yield from _iter_zip(zf, path.name)
     else:
-        yield from _iter_text(path.read_text(encoding="utf-8"), path.name)
-
-
-def _iter_text(text: str, source: str) -> Iterator[PatentDocument]:
-    for chunk in split_concatenated(text):
-        doc = parse_document(chunk, source)
-        if doc is not None:
-            yield doc
+        with path.open(encoding="utf-8") as fh:
+            yield from _docs_from_lines(fh, path.name)
 
 
 class UsptoBulkXmlProvider(PatentProvider):
@@ -173,7 +213,7 @@ class UsptoBulkXmlProvider(PatentProvider):
         pattern = re.compile(keep, re.IGNORECASE) if keep else None
         n = 0
         for p in paths:
-            for doc in iter_bulk_file(p):
+            for doc in iter_bulk_file(Path(p)):
                 if pattern and not pattern.search(
                         doc.title + " " + " ".join(x.text for x in doc.passages[:50])):
                     continue

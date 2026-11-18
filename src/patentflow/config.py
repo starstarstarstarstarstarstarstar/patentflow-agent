@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +27,9 @@ class Settings(BaseSettings):
     patentsview_api_key: SecretStr | None = None
     patentsview_requests_per_minute: int = 45
     uspto_odp_base_url: str = "https://api.uspto.gov/api/v1"
-    uspto_odp_api_key: SecretStr | None = None
+    uspto_odp_api_key: SecretStr | None = Field(
+        None, validation_alias=AliasChoices("PATENTFLOW_USPTO_ODP_API_KEY", "USPTO_ODP_API_KEY"))
+    pgpub_product: str = "APPDT"
     uspto_odp_requests_per_minute: int = 30
     http_timeout_s: float = 30.0
     http_max_retries: int = 3
@@ -44,6 +46,7 @@ class Settings(BaseSettings):
     llm_context_length: int = 16384
     llm_strip_thinking: bool = True
     llm_json_retries: int = 2
+    use_model_judge: bool = Field(False, description="Ask the model to second-check supported facts")
 
     # research budget
     max_steps: int = Field(40, ge=7)
