@@ -1,36 +1,72 @@
 # PatentFlow Agent: progress
 
-## 2026-11-18 02:57 UTC: PAUSED on Star's request
+Newest first. The Google handoff doc can't be written from here, so this file is the progress
+record. The main chat reads it.
 
-### Phase 1: data source check (done)
-- From the cloud build machine, every patent host is blocked by egress policy:
-  search.patentsview.org, api.uspto.gov, data.uspto.gov, bulkdata.uspto.gov, ppubs.uspto.gov,
-  patents.google.com, lens.org, ops.epo.org (all HTTP 403 at the proxy).
-- PatentsView: its search API paused on 2026-03-20 during the move to the USPTO Open Data
-  Portal (USPTO notice). From Star's PC, search.patentsview.org no longer resolves. Treated as retired.
-- USPTO Open Data Portal: since 2026-06-18 it needs a USPTO.gov account with MFA and an API key.
-  From Star's PC, api.uspto.gov is reachable (401 without a key on /api/v1/patent/applications/search).
-  This is the primary live provider.
-- Offline demo corpus: data/fixtures/sodium_ion_anode_snippets.json. 10 real public documents
-  (sodium-ion / anode), bibliographic data plus short verbatim excerpts (max 125 chars each,
-  the limit of the fetch tool used). Labeled with provenance and limitations. Not full text.
+## 2026-11-18 04:05 UTC: first full build done (offline demo end to end)
 
-### Written so far (not yet tested)
-- pyproject.toml, LICENSE (MIT), .gitignore, .env.example
-- src/patentflow/schemas.py: all data contracts (documents, passages, plan, facts,
-  verification, review, synthesis, run state, budget)
-- src/patentflow/config.py: env-based settings (default model qwen/qwen3.5-9b, LM Studio URL)
-- src/patentflow/providers/: base abstraction, http client (timeouts, retries, rate limit,
-  disk cache), offline fixture provider, USPTO bulk XML (Red Book) parser + local full-text provider
-- src/patentflow/retrieval/index.py: SQLite FTS5 BM25 index over documents and passages
+### Works
+- Full pipeline: plan, retrieve, extract, verify, synthesize, human review, approve, export.
+  Explicit state machine with retries, step and model-call budgets, SQLite persistence, resume.
+- Deterministic verification: citation exists, quote verbatim in passage, numbers (with sign),
+  units (incl. °C vs K), chemical formulas, content terms, negation polarity. Model judge can
+  only downgrade. Reviewer edits are re-verified.
+- Reports: Markdown and HTML (sections 1 to 10, DRAFT banner until approved), facts CSV,
+  documents CSV, JSON.
+- FastAPI backend (runs, events, review, approve, report, export, providers, models).
+- Streamlit UI with five screens; clicked through end to end with Streamlit's test harness
+  against a live API (new run, review a fact, approve): no errors.
+- CLI: run, resume, review, approve, export, runs, providers, models, serve, ui, eval,
+  pgpub-list, pgpub-download, ingest-bulk, inspect-bulk.
+- Data providers:
+  - `uspto_bulk_xml` (primary): streaming Red Book parser (handles nested APPDT zips, strips the
+    DOCTYPE so no DTD/entities load, maps named entities like `&deg;`), ST.96 parser, FTS5 index,
+    `--keep` regex filter.
+  - PGPub downloader for ODP product APPDT (`ipaYYMMDD.zip`): key from `USPTO_ODP_API_KEY`,
+    clear message on 401/403, key only sent to *.uspto.gov, redirects followed without the key.
+  - `uspto_odp` metadata search (secondary), enriched from the bulk index.
+  - `offline`: 10 real sodium-ion anode documents, short verbatim excerpts, labelled in every run.
+  - `patentsview`: retired stub that refuses to run.
 
-### Next when resumed
-1. USPTO ODP provider (metadata search, X-API-KEY) and retired PatentsView provider stub.
-2. LLM layer: OpenAI-compatible client for LM Studio (strip Qwen "Thinking Process" text before
-   JSON parsing), deterministic mock provider.
-3. Pipeline stages: plan, retrieve, extract, verify (deterministic quote/number/term checks),
-   synthesize, review, export; explicit state machine with bounded retries and SQLite persistence.
-4. FastAPI backend, Streamlit UI (research, results, analysis, verification, report screens).
-5. Reports: Markdown, HTML, CSV, JSON.
-6. Evaluation set (labeled claims vs passages) + metrics script.
-7. Tests, README, docs, GitHub Actions workflow; full sodium-ion example run.
+### Test results (exact)
+- `pytest`: 48 passed, 0 failed (Python 3.13, Linux, cloud build machine).
+- `ruff check` and `ruff format --check`: clean.
+- `patentflow eval` on 40 labelled items (20 supported, 4 partial, 13 unsupported,
+  3 invalid citation):
+  - citation precision (report gate) 0.909, recall 1.000, F1 0.952 (tp 20, fp 2, fn 0)
+  - invalid-citation detection precision 1.000, recall 1.000
+  - 4-class accuracy 0.925
+  - misses, all meaning-level: a background graphite capacity attributed to the invention
+    (partial, gold unsupported); "Material: graphite" from a prior-art sentence and
+    "Material: H2O2" (an oxidant) both pass string checks. Human review is the control here.
+  - caution: this is a development set, and two checks (K unit, negation) were added after
+    seeing it, so the numbers are optimistic. A held-out set from real bulk XML is the next step.
+- End to end offline run: 8 documents, 22 facts, 22/22 report facts quote their cited passage
+  verbatim.
+- Example approved report: `examples/outputs/` (3 facts excluded, 2 edited by review).
+
+### Not done / blocked
+- **No real USPTO full text yet.** Every patent host is blocked from the cloud build machine.
+  Needs Star's ODP API key on the PC, then:
+  `patentflow pgpub-download --file ipaYYMMDD.zip --ingest --keep "sodium|Na-ion"`.
+  Without a key, a weekly file downloaded by hand works with `patentflow ingest-bulk`.
+- Red Book parser is tested on synthetic TEST files only, not a real weekly file. ST.96 likewise.
+  First real check: `patentflow inspect-bulk <file> --limit 5`.
+- ODP datasets API response shape is coded from the documented paths; the file listing parser
+  is tolerant but unverified against a live response.
+- Not yet run against LM Studio (qwen/qwen3.5-9b). Only the mock model has run end to end.
+- Not yet installed or run on the Fedora PC. Proposed folder: ~/Projects/patentflow-agent.
+- Mock model extracts the same facts whatever the question; it is for tests and demos only.
+- Handoff doc: ChatGPT's section was still empty at 04:05 UTC, so nothing to review yet.
+
+### Commits (local only, nothing pushed)
+- e07b2e4 Scaffold
+- 5ac6079 Pipeline, verification, synthesis, review, storage, reports, FastAPI, providers
+- 435033e CLI, Streamlit UI, evaluation set and metrics
+- 33e1601 Tests, synthetic TEST XML, entity handling, key-safe redirects, lint
+- c870171 Docs, CI, examples, this file
+
+## 2026-11-18 02:57 UTC: paused on Star's request, resumed 03:36 UTC
+- Data source check: PatentsView retired; ODP needs a USPTO.gov account with MFA and an API key;
+  cloud egress blocks patent hosts. Star's PC reaches api.uspto.gov (401 without a key).
+- Built the offline demo corpus and the first scaffold.
