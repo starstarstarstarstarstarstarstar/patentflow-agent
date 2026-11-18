@@ -139,3 +139,46 @@ def test_report_sections_and_exports(completed_run):
     assert (
         EXPORTERS["csv"][1](run).splitlines()[0].startswith("fact_id,publication_number,passage_id")
     )
+
+
+def test_themes_come_from_the_plan_not_a_battery_list():
+    """Thin-film facts must be grouped by the question's own concepts (2026-11-18 live run bug)."""
+    from patentflow.pipeline.synthesis import assign_themes
+    from patentflow.schemas import ExtractedFact, FactCategory, PatentDocument, ResearchPlan
+
+    doc = PatentDocument(publication_number="US1", title="METHOD TO CREATE AIR GAPS", provider="t")
+    plan = ResearchPlan(
+        objective="thin films",
+        search_terms=["ald"],
+        synonyms={
+            "precursor": ["reactant", "source material"],
+            "deposition method": ["atomic layer deposition", "ald"],
+            "semiconductor substrate": ["substrate"],
+        },
+    )
+
+    def fact(q, cat):
+        return ExtractedFact(
+            publication_number="US1", passage_id="p", category=cat, statement=q, quote=q
+        )
+
+    facts = [
+        fact("SnO2 is deposited by ALD on the substrate at 50 C.", FactCategory.process),
+        fact("Tin oxide by atomic layer deposition on the substrate.", FactCategory.process),
+        fact("The reactant is H2O2, fed onto the substrate.", FactCategory.composition),
+        fact("A precursor such as TDMASn is used on the substrate.", FactCategory.material),
+        fact("The substrate oxide is annealed at 300 C.", FactCategory.condition),
+    ]
+    themes = assign_themes(facts, {"US1": doc}, plan)
+    by_id = {f.fact_id: i for i, f in enumerate(facts)}
+    got = {name: sorted(by_id[i] for i in ids) for name, ids in themes.items()}
+    assert got["Deposition method"] == [0, 1]
+    assert got["Precursor"] == [2, 3]
+    assert "Semiconductor substrate" not in got  # matches every fact: not a useful heading
+    assert got["Processes and methods"] == [0, 1]
+    assert got["Materials and compositions"] == [2, 3]
+    assert got["Process conditions"] == [4]
+    # "oxide" in facts 0, 1, 4 used to file them under a battery heading
+    assert not any("anode" in n.lower() for n in got)
+    # ALD must match as a word only, not inside another word
+    assert by_id[facts[4].fact_id] not in got["Deposition method"]

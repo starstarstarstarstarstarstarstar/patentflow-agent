@@ -13,6 +13,8 @@ import logging
 import time
 from collections.abc import Callable
 
+from pydantic import ValidationError
+
 from patentflow.config import Settings
 from patentflow.llm.base import LLMClient, LLMError
 from patentflow.llm.prompts import (
@@ -341,8 +343,8 @@ class ResearchOrchestrator:
                     if key in seen:
                         continue
                     seen.add(key)
-                    run.facts.append(
-                        ExtractedFact(
+                    try:
+                        fact = ExtractedFact(
                             publication_number=doc.publication_number,
                             passage_id=item.passage_id,
                             category=item.category,
@@ -352,7 +354,15 @@ class ResearchOrchestrator:
                             unit=item.unit,
                             extractor=self.llm.name,
                         )
-                    )
+                    except ValidationError as e:
+                        # One malformed model item must not fail the whole run.
+                        log.warning("dropped extracted item from %s: %s", doc.publication_number, e)
+                        run.warnings.append(
+                            f"{doc.publication_number}: dropped one extracted fact that failed "
+                            f"validation ({e.errors()[0].get('msg', 'invalid')})"
+                        )
+                        continue
+                    run.facts.append(fact)
 
     def stage_verify(self, run: ResearchRun) -> None:
         docs = {d.publication_number: d for d in run.documents}

@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     llm_timeout_s: float = 120.0
     llm_context_length: int = 16384
     llm_strip_thinking: bool = True
+    llm_structured_output: bool = Field(
+        True, description="Send response_format json_schema so the server constrains output to JSON"
+    )
     llm_json_retries: int = 2
     use_model_judge: bool = Field(
         False, description="Ask the model to second-check supported facts"

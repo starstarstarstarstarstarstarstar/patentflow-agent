@@ -37,7 +37,7 @@ class Scripted(LLMClient):
         super().__init__()
         self.replies = list(replies)
 
-    def _complete(self, system, user, *, max_tokens, temperature):
+    def _complete(self, system, user, *, max_tokens, temperature, json_schema=None):
         return LLMResponse(text=self.replies.pop(0), prompt_tokens=3, completion_tokens=2)
 
 
@@ -75,6 +75,25 @@ def test_openai_compatible_client_strips_thinking_and_counts_tokens():
     body = json.loads(route.calls[0].request.content)
     assert body["model"] == "qwen/qwen3.5-9b" and body["messages"][0]["role"] == "system"
     assert c.prompt_tokens == 11 and c.completion_tokens == 5
+
+
+@respx.mock
+def test_complete_json_sends_json_schema_response_format():
+    """Reasoning models (Qwen 3.5) never reach the JSON unless the server constrains output."""
+    route = respx.post(f"{LM}/chat/completions").mock(
+        return_value=httpx.Response(200, json={"choices": [{"message": {"content": '{"a": 1}'}}]})
+    )
+    c = OpenAICompatibleClient(base_url=LM, model="m", max_retries=0)
+    assert c.complete_json("sys", "user", Tiny).a == 1
+    rf = json.loads(route.calls[0].request.content)["response_format"]
+    assert rf["type"] == "json_schema"
+    assert rf["json_schema"]["schema"]["properties"]["a"]["type"] == "integer"
+    # plain completions stay unconstrained, and the switch turns it off
+    c.complete("s", "u")
+    assert "response_format" not in json.loads(route.calls[1].request.content)
+    off = OpenAICompatibleClient(base_url=LM, model="m", max_retries=0, structured_output=False)
+    off.complete_json("sys", "user", Tiny)
+    assert "response_format" not in json.loads(route.calls[2].request.content)
 
 
 @respx.mock
@@ -126,3 +145,41 @@ def test_mock_plan_and_extract_are_grounded():
     assert out.facts
     for f in out.facts:
         assert f.passage_id == "US1A1:1" and f.quote in text
+
+
+def test_grammar_safe_schema_strips_keywords_lm_studio_ignores():
+    """maxLength/pattern make LM Studio drop the JSON constraint silently; keep everything else."""
+    from patentflow.llm.openai_compat import grammar_safe_schema
+    from patentflow.llm.prompts import JudgeOutput
+
+    raw = JudgeOutput.model_json_schema()
+    assert "pattern" in raw["properties"]["verdict"]
+    safe = grammar_safe_schema(raw)
+    assert "pattern" not in safe["properties"]["verdict"]
+    assert safe["properties"]["verdict"]["type"] == "string" and safe["required"] == raw["required"]
+    # a property that happens to be NAMED like a keyword survives
+    odd = {"type": "object", "properties": {"pattern": {"type": "string", "maxLength": 5}}}
+    assert grammar_safe_schema(odd) == {
+        "type": "object",
+        "properties": {"pattern": {"type": "string"}},
+    }
+
+
+def test_every_model_list_has_a_grammar_cap():
+    """Uncapped lists let a local model loop on one item until max_tokens."""
+    from patentflow.llm.openai_compat import grammar_safe_schema
+    from patentflow.llm.prompts import ExtractOutput, PlanOutput, SummaryOutput
+
+    def arrays(node):
+        if isinstance(node, dict):
+            if node.get("type") == "array":
+                yield node
+            for v in node.values():
+                yield from arrays(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from arrays(v)
+
+    for model in (PlanOutput, ExtractOutput, SummaryOutput):
+        found = list(arrays(grammar_safe_schema(model.model_json_schema())))
+        assert found and all("maxItems" in a for a in found), model.__name__

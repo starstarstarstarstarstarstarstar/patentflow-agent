@@ -283,7 +283,7 @@ class MockLLM(LLMClient):
     model = "deterministic-rules-v1"
 
     def _complete(
-        self, system: str, user: str, *, max_tokens=None, temperature=None
+        self, system: str, user: str, *, max_tokens=None, temperature=None, json_schema=None
     ) -> LLMResponse:
         task = task_of(system)
         payload = payload_of(user)

@@ -44,3 +44,24 @@ It would work as a **parser-test fixture**, but not as a live data feed.
 ## Decision needed
 1. **Register a free USPTO.gov account (MFA) and get an ODP API key** (the owner has to do this, since it's an identity sign-up). Then the official recent weekly APPDT files can be fetched by script, and this check can be re-run with the key held in an env var.
 2. **Or** use the archived 2024-12-26 file now for parser development only, and add the official feed later.
+
+## Addendum (2026-11-17, later): archived weekly file downloaded and counted
+Owner OK'd a year-old file and set the focus to materials science and semiconductors.
+- Downloaded `ipa241226.zip` from the Internet Archive snapshot above into `data/raw/` (git-ignored):
+  180,407,640 bytes, sha256 `2433f2b3d3f4ef73fb820fa847c23f76b194ec0cf5e9101f31a208274801d990`,
+  one XML file of 1,061,404,835 bytes. The size matches the original's `Content-Length`.
+- `patentflow inspect-bulk` parses it (redbook format). Full pass: **8,116 applications**, every one with CPC codes, in about 29 s.
+- **1,181 (14.6%)** have at least one CPC code in a materials/semiconductor group. The groups overlap, and
+  secondary codes count, so a few hits are loose (for example, diaper patents under C08 polymers):
+
+| Group (CPC prefixes) | Applications |
+|---|---|
+| Semiconductor devices (H01L, H10) | 549 |
+| Electrochemistry/batteries (H01M, C25) | 310 |
+| Polymers (C08) | 132 |
+| Fab processes/equipment (H01J37, C23C, C30B) | 90 |
+| Inorganic materials (C01) | 53 |
+| Metallurgy/alloys (C21, C22, B22F) | 53 |
+| Lithography/photoresists (G03F) | 45 |
+| Ceramics/glass (C03, C04) | 38 |
+| Nanotech (B82) | 18 |

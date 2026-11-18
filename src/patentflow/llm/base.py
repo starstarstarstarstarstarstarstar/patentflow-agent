@@ -90,7 +90,13 @@ class LLMClient(ABC):
 
     @abstractmethod
     def _complete(
-        self, system: str, user: str, *, max_tokens: int | None, temperature: float | None
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None,
+        temperature: float | None,
+        json_schema: dict | None = None,
     ) -> LLMResponse: ...
 
     def complete(
@@ -100,8 +106,12 @@ class LLMClient(ABC):
         *,
         max_tokens: int | None = None,
         temperature: float | None = None,
+        json_schema: dict | None = None,
     ) -> LLMResponse:
-        resp = self._complete(system, user, max_tokens=max_tokens, temperature=temperature)
+        kwargs = {"json_schema": json_schema} if json_schema is not None else {}
+        resp = self._complete(
+            system, user, max_tokens=max_tokens, temperature=temperature, **kwargs
+        )
         self.calls += 1
         self.prompt_tokens += resp.prompt_tokens
         self.completion_tokens += resp.completion_tokens
@@ -120,7 +130,9 @@ class LLMClient(ABC):
         prompt = user
         last: Exception | None = None
         for attempt in range(retries + 1):
-            resp = self.complete(system, prompt, max_tokens=max_tokens)
+            resp = self.complete(
+                system, prompt, max_tokens=max_tokens, json_schema=schema.model_json_schema()
+            )
             try:
                 return schema.model_validate(extract_json_object(resp.text))
             except (LLMError, ValidationError) as e:

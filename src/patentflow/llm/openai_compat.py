@@ -8,6 +8,27 @@ import httpx
 
 from patentflow.llm.base import LLMClient, LLMError, LLMResponse, strip_thinking
 
+# JSON-schema keywords LM Studio's grammar cannot express. Sending any of them makes it drop
+# the constraint silently (Qwen 3.5 then "thinks" until max_tokens; checked 2026-11-18).
+# Pydantic still enforces them when the reply is validated.
+_UNSUPPORTED_SCHEMA_KEYS = frozenset({"maxLength", "minLength", "pattern", "format"})
+
+
+def grammar_safe_schema(node):
+    """Copy of a JSON schema without keywords the server's grammar cannot express."""
+    if isinstance(node, dict):
+        out = {}
+        for k, v in node.items():
+            if k in ("properties", "$defs") and isinstance(v, dict):
+                # keys here are field/definition NAMES, not keywords: keep them all
+                out[k] = {name: grammar_safe_schema(sub) for name, sub in v.items()}
+            elif k not in _UNSUPPORTED_SCHEMA_KEYS:
+                out[k] = grammar_safe_schema(v)
+        return out
+    if isinstance(node, list):
+        return [grammar_safe_schema(v) for v in node]
+    return node
+
 
 class OpenAICompatibleClient(LLMClient):
     name = "openai_compatible"
@@ -22,6 +43,7 @@ class OpenAICompatibleClient(LLMClient):
         max_tokens: int = 4096,
         timeout_s: float = 120.0,
         strip_think: bool = True,
+        structured_output: bool = True,
         max_retries: int = 2,
         transport: httpx.BaseTransport | None = None,
     ):
@@ -30,6 +52,7 @@ class OpenAICompatibleClient(LLMClient):
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.strip_think = strip_think
+        self.structured_output = structured_output
         self.max_retries = max_retries
         self.client = httpx.Client(
             base_url=base_url.rstrip("/") + "/",
@@ -44,7 +67,13 @@ class OpenAICompatibleClient(LLMClient):
         return [m.get("id", "") for m in r.json().get("data", [])]
 
     def _complete(
-        self, system: str, user: str, *, max_tokens: int | None, temperature: float | None
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None,
+        temperature: float | None,
+        json_schema: dict | None = None,
     ) -> LLMResponse:
         body = {
             "model": self.model,
@@ -53,6 +82,14 @@ class OpenAICompatibleClient(LLMClient):
             "max_tokens": max_tokens or self.max_tokens,
             "stream": False,
         }
+        if json_schema is not None and self.structured_output:
+            # Grammar-constrained JSON. Without it, reasoning models such as Qwen 3.5 in
+            # LM Studio spend the whole token budget on "Thinking Process" text and never
+            # reach the JSON answer (seen on real USPTO data, 2026-11-18).
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "output", "schema": grammar_safe_schema(json_schema)},
+            }
         last: Exception | None = None
         for attempt in range(self.max_retries + 1):
             try:

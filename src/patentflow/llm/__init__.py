@@ -25,6 +25,7 @@ def get_llm(settings: Settings, backend: str | None = None, model: str | None = 
             max_tokens=settings.llm_max_tokens,
             timeout_s=settings.llm_timeout_s,
             strip_think=settings.llm_strip_thinking,
+            structured_output=settings.llm_structured_output,
         )
     raise LLMError(
         f"unknown model backend {backend!r}; choose one of {', '.join(BACKENDS)}", retryable=False

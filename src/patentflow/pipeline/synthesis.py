@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections import Counter
 
 from patentflow.llm.base import LLMClient, LLMError
@@ -18,29 +19,57 @@ from patentflow.schemas import (
 
 log = logging.getLogger(__name__)
 
-THEMES: dict[str, dict] = {
-    "Hard carbon anodes": {"kw": ["hard carbon", "(hc)"]},
-    "Titanate and metal oxide anodes": {"kw": ["titanate", "ti3o7", "ao x", "oxide"]},
-    "Carbon nanostructures and composites": {
-        "kw": ["nanofibre", "nanofiber", "carbon network", "composite", "nanocomposite"]
-    },
-    "Silicon-containing active material": {"kw": ["silicon"]},
-    "Biomass and lignin precursors": {"kw": ["lignin", "biomass"]},
-    "Cell design: collectors, electrolyte, separator": {
-        "kw": ["current collector", "separator", "electrolyte", "mol/l"]
-    },
-    "Synthesis and processing conditions": {"cat": [FactCategory.condition, FactCategory.process]},
-    "Electrochemical performance": {"cat": [FactCategory.performance]},
+# Domain-neutral headings by fact type. Every fact lands in exactly one of these.
+CATEGORY_THEMES: dict[FactCategory, str] = {
+    FactCategory.material: "Materials and compositions",
+    FactCategory.composition: "Materials and compositions",
+    FactCategory.process: "Processes and methods",
+    FactCategory.condition: "Process conditions",
+    FactCategory.performance: "Properties and performance",
+    FactCategory.structure: "Structures and devices",
+    FactCategory.other: "Other disclosures",
 }
+# A plan concept becomes its own heading only if it separates facts: it must match at least
+# MIN_CONCEPT_FACTS facts and at most MAX_CONCEPT_SHARE of them ("substrate" matches everything).
+MIN_CONCEPT_FACTS = 2
+MAX_CONCEPT_SHARE = 0.8
+MAX_CONCEPT_THEMES = 5
 
 
-def themes_for(text: str, category: FactCategory) -> list[str]:
-    low = text.lower()
-    out = []
-    for name, rule in THEMES.items():
-        if any(k in low for k in rule.get("kw", [])) or category in rule.get("cat", []):
-            out.append(name)
-    return out or ["Other disclosures"]
+def concept_keywords(plan) -> dict[str, list[str]]:
+    """Heading -> keywords, taken from the run's own plan (concepts plus their synonyms)."""
+    if plan is None:
+        return {}
+    names = list(dict.fromkeys([*plan.concepts, *plan.synonyms.keys()]))
+    out: dict[str, list[str]] = {}
+    for name in names:
+        kws = [k.strip().lower() for k in [name, *plan.synonyms.get(name, [])] if k.strip()]
+        if kws:
+            out[name[:1].upper() + name[1:]] = kws
+    return out
+
+
+def _matches(text: str, keywords: list[str]) -> bool:
+    return any(re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", text) for k in keywords)
+
+
+def assign_themes(facts, docs, plan) -> dict[str, list[str]]:
+    """Theme name -> fact ids. Plan-concept headings first, then one fact-type heading per fact."""
+    texts = {
+        f.fact_id: f"{docs[f.publication_number].title} {f.quote} {f.statement}".lower()
+        for f in facts
+    }
+    theme_map: dict[str, list[str]] = {}
+    concept_hits = []
+    for name, kws in concept_keywords(plan).items():
+        ids = [f.fact_id for f in facts if _matches(texts[f.fact_id], kws)]
+        if len(ids) >= MIN_CONCEPT_FACTS and len(ids) <= MAX_CONCEPT_SHARE * len(facts):
+            concept_hits.append((name, ids))
+    for name, ids in sorted(concept_hits, key=lambda kv: -len(kv[1]))[:MAX_CONCEPT_THEMES]:
+        theme_map[name] = ids
+    for f in facts:
+        theme_map.setdefault(CATEGORY_THEMES[f.category], []).append(f.fact_id)
+    return theme_map
 
 
 def validate_sentences(
@@ -74,11 +103,7 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     facts = [f for f in run.facts if f.fact_id in allowed_ids]
     docs = {d.publication_number: d for d in run.documents}
 
-    theme_map: dict[str, list[str]] = {}
-    for f in facts:
-        d = docs[f.publication_number]
-        for t in themes_for(f"{d.title} {f.quote} {f.statement}", f.category):
-            theme_map.setdefault(t, []).append(f.fact_id)
+    theme_map = assign_themes(facts, docs, run.plan)
 
     quotes = {f.fact_id: f.quote for f in facts}
     themes: list[Theme] = []

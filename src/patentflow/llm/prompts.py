@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+from typing import Annotated
 
 from pydantic import BaseModel, Field
 
@@ -28,15 +29,19 @@ _GUARD = (
 
 class PlanOutput(BaseModel):
     objective: str
-    concepts: list[str] = Field(default_factory=list)
-    search_terms: list[str]
-    required_terms: list[str] = Field(default_factory=list)
-    synonyms: dict[str, list[str]] = Field(default_factory=dict)
-    extraction_targets: list[str] = Field(default_factory=list)
+    # List caps (maxItems) are part of the grammar LM Studio enforces. Without them Qwen 3.5
+    # can loop on one list item until max_tokens (seen on a real query 2026-11-18).
+    concepts: list[str] = Field(default_factory=list, max_length=12)
+    search_terms: list[str] = Field(..., max_length=25)
+    required_terms: list[str] = Field(default_factory=list, max_length=6)
+    synonyms: dict[str, Annotated[list[str], Field(max_length=8)]] = Field(default_factory=dict)
+    extraction_targets: list[str] = Field(default_factory=list, max_length=10)
     rationale: str = ""
 
 
 class ExtractedItem(BaseModel):
+    # No length caps here on purpose: one over-long item would reject the whole batch.
+    # The orchestrator drops items that fail schemas.ExtractedFact's caps, one by one.
     passage_id: str
     category: FactCategory
     statement: str
@@ -46,7 +51,7 @@ class ExtractedItem(BaseModel):
 
 
 class ExtractOutput(BaseModel):
-    facts: list[ExtractedItem] = Field(default_factory=list)
+    facts: list[ExtractedItem] = Field(default_factory=list, max_length=40)
 
 
 class JudgeOutput(BaseModel):
@@ -56,11 +61,11 @@ class JudgeOutput(BaseModel):
 
 class SummarySentence(BaseModel):
     text: str
-    fact_ids: list[str] = Field(default_factory=list)
+    fact_ids: list[str] = Field(default_factory=list, max_length=20)
 
 
 class SummaryOutput(BaseModel):
-    sentences: list[SummarySentence] = Field(default_factory=list)
+    sentences: list[SummarySentence] = Field(default_factory=list, max_length=10)
 
 
 def _payload(obj: dict) -> str:
