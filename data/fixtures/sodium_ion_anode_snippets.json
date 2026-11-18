@@ -1,0 +1,169 @@
+{
+  "corpus_id": "sodium-ion-anode-snippets-v1",
+  "label": "OFFLINE DEMO FIXTURE: real public patent documents, short verbatim excerpts only",
+  "retrieved_at": "2026-11-18",
+  "retrieval_method": "Public Google Patents pages (patents.google.com/patent/<number>/en) read with a web-fetch tool that returns at most 125 verbatim characters per quote. Bibliographic fields and quoted excerpts below are what that tool returned as verbatim page text. Paraphrases and model summaries returned by the tool were discarded and are NOT included.",
+  "why_offline": "On 2026-11-18 the build environment could not reach search.patentsview.org, api.uspto.gov, data.uspto.gov or bulkdata.uspto.gov (egress policy). The PatentsView PatentSearch API has also been paused since 2026-03-20 during its migration to the USPTO Open Data Portal, and the Open Data Portal requires a USPTO.gov account with MFA plus an API key.",
+  "limitations": [
+    "Excerpts are capped at 125 characters, so most documents carry only a first abstract sentence and a few fragments. They are NOT full text.",
+    "Excerpts were not independently checked against USPTO full-text XML. Re-capture with `patentflow capture-fixtures` on a machine with API access before relying on them.",
+    "Some documents have no verbatim excerpt at all (metadata only). The pipeline flags these as missing information instead of inventing content.",
+    "WO2015019922A1 text is Google's machine translation from Japanese, as labeled on the source page.",
+    "This corpus is for demonstrating and testing the pipeline. It is not a complete landscape of sodium-ion anode patents."
+  ],
+  "documents": [
+    {
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "publication_date": "2024-02-22",
+      "priority_date": "2022-04-21",
+      "filing_date": "2023-10-31",
+      "assignees": ["Hunan Brunp Recycling Technology Co Ltd", "Guangdong Brunp Recycling Technology Co Ltd", "Hunan Bangpu Automobile Circulation Co Ltd"],
+      "inventors": ["Xingyu Wu", "Changdong LI", "Maohua Feng", "Dingshan RUAN", "Bin Li", "Qianyi Tan"],
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "abstract", "text": "The present disclosure discloses a preparation method of a hard carbon (HC) anode material and use thereof.", "partial": true},
+        {"section": "description", "text": "the oxidant may be 20 wt % to 45 wt % H 2 O 2", "partial": true},
+        {"section": "description", "text": "the lyophilizing may be conducted at −45° C. to −40° C. for 20 h to 24 h.", "partial": true},
+        {"section": "description", "text": "the calcination may be conducted at 700° C. to 1,000° C.", "partial": true},
+        {"section": "description", "text": "the dry powder was subjected to calcination at 745° C. for 10 h in a tube furnace under a nitrogen atmosphere", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US9368789B2",
+      "title": "Nanocomposite anode materials for sodium-ion batteries",
+      "publication_date": "2016-06-14",
+      "priority_date": "2013-04-16",
+      "filing_date": "2014-04-15",
+      "assignees": ["University of Texas System"],
+      "inventors": ["Arumugam Manthiram", "Il Tae Kim", "Eric Allcorn"],
+      "source_url": "https://patents.google.com/patent/US9368789B2/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "abstract", "text": "The disclosure relates to an anode material for a sodium-ion battery having the general formula AO x —C or AC x —C", "partial": true},
+        {"section": "description", "text": "can deliver a reversible capacity of 200-300 mAh/g", "partial": true},
+        {"section": "description", "text": "may have a capacity of 200-400 mAh/g at C/3 or higher current densities", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US10957902B2",
+      "title": "X/hard carbon composite material and method of preparing the x/hard carbon composite material",
+      "publication_date": "2021-03-23",
+      "priority_date": "2015-10-06",
+      "filing_date": "2016-10-06",
+      "assignees": ["Faradion Ltd"],
+      "inventors": ["Jeremy Barker", "Yang Liu"],
+      "source_url": "https://patents.google.com/patent/US10957902B2/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "abstract", "text": "The invention relates to novel material comprising X/hard carbon composite and to a process for their preparation", "partial": true},
+        {"section": "description", "text": "graphite electrodes deliver reversible capacity of more than 360 mAh/g", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US20180040887A1",
+      "title": "Sodium-ion battery anode",
+      "publication_date": "2018-02-08",
+      "priority_date": "2015-02-25",
+      "filing_date": "2016-02-25",
+      "assignees": ["National University of Singapore"],
+      "inventors": ["Balaya PALANI", "Ashish RUDOLA"],
+      "source_url": "https://patents.google.com/patent/US20180040887A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "abstract", "text": "the electrode material comprises a sodium titanate having the formula Na3+xTi3O7", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US20240421308A1",
+      "title": "New anode material in lithium and sodium batteries",
+      "publication_date": "2024-12-19",
+      "priority_date": "2021-10-26",
+      "filing_date": "2022-10-25",
+      "assignees": ["Carbonx Ip 9 BV"],
+      "inventors": ["Rutger Alexander David Van Raalten", "Daniela SORDI", "Jeroen TEN DAM"],
+      "source_url": "https://patents.google.com/patent/US20240421308A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "abstract", "text": "The invention pertains to the use of porous, chemically interconnected, carbon nanofibres-comprising carbon networks", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US9742027B2",
+      "title": "Anode for sodium-ion and potassium-ion batteries",
+      "publication_date": "2017-08-22",
+      "priority_date": "2012-03-28",
+      "filing_date": "2015-03-13",
+      "assignees": ["Sharp Corp", "Sharp Laboratories of America Inc"],
+      "inventors": ["Sean Vail", "Yuhao Lu", "Long Wang", "Motoaki Nishijima", "Jong-Jan Lee"],
+      "source_url": "https://patents.google.com/patent/US9742027B2/en",
+      "machine_translation": false,
+      "passages": [],
+      "notes": "Metadata only: no verbatim excerpt was captured."
+    },
+    {
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "publication_date": "2012-01-26",
+      "priority_date": "2009-03-25",
+      "filing_date": "2010-03-23",
+      "assignees": ["Sumitomo Chemical Co Ltd"],
+      "inventors": ["Shigekazu Ohmori", "Taketsugu Yamamoto"],
+      "source_url": "https://patents.google.com/patent/US20120021273A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "description", "text": "a negative electrode current collector made of aluminum or aluminum alloy", "partial": true},
+        {"section": "description", "text": "contain at least one metal component selected from the group consisting of Mg, Mn, Cr, Zn, Si, Fe, and Ni", "partial": true},
+        {"section": "description", "text": "generally about not less than 0.1 mol/L and not more than 2 mol/L", "partial": true},
+        {"section": "description", "text": "The thickness of the separator is preferably about 5 μm to 200 μm", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "US20230078415A1",
+      "title": "Negative electrode active material for secondary batteries, and secondary battery",
+      "publication_date": null,
+      "priority_date": null,
+      "filing_date": null,
+      "assignees": ["Panasonic Intellectual Property Management Co Ltd"],
+      "inventors": ["Yusuke Saito", "Toshiki Kamidaira", "Naoki Seki", "Yosuke Sato"],
+      "source_url": "https://patents.google.com/patent/US20230078415A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "description", "text": "The mixture is then pressed and heated to 450° C. to 1000° C., for example, in an inert gas atmosphere", "partial": true},
+        {"section": "description", "text": "The crystallite size of the silicon particles is 30 nm or less.", "partial": true},
+        {"section": "description", "text": "The average particle size of the silicon particles 22 is 1 nm or more and 1000 nm or less prior to initial charging", "partial": true}
+      ],
+      "notes": "Publication date was not captured. Excerpts do not state whether the battery is sodium-ion; it appeared in a sodium-ion search."
+    },
+    {
+      "publication_number": "WO2015019922A1",
+      "title": "Negative-electrode active material for sodium-ion battery, and sodium-ion battery",
+      "publication_date": "2015-02-12",
+      "priority_date": "2013-08-07",
+      "filing_date": "2014-07-30",
+      "assignees": ["Toyota Motor Corp"],
+      "inventors": ["中山　英樹", "吉田　淳"],
+      "source_url": "https://patents.google.com/patent/WO2015019922A1/en",
+      "machine_translation": true,
+      "passages": [
+        {"section": "abstract", "text": "The present invention addresses the problem of providing a negative-electrode active material for use in a sodium-ion battery", "partial": true}
+      ]
+    },
+    {
+      "publication_number": "WO2025054733A1",
+      "title": "Lignin-derived hard carbons and methods of use thereof",
+      "publication_date": "2025-03-20",
+      "priority_date": "2023-09-15",
+      "filing_date": "2024-09-13",
+      "assignees": ["Suzano Canada Inc"],
+      "inventors": ["John Frank KADLA", "James Ian DALLMEYER"],
+      "source_url": "https://patents.google.com/patent/WO2025054733A1/en",
+      "machine_translation": false,
+      "passages": [
+        {"section": "meta_description", "text": "Coated hardwood lignin-derived hard carbon particles for use in an electrode active layer of an electrode are provided.", "partial": true}
+      ],
+      "notes": "The excerpt is the page's meta description; it was not confirmed to be the abstract section."
+    }
+  ]
+}
