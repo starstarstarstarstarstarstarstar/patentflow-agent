@@ -61,8 +61,15 @@ class CorpusIndex:
     def add(self, doc: PatentDocument) -> None:
         pn = doc.publication_number
         cur = self.db.cursor()
-        cur.execute("DELETE FROM doc_fts WHERE publication_number = ?", (pn,))
-        cur.execute("DELETE FROM passage_fts WHERE publication_number = ?", (pn,))
+        # FTS5 cannot index publication_number, so these DELETEs scan the whole table. Run them
+        # only when the document is already present; otherwise a fresh ingest is quadratic
+        # (8,116 documents took ~55 min before this check).
+        exists = cur.execute(
+            "SELECT 1 FROM documents WHERE publication_number = ?", (pn,)
+        ).fetchone()
+        if exists:
+            cur.execute("DELETE FROM doc_fts WHERE publication_number = ?", (pn,))
+            cur.execute("DELETE FROM passage_fts WHERE publication_number = ?", (pn,))
         cur.execute("INSERT OR REPLACE INTO documents VALUES (?, ?)", (pn, doc.model_dump_json()))
         body = " ".join(p.text for p in doc.passages)
         cur.execute("INSERT INTO doc_fts VALUES (?, ?, ?)", (pn, doc.title, body))
