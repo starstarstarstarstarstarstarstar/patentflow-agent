@@ -1,0 +1,1026 @@
+{
+  "title": "Patent landscape research: What anode materials and synthesis conditions are disclosed for sodium-ion batteries?",
+  "run_id": "run_c3f87752731d",
+  "approved": true,
+  "approved_at": "2026-11-18T04:01:23.589532+00:00",
+  "generated_at": "2026-11-18T04:01:23.589546+00:00",
+  "objective": "What anode materials and synthesis conditions are disclosed for sodium-ion batteries?",
+  "methodology": {
+    "provider": "offline",
+    "offline_fixture": true,
+    "model": "mock / deterministic-rules-v1",
+    "search_terms": [
+      "sodium-ion",
+      "sodium ion",
+      "Na-ion",
+      "anode",
+      "negative electrode",
+      "negative-electrode",
+      "hard carbon",
+      "sodium titanate",
+      "anode material",
+      "carbon composite"
+    ],
+    "required_terms": [
+      "sodium"
+    ],
+    "date_from": null,
+    "date_to": null,
+    "extraction_targets": [
+      "material",
+      "composition",
+      "process",
+      "condition",
+      "performance",
+      "structure"
+    ],
+    "planner_rationale": "Deterministic keyword expansion (mock planner)."
+  },
+  "selection_criteria": "Keyword (BM25) match on any search term, requiring sodium; up to 15 documents; date filter none to none.",
+  "executive_summary": [
+    {
+      "text": "8 documents were retrieved; 7 carried citable text. 22 technical statements were extracted; 22 were verified against their source passages (0 partial, 0 unsupported, 0 with invalid citations), and 3 were excluded by the reviewer. 19 appear in this report.",
+      "cite": ""
+    },
+    {
+      "text": "Hard carbon anodes: supported by 10 verified fact(s) across 2 publication(s) (US10957902B2, US20240063389A1).",
+      "cite": "[F10][F11][F12][F13][F14][F15][F16][F17][F18][F19]"
+    },
+    {
+      "text": "Carbon nanostructures and composites: supported by 6 verified fact(s) across 3 publication(s) (US10957902B2, US20240421308A1, US9368789B2).",
+      "cite": "[F3][F4][F8][F9][F10][F11]"
+    },
+    {
+      "text": "Synthesis and processing conditions: supported by 6 verified fact(s) across 1 publication(s) (US20240063389A1).",
+      "cite": "[F14][F15][F16][F17][F18][F19]"
+    },
+    {
+      "text": "Cell design: collectors, electrolyte, separator: supported by 3 verified fact(s) across 1 publication(s) (US20120021273A1).",
+      "cite": "[F5][F6][F7]"
+    }
+  ],
+  "themes": [
+    {
+      "theme": "Hard carbon anodes",
+      "publications": [
+        "US10957902B2",
+        "US20240063389A1"
+      ],
+      "summary": [
+        {
+          "text": "2 publication(s) (US10957902B2, US20240063389A1) contain verified disclosures on Hard carbon anodes.",
+          "cite": "[F10][F11][F12][F13][F14][F15][F16][F17][F18][F19]"
+        },
+        {
+          "text": "For example, US10957902B2 states: Material: hard carbon.",
+          "cite": "[F10]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F10",
+          "fact_id": "F_54a2262cf0b2",
+          "statement": "Material: hard carbon",
+          "publication_number": "US10957902B2"
+        },
+        {
+          "ref": "F11",
+          "fact_id": "F_9a99c9730286",
+          "statement": "Material: X/hard carbon composite",
+          "publication_number": "US10957902B2"
+        },
+        {
+          "ref": "F12",
+          "fact_id": "F_6ab6cabb18ea",
+          "statement": "Material: hard carbon",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F13",
+          "fact_id": "F_7c83bace0b7d",
+          "statement": "Oxidant: 20 wt % to 45 wt % H 2 O 2",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F14",
+          "fact_id": "F_e52e8fc9255c",
+          "statement": "Temperature (lyophilizing): −45° C. to −40° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F15",
+          "fact_id": "F_cef596d58375",
+          "statement": "Duration (lyophilizing): 20 h to 24 h",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F16",
+          "fact_id": "F_2822331a6f32",
+          "statement": "Temperature (calcination): 700° C. to 1,000° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F17",
+          "fact_id": "F_69168780efb7",
+          "statement": "Temperature (calcination): 745° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F18",
+          "fact_id": "F_115cb51ea055",
+          "statement": "Duration (calcination): 10 h",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F19",
+          "fact_id": "F_1c577589397b",
+          "statement": "Atmosphere (calcination): nitrogen atmosphere",
+          "publication_number": "US20240063389A1"
+        }
+      ]
+    },
+    {
+      "theme": "Carbon nanostructures and composites",
+      "publications": [
+        "US10957902B2",
+        "US20240421308A1",
+        "US9368789B2"
+      ],
+      "summary": [
+        {
+          "text": "3 publication(s) (US10957902B2, US20240421308A1, US9368789B2) contain verified disclosures on Carbon nanostructures and composites.",
+          "cite": "[F3][F4][F8][F9][F10][F11]"
+        },
+        {
+          "text": "For example, US20240421308A1 states: Material: carbon nanofibres.",
+          "cite": "[F3]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F3",
+          "fact_id": "F_6954a112bda8",
+          "statement": "Material: carbon nanofibres",
+          "publication_number": "US20240421308A1"
+        },
+        {
+          "ref": "F4",
+          "fact_id": "F_010c1f0fc0d5",
+          "statement": "Material: carbon networks",
+          "publication_number": "US20240421308A1"
+        },
+        {
+          "ref": "F8",
+          "fact_id": "F_2d687054abcc",
+          "statement": "Capacity: 200-300 mAh/g",
+          "publication_number": "US9368789B2"
+        },
+        {
+          "ref": "F9",
+          "fact_id": "F_140910104f76",
+          "statement": "Capacity: 200-400 mAh/g",
+          "publication_number": "US9368789B2"
+        },
+        {
+          "ref": "F10",
+          "fact_id": "F_54a2262cf0b2",
+          "statement": "Material: hard carbon",
+          "publication_number": "US10957902B2"
+        },
+        {
+          "ref": "F11",
+          "fact_id": "F_9a99c9730286",
+          "statement": "Material: X/hard carbon composite",
+          "publication_number": "US10957902B2"
+        }
+      ]
+    },
+    {
+      "theme": "Synthesis and processing conditions",
+      "publications": [
+        "US20240063389A1"
+      ],
+      "summary": [
+        {
+          "text": "1 publication(s) (US20240063389A1) contain verified disclosures on Synthesis and processing conditions.",
+          "cite": "[F14][F15][F16][F17][F18][F19]"
+        },
+        {
+          "text": "For example, US20240063389A1 states: Temperature (lyophilizing): −45° C. to −40° C.",
+          "cite": "[F14]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F14",
+          "fact_id": "F_e52e8fc9255c",
+          "statement": "Temperature (lyophilizing): −45° C. to −40° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F15",
+          "fact_id": "F_cef596d58375",
+          "statement": "Duration (lyophilizing): 20 h to 24 h",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F16",
+          "fact_id": "F_2822331a6f32",
+          "statement": "Temperature (calcination): 700° C. to 1,000° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F17",
+          "fact_id": "F_69168780efb7",
+          "statement": "Temperature (calcination): 745° C.",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F18",
+          "fact_id": "F_115cb51ea055",
+          "statement": "Duration (calcination): 10 h",
+          "publication_number": "US20240063389A1"
+        },
+        {
+          "ref": "F19",
+          "fact_id": "F_1c577589397b",
+          "statement": "Atmosphere (calcination): nitrogen atmosphere",
+          "publication_number": "US20240063389A1"
+        }
+      ]
+    },
+    {
+      "theme": "Cell design: collectors, electrolyte, separator",
+      "publications": [
+        "US20120021273A1"
+      ],
+      "summary": [
+        {
+          "text": "1 publication(s) (US20120021273A1) contain verified disclosures on Cell design: collectors, electrolyte, separator.",
+          "cite": "[F5][F6][F7]"
+        },
+        {
+          "text": "For example, US20120021273A1 states: Negative electrode current collector: aluminum or aluminum alloy.",
+          "cite": "[F5]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F5",
+          "fact_id": "F_235fdf1d8cfc",
+          "statement": "Negative electrode current collector: aluminum or aluminum alloy",
+          "publication_number": "US20120021273A1"
+        },
+        {
+          "ref": "F6",
+          "fact_id": "F_44113b7432a0",
+          "statement": "Concentration: not less than 0.1 mol/L and not more than 2 mol/L",
+          "publication_number": "US20120021273A1"
+        },
+        {
+          "ref": "F7",
+          "fact_id": "F_f5b7ed07e957",
+          "statement": "Dimension: 5 μm to 200 μm",
+          "publication_number": "US20120021273A1"
+        }
+      ]
+    },
+    {
+      "theme": "Titanate and metal oxide anodes",
+      "publications": [
+        "US20180040887A1"
+      ],
+      "summary": [
+        {
+          "text": "1 publication(s) (US20180040887A1) contain verified disclosures on Titanate and metal oxide anodes.",
+          "cite": "[F1][F2]"
+        },
+        {
+          "text": "For example, US20180040887A1 states: Material: sodium titanate.",
+          "cite": "[F1]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact_id": "F_3de0bd45b341",
+          "statement": "Material: sodium titanate",
+          "publication_number": "US20180040887A1"
+        },
+        {
+          "ref": "F2",
+          "fact_id": "F_99be2e6724d7",
+          "statement": "Chemical formula: Na3+xTi3O7",
+          "publication_number": "US20180040887A1"
+        }
+      ]
+    },
+    {
+      "theme": "Electrochemical performance",
+      "publications": [
+        "US9368789B2"
+      ],
+      "summary": [
+        {
+          "text": "1 publication(s) (US9368789B2) contain verified disclosures on Electrochemical performance.",
+          "cite": "[F8][F9]"
+        },
+        {
+          "text": "For example, US9368789B2 states: Capacity: 200-300 mAh/g.",
+          "cite": "[F8]"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F8",
+          "fact_id": "F_2d687054abcc",
+          "statement": "Capacity: 200-300 mAh/g",
+          "publication_number": "US9368789B2"
+        },
+        {
+          "ref": "F9",
+          "fact_id": "F_140910104f76",
+          "statement": "Capacity: 200-400 mAh/g",
+          "publication_number": "US9368789B2"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "publication_number": "WO2015019922A1",
+      "title": "Negative-electrode active material for sodium-ion battery, and sodium-ion battery",
+      "publication_date": "2015-02-12",
+      "assignees": [
+        "Toyota Motor Corp"
+      ],
+      "inventors": [
+        "中山　英樹",
+        "吉田　淳"
+      ],
+      "relevance": 0.642,
+      "source_url": "https://patents.google.com/patent/WO2015019922A1/en",
+      "passages": 1,
+      "is_fixture": true,
+      "machine_translation": true
+    },
+    {
+      "publication_number": "US20180040887A1",
+      "title": "Sodium-ion battery anode",
+      "publication_date": "2018-02-08",
+      "assignees": [
+        "National University of Singapore"
+      ],
+      "inventors": [
+        "Balaya PALANI",
+        "Ashish RUDOLA"
+      ],
+      "relevance": 0.606,
+      "source_url": "https://patents.google.com/patent/US20180040887A1/en",
+      "passages": 1,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US20240421308A1",
+      "title": "New anode material in lithium and sodium batteries",
+      "publication_date": "2024-12-19",
+      "assignees": [
+        "Carbonx Ip 9 BV"
+      ],
+      "inventors": [
+        "Rutger Alexander David Van Raalten",
+        "Daniela SORDI",
+        "Jeroen TEN DAM"
+      ],
+      "relevance": 0.418,
+      "source_url": "https://patents.google.com/patent/US20240421308A1/en",
+      "passages": 1,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "publication_date": "2012-01-26",
+      "assignees": [
+        "Sumitomo Chemical Co Ltd"
+      ],
+      "inventors": [
+        "Shigekazu Ohmori",
+        "Taketsugu Yamamoto"
+      ],
+      "relevance": 0.409,
+      "source_url": "https://patents.google.com/patent/US20120021273A1/en",
+      "passages": 4,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US9368789B2",
+      "title": "Nanocomposite anode materials for sodium-ion batteries",
+      "publication_date": "2016-06-14",
+      "assignees": [
+        "University of Texas System"
+      ],
+      "inventors": [
+        "Arumugam Manthiram",
+        "Il Tae Kim",
+        "Eric Allcorn"
+      ],
+      "relevance": 0.4,
+      "source_url": "https://patents.google.com/patent/US9368789B2/en",
+      "passages": 3,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US9742027B2",
+      "title": "Anode for sodium-ion and potassium-ion batteries",
+      "publication_date": "2017-08-22",
+      "assignees": [
+        "Sharp Corp",
+        "Sharp Laboratories of America Inc"
+      ],
+      "inventors": [
+        "Sean Vail",
+        "Yuhao Lu",
+        "Long Wang",
+        "Motoaki Nishijima",
+        "Jong-Jan Lee"
+      ],
+      "relevance": 0.2,
+      "source_url": "https://patents.google.com/patent/US9742027B2/en",
+      "passages": 0,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US10957902B2",
+      "title": "X/hard carbon composite material and method of preparing the x/hard carbon composite material",
+      "publication_date": "2021-03-23",
+      "assignees": [
+        "Faradion Ltd"
+      ],
+      "inventors": [
+        "Jeremy Barker",
+        "Yang Liu"
+      ],
+      "relevance": 1.0,
+      "source_url": "https://patents.google.com/patent/US10957902B2/en",
+      "passages": 2,
+      "is_fixture": true,
+      "machine_translation": false
+    },
+    {
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "publication_date": "2024-02-22",
+      "assignees": [
+        "Hunan Brunp Recycling Technology Co Ltd",
+        "Guangdong Brunp Recycling Technology Co Ltd",
+        "Hunan Bangpu Automobile Circulation Co Ltd"
+      ],
+      "inventors": [
+        "Xingyu Wu",
+        "Changdong LI",
+        "Maohua Feng",
+        "Dingshan RUAN",
+        "Bin Li",
+        "Qianyi Tan"
+      ],
+      "relevance": 0.554,
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "passages": 5,
+      "is_fixture": true,
+      "machine_translation": false
+    }
+  ],
+  "comparison": [
+    {
+      "publication_number": "WO2015019922A1",
+      "title": "Negative-electrode active material for sodium-ion battery, and sodium-ion battery",
+      "publication_date": "2015-02-12",
+      "assignee": "Toyota Motor Corp",
+      "relevance": 0.642,
+      "themes": [],
+      "verified_facts": 0,
+      "materials": [],
+      "compositions": [],
+      "conditions": [],
+      "performance": [],
+      "structure": []
+    },
+    {
+      "publication_number": "US20180040887A1",
+      "title": "Sodium-ion battery anode",
+      "publication_date": "2018-02-08",
+      "assignee": "National University of Singapore",
+      "relevance": 0.606,
+      "themes": [
+        "Titanate and metal oxide anodes"
+      ],
+      "verified_facts": 2,
+      "materials": [
+        "Material: sodium titanate"
+      ],
+      "compositions": [
+        "Chemical formula: Na3+xTi3O7"
+      ],
+      "conditions": [],
+      "performance": [],
+      "structure": []
+    },
+    {
+      "publication_number": "US20240421308A1",
+      "title": "New anode material in lithium and sodium batteries",
+      "publication_date": "2024-12-19",
+      "assignee": "Carbonx Ip 9 BV",
+      "relevance": 0.418,
+      "themes": [
+        "Carbon nanostructures and composites"
+      ],
+      "verified_facts": 2,
+      "materials": [
+        "Material: carbon nanofibres",
+        "Material: carbon networks"
+      ],
+      "compositions": [],
+      "conditions": [],
+      "performance": [],
+      "structure": []
+    },
+    {
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "publication_date": "2012-01-26",
+      "assignee": "Sumitomo Chemical Co Ltd",
+      "relevance": 0.409,
+      "themes": [
+        "Cell design: collectors, electrolyte, separator"
+      ],
+      "verified_facts": 3,
+      "materials": [
+        "Negative electrode current collector: aluminum or aluminum alloy"
+      ],
+      "compositions": [
+        "Concentration: not less than 0.1 mol/L and not more than 2 mol/L"
+      ],
+      "conditions": [],
+      "performance": [],
+      "structure": [
+        "Dimension: 5 μm to 200 μm"
+      ]
+    },
+    {
+      "publication_number": "US9368789B2",
+      "title": "Nanocomposite anode materials for sodium-ion batteries",
+      "publication_date": "2016-06-14",
+      "assignee": "University of Texas System",
+      "relevance": 0.4,
+      "themes": [
+        "Carbon nanostructures and composites",
+        "Electrochemical performance"
+      ],
+      "verified_facts": 2,
+      "materials": [],
+      "compositions": [],
+      "conditions": [],
+      "performance": [
+        "Capacity: 200-300 mAh/g",
+        "Capacity: 200-400 mAh/g"
+      ],
+      "structure": []
+    },
+    {
+      "publication_number": "US9742027B2",
+      "title": "Anode for sodium-ion and potassium-ion batteries",
+      "publication_date": "2017-08-22",
+      "assignee": "Sharp Corp; Sharp Laboratories of America Inc",
+      "relevance": 0.2,
+      "themes": [],
+      "verified_facts": 0,
+      "materials": [],
+      "compositions": [],
+      "conditions": [],
+      "performance": [],
+      "structure": []
+    },
+    {
+      "publication_number": "US10957902B2",
+      "title": "X/hard carbon composite material and method of preparing the x/hard carbon composite material",
+      "publication_date": "2021-03-23",
+      "assignee": "Faradion Ltd",
+      "relevance": 1.0,
+      "themes": [
+        "Carbon nanostructures and composites",
+        "Hard carbon anodes"
+      ],
+      "verified_facts": 2,
+      "materials": [
+        "Material: hard carbon",
+        "Material: X/hard carbon composite"
+      ],
+      "compositions": [],
+      "conditions": [],
+      "performance": [],
+      "structure": []
+    },
+    {
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "publication_date": "2024-02-22",
+      "assignee": "Hunan Brunp Recycling Technology Co Ltd; Guangdong Brunp Recycling Technology Co Ltd; Hunan Bangpu Automobile Circulation Co Ltd",
+      "relevance": 0.554,
+      "themes": [
+        "Hard carbon anodes",
+        "Synthesis and processing conditions"
+      ],
+      "verified_facts": 8,
+      "materials": [
+        "Material: hard carbon"
+      ],
+      "compositions": [
+        "Oxidant: 20 wt % to 45 wt % H 2 O 2"
+      ],
+      "conditions": [
+        "Temperature (lyophilizing): −45° C. to −40° C.",
+        "Duration (lyophilizing): 20 h to 24 h",
+        "Temperature (calcination): 700° C. to 1,000° C.",
+        "Temperature (calcination): 745° C.",
+        "Duration (calcination): 10 h",
+        "Atmosphere (calcination): nitrogen atmosphere"
+      ],
+      "performance": [],
+      "structure": []
+    }
+  ],
+  "citations": [
+    {
+      "ref": "F1",
+      "fact_id": "F_3de0bd45b341",
+      "publication_number": "US20180040887A1",
+      "title": "Sodium-ion battery anode",
+      "passage_id": "US20180040887A1:001",
+      "category": "material",
+      "statement": "Material: sodium titanate",
+      "quote": "the electrode material comprises a sodium titanate having the formula Na3+xTi3O7",
+      "source_url": "https://patents.google.com/patent/US20180040887A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F2",
+      "fact_id": "F_99be2e6724d7",
+      "publication_number": "US20180040887A1",
+      "title": "Sodium-ion battery anode",
+      "passage_id": "US20180040887A1:001",
+      "category": "composition",
+      "statement": "Chemical formula: Na3+xTi3O7",
+      "quote": "the electrode material comprises a sodium titanate having the formula Na3+xTi3O7",
+      "source_url": "https://patents.google.com/patent/US20180040887A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F3",
+      "fact_id": "F_6954a112bda8",
+      "publication_number": "US20240421308A1",
+      "title": "New anode material in lithium and sodium batteries",
+      "passage_id": "US20240421308A1:001",
+      "category": "material",
+      "statement": "Material: carbon nanofibres",
+      "quote": "The invention pertains to the use of porous, chemically interconnected, carbon nanofibres-comprising carbon networks",
+      "source_url": "https://patents.google.com/patent/US20240421308A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F4",
+      "fact_id": "F_010c1f0fc0d5",
+      "publication_number": "US20240421308A1",
+      "title": "New anode material in lithium and sodium batteries",
+      "passage_id": "US20240421308A1:001",
+      "category": "material",
+      "statement": "Material: carbon networks",
+      "quote": "The invention pertains to the use of porous, chemically interconnected, carbon nanofibres-comprising carbon networks",
+      "source_url": "https://patents.google.com/patent/US20240421308A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F5",
+      "fact_id": "F_235fdf1d8cfc",
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "passage_id": "US20120021273A1:001",
+      "category": "material",
+      "statement": "Negative electrode current collector: aluminum or aluminum alloy",
+      "quote": "a negative electrode current collector made of aluminum or aluminum alloy",
+      "source_url": "https://patents.google.com/patent/US20120021273A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval",
+        "statement edited by reviewer; re-verified against the original quote"
+      ],
+      "review": "edited"
+    },
+    {
+      "ref": "F6",
+      "fact_id": "F_44113b7432a0",
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "passage_id": "US20120021273A1:003",
+      "category": "composition",
+      "statement": "Concentration: not less than 0.1 mol/L and not more than 2 mol/L",
+      "quote": "generally about not less than 0.1 mol/L and not more than 2 mol/L",
+      "source_url": "https://patents.google.com/patent/US20120021273A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F7",
+      "fact_id": "F_f5b7ed07e957",
+      "publication_number": "US20120021273A1",
+      "title": "Sodium ion battery",
+      "passage_id": "US20120021273A1:004",
+      "category": "structure",
+      "statement": "Dimension: 5 μm to 200 μm",
+      "quote": "The thickness of the separator is preferably about 5 μm to 200 μm",
+      "source_url": "https://patents.google.com/patent/US20120021273A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F8",
+      "fact_id": "F_2d687054abcc",
+      "publication_number": "US9368789B2",
+      "title": "Nanocomposite anode materials for sodium-ion batteries",
+      "passage_id": "US9368789B2:002",
+      "category": "performance",
+      "statement": "Capacity: 200-300 mAh/g",
+      "quote": "can deliver a reversible capacity of 200-300 mAh/g",
+      "source_url": "https://patents.google.com/patent/US9368789B2/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F9",
+      "fact_id": "F_140910104f76",
+      "publication_number": "US9368789B2",
+      "title": "Nanocomposite anode materials for sodium-ion batteries",
+      "passage_id": "US9368789B2:003",
+      "category": "performance",
+      "statement": "Capacity: 200-400 mAh/g",
+      "quote": "may have a capacity of 200-400 mAh/g at C/3 or higher current densities",
+      "source_url": "https://patents.google.com/patent/US9368789B2/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F10",
+      "fact_id": "F_54a2262cf0b2",
+      "publication_number": "US10957902B2",
+      "title": "X/hard carbon composite material and method of preparing the x/hard carbon composite material",
+      "passage_id": "US10957902B2:001",
+      "category": "material",
+      "statement": "Material: hard carbon",
+      "quote": "The invention relates to novel material comprising X/hard carbon composite and to a process for their preparation",
+      "source_url": "https://patents.google.com/patent/US10957902B2/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F11",
+      "fact_id": "F_9a99c9730286",
+      "publication_number": "US10957902B2",
+      "title": "X/hard carbon composite material and method of preparing the x/hard carbon composite material",
+      "passage_id": "US10957902B2:001",
+      "category": "material",
+      "statement": "Material: X/hard carbon composite",
+      "quote": "The invention relates to novel material comprising X/hard carbon composite and to a process for their preparation",
+      "source_url": "https://patents.google.com/patent/US10957902B2/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F12",
+      "fact_id": "F_6ab6cabb18ea",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:001",
+      "category": "material",
+      "statement": "Material: hard carbon",
+      "quote": "The present disclosure discloses a preparation method of a hard carbon (HC) anode material and use thereof.",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F13",
+      "fact_id": "F_7c83bace0b7d",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:002",
+      "category": "composition",
+      "statement": "Oxidant: 20 wt % to 45 wt % H 2 O 2",
+      "quote": "the oxidant may be 20 wt % to 45 wt % H 2 O 2",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval",
+        "statement edited by reviewer; re-verified against the original quote"
+      ],
+      "review": "edited"
+    },
+    {
+      "ref": "F14",
+      "fact_id": "F_e52e8fc9255c",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:003",
+      "category": "condition",
+      "statement": "Temperature (lyophilizing): −45° C. to −40° C.",
+      "quote": "the lyophilizing may be conducted at −45° C. to −40° C. for 20 h to 24 h.",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F15",
+      "fact_id": "F_cef596d58375",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:003",
+      "category": "condition",
+      "statement": "Duration (lyophilizing): 20 h to 24 h",
+      "quote": "the lyophilizing may be conducted at −45° C. to −40° C. for 20 h to 24 h.",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F16",
+      "fact_id": "F_2822331a6f32",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:004",
+      "category": "condition",
+      "statement": "Temperature (calcination): 700° C. to 1,000° C.",
+      "quote": "the calcination may be conducted at 700° C. to 1,000° C.",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F17",
+      "fact_id": "F_69168780efb7",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:005",
+      "category": "condition",
+      "statement": "Temperature (calcination): 745° C.",
+      "quote": "the dry powder was subjected to calcination at 745° C. for 10 h in a tube furnace under a nitrogen atmosphere",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F18",
+      "fact_id": "F_115cb51ea055",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:005",
+      "category": "condition",
+      "statement": "Duration (calcination): 10 h",
+      "quote": "the dry powder was subjected to calcination at 745° C. for 10 h in a tube furnace under a nitrogen atmosphere",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    },
+    {
+      "ref": "F19",
+      "fact_id": "F_1c577589397b",
+      "publication_number": "US20240063389A1",
+      "title": "Preparation method of hard carbon anode material and use thereof",
+      "passage_id": "US20240063389A1:005",
+      "category": "condition",
+      "statement": "Atmosphere (calcination): nitrogen atmosphere",
+      "quote": "the dry powder was subjected to calcination at 745° C. for 10 h in a tube furnace under a nitrogen atmosphere",
+      "source_url": "https://patents.google.com/patent/US20240063389A1/en",
+      "status": "supported",
+      "warnings": [
+        "source passage is an excerpt, not the full section",
+        "source is an offline fixture, not a live retrieval"
+      ],
+      "review": "accepted"
+    }
+  ],
+  "uncertainty": {
+    "flagged_facts": [],
+    "missing_information": [
+      "WO2015019922A1: no verified technical facts extracted.",
+      "US9742027B2: no text available to cite (metadata only).",
+      "No verified 'process' disclosures were found in the retrieved text."
+    ],
+    "conflicts": [],
+    "warnings": [
+      "This run uses the OFFLINE FIXTURE corpus, not a live search.",
+      "OFFLINE FIXTURE: results come from 'sodium-ion-anode-snippets-v1', retrieved 2026-11-18, not from a live patent search.",
+      "Fixture limitation: Excerpts are capped at 125 characters, so most documents carry only a first abstract sentence and a few fragments. They are NOT full text.",
+      "Fixture limitation: Excerpts were not independently checked against USPTO full-text XML. Check them against the USPTO bulk XML (`patentflow ingest-bulk`, then the uspto_bulk_xml provider) before relying on them.",
+      "Fixture limitation: Some documents have no verbatim excerpt at all (metadata only). The pipeline flags these as missing information instead of inventing content.",
+      "Fixture limitation: WO2015019922A1 text is Google's machine translation from Japanese, as labeled on the source page.",
+      "Fixture limitation: This corpus is for demonstrating and testing the pipeline. It is not a complete landscape of sodium-ion anode patents.",
+      "US10957902B2: available text does not mention sodium; kept because it matches carbon composite, hard carbon. Check relevance.",
+      "US20240063389A1: available text does not mention sodium; kept because it matches anode, anode material, hard carbon. Check relevance."
+    ]
+  },
+  "verification": {
+    "extracted": 22,
+    "by_status": {
+      "supported": 22
+    },
+    "in_report": 19,
+    "summary_sentences_dropped": 0
+  },
+  "review": {
+    "pending": 0,
+    "accepted": 17,
+    "excluded": 3,
+    "edited": 2
+  },
+  "limitations": [
+    "Extraction used the deterministic mock model (rule-based), not a language model.",
+    "OFFLINE FIXTURE: documents come from a stored corpus of real public documents with short excerpts, not from a live search.",
+    "Coverage is limited to what the configured provider returned for this plan; it is not an exhaustive landscape.",
+    "Facts are extracted per passage. Statements are checked against quotes deterministically (quote match, numbers, units, terms); meaning-level errors can still pass and need human review.",
+    "This is a technical research summary generated with software assistance. It is not a patentability, validity, infringement or freedom-to-operate opinion and is not legal advice."
+  ]
+}

@@ -1,0 +1,13 @@
+run run_c3f87752731d: awaiting_review
+  warning: This run uses the OFFLINE FIXTURE corpus, not a live search.
+  warning: OFFLINE FIXTURE: results come from 'sodium-ion-anode-snippets-v1', retrieved 2026-11-18, not from a live patent search.
+  warning: Fixture limitation: Excerpts are capped at 125 characters, so most documents carry only a first abstract sentence and a few fragments. They are NOT full text.
+  warning: Fixture limitation: Excerpts were not independently checked against USPTO full-text XML. Check them against the USPTO bulk XML (`patentflow ingest-bulk`, then the uspto_bulk_xml provider) before relying on them.
+  warning: Fixture limitation: Some documents have no verbatim excerpt at all (metadata only). The pipeline flags these as missing information instead of inventing content.
+  warning: Fixture limitation: WO2015019922A1 text is Google's machine translation from Japanese, as labeled on the source page.
+  warning: Fixture limitation: This corpus is for demonstrating and testing the pipeline. It is not a complete landscape of sodium-ion anode patents.
+  warning: US10957902B2: available text does not mention sodium; kept because it matches carbon composite, hard carbon. Check relevance.
+  warning: US20240063389A1: available text does not mention sodium; kept because it matches anode, anode material, hard carbon. Check relevance.
+  documents: 8  facts: 22  verification: {'supported': 22}
+  model calls: 14  steps: 5
+Report is a DRAFT until reviewed: patentflow review run_c3f87752731d
