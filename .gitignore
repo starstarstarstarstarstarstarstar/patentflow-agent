@@ -13,3 +13,14 @@ var/
 *.db
 .cache/
 data/uspto_bulk/
+
+# raw bulk downloads and key material (added at GitHub import)
+data/raw/
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
