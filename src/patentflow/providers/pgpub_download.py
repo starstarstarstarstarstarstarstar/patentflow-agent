@@ -52,6 +52,7 @@ KEY_HELP = (
 
 def _file_entries(product_json: Any) -> list[dict]:
     """Find the list of file records in a product response, tolerating shape differences."""
+
     def walk(o: Any) -> Iterable[dict]:
         if isinstance(o, dict):
             if any(k in o for k in ("fileName", "file_name", "fileNameText")):
@@ -61,41 +62,57 @@ def _file_entries(product_json: Any) -> list[dict]:
         elif isinstance(o, list):
             for v in o:
                 yield from walk(v)
+
     seen, out = set(), []
     for rec in walk(product_json):
         name = rec.get("fileName") or rec.get("file_name") or rec.get("fileNameText")
         if name and name not in seen:
             seen.add(name)
-            out.append({
-                "fileName": name,
-                "fileSize": rec.get("fileSize") or rec.get("fileSizeBytes"),
-                "fileDataFromDate": rec.get("fileDataFromDate"),
-                "fileDataToDate": rec.get("fileDataToDate"),
-                "fileDownloadURI": rec.get("fileDownloadURI") or rec.get("fileDownloadUrl"),
-            })
+            out.append(
+                {
+                    "fileName": name,
+                    "fileSize": rec.get("fileSize") or rec.get("fileSizeBytes"),
+                    "fileDataFromDate": rec.get("fileDataFromDate"),
+                    "fileDataToDate": rec.get("fileDataToDate"),
+                    "fileDownloadURI": rec.get("fileDownloadURI") or rec.get("fileDownloadUrl"),
+                }
+            )
     return out
 
 
 class PgpubDownloader:
-    def __init__(self, *, base_url: str, api_key: str, cache_dir: Path,
-                 product: str = PRODUCT_PGPUB, timeout_s: float = 120.0,
-                 transport: httpx.BaseTransport | None = None):
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        api_key: str,
+        cache_dir: Path,
+        product: str = PRODUCT_PGPUB,
+        timeout_s: float = 120.0,
+        transport: httpx.BaseTransport | None = None,
+    ):
         if not api_key:
             raise OdpKeyError(KEY_HELP.format(status="no key set"))
         self.product = product
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        self.client = httpx.Client(base_url=base_url.rstrip("/") + "/",
-                                   headers={"X-API-KEY": api_key,
-                                            "User-Agent": "patentflow-agent/0.1"},
-                                   timeout=timeout_s, follow_redirects=False, transport=transport)
+        self.client = httpx.Client(
+            base_url=base_url.rstrip("/") + "/",
+            headers={"X-API-KEY": api_key, "User-Agent": "patentflow-agent/0.1"},
+            timeout=timeout_s,
+            follow_redirects=False,
+            transport=transport,
+        )
         self._transport = transport
 
     def list_files(self, date_from: date, date_to: date) -> tuple[list[dict], Any]:
         resp = self.client.get(
             f"datasets/products/{self.product.lower()}",
-            params={"includeFiles": "true", "fileDataFromDate": date_from.isoformat(),
-                    "fileDataToDate": date_to.isoformat()},
+            params={
+                "includeFiles": "true",
+                "fileDataFromDate": date_from.isoformat(),
+                "fileDataToDate": date_to.isoformat(),
+            },
         )
         self._check(resp)
         raw = resp.json()
@@ -150,19 +167,25 @@ class PgpubDownloader:
                 fh.write(chunk)
 
     def _fetch_unauthenticated(self, url: str, tmp: Path) -> None:
-        with httpx.Client(timeout=self.client.timeout, follow_redirects=True,
-                          headers={"User-Agent": "patentflow-agent/0.1"},
-                          transport=self._transport) as plain:
-            with plain.stream("GET", url) as resp:
-                resp.raise_for_status()
-                self._write(resp, tmp)
+        with (
+            httpx.Client(
+                timeout=self.client.timeout,
+                follow_redirects=True,
+                headers={"User-Agent": "patentflow-agent/0.1"},
+                transport=self._transport,
+            ) as plain,
+            plain.stream("GET", url) as resp,
+        ):
+            resp.raise_for_status()
+            self._write(resp, tmp)
 
     def fetch_range(self, date_from: date, date_to: date, max_files: int = 4) -> list[Path]:
         files, _ = self.list_files(date_from, date_to)
         files = [f for f in files if f["fileName"].lower().endswith((".zip", ".xml"))]
         files.sort(key=lambda f: f["fileName"], reverse=True)
-        return [self.download(f["fileName"], uri=f.get("fileDownloadURI"))
-                for f in files[:max_files]]
+        return [
+            self.download(f["fileName"], uri=f.get("fileDownloadURI")) for f in files[:max_files]
+        ]
 
     def close(self) -> None:
         self.client.close()

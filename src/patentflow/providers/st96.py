@@ -16,12 +16,17 @@ import re
 from datetime import date, datetime
 from xml.etree import ElementTree as ET
 
-from patentflow.schemas import PatentDocument, Passage
+from patentflow.schemas import Passage, PatentDocument
 
 _WS = re.compile(r"\s+")
 
-ROOTS = {"PatentPublication", "PatentApplicationPublication", "PatentGrant",
-         "PatentGrantPublication", "PatentDocument"}
+ROOTS = {
+    "PatentPublication",
+    "PatentApplicationPublication",
+    "PatentGrant",
+    "PatentGrantPublication",
+    "PatentDocument",
+}
 
 
 def local(tag: str) -> str:
@@ -80,8 +85,12 @@ def _party_name(el: ET.Element) -> str:
 
 
 def parse_st96(root: ET.Element, source: str = "") -> PatentDocument | None:
-    pub = _first(root, "PublicationIdentification", "PatentPublicationIdentification",
-                 "PatentDocumentIdentification")
+    pub = _first(
+        root,
+        "PublicationIdentification",
+        "PatentPublicationIdentification",
+        "PatentDocumentIdentification",
+    )
     if pub is None:
         return None
     country = _text(_first(pub, "IPOfficeCode")) or "US"
@@ -95,8 +104,12 @@ def parse_st96(root: ET.Element, source: str = "") -> PatentDocument | None:
     pn = f"{country}{number}{kind}"
 
     appl = _first(root, "ApplicationIdentification")
-    prio_dates = [_date(_text(d)) for pc in _iter(root, "PriorityClaim")
-                  for d in pc.iter() if local(d.tag) in ("FilingDate", "PriorityClaimDate")]
+    prio_dates = [
+        _date(_text(d))
+        for pc in _iter(root, "PriorityClaim")
+        for d in pc.iter()
+        if local(d.tag) in ("FilingDate", "PriorityClaimDate")
+    ]
 
     def parties(name: str) -> list[str]:
         return [n for n in (_party_name(p) for p in _iter(root, name)) if n]
@@ -105,8 +118,10 @@ def parse_st96(root: ET.Element, source: str = "") -> PatentDocument | None:
 
     cpc: list[str] = []
     for c in _iter(root, "CPCClassification"):
-        parts = [_text(_first(c, t)) for t in ("CPCSection", "Class", "Subclass", "MainGroup",
-                                               "Subgroup")]
+        parts = [
+            _text(_first(c, t))
+            for t in ("CPCSection", "Class", "Subclass", "MainGroup", "Subgroup")
+        ]
         if all(parts[:4]):
             cpc.append(f"{parts[0]}{parts[1]}{parts[2]}{parts[3]}/{parts[4] or '00'}")
 
@@ -114,8 +129,9 @@ def parse_st96(root: ET.Element, source: str = "") -> PatentDocument | None:
 
     def add(section: str, text: str, tag: str) -> None:
         if text:
-            passages.append(Passage(passage_id=f"{pn}:{tag}", publication_number=pn,
-                                    section=section, text=text))
+            passages.append(
+                Passage(passage_id=f"{pn}:{tag}", publication_number=pn, section=section, text=text)
+            )
 
     abstract = _first(root, "Abstract")
     if abstract is not None:

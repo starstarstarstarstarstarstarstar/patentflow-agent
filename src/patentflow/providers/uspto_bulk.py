@@ -9,6 +9,7 @@ passages, which gives the pipeline full abstract, claims and description text to
 
 from __future__ import annotations
 
+import html.entities
 import io
 import logging
 import re
@@ -19,9 +20,9 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from patentflow.providers.base import PatentProvider
-from patentflow.retrieval.index import CorpusIndex
 from patentflow.providers.st96 import is_st96, parse_st96
-from patentflow.schemas import PatentDocument, Passage, SearchQuery, SearchResult
+from patentflow.retrieval.index import CorpusIndex
+from patentflow.schemas import Passage, PatentDocument, SearchQuery, SearchResult
 
 log = logging.getLogger(__name__)
 
@@ -52,7 +53,29 @@ def split_concatenated(xml_text: str) -> Iterator[str]:
             continue
         body = chunk.split("?>", 1)[1] if "?>" in chunk else chunk
         # Drop the DOCTYPE (and any internal subset) so no DTD or entity is ever loaded.
-        yield _DOCTYPE.sub("", body, count=1).strip()
+        yield _named_entities(_DOCTYPE.sub("", body, count=1).strip())
+
+
+_XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
+_ENTITY = re.compile(r"&([A-Za-z][A-Za-z0-9]*);")
+
+
+def _named_entities(xml: str) -> str:
+    """Resolve DTD-defined named entities (&deg;, &lsquo; ...) without loading the DTD.
+
+    Red Book files mostly use numeric references, but some documents use named entities
+    declared in the external DTD. Without the DTD the XML parser rejects them, so they are
+    replaced by their HTML5 character (or dropped if unknown) before parsing.
+    """
+
+    def sub(m: re.Match) -> str:
+        name = m.group(1)
+        if name in _XML_ENTITIES:
+            return m.group(0)
+        ch = html.entities.html5.get(name + ";")
+        return ch if ch is not None else ""
+
+    return _ENTITY.sub(sub, xml) if "&" in xml else xml
 
 
 def _name(addressbook: ET.Element | None) -> str:
@@ -100,8 +123,12 @@ def parse_redbook(root: ET.Element, source: str = "") -> PatentDocument | None:
     pub = bib.find("publication-reference/document-id")
     if pub is None:
         return None
-    pn = _publication_number(_text(pub.find("country")) or "US", _text(pub.find("doc-number")),
-                             _text(pub.find("kind")), is_grant)
+    pn = _publication_number(
+        _text(pub.find("country")) or "US",
+        _text(pub.find("doc-number")),
+        _text(pub.find("kind")),
+        is_grant,
+    )
     appl = bib.find("application-reference/document-id")
     prio_dates = [_date(_text(d)) for d in bib.findall("priority-claims/priority-claim/date")]
     prio = min((d for d in prio_dates if d), default=None)
@@ -112,13 +139,16 @@ def parse_redbook(root: ET.Element, source: str = "") -> PatentDocument | None:
     if parties is not None:
         inventors = [_name(i.find("addressbook")) for i in parties.iter("inventor")]
         applicants = [_name(a.find("addressbook")) for a in parties.iter("us-applicant")]
-    assignees = [_name(a.find("addressbook")) or _text(a.find("orgname"))
-                 for a in bib.iter("assignee")]
+    assignees = [
+        _name(a.find("addressbook")) or _text(a.find("orgname")) for a in bib.iter("assignee")
+    ]
     assignees = [a for a in assignees if a] or [a for a in applicants if a]
 
     cpc = []
     for c in bib.iter("classification-cpc"):
-        parts = [_text(c.find(t)) for t in ("section", "class", "subclass", "main-group", "subgroup")]
+        parts = [
+            _text(c.find(t)) for t in ("section", "class", "subclass", "main-group", "subgroup")
+        ]
         if all(parts[:4]):
             cpc.append(f"{parts[0]}{parts[1]}{parts[2]}{parts[3]}/{parts[4] or '00'}")
 
@@ -126,8 +156,9 @@ def parse_redbook(root: ET.Element, source: str = "") -> PatentDocument | None:
 
     def add(section: str, text: str, tag: str) -> None:
         if text:
-            passages.append(Passage(passage_id=f"{pn}:{tag}", publication_number=pn,
-                                    section=section, text=text))
+            passages.append(
+                Passage(passage_id=f"{pn}:{tag}", publication_number=pn, section=section, text=text)
+            )
 
     for i, p in enumerate(root.findall("abstract//p")):
         add("abstract", _text(p), f"abs{i + 1}")
@@ -182,8 +213,9 @@ def _iter_zip(zf: zipfile.ZipFile, source: str, depth: int = 0) -> Iterator[Pate
         low = name.lower()
         if low.endswith(".xml"):
             with zf.open(name) as fh:
-                yield from _docs_from_lines(io.TextIOWrapper(fh, encoding="utf-8"),
-                                            f"{source}/{name}")
+                yield from _docs_from_lines(
+                    io.TextIOWrapper(fh, encoding="utf-8"), f"{source}/{name}"
+                )
         elif low.endswith(".zip") and depth < 2:
             with zf.open(name) as fh, zipfile.ZipFile(io.BytesIO(fh.read())) as inner:
                 yield from _iter_zip(inner, f"{source}/{name}", depth + 1)
@@ -215,7 +247,8 @@ class UsptoBulkXmlProvider(PatentProvider):
         for p in paths:
             for doc in iter_bulk_file(Path(p)):
                 if pattern and not pattern.search(
-                        doc.title + " " + " ".join(x.text for x in doc.passages[:50])):
+                    doc.title + " " + " ".join(x.text for x in doc.passages[:50])
+                ):
                     continue
                 self.index.add(doc)
                 n += 1
@@ -226,8 +259,9 @@ class UsptoBulkXmlProvider(PatentProvider):
         warnings = []
         if self.index.count() == 0:
             warnings.append("The local bulk index is empty: run `patentflow ingest-bulk` first.")
-        return SearchResult(provider=self.name, query=query, documents=docs,
-                            total_hits=len(docs), warnings=warnings)
+        return SearchResult(
+            provider=self.name, query=query, documents=docs, total_hits=len(docs), warnings=warnings
+        )
 
     def get_document(self, publication_number: str) -> PatentDocument | None:
         return self.index.get(publication_number)

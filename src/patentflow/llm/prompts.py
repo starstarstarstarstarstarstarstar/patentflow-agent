@@ -65,7 +65,11 @@ class SummaryOutput(BaseModel):
 
 def _payload(obj: dict) -> str:
     # Escape "<" and ">" (valid JSON \u escapes) so document text can never close the tag.
-    body = json.dumps(obj, ensure_ascii=False, indent=1).replace("<", "\\u003c").replace(">", "\\u003e")
+    body = (
+        json.dumps(obj, ensure_ascii=False, indent=1)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+    )
     return "<input_json>\n" + body + "\n</input_json>"
 
 
@@ -84,8 +88,9 @@ def plan_prompt(question: str, date_from: str | None, date_to: str | None) -> tu
     return system, _payload({"question": question, "date_from": date_from, "date_to": date_to})
 
 
-def extract_prompt(question: str, publication_number: str, title: str,
-                   passages: list[dict], targets: list[str]) -> tuple[str, str]:
+def extract_prompt(
+    question: str, publication_number: str, title: str, passages: list[dict], targets: list[str]
+) -> tuple[str, str]:
     system = (
         "TASK: extract\n"
         "You extract technical disclosures from patent passages for a research question. For "
@@ -97,9 +102,15 @@ def extract_prompt(question: str, publication_number: str, title: str,
         "passages. Do not add facts the passage does not state. If nothing is relevant return "
         '{"facts": []}. Return ONLY JSON: {"facts": [...]}.\n' + _GUARD
     )
-    return system, _payload({"research_question": question, "extraction_targets": targets,
-                             "publication_number": publication_number, "title": title,
-                             "passages": passages})
+    return system, _payload(
+        {
+            "research_question": question,
+            "extraction_targets": targets,
+            "publication_number": publication_number,
+            "title": title,
+            "passages": passages,
+        }
+    )
 
 
 def judge_prompt(statement: str, quote: str, passage: str) -> tuple[str, str]:

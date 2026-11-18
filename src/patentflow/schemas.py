@@ -7,7 +7,7 @@ tested on its own by constructing its input directly.
 from __future__ import annotations
 
 import uuid
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from enum import Enum
 from typing import Any
 
@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def new_id(prefix: str) -> str:
@@ -34,7 +34,9 @@ class Passage(BaseModel):
     publication_number: str
     section: str
     text: str
-    partial: bool = Field(False, description="True when the text is an excerpt, not the whole section")
+    partial: bool = Field(
+        False, description="True when the text is an excerpt, not the whole section"
+    )
 
     @field_validator("section")
     @classmethod
@@ -60,7 +62,9 @@ class PatentDocument(BaseModel):
     machine_translation: bool = False
     notes: str | None = None
     passages: list[Passage] = Field(default_factory=list)
-    relevance: float | None = Field(None, description="Normalized 0..1 retrieval score for this run")
+    relevance: float | None = Field(
+        None, description="Normalized 0..1 retrieval score for this run"
+    )
 
     @property
     def year(self) -> int | None:
@@ -72,15 +76,19 @@ class PatentDocument(BaseModel):
 
 
 class SearchQuery(BaseModel):
-    any_terms: list[str] = Field(default_factory=list, description="Match documents with any of these")
-    all_terms: list[str] = Field(default_factory=list, description="Documents must contain all of these")
+    any_terms: list[str] = Field(
+        default_factory=list, description="Match documents with any of these"
+    )
+    all_terms: list[str] = Field(
+        default_factory=list, description="Documents must contain all of these"
+    )
     date_from: date | None = None
     date_to: date | None = None
     assignee: str | None = None
     limit: int = Field(25, ge=1, le=200)
 
     @model_validator(mode="after")
-    def _has_terms(self) -> "SearchQuery":
+    def _has_terms(self) -> SearchQuery:
         if not self.any_terms and not self.all_terms:
             raise ValueError("a search needs at least one term")
         if self.date_from and self.date_to and self.date_from > self.date_to:
@@ -98,6 +106,7 @@ class SearchResult(BaseModel):
 
 
 # --------------------------------------------------------------------------- research
+
 
 class ResearchRequest(BaseModel):
     question: str = Field(..., min_length=10, max_length=2000)
@@ -226,6 +235,7 @@ class Synthesis(BaseModel):
 
 
 # --------------------------------------------------------------------------- run state
+
 
 class RunStatus(str, Enum):
     created = "created"

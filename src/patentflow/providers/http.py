@@ -97,8 +97,15 @@ class JsonHttpClient:
         self.cache = DiskCache(cache_dir)
         self._sleep = sleep
 
-    def request_json(self, method: str, path: str, *, params: dict | None = None,
-                     body: dict | None = None, use_cache: bool = True) -> Any:
+    def request_json(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict | None = None,
+        body: dict | None = None,
+        use_cache: bool = True,
+    ) -> Any:
         key = json.dumps([method, str(self.client.base_url), path, params, body], sort_keys=True)
         if use_cache and (hit := self.cache.get(key)) is not None:
             return hit
@@ -118,15 +125,17 @@ class JsonHttpClient:
                 if resp.status_code == 404:
                     raise ProviderError("not found", status=404)
                 if resp.status_code in RETRYABLE_STATUS:
-                    last = ProviderError(f"HTTP {resp.status_code}", status=resp.status_code,
-                                         retryable=True)
+                    last = ProviderError(
+                        f"HTTP {resp.status_code}", status=resp.status_code, retryable=True
+                    )
                     retry_after = resp.headers.get("Retry-After")
                     if retry_after and retry_after.isdigit() and attempt < self.max_retries:
                         self._sleep(min(int(retry_after), 60))
                         continue
                 elif resp.is_error:
-                    raise ProviderError(f"HTTP {resp.status_code}: {resp.text[:200]}",
-                                        status=resp.status_code)
+                    raise ProviderError(
+                        f"HTTP {resp.status_code}: {resp.text[:200]}", status=resp.status_code
+                    )
                 else:
                     try:
                         data = resp.json()
@@ -136,8 +145,10 @@ class JsonHttpClient:
                         self.cache.set(key, data)
                     return data
             if attempt < self.max_retries:
-                backoff = min(2 ** attempt, 20)
-                log.warning("provider request failed (%s); retry %d in %ss", last, attempt + 1, backoff)
+                backoff = min(2**attempt, 20)
+                log.warning(
+                    "provider request failed (%s); retry %d in %ss", last, attempt + 1, backoff
+                )
                 self._sleep(backoff)
         assert last is not None
         raise last

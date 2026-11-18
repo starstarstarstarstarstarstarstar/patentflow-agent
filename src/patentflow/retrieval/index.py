@@ -12,7 +12,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from patentflow.schemas import PatentDocument, Passage, SearchQuery
+from patentflow.schemas import Passage, PatentDocument, SearchQuery
 
 _TOKEN = re.compile(r"[\w]+", re.UNICODE)
 
@@ -63,9 +63,7 @@ class CorpusIndex:
         cur = self.db.cursor()
         cur.execute("DELETE FROM doc_fts WHERE publication_number = ?", (pn,))
         cur.execute("DELETE FROM passage_fts WHERE publication_number = ?", (pn,))
-        cur.execute(
-            "INSERT OR REPLACE INTO documents VALUES (?, ?)", (pn, doc.model_dump_json())
-        )
+        cur.execute("INSERT OR REPLACE INTO documents VALUES (?, ?)", (pn, doc.model_dump_json()))
         body = " ".join(p.text for p in doc.passages)
         cur.execute("INSERT INTO doc_fts VALUES (?, ?, ?)", (pn, doc.title, body))
         cur.executemany(
@@ -147,19 +145,31 @@ def load_fixture_documents(path: Path) -> tuple[dict, list[PatentDocument]]:
     for d in raw["documents"]:
         pn = d["publication_number"]
         passages = [
-            Passage(passage_id=f"{pn}:{i + 1:03d}", publication_number=pn, section=p["section"],
-                    text=p["text"], partial=p.get("partial", False))
+            Passage(
+                passage_id=f"{pn}:{i + 1:03d}",
+                publication_number=pn,
+                section=p["section"],
+                text=p["text"],
+                partial=p.get("partial", False),
+            )
             for i, p in enumerate(d.get("passages", []))
         ]
         docs.append(
             PatentDocument(
-                publication_number=pn, title=d["title"],
-                publication_date=d.get("publication_date"), priority_date=d.get("priority_date"),
-                filing_date=d.get("filing_date"), assignees=d.get("assignees", []),
-                inventors=d.get("inventors", []), cpc=d.get("cpc", []),
-                source_url=d.get("source_url"), provider="offline", is_fixture=True,
+                publication_number=pn,
+                title=d["title"],
+                publication_date=d.get("publication_date"),
+                priority_date=d.get("priority_date"),
+                filing_date=d.get("filing_date"),
+                assignees=d.get("assignees", []),
+                inventors=d.get("inventors", []),
+                cpc=d.get("cpc", []),
+                source_url=d.get("source_url"),
+                provider="offline",
+                is_fixture=True,
                 retrieved_at=raw.get("retrieved_at"),
-                machine_translation=d.get("machine_translation", False), notes=d.get("notes"),
+                machine_translation=d.get("machine_translation", False),
+                notes=d.get("notes"),
                 passages=passages,
             )
         )

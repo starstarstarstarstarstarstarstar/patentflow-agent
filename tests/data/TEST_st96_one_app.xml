@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<uspat:PatentPublication xmlns:uspat="urn:us:gov:doc:uspto:patent" xmlns:pat="http://www.wipo.int/standards/XMLSchema/ST96/Patent" xmlns:com="http://www.wipo.int/standards/XMLSchema/ST96/Common">
+<uspat:PatentBibliographicData>
+<pat:PublicationIdentification><com:IPOfficeCode>US</com:IPOfficeCode><pat:PublicationNumber>20990000003</pat:PublicationNumber><com:PatentDocumentKindCode>A1</com:PatentDocumentKindCode><com:PublicationDate>2099-01-08</com:PublicationDate></pat:PublicationIdentification>
+<pat:ApplicationIdentification><com:ApplicationNumberText>99000003</com:ApplicationNumberText><pat:FilingDate>2098-08-01</pat:FilingDate></pat:ApplicationIdentification>
+<pat:InventionTitle>TEST ONLY SYNTHETIC sodium titanate anode</pat:InventionTitle>
+<pat:PartyBag><pat:ApplicantBag><pat:Applicant><com:Contact><com:Name><com:EntityName>TEST ST96 Labs</com:EntityName></com:Name></com:Contact></pat:Applicant></pat:ApplicantBag>
+<pat:InventorBag><pat:Inventor><com:Contact><com:Name><com:PersonName><com:FirstName>Bo</com:FirstName><com:LastName>Sample</com:LastName></com:PersonName></com:Name></com:Contact></pat:Inventor></pat:InventorBag></pat:PartyBag>
+</uspat:PatentBibliographicData>
+<pat:Abstract><com:P>TEST ONLY. A synthetic Na2Ti3O7 anode, invented for parser tests.</com:P></pat:Abstract>
+<pat:Description><com:P com:pNumber="0001">The synthetic titanate is calcined at 800 &#xb0;C for 10 h.</com:P></pat:Description>
+<pat:Claims><pat:Claim pat:claimNumber="1"><pat:ClaimText>A TEST anode comprising Na2Ti3O7.</pat:ClaimText></pat:Claim></pat:Claims>
+</uspat:PatentPublication>

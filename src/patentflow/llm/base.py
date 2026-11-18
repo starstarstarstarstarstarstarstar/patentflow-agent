@@ -89,19 +89,33 @@ class LLMClient(ABC):
         self.completion_tokens = 0
 
     @abstractmethod
-    def _complete(self, system: str, user: str, *, max_tokens: int | None,
-                  temperature: float | None) -> LLMResponse: ...
+    def _complete(
+        self, system: str, user: str, *, max_tokens: int | None, temperature: float | None
+    ) -> LLMResponse: ...
 
-    def complete(self, system: str, user: str, *, max_tokens: int | None = None,
-                 temperature: float | None = None) -> LLMResponse:
+    def complete(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_tokens: int | None = None,
+        temperature: float | None = None,
+    ) -> LLMResponse:
         resp = self._complete(system, user, max_tokens=max_tokens, temperature=temperature)
         self.calls += 1
         self.prompt_tokens += resp.prompt_tokens
         self.completion_tokens += resp.completion_tokens
         return resp
 
-    def complete_json(self, system: str, user: str, schema: type[T], *, retries: int = 2,
-                      max_tokens: int | None = None) -> T:
+    def complete_json(
+        self,
+        system: str,
+        user: str,
+        schema: type[T],
+        *,
+        retries: int = 2,
+        max_tokens: int | None = None,
+    ) -> T:
         """Call the model and validate its JSON against `schema`, retrying with the error."""
         prompt = user
         last: Exception | None = None
@@ -111,10 +125,13 @@ class LLMClient(ABC):
                 return schema.model_validate(extract_json_object(resp.text))
             except (LLMError, ValidationError) as e:
                 last = e
-                log.warning("invalid JSON from %s (attempt %d): %s", self.name, attempt + 1,
-                            str(e)[:300])
-                prompt = (user + "\n\nYour previous reply was rejected: "
-                          f"{str(e)[:500]}\nReply with ONLY one valid JSON object.")
+                log.warning(
+                    "invalid JSON from %s (attempt %d): %s", self.name, attempt + 1, str(e)[:300]
+                )
+                prompt = (
+                    user + "\n\nYour previous reply was rejected: "
+                    f"{str(e)[:500]}\nReply with ONLY one valid JSON object."
+                )
         raise LLMError(f"model never produced valid {schema.__name__}: {last}")
 
     def describe(self) -> dict:

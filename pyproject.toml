@@ -36,3 +36,7 @@ addopts = "-q"
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008", "B905", "B027", "UP042", "SIM102", "E501"]  # B008: FastAPI Depends() idiom; E501: the formatter owns line length

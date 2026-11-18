@@ -50,9 +50,16 @@ class RunStore:
                    ON CONFLICT(run_id) DO UPDATE SET status=excluded.status,
                    provider=excluded.provider, is_offline_fixture=excluded.is_offline_fixture,
                    updated_at=excluded.updated_at, run_json=excluded.run_json""",
-                (run.run_id, run.status.value, run.request.question, run.provider,
-                 int(run.is_offline_fixture), run.created_at.isoformat(),
-                 run.updated_at.isoformat(), run.model_dump_json()),
+                (
+                    run.run_id,
+                    run.status.value,
+                    run.request.question,
+                    run.provider,
+                    int(run.is_offline_fixture),
+                    run.created_at.isoformat(),
+                    run.updated_at.isoformat(),
+                    run.model_dump_json(),
+                ),
             )
             self.db.commit()
 
@@ -61,8 +68,15 @@ class RunStore:
             self.db.execute(
                 "INSERT INTO stage_events (run_id, stage, status, attempt, message, duration_ms, at)"
                 " VALUES (?,?,?,?,?,?,?)",
-                (run_id, ev.stage.value, ev.status, ev.attempt, ev.message, ev.duration_ms,
-                 ev.at.isoformat()),
+                (
+                    run_id,
+                    ev.stage.value,
+                    ev.status,
+                    ev.attempt,
+                    ev.message,
+                    ev.duration_ms,
+                    ev.at.isoformat(),
+                ),
             )
             self.db.commit()
 
@@ -73,14 +87,25 @@ class RunStore:
     def list(self, limit: int = 50) -> list[dict]:
         rows = self.db.execute(
             "SELECT run_id, status, question, provider, is_offline_fixture, created_at, updated_at"
-            " FROM runs ORDER BY created_at DESC LIMIT ?", (limit,)).fetchall()
-        keys = ["run_id", "status", "question", "provider", "is_offline_fixture", "created_at",
-                "updated_at"]
+            " FROM runs ORDER BY created_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        keys = [
+            "run_id",
+            "status",
+            "question",
+            "provider",
+            "is_offline_fixture",
+            "created_at",
+            "updated_at",
+        ]
         return [dict(zip(keys, r)) for r in rows]
 
     def events(self, run_id: str) -> list[dict]:
         rows = self.db.execute(
             "SELECT stage, status, attempt, message, duration_ms, at FROM stage_events"
-            " WHERE run_id = ? ORDER BY id", (run_id,)).fetchall()
+            " WHERE run_id = ? ORDER BY id",
+            (run_id,),
+        ).fetchall()
         keys = ["stage", "status", "attempt", "message", "duration_ms", "at"]
         return [dict(zip(keys, r)) for r in rows]

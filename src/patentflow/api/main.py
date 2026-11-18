@@ -22,9 +22,12 @@ from patentflow.service import PatentFlowService, default_service
 
 setup_logging()
 log = logging.getLogger(__name__)
-app = FastAPI(title="PatentFlow Agent", version=__version__,
-              description="Evidence-backed patent landscape research with verification and "
-                          "human review. Not legal advice.")
+app = FastAPI(
+    title="PatentFlow Agent",
+    version=__version__,
+    description="Evidence-backed patent landscape research with verification and "
+    "human review. Not legal advice.",
+)
 
 
 def svc() -> PatentFlowService:
@@ -50,8 +53,13 @@ def _run_or_404(s: PatentFlowService, run_id: str) -> ResearchRun:
 
 @app.get("/health")
 def health(s: PatentFlowService = Depends(svc)) -> dict:
-    return {"status": "ok", "version": __version__, "provider": s.settings.provider,
-            "llm_backend": s.settings.llm_backend, "llm_model": s.settings.llm_model}
+    return {
+        "status": "ok",
+        "version": __version__,
+        "provider": s.settings.provider,
+        "llm_backend": s.settings.llm_backend,
+        "llm_model": s.settings.llm_model,
+    }
 
 
 @app.get("/providers")
@@ -69,18 +77,23 @@ def providers(s: PatentFlowService = Depends(svc)) -> dict:
 def models(s: PatentFlowService = Depends(svc)) -> dict:
     """Models the configured OpenAI-compatible server (LM Studio) reports, if reachable."""
     from patentflow.llm.openai_compat import OpenAICompatibleClient
+
     client = s.llm("openai_compatible")
     assert isinstance(client, OpenAICompatibleClient)
     try:
-        return {"reachable": True, "base_url": s.settings.llm_base_url,
-                "models": client.list_models()}
+        return {
+            "reachable": True,
+            "base_url": s.settings.llm_base_url,
+            "models": client.list_models(),
+        }
     except Exception as e:  # noqa: BLE001 - report any connection problem to the UI
         return {"reachable": False, "base_url": s.settings.llm_base_url, "error": str(e)[:300]}
 
 
 @app.post("/runs", status_code=201)
-def create_run(req: ResearchRequest, sync: bool = Query(False),
-               s: PatentFlowService = Depends(svc)) -> dict:
+def create_run(
+    req: ResearchRequest, sync: bool = Query(False), s: PatentFlowService = Depends(svc)
+) -> dict:
     try:
         run = s.create_run(req)
     except ProviderError as e:
@@ -95,7 +108,7 @@ def create_run(req: ResearchRequest, sync: bool = Query(False),
 def _safe_execute(s: PatentFlowService, run_id: str) -> None:
     try:
         s.execute(run_id)
-    except Exception:  # noqa: BLE001 - background thread must log, not crash silently
+    except Exception:
         log.exception("run %s crashed", run_id)
 
 
@@ -123,22 +136,27 @@ def run_events(run_id: str, s: PatentFlowService = Depends(svc)) -> list:
 
 
 @app.post("/runs/{run_id}/facts/{fact_id}/review")
-def review_fact(run_id: str, fact_id: str, body: ReviewBody,
-                s: PatentFlowService = Depends(svc)) -> dict:
+def review_fact(
+    run_id: str, fact_id: str, body: ReviewBody, s: PatentFlowService = Depends(svc)
+) -> dict:
     _run_or_404(s, run_id)
     try:
         run = s.review(run_id, fact_id, body.decision, body.edited_statement, body.note)
     except ReviewError as e:
         raise HTTPException(409, str(e)) from e
     v = run.verifications.get(fact_id)
-    return {"fact_id": fact_id, "decision": body.decision.value,
-            "verification": v.model_dump(mode="json") if v else None,
-            "in_report": fact_id in run.report_fact_ids()}
+    return {
+        "fact_id": fact_id,
+        "decision": body.decision.value,
+        "verification": v.model_dump(mode="json") if v else None,
+        "in_report": fact_id in run.report_fact_ids(),
+    }
 
 
 @app.post("/runs/{run_id}/approve")
-def approve_run(run_id: str, body: ApproveBody | None = None,
-                s: PatentFlowService = Depends(svc)) -> dict:
+def approve_run(
+    run_id: str, body: ApproveBody | None = None, s: PatentFlowService = Depends(svc)
+) -> dict:
     _run_or_404(s, run_id)
     try:
         run = s.approve(run_id, require_all_reviewed=bool(body and body.require_all_reviewed))
@@ -160,5 +178,6 @@ def export(run_id: str, fmt: str, s: PatentFlowService = Depends(svc)) -> Respon
     media, fn = EXPORTERS[fmt]
     ext = fmt.split(".")[-1]
     name = f"patentflow_{run_id}{'_documents' if fmt == 'documents.csv' else ''}.{ext}"
-    return PlainTextResponse(fn(run), media_type=media,
-                             headers={"Content-Disposition": f'attachment; filename="{name}"'})
+    return PlainTextResponse(
+        fn(run), media_type=media, headers={"Content-Disposition": f'attachment; filename="{name}"'}
+    )

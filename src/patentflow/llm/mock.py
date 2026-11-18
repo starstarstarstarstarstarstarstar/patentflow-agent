@@ -15,10 +15,61 @@ import re
 from patentflow.llm.base import LLMClient, LLMResponse
 from patentflow.llm.prompts import payload_of, task_of
 
-STOP = set("""a an the of in on for to and or with by from as at into about relating related
-recent research identify summarize notable disclosed recurring technical approaches patent
-patents publications publication materials material using use based new novel method methods
-their its is are be this that these those what which how""".split())
+STOP = {
+    "a",
+    "an",
+    "the",
+    "of",
+    "in",
+    "on",
+    "for",
+    "to",
+    "and",
+    "or",
+    "with",
+    "by",
+    "from",
+    "as",
+    "at",
+    "into",
+    "about",
+    "relating",
+    "related",
+    "recent",
+    "research",
+    "identify",
+    "summarize",
+    "notable",
+    "disclosed",
+    "recurring",
+    "technical",
+    "approaches",
+    "patent",
+    "patents",
+    "publications",
+    "publication",
+    "materials",
+    "material",
+    "using",
+    "use",
+    "based",
+    "new",
+    "novel",
+    "method",
+    "methods",
+    "their",
+    "its",
+    "is",
+    "are",
+    "be",
+    "this",
+    "that",
+    "these",
+    "those",
+    "what",
+    "which",
+    "how",
+}
 
 DOMAIN_EXPANSIONS: dict[str, list[str]] = {
     "sodium-ion": ["sodium-ion", "sodium ion", "Na-ion"],
@@ -34,22 +85,65 @@ SODIUM_ANODE_EXTRAS = ["hard carbon", "sodium titanate", "anode material", "carb
 NUM = r"[−-]?\d[\d,]*(?:\.\d+)?"
 RANGE = rf"{NUM}(?:\s*(?:-|–|to)\s*{NUM})?"
 PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
-    ("condition", "Temperature", re.compile(rf"{NUM}\s*°\s*C\.?(?:\s*(?:to|-|–)\s*{NUM}\s*°\s*C\.?)?")),
+    (
+        "condition",
+        "Temperature",
+        re.compile(rf"{NUM}\s*°\s*C\.?(?:\s*(?:to|-|–)\s*{NUM}\s*°\s*C\.?)?"),
+    ),
     ("condition", "Duration", re.compile(rf"\b{NUM}\s*h\b(?:\s*to\s*{NUM}\s*h\b)?")),
-    ("condition", "Atmosphere", re.compile(r"\b(?:nitrogen|argon|inert gas)\s+atmosphere\b|\bunder\s+(?:nitrogen|argon)\b", re.I)),
+    (
+        "condition",
+        "Atmosphere",
+        re.compile(
+            r"\b(?:nitrogen|argon|inert gas)\s+atmosphere\b|\bunder\s+(?:nitrogen|argon)\b",
+            re.IGNORECASE,
+        ),
+    ),
     ("performance", "Capacity", re.compile(rf"(?:more than\s+)?{RANGE}\s*mAh/g")),
-    ("composition", "Concentration", re.compile(rf"{RANGE}\s*wt\s*%(?:\s*to\s*{NUM}\s*wt\s*%)?(?:\s*[A-Z][A-Za-z0-9 ]{{0,8}})?")),
-    ("composition", "Concentration", re.compile(rf"not less than\s+{NUM}\s*mol/L\s+and not more than\s+{NUM}\s*mol/L|{RANGE}\s*mol/L")),
-    ("structure", "Dimension", re.compile(rf"{NUM}\s*(?:nm|μm|µm)\s*(?:or less|or more)?(?:\s*(?:and|to)\s*{NUM}\s*(?:nm|μm|µm)(?:\s*or less)?)?|{NUM}\s*(?:nm|μm|µm)\s*to\s*{NUM}\s*(?:nm|μm|µm)")),
+    (
+        "composition",
+        "Concentration",
+        re.compile(rf"{RANGE}\s*wt\s*%(?:\s*to\s*{NUM}\s*wt\s*%)?(?:\s*[A-Z][A-Za-z0-9 ]{{0,8}})?"),
+    ),
+    (
+        "composition",
+        "Concentration",
+        re.compile(
+            rf"not less than\s+{NUM}\s*mol/L\s+and not more than\s+{NUM}\s*mol/L|{RANGE}\s*mol/L"
+        ),
+    ),
+    (
+        "structure",
+        "Dimension",
+        re.compile(
+            rf"{NUM}\s*(?:nm|μm|µm)\s*(?:or less|or more)?(?:\s*(?:and|to)\s*{NUM}\s*(?:nm|μm|µm)(?:\s*or less)?)?|{NUM}\s*(?:nm|μm|µm)\s*to\s*{NUM}\s*(?:nm|μm|µm)"
+        ),
+    ),
 ]
 MATERIALS = [
-    "hard carbon", "sodium titanate", "carbon nanofibres", "carbon networks", "graphite",
-    "silicon particles", "lignin-derived hard carbon", "X/hard carbon composite",
-    "aluminum or aluminum alloy", "nanocomposite", "H 2 O 2",
+    "hard carbon",
+    "sodium titanate",
+    "carbon nanofibres",
+    "carbon networks",
+    "graphite",
+    "silicon particles",
+    "lignin-derived hard carbon",
+    "X/hard carbon composite",
+    "aluminum or aluminum alloy",
+    "nanocomposite",
+    "H 2 O 2",
 ]
 FORMULA = re.compile(r"\b(?:[A-Z][a-z]?\d*(?:[+\-]x)?){2,}\b")
-OPERATIONS = ["calcination", "lyophilizing", "heated", "pyrolysis", "carbonization",
-              "pressed", "sintering", "annealing"]
+OPERATIONS = [
+    "calcination",
+    "lyophilizing",
+    "heated",
+    "pyrolysis",
+    "carbonization",
+    "pressed",
+    "sintering",
+    "annealing",
+]
 
 
 def _plan(payload: dict) -> dict:
@@ -78,14 +172,20 @@ def _plan(payload: dict) -> dict:
         "search_terms": list(dict.fromkeys(terms)),
         "required_terms": required,
         "synonyms": synonyms,
-        "extraction_targets": ["material", "composition", "process", "condition",
-                               "performance", "structure"],
+        "extraction_targets": [
+            "material",
+            "composition",
+            "process",
+            "condition",
+            "performance",
+            "structure",
+        ],
         "rationale": "Deterministic keyword expansion (mock planner).",
     }
 
 
 def _context_op(text: str, start: int) -> str | None:
-    window = text[max(0, start - 60): start].lower()
+    window = text[max(0, start - 60) : start].lower()
     found = [op for op in OPERATIONS if op in window]
     return found[-1] if found else None
 
@@ -119,23 +219,42 @@ def _extract(payload: dict) -> dict:
                 value = m.group(0).strip()
                 op = _context_op(text, s)
                 what = f"{label} ({op})" if op else label
-                facts.append({"passage_id": pid, "category": category,
-                              "statement": f"{what}: {value}", "quote": quote_for(text, s, e),
-                              "value": value, "unit": None})
+                facts.append(
+                    {
+                        "passage_id": pid,
+                        "category": category,
+                        "statement": f"{what}: {value}",
+                        "quote": quote_for(text, s, e),
+                        "value": value,
+                        "unit": None,
+                    }
+                )
         low = text.lower()
         for mat in MATERIALS:
             i = low.find(mat.lower())
             if i >= 0:
-                facts.append({"passage_id": pid, "category": "material",
-                              "statement": f"Material: {text[i:i + len(mat)]}",
-                              "quote": quote_for(text, i, i + len(mat)), "value": None,
-                              "unit": None})
+                facts.append(
+                    {
+                        "passage_id": pid,
+                        "category": "material",
+                        "statement": f"Material: {text[i : i + len(mat)]}",
+                        "quote": quote_for(text, i, i + len(mat)),
+                        "value": None,
+                        "unit": None,
+                    }
+                )
         for m in FORMULA.finditer(text):
             if any(ch.isdigit() for ch in m.group(0)):
-                facts.append({"passage_id": pid, "category": "composition",
-                              "statement": f"Chemical formula: {m.group(0)}",
-                              "quote": quote_for(text, *m.span()), "value": m.group(0),
-                              "unit": None})
+                facts.append(
+                    {
+                        "passage_id": pid,
+                        "category": "composition",
+                        "statement": f"Chemical formula: {m.group(0)}",
+                        "quote": quote_for(text, *m.span()),
+                        "value": m.group(0),
+                        "unit": None,
+                    }
+                )
     return {"facts": facts}
 
 
@@ -145,14 +264,17 @@ def _summarize(payload: dict) -> dict:
         return {"sentences": []}
     pubs = sorted({f["publication_number"] for f in facts})
     first = facts[0]
-    sentences = [{
-        "text": f"{len(pubs)} publication(s) ({', '.join(pubs)}) contain verified disclosures "
-                f"on {payload['theme']}.",
-        "fact_ids": [f["fact_id"] for f in facts],
-    }, {
-        "text": f"For example, {first['publication_number']} states: {first['statement'].rstrip('.')}.",
-        "fact_ids": [first["fact_id"]],
-    }]
+    sentences = [
+        {
+            "text": f"{len(pubs)} publication(s) ({', '.join(pubs)}) contain verified disclosures "
+            f"on {payload['theme']}.",
+            "fact_ids": [f["fact_id"] for f in facts],
+        },
+        {
+            "text": f"For example, {first['publication_number']} states: {first['statement'].rstrip('.')}.",
+            "fact_ids": [first["fact_id"]],
+        },
+    ]
     return {"sentences": sentences}
 
 
@@ -160,7 +282,9 @@ class MockLLM(LLMClient):
     name = "mock"
     model = "deterministic-rules-v1"
 
-    def _complete(self, system: str, user: str, *, max_tokens=None, temperature=None) -> LLMResponse:
+    def _complete(
+        self, system: str, user: str, *, max_tokens=None, temperature=None
+    ) -> LLMResponse:
         task = task_of(system)
         payload = payload_of(user)
         if task == "plan":
@@ -174,4 +298,6 @@ class MockLLM(LLMClient):
         else:
             out = {}
         text = json.dumps(out, ensure_ascii=False)
-        return LLMResponse(text=text, prompt_tokens=len(user) // 4, completion_tokens=len(text) // 4)
+        return LLMResponse(
+            text=text, prompt_tokens=len(user) // 4, completion_tokens=len(text) // 4
+        )

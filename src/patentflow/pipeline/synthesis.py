@@ -21,14 +21,15 @@ log = logging.getLogger(__name__)
 THEMES: dict[str, dict] = {
     "Hard carbon anodes": {"kw": ["hard carbon", "(hc)"]},
     "Titanate and metal oxide anodes": {"kw": ["titanate", "ti3o7", "ao x", "oxide"]},
-    "Carbon nanostructures and composites": {"kw": ["nanofibre", "nanofiber", "carbon network",
-                                                    "composite", "nanocomposite"]},
+    "Carbon nanostructures and composites": {
+        "kw": ["nanofibre", "nanofiber", "carbon network", "composite", "nanocomposite"]
+    },
     "Silicon-containing active material": {"kw": ["silicon"]},
     "Biomass and lignin precursors": {"kw": ["lignin", "biomass"]},
-    "Cell design: collectors, electrolyte, separator": {"kw": ["current collector", "separator",
-                                                               "electrolyte", "mol/l"]},
-    "Synthesis and processing conditions": {"cat": [FactCategory.condition,
-                                                    FactCategory.process]},
+    "Cell design: collectors, electrolyte, separator": {
+        "kw": ["current collector", "separator", "electrolyte", "mol/l"]
+    },
+    "Synthesis and processing conditions": {"cat": [FactCategory.condition, FactCategory.process]},
     "Electrochemical performance": {"cat": [FactCategory.performance]},
 }
 
@@ -42,8 +43,9 @@ def themes_for(text: str, category: FactCategory) -> list[str]:
     return out or ["Other disclosures"]
 
 
-def validate_sentences(sentences: list[CitedSentence], allowed: dict[str, str]
-                       ) -> tuple[list[CitedSentence], int]:
+def validate_sentences(
+    sentences: list[CitedSentence], allowed: dict[str, str]
+) -> tuple[list[CitedSentence], int]:
     """Keep sentences that cite only allowed facts and whose numbers appear in those quotes."""
     kept, dropped = [], 0
     for s in sentences:
@@ -84,8 +86,15 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     for name, ids in sorted(theme_map.items(), key=lambda kv: -len(kv[1])):
         fs = [f for f in facts if f.fact_id in ids]
         pubs = sorted({f.publication_number for f in fs})
-        payload = [{"fact_id": f.fact_id, "publication_number": f.publication_number,
-                    "statement": f.statement, "quote": f.quote} for f in fs[:40]]
+        payload = [
+            {
+                "fact_id": f.fact_id,
+                "publication_number": f.publication_number,
+                "statement": f.statement,
+                "quote": f.quote,
+            }
+            for f in fs[:40]
+        ]
         system, user = summary_prompt(run.request.question, name, payload)
         sentences: list[CitedSentence] = []
         try:
@@ -95,8 +104,7 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
             dropped_total += dropped
         except LLMError as e:
             log.warning("summary for theme %r failed: %s", name, e)
-        themes.append(Theme(theme=name, publication_numbers=pubs, fact_ids=ids,
-                            summary=sentences))
+        themes.append(Theme(theme=name, publication_numbers=pubs, fact_ids=ids, summary=sentences))
 
     n_docs = len(run.documents)
     with_text = sum(1 for d in run.documents if d.passages)
@@ -104,21 +112,29 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     statuses = Counter(v.status.value for v in run.verifications.values())
     n_verified = statuses.get("supported", 0)
     n_excluded = sum(1 for r in run.reviews.values() if r.decision.value == "excluded")
-    exec_summary = [CitedSentence(
-        text=(f"{n_docs} documents were retrieved; {with_text} carried citable text. "
-              f"{len(run.facts)} technical statements were extracted; {n_verified} were "
-              f"verified against their source passages ({statuses.get('partial', 0)} partial, "
-              f"{statuses.get('unsupported', 0)} unsupported, "
-              f"{statuses.get('invalid_citation', 0)} with invalid citations)"
-              + (f", and {n_excluded} were excluded by the reviewer" if n_excluded else "")
-              + f". {n_sup} appear in this report."),
-        fact_ids=[])]
+    exec_summary = [
+        CitedSentence(
+            text=(
+                f"{n_docs} documents were retrieved; {with_text} carried citable text. "
+                f"{len(run.facts)} technical statements were extracted; {n_verified} were "
+                f"verified against their source passages ({statuses.get('partial', 0)} partial, "
+                f"{statuses.get('unsupported', 0)} unsupported, "
+                f"{statuses.get('invalid_citation', 0)} with invalid citations)"
+                + (f", and {n_excluded} were excluded by the reviewer" if n_excluded else "")
+                + f". {n_sup} appear in this report."
+            ),
+            fact_ids=[],
+        )
+    ]
     for t in themes[:4]:
-        exec_summary.append(CitedSentence(
-            text=f"{t.theme}: supported by {len(t.fact_ids)} verified fact(s) across "
-                 f"{len(t.publication_numbers)} publication(s) "
-                 f"({', '.join(t.publication_numbers)}).",
-            fact_ids=t.fact_ids[:12]))
+        exec_summary.append(
+            CitedSentence(
+                text=f"{t.theme}: supported by {len(t.fact_ids)} verified fact(s) across "
+                f"{len(t.publication_numbers)} publication(s) "
+                f"({', '.join(t.publication_numbers)}).",
+                fact_ids=t.fact_ids[:12],
+            )
+        )
 
     rows = []
     for d in run.documents:
@@ -126,28 +142,32 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
         by_cat: dict[str, list[str]] = {}
         for f in dfacts:
             by_cat.setdefault(f.category.value, []).append(f.statement)
-        rows.append({
-            "publication_number": d.publication_number,
-            "title": d.title,
-            "publication_date": d.publication_date.isoformat() if d.publication_date else None,
-            "assignee": "; ".join(d.assignees) if d.assignees else None,
-            "relevance": d.relevance,
-            "themes": sorted({t.theme for t in themes if d.publication_number in
-                              t.publication_numbers}),
-            "verified_facts": len(dfacts),
-            "materials": by_cat.get("material", [])[:5],
-            "compositions": by_cat.get("composition", [])[:5],
-            "conditions": (by_cat.get("condition", []) + by_cat.get("process", []))[:6],
-            "performance": by_cat.get("performance", [])[:4],
-            "structure": by_cat.get("structure", [])[:4],
-        })
+        rows.append(
+            {
+                "publication_number": d.publication_number,
+                "title": d.title,
+                "publication_date": d.publication_date.isoformat() if d.publication_date else None,
+                "assignee": "; ".join(d.assignees) if d.assignees else None,
+                "relevance": d.relevance,
+                "themes": sorted(
+                    {t.theme for t in themes if d.publication_number in t.publication_numbers}
+                ),
+                "verified_facts": len(dfacts),
+                "materials": by_cat.get("material", [])[:5],
+                "compositions": by_cat.get("composition", [])[:5],
+                "conditions": (by_cat.get("condition", []) + by_cat.get("process", []))[:6],
+                "performance": by_cat.get("performance", [])[:4],
+                "structure": by_cat.get("structure", [])[:4],
+            }
+        )
 
     missing = []
     for d in run.documents:
         if not d.passages:
             missing.append(f"{d.publication_number}: no text available to cite (metadata only).")
-        elif not any(r["verified_facts"] for r in rows if r["publication_number"] ==
-                     d.publication_number):
+        elif not any(
+            r["verified_facts"] for r in rows if r["publication_number"] == d.publication_number
+        ):
             missing.append(f"{d.publication_number}: no verified technical facts extracted.")
         if d.publication_date is None:
             missing.append(f"{d.publication_number}: publication date unknown.")
@@ -157,7 +177,13 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
         missing.append(f"No verified '{t}' disclosures were found in the retrieved text.")
 
     from patentflow.pipeline.verification import find_conflicts
+
     conflicts = find_conflicts(facts)
-    return Synthesis(executive_summary=exec_summary, themes=themes, comparison_rows=rows,
-                     missing_information=missing, conflicts=conflicts,
-                     uncited_sentences_dropped=dropped_total)
+    return Synthesis(
+        executive_summary=exec_summary,
+        themes=themes,
+        comparison_rows=rows,
+        missing_information=missing,
+        conflicts=conflicts,
+        uncited_sentences_dropped=dropped_total,
+    )

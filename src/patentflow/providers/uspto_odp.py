@@ -70,8 +70,8 @@ def parse_odp_record(rec: dict) -> PatentDocument | None:
     else:
         return None
     inventors = [
-        _get(i, "inventorNameText") or " ".join(
-            x for x in (i.get("firstName"), i.get("lastName")) if x)
+        _get(i, "inventorNameText")
+        or " ".join(x for x in (i.get("firstName"), i.get("lastName")) if x)
         for i in meta.get("inventorBag", []) or []
     ]
     applicants = [_get(a, "applicantNameText") for a in meta.get("applicantBag", []) or []]
@@ -95,18 +95,35 @@ class UsptoOdpProvider(PatentProvider):
     name = "uspto_odp"
     provides_text = False
 
-    def __init__(self, *, base_url: str, api_key: str | None, timeout_s: float = 30.0,
-                 max_retries: int = 3, requests_per_minute: int = 30,
-                 cache_dir: Path | None = None, bulk_index: CorpusIndex | None = None,
-                 transport=None, sleep=None):
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        api_key: str | None,
+        timeout_s: float = 30.0,
+        max_retries: int = 3,
+        requests_per_minute: int = 30,
+        cache_dir: Path | None = None,
+        bulk_index: CorpusIndex | None = None,
+        transport=None,
+        sleep=None,
+    ):
         if not api_key:
-            raise ProviderError("USPTO ODP needs an API key (PATENTFLOW_USPTO_ODP_API_KEY). "
-                                "Get one at data.uspto.gov with a USPTO.gov account.")
+            raise ProviderError(
+                "USPTO ODP needs an API key (PATENTFLOW_USPTO_ODP_API_KEY). "
+                "Get one at data.uspto.gov with a USPTO.gov account."
+            )
         kwargs = {"sleep": sleep} if sleep else {}
-        self.http = JsonHttpClient(base_url=base_url, headers={"X-API-KEY": api_key},
-                                   timeout_s=timeout_s, max_retries=max_retries,
-                                   requests_per_minute=requests_per_minute, cache_dir=cache_dir,
-                                   transport=transport, **kwargs)
+        self.http = JsonHttpClient(
+            base_url=base_url,
+            headers={"X-API-KEY": api_key},
+            timeout_s=timeout_s,
+            max_retries=max_retries,
+            requests_per_minute=requests_per_minute,
+            cache_dir=cache_dir,
+            transport=transport,
+            **kwargs,
+        )
         self.bulk_index = bulk_index
         if bulk_index is not None and bulk_index.count():
             self.provides_text = True
@@ -130,12 +147,19 @@ class UsptoOdpProvider(PatentProvider):
             docs.append(d)
         no_text = sum(1 for d in docs if not d.passages)
         if no_text:
-            warnings.append(f"{no_text} ODP result(s) have metadata only (no text to cite). "
-                            "Ingest the matching PGPub weekly files to add full text.")
+            warnings.append(
+                f"{no_text} ODP result(s) have metadata only (no text to cite). "
+                "Ingest the matching PGPub weekly files to add full text."
+            )
         for i, d in enumerate(docs):
             d.relevance = round(1.0 - i / max(1, len(docs)), 3)
-        return SearchResult(provider=self.name, query=query, documents=docs,
-                            total_hits=data.get("count"), warnings=warnings)
+        return SearchResult(
+            provider=self.name,
+            query=query,
+            documents=docs,
+            total_hits=data.get("count"),
+            warnings=warnings,
+        )
 
     def get_document(self, publication_number: str) -> PatentDocument | None:
         if self.bulk_index is not None:
@@ -155,7 +179,8 @@ class RetiredPatentsViewProvider(PatentProvider):
     def __init__(self, *_, **__):
         raise ProviderError(
             "PatentsView's PatentSearch API is retired (moved into the USPTO Open Data Portal "
-            "in 2026). Use provider 'uspto_bulk_xml' (PGPub full text) or 'uspto_odp'.")
+            "in 2026). Use provider 'uspto_bulk_xml' (PGPub full text) or 'uspto_odp'."
+        )
 
     def search(self, query: SearchQuery) -> SearchResult:  # pragma: no cover
         raise NotImplementedError

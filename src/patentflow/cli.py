@@ -1,15 +1,15 @@
 """Command line interface.
 
-    patentflow run "What anode materials ... sodium-ion?" --out var/reports
-    patentflow review RUN_ID                       # list facts awaiting review
-    patentflow review RUN_ID F_abc123 exclude --note "background art"
-    patentflow approve RUN_ID
-    patentflow export RUN_ID --out var/reports
-    patentflow serve | ui | eval | providers | models
-    patentflow pgpub-list --from 2026-10-01 --to 2026-10-31
-    patentflow pgpub-download --from 2026-10-01 --to 2026-10-31 --max-files 1
-    patentflow ingest-bulk var/bulk/ipa261029.zip --keep "sodium|Na-ion"
-    patentflow inspect-bulk var/bulk/ipa261029.zip --limit 3
+patentflow run "What anode materials ... sodium-ion?" --out var/reports
+patentflow review RUN_ID                       # list facts awaiting review
+patentflow review RUN_ID F_abc123 exclude --note "background art"
+patentflow approve RUN_ID
+patentflow export RUN_ID --out var/reports
+patentflow serve | ui | eval | providers | models
+patentflow pgpub-list --from 2026-10-01 --to 2026-10-31
+patentflow pgpub-download --from 2026-10-01 --to 2026-10-31 --max-files 1
+patentflow ingest-bulk var/bulk/ipa261029.zip --keep "sodium|Na-ion"
+patentflow inspect-bulk var/bulk/ipa261029.zip --limit 3
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from patentflow.schemas import ResearchRequest, ReviewDecision, RunStatus
 
 def _service():
     from patentflow.service import PatentFlowService
+
     return PatentFlowService(get_settings())
 
 
@@ -49,9 +50,15 @@ def _write_exports(run, out: Path, formats: list[str]) -> list[Path]:
 
 def cmd_run(a: argparse.Namespace) -> int:
     s = _service()
-    req = ResearchRequest(question=a.question, max_documents=a.max_documents,
-                          date_from=a.date_from, date_to=a.date_to, provider=a.provider,
-                          llm_backend=a.llm, llm_model=a.model)
+    req = ResearchRequest(
+        question=a.question,
+        max_documents=a.max_documents,
+        date_from=a.date_from,
+        date_to=a.date_to,
+        provider=a.provider,
+        llm_backend=a.llm,
+        llm_model=a.model,
+    )
     run = s.research(req)
     print(f"run {run.run_id}: {run.status.value}")
     for w in run.warnings[:12]:
@@ -88,19 +95,23 @@ def cmd_review(a: argparse.Namespace) -> int:
             r = run.reviews.get(f.fact_id)
             status = v.status.value if v else "?"
             decision = r.decision.value if r else "pending"
-            print(f"{f.fact_id}  {status:<17} {decision:<9} {f.publication_number:<16} "
-                  f"{run.effective_statement(f.fact_id)[:80]}")
+            print(
+                f"{f.fact_id}  {status:<17} {decision:<9} {f.publication_number:<16} "
+                f"{run.effective_statement(f.fact_id)[:80]}"
+            )
             if a.verbose:
                 print(f"    quote: {f.quote[:200]!r}")
-                for c in (v.checks if v else []):
+                for c in v.checks if v else []:
                     print(f"    {'ok ' if c.passed else 'BAD'} {c.name}: {c.detail}")
         return 0
     if not a.decision:
         raise SystemExit("give a decision: accepted, excluded or edited")
     run = s.review(a.run_id, a.fact_id, ReviewDecision(a.decision), a.statement, a.note)
     v = run.verifications[a.fact_id]
-    print(f"{a.fact_id}: {a.decision}; verification {v.status.value}; "
-          f"in report: {a.fact_id in run.report_fact_ids()}")
+    print(
+        f"{a.fact_id}: {a.decision}; verification {v.status.value}; "
+        f"in report: {a.fact_id in run.report_fact_ids()}"
+    )
     return 0
 
 
@@ -130,6 +141,7 @@ def cmd_runs(a: argparse.Namespace) -> int:
 
 def cmd_providers(a: argparse.Namespace) -> int:
     from patentflow.providers import PROVIDERS, ProviderError
+
     s = _service()
     for name in PROVIDERS:
         try:
@@ -141,6 +153,7 @@ def cmd_providers(a: argparse.Namespace) -> int:
 
 def cmd_models(a: argparse.Namespace) -> int:
     from patentflow.llm.openai_compat import OpenAICompatibleClient
+
     c = _service().llm("openai_compatible")
     assert isinstance(c, OpenAICompatibleClient)
     try:
@@ -154,35 +167,47 @@ def cmd_models(a: argparse.Namespace) -> int:
 
 def cmd_serve(a: argparse.Namespace) -> int:
     import uvicorn
+
     uvicorn.run("patentflow.api.main:app", host=a.host, port=a.port, reload=a.reload)
     return 0
 
 
 def cmd_ui(a: argparse.Namespace) -> int:
     app = Path(__file__).resolve().parents[2] / "ui" / "streamlit_app.py"
-    return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app),
-                            "--server.port", str(a.port)])
+    return subprocess.call(
+        [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(a.port)]
+    )
 
 
 def cmd_eval(a: argparse.Namespace) -> int:
     from patentflow.evaluation.metrics import main as eval_main
-    return eval_main(["--dataset", a.dataset] + (["--json"] if a.json else [])
-                     + (["--min-precision", str(a.min_precision)] if a.min_precision else []))
+
+    return eval_main(
+        ["--dataset", a.dataset]
+        + (["--json"] if a.json else [])
+        + (["--min-precision", str(a.min_precision)] if a.min_precision else [])
+    )
 
 
 def _downloader():
     from patentflow.providers.pgpub_download import OdpKeyError, PgpubDownloader
+
     s = get_settings()
     key = s.uspto_odp_api_key.get_secret_value() if s.uspto_odp_api_key else ""
     try:
-        return PgpubDownloader(base_url=s.uspto_odp_base_url, api_key=key,
-                               cache_dir=s.bulk_xml_dir, product=s.pgpub_product)
+        return PgpubDownloader(
+            base_url=s.uspto_odp_base_url,
+            api_key=key,
+            cache_dir=s.bulk_xml_dir,
+            product=s.pgpub_product,
+        )
     except OdpKeyError as e:
         raise SystemExit(str(e)) from e
 
 
 def cmd_pgpub_list(a: argparse.Namespace) -> int:
     from patentflow.providers.pgpub_download import OdpKeyError
+
     d = _downloader()
     try:
         files, _ = d.list_files(a.date_from, a.date_to)
@@ -196,6 +221,7 @@ def cmd_pgpub_list(a: argparse.Namespace) -> int:
 
 def cmd_pgpub_download(a: argparse.Namespace) -> int:
     from patentflow.providers.pgpub_download import OdpKeyError
+
     d = _downloader()
     try:
         if a.file:
@@ -208,6 +234,7 @@ def cmd_pgpub_download(a: argparse.Namespace) -> int:
         print(f"saved {p}")
     if a.ingest and paths:
         from patentflow.providers.uspto_bulk import UsptoBulkXmlProvider
+
         n = UsptoBulkXmlProvider(get_settings().bulk_index_path).ingest(paths, keep=a.keep)
         print(f"indexed {n} document(s) into {get_settings().bulk_index_path}")
     return 0
@@ -215,6 +242,7 @@ def cmd_pgpub_download(a: argparse.Namespace) -> int:
 
 def cmd_ingest_bulk(a: argparse.Namespace) -> int:
     from patentflow.providers.uspto_bulk import UsptoBulkXmlProvider
+
     index = Path(a.index) if a.index else get_settings().bulk_index_path
     n = UsptoBulkXmlProvider(index).ingest([Path(p) for p in a.paths], keep=a.keep)
     print(f"indexed {n} document(s) into {index}")
@@ -223,6 +251,7 @@ def cmd_ingest_bulk(a: argparse.Namespace) -> int:
 
 def cmd_inspect_bulk(a: argparse.Namespace) -> int:
     from patentflow.providers.uspto_bulk import iter_bulk_file
+
     for i, doc in enumerate(iter_bulk_file(Path(a.path))):
         if i >= a.limit:
             break
@@ -239,8 +268,11 @@ def _date(s: str) -> date:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="patentflow", description="PatentFlow Agent. "
-                                "Evidence-backed patent landscape research. Not legal advice.")
+    p = argparse.ArgumentParser(
+        prog="patentflow",
+        description="PatentFlow Agent. "
+        "Evidence-backed patent landscape research. Not legal advice.",
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="run a research question end to end (stops at review)")
@@ -262,8 +294,11 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser("review", help="list facts, or record a review decision for one")
     v.add_argument("run_id")
     v.add_argument("fact_id", nargs="?")
-    v.add_argument("decision", nargs="?", choices=[d.value for d in ReviewDecision
-                                                    if d != ReviewDecision.pending])
+    v.add_argument(
+        "decision",
+        nargs="?",
+        choices=[d.value for d in ReviewDecision if d != ReviewDecision.pending],
+    )
     v.add_argument("--statement", help="edited statement (with decision 'edited')")
     v.add_argument("--note")
     v.add_argument("-v", "--verbose", action="store_true")
@@ -288,7 +323,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("providers", help="show provider status").set_defaults(fn=cmd_providers)
     sub.add_parser("models", help="list models on the local model server").set_defaults(
-        fn=cmd_models)
+        fn=cmd_models
+    )
 
     sv = sub.add_parser("serve", help="start the FastAPI backend")
     sv.add_argument("--host", default="127.0.0.1")

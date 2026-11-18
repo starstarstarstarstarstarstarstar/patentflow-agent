@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v46-2022-02-17.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.6 2022-02-17" file="TEST00000001A1-20990101.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000001</doc-number><kind>A1</kind><date>20990101</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000001</doc-number><date>20980615</date></document-id></application-reference>
+<priority-claims><priority-claim sequence="01" kind="national"><country>US</country><doc-number>98000001</doc-number><date>20970301</date></priority-claim></priority-claims>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>H</section><class>01</class><subclass>M</subclass><main-group>4</main-group><subgroup>587</subgroup></classification-cpc></main-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC hard carbon anode for sodium-ion cells</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Battery Co.</orgname></addressbook></us-applicant></us-applicants>
+<inventors><inventor sequence="00" designation="us-only"><addressbook><last-name>Example</last-name><first-name>Ada</first-name></addressbook></inventor></inventors></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0001" num="0000">TEST ONLY. A synthetic hard carbon anode for a sodium-ion battery is carbonized at 1300&deg;C &mdash; this text is invented for parser tests.</p></abstract>
+<description id="description"><p id="p-0002" num="0001">In this synthetic example the precursor is heated at 1300&#xb0; C. for 2 h under argon.</p>
+<p id="p-0003" num="0002">The reversible capacity is 310 mAh/g in this made-up test document.</p></description>
+<claims id="claims"><claim id="CLM-00001" num="00001"><claim-text>1. A TEST anode comprising hard carbon.</claim-text></claim></claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v46-2022-02-17.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.6 2022-02-17" file="TEST00000002A1-20990101.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000002</doc-number><kind>A1</kind><date>20990101</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000002</doc-number><date>20980701</date></document-id></application-reference>
+<invention-title id="d2e2">TEST ONLY SYNTHETIC lawn mower blade</invention-title>
+<assignees><assignee><addressbook><orgname>TEST Garden Tools LLC</orgname></addressbook></assignee></assignees>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0001" num="0000">TEST ONLY. A synthetic blade with no relation to batteries.</p></abstract>
+</us-patent-application>

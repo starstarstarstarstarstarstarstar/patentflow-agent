@@ -30,14 +30,24 @@ class OfflineFixtureProvider(PatentProvider):
             f"retrieved {self.meta.get('retrieved_at')}, not from a live patent search."
         ]
         warnings += [f"Fixture limitation: {x}" for x in self.meta.get("limitations", [])]
-        return SearchResult(provider=self.name, query=query, documents=docs,
-                            total_hits=len(docs), is_offline_fixture=True, warnings=warnings)
+        return SearchResult(
+            provider=self.name,
+            query=query,
+            documents=docs,
+            total_hits=len(docs),
+            is_offline_fixture=True,
+            warnings=warnings,
+        )
 
     def get_document(self, publication_number: str) -> PatentDocument | None:
         return self.index.get(publication_number)
 
     def describe(self) -> dict:
-        return {**super().describe(), "corpus_id": self.meta.get("corpus_id"),
-                "retrieved_at": self.meta.get("retrieved_at"), "documents": self.index.count(),
-                "retrieval_method": self.meta.get("retrieval_method"),
-                "limitations": self.meta.get("limitations", [])}
+        return {
+            **super().describe(),
+            "corpus_id": self.meta.get("corpus_id"),
+            "retrieved_at": self.meta.get("retrieved_at"),
+            "documents": self.index.count(),
+            "retrieval_method": self.meta.get("retrieval_method"),
+            "limitations": self.meta.get("limitations", []),
+        }

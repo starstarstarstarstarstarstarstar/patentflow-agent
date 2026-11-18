@@ -35,14 +35,26 @@ class PatentFlowService:
 
     def orchestrator(self, run_or_request: ResearchRun | ResearchRequest) -> ResearchOrchestrator:
         req = run_or_request.request if isinstance(run_or_request, ResearchRun) else run_or_request
-        provider_name = (run_or_request.provider if isinstance(run_or_request, ResearchRun)
-                         and run_or_request.provider else req.provider)
-        backend = (run_or_request.llm_backend if isinstance(run_or_request, ResearchRun)
-                   and run_or_request.llm_backend else req.llm_backend)
-        model = (run_or_request.llm_model if isinstance(run_or_request, ResearchRun)
-                 and run_or_request.llm_model and backend != "mock" else req.llm_model)
-        return ResearchOrchestrator(self.settings, self.provider(provider_name),
-                                    self.llm(backend, model), self.store)
+        provider_name = (
+            run_or_request.provider
+            if isinstance(run_or_request, ResearchRun) and run_or_request.provider
+            else req.provider
+        )
+        backend = (
+            run_or_request.llm_backend
+            if isinstance(run_or_request, ResearchRun) and run_or_request.llm_backend
+            else req.llm_backend
+        )
+        model = (
+            run_or_request.llm_model
+            if isinstance(run_or_request, ResearchRun)
+            and run_or_request.llm_model
+            and backend != "mock"
+            else req.llm_model
+        )
+        return ResearchOrchestrator(
+            self.settings, self.provider(provider_name), self.llm(backend, model), self.store
+        )
 
     def create_run(self, request: ResearchRequest) -> ResearchRun:
         return self.orchestrator(request).create(request)
@@ -55,8 +67,14 @@ class PatentFlowService:
         orch = self.orchestrator(request)
         return orch.execute(orch.create(request))
 
-    def review(self, run_id: str, fact_id: str, decision: ReviewDecision,
-               edited_statement: str | None = None, note: str | None = None) -> ResearchRun:
+    def review(
+        self,
+        run_id: str,
+        fact_id: str,
+        decision: ReviewDecision,
+        edited_statement: str | None = None,
+        note: str | None = None,
+    ) -> ResearchRun:
         run = self._get(run_id)
         apply_review(run, fact_id, decision, edited_statement, note)
         self.store.save(run)
@@ -64,8 +82,11 @@ class PatentFlowService:
 
     def approve(self, run_id: str, require_all_reviewed: bool = False) -> ResearchRun:
         run = self._get(run_id)
-        approve(run, self.llm(run.llm_backend, run.llm_model if run.llm_backend != "mock"
-                              else None), require_all_reviewed=require_all_reviewed)
+        approve(
+            run,
+            self.llm(run.llm_backend, run.llm_model if run.llm_backend != "mock" else None),
+            require_all_reviewed=require_all_reviewed,
+        )
         self.store.save(run)
         return run
 

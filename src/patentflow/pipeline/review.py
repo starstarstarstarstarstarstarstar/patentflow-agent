@@ -10,15 +10,20 @@ from __future__ import annotations
 from patentflow.llm.base import LLMClient
 from patentflow.pipeline.synthesis import synthesize
 from patentflow.pipeline.verification import check_fact
-from patentflow.schemas import FactReview, ReviewDecision, ResearchRun, RunStatus, utcnow
+from patentflow.schemas import FactReview, ResearchRun, ReviewDecision, RunStatus, utcnow
 
 
 class ReviewError(ValueError):
     pass
 
 
-def apply_review(run: ResearchRun, fact_id: str, decision: ReviewDecision,
-                 edited_statement: str | None = None, note: str | None = None) -> FactReview:
+def apply_review(
+    run: ResearchRun,
+    fact_id: str,
+    decision: ReviewDecision,
+    edited_statement: str | None = None,
+    note: str | None = None,
+) -> FactReview:
     if run.status not in (RunStatus.awaiting_review,):
         raise ReviewError(f"run is {run.status.value}; only runs awaiting review can be edited")
     fact = run.fact(fact_id)
@@ -36,9 +41,13 @@ def apply_review(run: ResearchRun, fact_id: str, decision: ReviewDecision,
         prev = run.reviews.get(fact_id)
         if prev and prev.decision == ReviewDecision.edited:  # undoing an edit: re-check original
             run.verifications[fact_id] = check_fact(fact, docs)
-    review = FactReview(fact_id=fact_id, decision=decision,
-                        edited_statement=edited_statement if decision == ReviewDecision.edited
-                        else None, note=note, reviewed_at=utcnow())
+    review = FactReview(
+        fact_id=fact_id,
+        decision=decision,
+        edited_statement=edited_statement if decision == ReviewDecision.edited else None,
+        note=note,
+        reviewed_at=utcnow(),
+    )
     run.reviews[fact_id] = review
     return review
 
@@ -55,16 +64,25 @@ def approve(run: ResearchRun, llm: LLMClient, *, require_all_reviewed: bool = Fa
     if run.status != RunStatus.awaiting_review:
         raise ReviewError(f"run is {run.status.value}; only runs awaiting review can be approved")
     if require_all_reviewed:
-        pending = [f.fact_id for f in run.facts if f.fact_id in run.report_fact_ids()
-                   and (f.fact_id not in run.reviews
-                        or run.reviews[f.fact_id].decision == ReviewDecision.pending)]
+        pending = [
+            f.fact_id
+            for f in run.facts
+            if f.fact_id in run.report_fact_ids()
+            and (
+                f.fact_id not in run.reviews
+                or run.reviews[f.fact_id].decision == ReviewDecision.pending
+            )
+        ]
         if pending:
             raise ReviewError(f"{len(pending)} reportable facts are still pending review")
     if not run.report_fact_ids():
         raise ReviewError("no verified facts remain; nothing to approve")
     # Rebuild the synthesis from what survived review, using edited statements.
-    edited = {fid: r.edited_statement for fid, r in run.reviews.items()
-              if r.decision == ReviewDecision.edited and r.edited_statement}
+    edited = {
+        fid: r.edited_statement
+        for fid, r in run.reviews.items()
+        if r.decision == ReviewDecision.edited and r.edited_statement
+    }
     originals = {}
     for f in run.facts:
         if f.fact_id in edited:
