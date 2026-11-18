@@ -6,7 +6,7 @@
   "why_offline": "On 2026-11-18 the build environment could not reach search.patentsview.org, api.uspto.gov, data.uspto.gov or bulkdata.uspto.gov (egress policy). The PatentsView PatentSearch API has also been paused since 2026-03-20 during its migration to the USPTO Open Data Portal, and the Open Data Portal requires a USPTO.gov account with MFA plus an API key.",
   "limitations": [
     "Excerpts are capped at 125 characters, so most documents carry only a first abstract sentence and a few fragments. They are NOT full text.",
-    "Excerpts were not independently checked against USPTO full-text XML. Re-capture with `patentflow capture-fixtures` on a machine with API access before relying on them.",
+    "Excerpts were not independently checked against USPTO full-text XML. Check them against the USPTO bulk XML (`patentflow ingest-bulk`, then the uspto_bulk_xml provider) before relying on them.",
     "Some documents have no verbatim excerpt at all (metadata only). The pipeline flags these as missing information instead of inventing content.",
     "WO2015019922A1 text is Google's machine translation from Japanese, as labeled on the source page.",
     "This corpus is for demonstrating and testing the pipeline. It is not a complete landscape of sodium-ion anode patents."

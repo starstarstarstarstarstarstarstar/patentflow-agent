@@ -24,6 +24,7 @@ _WS = re.compile(r"\s+")
 _NUM = re.compile(r"(?<![\w.])[-]?\d+(?:\.\d+)?")
 UNITS = {
     "°c": re.compile(r"°\s*c\b"),
+    "k": re.compile(r"\d\s*k\b"),
     "mah/g": re.compile(r"mah\s*/\s*g"),
     "wt%": re.compile(r"wt\s*%"),
     "mol/l": re.compile(r"mol\s*/\s*l\b"),
@@ -155,8 +156,13 @@ def check_fact(fact: ExtractedFact, documents: dict[str, PatentDocument],
 
     stmt_neg = bool(re.search(r"\b(not|no|without|free of)\b", normalize(statement)))
     quote_neg = bool(re.search(r"\b(not|no|without|free of)\b", q_norm))
+    negation_added = stmt_neg and not quote_neg
     if stmt_neg != quote_neg:
         warnings.append("negation differs between statement and quote; check the meaning")
+    checks.append(CheckResult(name="negation_consistent", passed=stmt_neg == quote_neg,
+                              detail="same polarity" if stmt_neg == quote_neg else
+                              ("statement negates something the quote does not"
+                               if negation_added else "quote has a negation the statement drops")))
 
     if passage.partial:
         warnings.append("source passage is an excerpt, not the full section")
@@ -165,9 +171,9 @@ def check_fact(fact: ExtractedFact, documents: dict[str, PatentDocument],
     if doc.is_fixture:
         warnings.append("source is an offline fixture, not a live retrieval")
 
-    if not quote_ok or missing_nums or missing_units or ratio < 0.5:
+    if not quote_ok or missing_nums or missing_units or ratio < 0.5 or negation_added:
         status = SupportStatus.unsupported
-    elif ratio < 0.8:
+    elif ratio < 0.8 or stmt_neg != quote_neg:
         status = SupportStatus.partial
     else:
         status = SupportStatus.supported

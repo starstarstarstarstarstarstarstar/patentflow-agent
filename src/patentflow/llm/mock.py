@@ -150,7 +150,7 @@ def _summarize(payload: dict) -> dict:
                 f"on {payload['theme']}.",
         "fact_ids": [f["fact_id"] for f in facts],
     }, {
-        "text": f"For example, {first['publication_number']} states: {first['statement']}.",
+        "text": f"For example, {first['publication_number']} states: {first['statement'].rstrip('.')}.",
         "fact_ids": [first["fact_id"]],
     }]
     return {"sentences": sentences}

@@ -102,12 +102,16 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     with_text = sum(1 for d in run.documents if d.passages)
     n_sup = len(facts)
     statuses = Counter(v.status.value for v in run.verifications.values())
+    n_verified = statuses.get("supported", 0)
+    n_excluded = sum(1 for r in run.reviews.values() if r.decision.value == "excluded")
     exec_summary = [CitedSentence(
         text=(f"{n_docs} documents were retrieved; {with_text} carried citable text. "
-              f"{len(run.facts)} technical statements were extracted and {n_sup} were verified "
-              f"against their source passages ({statuses.get('partial', 0)} partial, "
+              f"{len(run.facts)} technical statements were extracted; {n_verified} were "
+              f"verified against their source passages ({statuses.get('partial', 0)} partial, "
               f"{statuses.get('unsupported', 0)} unsupported, "
-              f"{statuses.get('invalid_citation', 0)} with invalid citations)."),
+              f"{statuses.get('invalid_citation', 0)} with invalid citations)"
+              + (f", and {n_excluded} were excluded by the reviewer" if n_excluded else "")
+              + f". {n_sup} appear in this report."),
         fact_ids=[])]
     for t in themes[:4]:
         exec_summary.append(CitedSentence(

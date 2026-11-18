@@ -88,7 +88,8 @@ class PgpubDownloader:
         self.client = httpx.Client(base_url=base_url.rstrip("/") + "/",
                                    headers={"X-API-KEY": api_key,
                                             "User-Agent": "patentflow-agent/0.1"},
-                                   timeout=timeout_s, follow_redirects=True, transport=transport)
+                                   timeout=timeout_s, follow_redirects=False, transport=transport)
+        self._transport = transport
 
     def list_files(self, date_from: date, date_to: date) -> tuple[list[dict], Any]:
         resp = self.client.get(
@@ -127,16 +128,34 @@ class PgpubDownloader:
             host = httpx.URL(url).host
             if not (host == "uspto.gov" or host.endswith(".uspto.gov")):
                 raise ValueError(f"refusing to send the API key to non-USPTO host {host!r}")
-        with self.client.stream("GET", url) as resp:
+        with self.client.stream("GET", url, follow_redirects=False) as resp:
             if resp.status_code in (401, 403):
                 raise OdpKeyError(KEY_HELP.format(status=resp.status_code))
-            resp.raise_for_status()
-            with tmp.open("wb") as fh:
-                for chunk in resp.iter_bytes(1 << 20):
-                    fh.write(chunk)
+            if resp.is_redirect:
+                # Bulk files are often served from a CDN or a signed storage URL. Follow the
+                # redirect WITHOUT the API key so the key never leaves USPTO hosts.
+                target = resp.headers.get("location", "")
+                self._fetch_unauthenticated(str(resp.url.join(target)), tmp)
+            else:
+                resp.raise_for_status()
+                self._write(resp, tmp)
         tmp.replace(dest)
         log.info("downloaded %s (%d bytes)", dest, dest.stat().st_size)
         return dest
+
+    @staticmethod
+    def _write(resp: httpx.Response, tmp: Path) -> None:
+        with tmp.open("wb") as fh:
+            for chunk in resp.iter_bytes(1 << 20):
+                fh.write(chunk)
+
+    def _fetch_unauthenticated(self, url: str, tmp: Path) -> None:
+        with httpx.Client(timeout=self.client.timeout, follow_redirects=True,
+                          headers={"User-Agent": "patentflow-agent/0.1"},
+                          transport=self._transport) as plain:
+            with plain.stream("GET", url) as resp:
+                resp.raise_for_status()
+                self._write(resp, tmp)
 
     def fetch_range(self, date_from: date, date_to: date, max_files: int = 4) -> list[Path]:
         files, _ = self.list_files(date_from, date_to)
