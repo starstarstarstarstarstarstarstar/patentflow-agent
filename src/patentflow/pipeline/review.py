@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from patentflow.llm.base import LLMClient
 from patentflow.pipeline.synthesis import synthesize
-from patentflow.pipeline.verification import check_fact
+from patentflow.pipeline.verification import PROSECUTION_LABEL_WORDS, check_fact
 from patentflow.schemas import FactReview, ResearchRun, ReviewDecision, RunStatus, utcnow
 
 
@@ -30,17 +30,18 @@ def apply_review(
     if fact is None:
         raise ReviewError(f"unknown fact {fact_id}")
     docs = {d.publication_number: d for d in run.documents}
+    labels = PROSECUTION_LABEL_WORDS if run.kind == "prosecution" else frozenset()
     if decision == ReviewDecision.edited:
         if not edited_statement or len(edited_statement.strip()) < 3:
             raise ReviewError("an edit needs the new statement text")
         edited_statement = edited_statement.strip()
-        v = check_fact(fact, docs, statement=edited_statement)
+        v = check_fact(fact, docs, statement=edited_statement, extra_label_words=labels)
         v.warnings.append("statement edited by reviewer; re-verified against the original quote")
         run.verifications[fact_id] = v
     elif fact_id in run.verifications and decision != ReviewDecision.excluded:
         prev = run.reviews.get(fact_id)
         if prev and prev.decision == ReviewDecision.edited:  # undoing an edit: re-check original
-            run.verifications[fact_id] = check_fact(fact, docs)
+            run.verifications[fact_id] = check_fact(fact, docs, extra_label_words=labels)
     review = FactReview(
         fact_id=fact_id,
         decision=decision,

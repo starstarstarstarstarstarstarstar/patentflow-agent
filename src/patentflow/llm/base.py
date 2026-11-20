@@ -16,9 +16,18 @@ T = TypeVar("T", bound=BaseModel)
 
 
 class LLMError(RuntimeError):
-    def __init__(self, message: str, *, retryable: bool = True):
+    """A model call failed.
+
+    `kind` says why, so a caller can react: "output" (the reply was not usable JSON),
+    "context" (the prompt did not fit the model's context window), "transport" (the server is
+    down or overloaded) or "other". Only "output" and "context" are worth retrying with a
+    smaller input.
+    """
+
+    def __init__(self, message: str, *, retryable: bool = True, kind: str = "other"):
         super().__init__(message)
         self.retryable = retryable
+        self.kind = kind
 
 
 @dataclass
@@ -144,7 +153,7 @@ class LLMClient(ABC):
                     user + "\n\nYour previous reply was rejected: "
                     f"{str(e)[:500]}\nReply with ONLY one valid JSON object."
                 )
-        raise LLMError(f"model never produced valid {schema.__name__}: {last}")
+        raise LLMError(f"model never produced valid {schema.__name__}: {last}", kind="output")
 
     def describe(self) -> dict:
         return {"backend": self.name, "model": self.model}

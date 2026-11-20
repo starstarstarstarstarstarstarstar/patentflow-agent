@@ -94,6 +94,13 @@ LABEL_WORDS = {
 }
 
 
+# In a prosecution run the document type already says who is speaking, so these words label
+# the speaker and need not appear in the quote ("The examiner rejected claims 1-5 ...").
+PROSECUTION_LABEL_WORDS = frozenset(
+    {"examiner", "applicant", "applicants", "office", "action", "uspto", "reply", "response"}
+)
+
+
 def normalize(text: str) -> str:
     t = unicodedata.normalize("NFKC", text)
     t = t.replace("−", "-").replace("–", "-").replace("—", "-").replace("µ", "μ")
@@ -238,9 +245,9 @@ def formulas(text: str) -> list[str]:
     return out
 
 
-def content_terms(text: str) -> list[str]:
+def content_terms(text: str, extra_label_words: frozenset[str] = frozenset()) -> list[str]:
     toks = re.findall(r"[a-zα-ω][a-zα-ω0-9/+\-]{2,}", normalize(text))
-    return [t for t in toks if t not in LABEL_WORDS]
+    return [t for t in toks if t not in LABEL_WORDS and t not in extra_label_words]
 
 
 def _term_in(term: str, haystack: str) -> bool:
@@ -251,7 +258,10 @@ def _term_in(term: str, haystack: str) -> bool:
 
 
 def check_fact(
-    fact: ExtractedFact, documents: dict[str, PatentDocument], statement: str | None = None
+    fact: ExtractedFact,
+    documents: dict[str, PatentDocument],
+    statement: str | None = None,
+    extra_label_words: frozenset[str] = frozenset(),
 ) -> Verification:
     statement = statement if statement is not None else fact.statement
     checks: list[CheckResult] = []
@@ -311,7 +321,7 @@ def check_fact(
         )
     )
 
-    terms = content_terms(statement)
+    terms = content_terms(statement, extra_label_words)
     found = [t for t in terms if _term_in(t, q_norm)]
     ratio = len(found) / len(terms) if terms else 1.0
     missing_terms = [t for t in terms if t not in found]

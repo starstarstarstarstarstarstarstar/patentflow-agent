@@ -258,6 +258,36 @@ def _extract(payload: dict) -> dict:
     return {"facts": facts}
 
 
+_PROSECUTION_RULES = [
+    ("rejection", re.compile(r"[^.]*\brejected\b[^.]*\.")),
+    ("allowance", re.compile(r"[^.]*\ballow(?:ed|able)\b[^.]*\.")),
+    ("amendment", re.compile(r"[^.]*\b(?:amended|cancell?ed)\b[^.]*\.")),
+    ("procedural", re.compile(r"[^.]*\bterminal disclaimers?\b[^.]*\.")),
+]
+
+
+def _extract_prosecution(payload: dict) -> dict:
+    """One fact per sentence that names a rejection, allowance, amendment or disclaimer."""
+    facts = []
+    for p in payload["passages"]:
+        taken: set[str] = set()
+        for category, pat in _PROSECUTION_RULES:
+            for m in pat.finditer(p["text"]):
+                sentence = m.group(0).strip()
+                if len(sentence) < 12 or sentence in taken:
+                    continue
+                taken.add(sentence)
+                facts.append(
+                    {
+                        "passage_id": p["passage_id"],
+                        "category": category,
+                        "statement": sentence[:590],
+                        "quote": sentence,
+                    }
+                )
+    return {"facts": facts}
+
+
 def _summarize(payload: dict) -> dict:
     facts = payload["facts"]
     if not facts:
@@ -291,6 +321,8 @@ class MockLLM(LLMClient):
             out = _plan(payload)
         elif task == "extract":
             out = _extract(payload)
+        elif task == "extract_prosecution":
+            out = _extract_prosecution(payload)
         elif task == "summarize":
             out = _summarize(payload)
         elif task == "judge":

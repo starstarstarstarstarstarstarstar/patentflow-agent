@@ -6,9 +6,10 @@ inventors, publication number), not abstracts or paragraphs. When a local PGPub 
 configured, matching publications are enriched with their full-text passages from it, so
 facts can still be cited at paragraph level.
 
-Verification status: implemented from public ODP documentation; the response field names have
-not been checked against a live response from this build (api.uspto.gov is unreachable here).
-Run `patentflow provider-check --provider uspto_odp` with a key to confirm.
+Verification status: checked against live responses on 2026-11-20 (search, field names and
+enrichment from the bulk index). The search covers file-wrapper metadata only (title,
+applicant, examiner, art unit, status, dates), not the text of the application, so topic
+recall depends on the title. Use the bulk full-text index for topic searches.
 """
 
 from __future__ import annotations

@@ -24,7 +24,16 @@ def new_id(prefix: str) -> str:
 
 # --------------------------------------------------------------------------- documents
 
-SECTIONS = {"title", "abstract", "claims", "description", "meta_description"}
+SECTIONS = {
+    "title",
+    "abstract",
+    "claims",
+    "description",
+    "meta_description",
+    # prosecution history (file wrapper) text
+    "office_action",
+    "applicant_remarks",
+}
 
 
 class Passage(BaseModel):
@@ -156,6 +165,13 @@ class FactCategory(str, Enum):
     performance = "performance"
     structure = "structure"
     other = "other"
+    # prosecution history
+    rejection = "rejection"
+    prior_art = "prior_art"
+    argument = "argument"
+    amendment = "amendment"
+    allowance = "allowance"
+    procedural = "procedural"
 
 
 class ExtractedFact(BaseModel):
@@ -278,6 +294,8 @@ class BudgetUsage(BaseModel):
 class ResearchRun(BaseModel):
     run_id: str = Field(default_factory=lambda: new_id("run"))
     request: ResearchRequest
+    kind: str = Field("landscape", description="landscape | prosecution")
+    application_number: str | None = None
     status: RunStatus = RunStatus.created
     provider: str = ""
     llm_backend: str = ""

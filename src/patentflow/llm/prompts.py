@@ -11,11 +11,9 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
-
-from patentflow.schemas import FactCategory
 
 TASK_TAG = re.compile(r"^TASK: (\w+)", re.MULTILINE)
 
@@ -39,11 +37,21 @@ class PlanOutput(BaseModel):
     rationale: str = ""
 
 
+# Categories offered to the model depend on the kind of run, so a landscape run can never
+# label a technical disclosure "rejection" and the grammar of existing runs is unchanged.
+TechCategory = Literal[
+    "material", "composition", "process", "condition", "performance", "structure", "other"
+]
+ProsecutionCategory = Literal[
+    "rejection", "prior_art", "argument", "amendment", "allowance", "procedural", "other"
+]
+
+
 class ExtractedItem(BaseModel):
     # No length caps here on purpose: one over-long item would reject the whole batch.
     # The orchestrator drops items that fail schemas.ExtractedFact's caps, one by one.
     passage_id: str
-    category: FactCategory
+    category: TechCategory
     statement: str
     quote: str
     value: str | None = None
@@ -52,6 +60,17 @@ class ExtractedItem(BaseModel):
 
 class ExtractOutput(BaseModel):
     facts: list[ExtractedItem] = Field(default_factory=list, max_length=40)
+
+
+class ProsecutionItem(BaseModel):
+    passage_id: str
+    category: ProsecutionCategory
+    statement: str
+    quote: str
+
+
+class ProsecutionOutput(BaseModel):
+    facts: list[ProsecutionItem] = Field(default_factory=list, max_length=40)
 
 
 class JudgeOutput(BaseModel):
@@ -113,6 +132,40 @@ def extract_prompt(
             "extraction_targets": targets,
             "publication_number": publication_number,
             "title": title,
+            "passages": passages,
+        }
+    )
+
+
+def prosecution_prompt(
+    question: str, document_id: str, title: str, passages: list[dict]
+) -> tuple[str, str]:
+    system = (
+        "TASK: extract_prosecution\n"
+        "You read one document from the examination record (file wrapper) of a patent "
+        "application: an Office action, the applicant's reply, or a set of claims. Extract what "
+        "happened in this application. For each event return a fact with: passage_id (exactly "
+        "as given), category, statement, quote.\n"
+        "Categories: rejection (claims rejected or objected to, and the legal ground) | "
+        "prior_art (a reference the examiner relies on and what it is said to show) | argument "
+        "(what the applicant argues or states in reply) | amendment (a claim added, changed or "
+        "cancelled, and the wording that changed) | allowance (claims allowed or allowable, and "
+        "the stated reason) | procedural (terminal disclaimers, restrictions, deadlines) | "
+        "other.\n"
+        "statement: one short sentence that reuses the wording of the quote; keep every claim "
+        "number, patent or application number, statute section and date exactly as in the "
+        "quote. quote: copied character-for-character from that one passage, the shortest span "
+        "that supports the statement. Do not combine passages. Skip general legal boilerplate "
+        "that says nothing specific about this application (explanations of statutes, "
+        "instructions on how to reply, contact details). Do not add facts the passage does not "
+        'state. If nothing is relevant return {"facts": []}. Return ONLY JSON: '
+        '{"facts": [...]}.\n' + _GUARD
+    )
+    return system, _payload(
+        {
+            "research_question": question,
+            "document": document_id,
+            "document_title": title,
             "passages": passages,
         }
     )

@@ -1,6 +1,7 @@
 """Command line interface.
 
 patentflow run "What anode materials ... sodium-ion?" --out var/reports
+patentflow prosecution 19049395 --out var/reports   # one application's examination record
 patentflow review RUN_ID                       # list facts awaiting review
 patentflow review RUN_ID F_abc123 exclude --note "background art"
 patentflow approve RUN_ID
@@ -71,6 +72,40 @@ def cmd_run(a: argparse.Namespace) -> int:
         counts[v.status.value] = counts.get(v.status.value, 0) + 1
     print(f"  documents: {len(run.documents)}  facts: {len(run.facts)}  verification: {counts}")
     print(f"  model calls: {run.budget.llm_calls}  steps: {run.budget.steps}")
+    if a.out:
+        for p in _write_exports(run, Path(a.out), a.formats.split(",")):
+            print(f"  wrote {p}")
+    print("Report is a DRAFT until reviewed: patentflow review", run.run_id)
+    return 0
+
+
+def cmd_prosecution(a: argparse.Namespace) -> int:
+    from patentflow.prosecution.run import run_prosecution
+    from patentflow.providers.http import ProviderError
+
+    s = _service()
+    try:
+        run = run_prosecution(
+            s.settings, s.store, s.llm(a.llm, a.model), a.application_number, question=a.question
+        )
+    except (ProviderError, ValueError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+    print(f"run {run.run_id}: {run.status.value}")
+    for w in run.warnings[:12]:
+        print(f"  warning: {w}")
+    if run.status == RunStatus.failed:
+        print(f"  error: {run.error}", file=sys.stderr)
+        return 2
+    counts: dict[str, int] = {}
+    for v in run.verifications.values():
+        counts[v.status.value] = counts.get(v.status.value, 0) + 1
+    with_text = sum(1 for d in run.documents if d.passages)
+    print(
+        f"  file-wrapper documents: {len(run.documents)} ({with_text} with text)  "
+        f"facts: {len(run.facts)}  verification: {counts}"
+    )
+    print(f"  model calls: {run.budget.llm_calls}")
     if a.out:
         for p in _write_exports(run, Path(a.out), a.formats.split(",")):
             print(f"  wrote {p}")
@@ -286,6 +321,18 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--out", help="directory to write draft exports to")
     r.add_argument("--formats", default="md,html,json,csv,documents.csv")
     r.set_defaults(fn=cmd_run)
+
+    pr = sub.add_parser(
+        "prosecution",
+        help="read one application's examination record (rejections, replies, amendments)",
+    )
+    pr.add_argument("application_number", help="US application number, e.g. 19049395")
+    pr.add_argument("--question", help="what to look for (a default covers the whole record)")
+    pr.add_argument("--llm", help="mock | openai_compatible")
+    pr.add_argument("--model", help="model id on the OpenAI-compatible server")
+    pr.add_argument("--out", help="directory to write draft exports to")
+    pr.add_argument("--formats", default="md,html,json,csv,documents.csv")
+    pr.set_defaults(fn=cmd_prosecution)
 
     x = sub.add_parser("resume", help="resume a failed or interrupted run")
     x.add_argument("run_id")

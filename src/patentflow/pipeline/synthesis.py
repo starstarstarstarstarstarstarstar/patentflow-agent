@@ -28,6 +28,12 @@ CATEGORY_THEMES: dict[FactCategory, str] = {
     FactCategory.performance: "Properties and performance",
     FactCategory.structure: "Structures and devices",
     FactCategory.other: "Other disclosures",
+    FactCategory.rejection: "Rejections and their grounds",
+    FactCategory.prior_art: "References the examiner relied on",
+    FactCategory.argument: "Applicant's arguments",
+    FactCategory.amendment: "Claim amendments",
+    FactCategory.allowance: "Allowance",
+    FactCategory.procedural: "Procedural steps",
 }
 # A plan concept becomes its own heading only if it separates facts: it must match at least
 # MIN_CONCEPT_FACTS facts and at most MAX_CONCEPT_SHARE of them ("substrate" matches everything).
@@ -137,11 +143,13 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     statuses = Counter(v.status.value for v in run.verifications.values())
     n_verified = statuses.get("supported", 0)
     n_excluded = sum(1 for r in run.reviews.values() if r.decision.value == "excluded")
+    prosecution = run.kind == "prosecution"
+    noun = "statements about the examination" if prosecution else "technical statements"
     exec_summary = [
         CitedSentence(
             text=(
                 f"{n_docs} documents were retrieved; {with_text} carried citable text. "
-                f"{len(run.facts)} technical statements were extracted; {n_verified} were "
+                f"{len(run.facts)} {noun} were extracted; {n_verified} were "
                 f"verified against their source passages ({statuses.get('partial', 0)} partial, "
                 f"{statuses.get('unsupported', 0)} unsupported, "
                 f"{statuses.get('invalid_citation', 0)} with invalid citations)"
@@ -193,7 +201,7 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
         elif not any(
             r["verified_facts"] for r in rows if r["publication_number"] == d.publication_number
         ):
-            missing.append(f"{d.publication_number}: no verified technical facts extracted.")
+            missing.append(f"{d.publication_number}: no verified facts extracted.")
         if d.publication_date is None:
             missing.append(f"{d.publication_number}: publication date unknown.")
     targets = set(run.plan.extraction_targets if run.plan else [])

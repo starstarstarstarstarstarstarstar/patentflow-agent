@@ -29,11 +29,12 @@ import httpx
 
 log = logging.getLogger(__name__)
 
-# Product short names in the ODP Bulk Data Directory. APPDT (application full text with
-# embedded TIFF images, weekly ipaYYMMDD.zip) was confirmed from Star's PC on 2026-11-18;
-# APPXML (text only) is listed in the data.gov catalog record. Grants: PTGRXML / PTGRDT.
-PRODUCT_PGPUB = "APPDT"
-PRODUCT_PGPUB_TEXT_ONLY = "APPXML"
+# Product short names in the ODP Bulk Data Directory (listing checked live 2026-11-20).
+# APPXML is application full text without drawings: about 200 MB per weekly file, 169 GB for
+# 2001 to today. APPDT is the same text with embedded TIFF drawings: several GB per week,
+# about 4,300 GB in total. The pipeline only reads text, so APPXML is the default.
+PRODUCT_PGPUB = "APPXML"
+PRODUCT_PGPUB_WITH_IMAGES = "APPDT"
 PRODUCT_GRANT = "PTGRXML"
 
 
@@ -126,7 +127,7 @@ class PgpubDownloader:
 
     @staticmethod
     def file_path_for(product: str, file_name: str) -> str:
-        """ipa241226.zip -> datasets/products/files/APPDT/2024/ipa241226.zip"""
+        """ipa241226.zip -> datasets/products/files/APPXML/2024/ipa241226.zip"""
         m = re.match(r"^ip[ag](\d{2})\d{4}", file_name)
         year = f"20{m.group(1)}" if m else None
         parts = ["datasets/products/files", product.upper()] + ([year] if year else [])

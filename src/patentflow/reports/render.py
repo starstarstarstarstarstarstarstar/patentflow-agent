@@ -109,9 +109,15 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
     for v in run.verifications.values():
         statuses[v.status.value] = statuses.get(v.status.value, 0) + 1
 
+    prosecution = run.kind == "prosecution"
     limitations = [
-        "Coverage is limited to what the configured provider returned for this plan; it is "
-        "not an exhaustive landscape.",
+        "Coverage is limited to the Office actions, applicant remarks and claim sets that USPTO "
+        "offers as text for this application. Documents offered as PDF only (often notices of "
+        "allowance and examiner reference lists) were not read, and unchanged dependent claims "
+        "are left out."
+        if prosecution
+        else "Coverage is limited to what the configured provider returned for this plan; it "
+        "is not an exhaustive landscape.",
         "Facts are extracted per passage. Statements are checked against quotes "
         "deterministically (quote match, numbers, units, terms); meaning-level errors can "
         "still pass and need human review.",
@@ -129,7 +135,10 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
         )
 
     return {
-        "title": f"Patent landscape research: {run.request.question[:90]}",
+        "kind": run.kind,
+        "title": f"Prosecution history: US application {run.application_number}"
+        if prosecution
+        else f"Patent landscape research: {run.request.question[:90]}",
         "run_id": run.run_id,
         "approved": run.status == RunStatus.approved,
         "approved_at": run.approved_at.isoformat() if run.approved_at else None,
@@ -147,6 +156,12 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
             "planner_rationale": plan.rationale if plan else "",
         },
         "selection_criteria": (
+            "Every Office action, applicant reply and claim set in this application's public "
+            "file wrapper, in date order, fetched from the USPTO Open Data Portal. Of each claim "
+            "set, independent claims and claims that paper added, amended or cancelled are read."
+        )
+        if prosecution
+        else (
             "Keyword (BM25) match on any search term"
             + (
                 f", requiring {', '.join(plan.required_terms)}"
@@ -239,33 +254,61 @@ def to_markdown(run: ResearchRun) -> str:
         out += [""] + [
             f"- {f['statement']} ({f['publication_number']}) [{f['ref']}]" for f in t["facts"]
         ]
-    out += [
-        "",
-        "## 5. Patent publications analysed",
-        "",
-        "| Publication | Title | Date | Assignee | Relevance | Passages |",
-        "|---|---|---|---|---|---|",
-    ]
-    for d in r["documents"]:
-        out.append(
-            f"| {d['publication_number']} | {_md_escape(d['title'])} | "
-            f"{d['publication_date'] or 'n/a'} | {_md_escape('; '.join(d['assignees']))} | "
-            f"{d['relevance'] if d['relevance'] is not None else ''} | {d['passages']} |"
-        )
-    out += [
-        "",
-        "## 6. Source-backed technical comparison",
-        "",
-        "| Publication | Themes | Materials | Conditions | Performance | Verified facts |",
-        "|---|---|---|---|---|---|",
-    ]
-    for row in r["comparison"]:
-        out.append(
-            f"| {row['publication_number']} | {_md_escape(', '.join(row['themes']))} | "
-            f"{_md_escape('; '.join(row['materials'] + row['compositions']))} | "
-            f"{_md_escape('; '.join(row['conditions']))} | "
-            f"{_md_escape('; '.join(row['performance']))} | {row['verified_facts']} |"
-        )
+    if r["kind"] == "prosecution":
+        facts_by_doc = {row["publication_number"]: row for row in r["comparison"]}
+        out += [
+            "",
+            "## 5. File-wrapper documents read",
+            "",
+            "| Document | What it is | Date | Passages read |",
+            "|---|---|---|---|",
+        ]
+        for d in r["documents"]:
+            out.append(
+                f"| {d['publication_number']} | {_md_escape(d['title'])} | "
+                f"{d['publication_date'] or 'n/a'} | {d['passages'] or 'PDF only, not read'} |"
+            )
+        out += [
+            "",
+            "## 6. Verified facts per document",
+            "",
+            "| Document | Headings | Verified facts |",
+            "|---|---|---|",
+        ]
+        for d in r["documents"]:
+            row = facts_by_doc.get(d["publication_number"], {})
+            out.append(
+                f"| {d['publication_number']} | {_md_escape(', '.join(row.get('themes', [])))} | "
+                f"{row.get('verified_facts', 0)} |"
+            )
+    else:
+        out += [
+            "",
+            "## 5. Patent publications analysed",
+            "",
+            "| Publication | Title | Date | Assignee | Relevance | Passages |",
+            "|---|---|---|---|---|---|",
+        ]
+        for d in r["documents"]:
+            out.append(
+                f"| {d['publication_number']} | {_md_escape(d['title'])} | "
+                f"{d['publication_date'] or 'n/a'} | {_md_escape('; '.join(d['assignees']))} | "
+                f"{d['relevance'] if d['relevance'] is not None else ''} | {d['passages']} |"
+            )
+        out += [
+            "",
+            "## 6. Source-backed technical comparison",
+            "",
+            "| Publication | Themes | Materials | Conditions | Performance | Verified facts |",
+            "|---|---|---|---|---|---|",
+        ]
+        for row in r["comparison"]:
+            out.append(
+                f"| {row['publication_number']} | {_md_escape(', '.join(row['themes']))} | "
+                f"{_md_escape('; '.join(row['materials'] + row['compositions']))} | "
+                f"{_md_escape('; '.join(row['conditions']))} | "
+                f"{_md_escape('; '.join(row['performance']))} | {row['verified_facts']} |"
+            )
     out += ["", "## 7. Citations", ""]
     for c in r["citations"]:
         src = f" <{c['source_url']}>" if c["source_url"] else ""
@@ -373,8 +416,12 @@ def to_html(run: ResearchRun) -> str:
             )
             + "</ul>"
         )
+    prosecution = r["kind"] == "prosecution"
     parts.append(
-        "<h2>5. Patent publications analysed</h2><table><tr><th>Publication</th>"
+        "<h2>5. File-wrapper documents read</h2><table><tr><th>Document</th>"
+        "<th>What it is</th><th>Date</th><th>Applicant</th><th>Passages read</th></tr>"
+        if prosecution
+        else "<h2>5. Patent publications analysed</h2><table><tr><th>Publication</th>"
         "<th>Title</th><th>Date</th><th>Assignee</th><th>Relevance</th></tr>"
     )
     for d in r["documents"]:
@@ -386,14 +433,29 @@ def to_html(run: ResearchRun) -> str:
         parts.append(
             f"<tr><td>{link}</td><td>{e(d['title'])}</td>"
             f"<td>{e(d['publication_date'] or 'n/a')}</td>"
-            f"<td>{e('; '.join(d['assignees']))}</td><td>{d['relevance'] or ''}</td></tr>"
+            f"<td>{e('; '.join(d['assignees']))}</td><td>"
+            + (
+                str(d["passages"] or "PDF only, not read")
+                if prosecution
+                else str(d["relevance"] or "")
+            )
+            + "</td></tr>"
         )
     parts.append(
-        "</table><h2>6. Source-backed technical comparison</h2><table><tr>"
+        "</table><h2>6. Verified facts per document</h2><table><tr>"
+        "<th>Document</th><th>Headings</th><th>Verified facts</th></tr>"
+        if prosecution
+        else "</table><h2>6. Source-backed technical comparison</h2><table><tr>"
         "<th>Publication</th><th>Themes</th><th>Materials</th><th>Conditions</th>"
         "<th>Performance</th></tr>"
     )
     for row in r["comparison"]:
+        if prosecution:
+            parts.append(
+                f"<tr><td>{e(row['publication_number'])}</td>"
+                f"<td>{e(', '.join(row['themes']))}</td><td>{row['verified_facts']}</td></tr>"
+            )
+            continue
         parts.append(
             f"<tr><td>{e(row['publication_number'])}</td>"
             f"<td>{e(', '.join(row['themes']))}</td>"

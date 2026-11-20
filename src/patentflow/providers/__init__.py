@@ -34,6 +34,10 @@ def get_provider(settings: Settings, name: str | None = None) -> PatentProvider:
             cache_dir=settings.cache_dir / "odp",
             bulk_index=bulk,
         )
+    if name == "uspto_file_wrapper":
+        from patentflow.prosecution.run import FileWrapperProvider
+
+        return FileWrapperProvider()
     if name == "patentsview":
         from patentflow.providers.uspto_odp import RetiredPatentsViewProvider
 

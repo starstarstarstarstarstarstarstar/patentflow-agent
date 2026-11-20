@@ -182,3 +182,52 @@ def test_themes_come_from_the_plan_not_a_battery_list():
     assert not any("anode" in n.lower() for n in got)
     # ALD must match as a word only, not inside another word
     assert by_id[facts[4].fact_id] not in got["Deposition method"]
+
+
+class ChokesOnBigBatches(MockLLM):
+    """Mock model that cannot answer an extract prompt holding more than one passage."""
+
+    def __init__(self, mode: str, poison: str | None = None):
+        super().__init__()
+        self.mode, self.poison = mode, poison
+
+    def _complete(self, system, user, *, max_tokens=None, temperature=None, json_schema=None):
+        from patentflow.llm.base import LLMError, LLMResponse
+        from patentflow.llm.prompts import payload_of, task_of
+
+        if task_of(system) == "extract":
+            passages = payload_of(user)["passages"]
+            if self.mode == "down":
+                raise LLMError("cannot reach model server: refused", kind="transport")
+            poisoned = self.poison and any(p["passage_id"] == self.poison for p in passages)
+            if len(passages) > 1 or poisoned:
+                if self.mode == "context":
+                    raise LLMError("model server HTTP 400: context length", kind="context")
+                return LLMResponse(text="Thinking Process: 1. Analyze the request")
+        return super()._complete(system, user, max_tokens=max_tokens, json_schema=json_schema)
+
+
+@pytest.mark.parametrize("mode", ["context", "output"])
+def test_extract_splits_a_batch_the_model_cannot_answer(service, completed_run, mode):
+    """One oversized or unanswerable batch must not fail the run (benchmark Q09 and Q14)."""
+    prov = OfflineFixtureProvider(service.settings.offline_corpus)
+    poison = completed_run.facts[0].passage_id
+    s = service.settings.model_copy(update={"max_llm_calls": 2000})
+    o = ResearchOrchestrator(
+        s, prov, ChokesOnBigBatches(mode, poison), service.store, sleep=lambda x: None
+    )
+    run = o.execute(o.create(ResearchRequest(question=QUESTION)))
+    assert run.status == RunStatus.awaiting_review, run.error
+    got = {f.passage_id for f in run.facts}
+    want = {f.passage_id for f in completed_run.facts}
+    assert got == want - {poison}  # every other passage was still extracted, one at a time
+    assert any(poison in w and "no facts extracted" in w for w in run.warnings)
+
+
+def test_extract_still_fails_when_the_model_server_is_down(service):
+    prov = OfflineFixtureProvider(service.settings.offline_corpus)
+    o = ResearchOrchestrator(
+        service.settings, prov, ChokesOnBigBatches("down"), service.store, sleep=lambda x: None
+    )
+    run = o.execute(o.create(ResearchRequest(question=QUESTION)))
+    assert run.status == RunStatus.failed and "extract failed" in run.error

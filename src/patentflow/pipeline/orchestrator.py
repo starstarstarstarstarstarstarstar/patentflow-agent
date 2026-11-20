@@ -21,12 +21,19 @@ from patentflow.llm.prompts import (
     ExtractOutput,
     JudgeOutput,
     PlanOutput,
+    ProsecutionOutput,
     extract_prompt,
     judge_prompt,
     plan_prompt,
+    prosecution_prompt,
 )
 from patentflow.pipeline.synthesis import synthesize
-from patentflow.pipeline.verification import apply_judge, check_fact, normalize
+from patentflow.pipeline.verification import (
+    PROSECUTION_LABEL_WORDS,
+    apply_judge,
+    check_fact,
+    normalize,
+)
 from patentflow.providers.base import PatentProvider
 from patentflow.providers.http import ProviderError
 from patentflow.retrieval.index import CorpusIndex
@@ -322,53 +329,95 @@ class ResearchOrchestrator:
             if not doc.passages:
                 continue
             for batch in _batches(doc.passages, budget_chars):
-                self._llm_guard()
-                payload = [
-                    {"passage_id": p.passage_id, "section": p.section, "text": p.text}
-                    for p in batch
-                ]
-                system, user = extract_prompt(
-                    run.request.question,
+                self._extract_batch(run, doc, batch, budget_chars)
+
+    def _extract_batch(
+        self, run: ResearchRun, doc: PatentDocument, batch: list, budget_chars: int
+    ) -> None:
+        """Extract facts from one batch of passages; on a bad reply, split the batch and retry.
+
+        Dense text (chemical names, alloy tables) can overflow the context window or make the
+        model run to its token limit mid-answer. Halving the batch fixes both. A single passage
+        that still fails is skipped with a warning: one passage must not fail the whole run.
+        A server that is down is not handled here and still fails the stage.
+        """
+        assert run.plan is not None
+        self._llm_guard()
+        payload = [
+            # Text sent to the model is capped; the verifier still checks quotes against the
+            # full passage.
+            {"passage_id": p.passage_id, "section": p.section, "text": p.text[:budget_chars]}
+            for p in batch
+        ]
+        if run.kind == "prosecution":
+            schema: type = ProsecutionOutput
+            system, user = prosecution_prompt(
+                run.request.question, doc.publication_number, doc.title, payload
+            )
+        else:
+            schema = ExtractOutput
+            system, user = extract_prompt(
+                run.request.question,
+                doc.publication_number,
+                doc.title,
+                payload,
+                run.plan.extraction_targets,
+            )
+        retries = self.s.llm_json_retries if len(batch) == 1 else min(1, self.s.llm_json_retries)
+        try:
+            out = self.llm.complete_json(system, user, schema, retries=retries)
+        except LLMError as e:
+            if e.kind not in ("output", "context"):
+                raise
+            if len(batch) > 1:
+                mid = len(batch) // 2
+                log.warning(
+                    "extract batch of %d passages from %s failed (%s); splitting",
+                    len(batch),
                     doc.publication_number,
-                    doc.title,
-                    payload,
-                    run.plan.extraction_targets,
+                    e.kind,
                 )
-                out = self.llm.complete_json(
-                    system, user, ExtractOutput, retries=self.s.llm_json_retries
+                self._extract_batch(run, doc, batch[:mid], budget_chars)
+                self._extract_batch(run, doc, batch[mid:], budget_chars)
+                return
+            run.warnings.append(
+                f"{doc.publication_number}: no facts extracted from passage "
+                f"{batch[0].passage_id} (model reply unusable: {e.kind})"
+            )
+            return
+        seen = {(f.passage_id, f.statement.lower()) for f in run.facts}
+        for item in out.facts:
+            key = (item.passage_id, item.statement.lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            try:
+                fact = ExtractedFact(
+                    publication_number=doc.publication_number,
+                    passage_id=item.passage_id,
+                    category=item.category,
+                    statement=item.statement,
+                    quote=item.quote,
+                    value=getattr(item, "value", None),
+                    unit=getattr(item, "unit", None),
+                    extractor=self.llm.name,
                 )
-                seen = {(f.passage_id, f.statement.lower()) for f in run.facts}
-                for item in out.facts:
-                    key = (item.passage_id, item.statement.lower())
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    try:
-                        fact = ExtractedFact(
-                            publication_number=doc.publication_number,
-                            passage_id=item.passage_id,
-                            category=item.category,
-                            statement=item.statement,
-                            quote=item.quote,
-                            value=item.value,
-                            unit=item.unit,
-                            extractor=self.llm.name,
-                        )
-                    except ValidationError as e:
-                        # One malformed model item must not fail the whole run.
-                        log.warning("dropped extracted item from %s: %s", doc.publication_number, e)
-                        run.warnings.append(
-                            f"{doc.publication_number}: dropped one extracted fact that failed "
-                            f"validation ({e.errors()[0].get('msg', 'invalid')})"
-                        )
-                        continue
-                    run.facts.append(fact)
+            except ValidationError as e:
+                # One malformed model item must not fail the whole run.
+                log.warning("dropped extracted item from %s: %s", doc.publication_number, e)
+                run.warnings.append(
+                    f"{doc.publication_number}: dropped one extracted fact that failed "
+                    f"validation ({e.errors()[0].get('msg', 'invalid')})"
+                )
+                continue
+            run.facts.append(fact)
 
     def stage_verify(self, run: ResearchRun) -> None:
         docs = {d.publication_number: d for d in run.documents}
         run.verifications = {}
+        labels = PROSECUTION_LABEL_WORDS if run.kind == "prosecution" else frozenset()
         for f in run.facts:
-            v = check_fact(f, docs)
+            v = check_fact(f, docs, extra_label_words=labels)
             if (
                 self.s.use_model_judge
                 and self.llm.name != "mock"

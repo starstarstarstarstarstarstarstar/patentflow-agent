@@ -30,7 +30,9 @@ class Settings(BaseSettings):
     uspto_odp_api_key: SecretStr | None = Field(
         None, validation_alias=AliasChoices("PATENTFLOW_USPTO_ODP_API_KEY", "USPTO_ODP_API_KEY")
     )
-    pgpub_product: str = "APPDT"
+    pgpub_product: str = Field(
+        "APPXML", description="ODP bulk product: APPXML (text only) | APPDT (with drawings)"
+    )
     uspto_odp_requests_per_minute: int = 30
     http_timeout_s: float = 30.0
     http_max_retries: int = 3

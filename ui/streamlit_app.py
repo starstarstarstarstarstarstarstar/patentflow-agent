@@ -173,8 +173,14 @@ with tabs[1]:
             if st.button("Resume run"):
                 api("POST", f"/runs/{run_id}/resume", timeout=600)
                 st.rerun()
-        for w in run["warnings"]:
-            st.warning(w)
+        warnings = run["warnings"]
+        if len(warnings) <= 2:
+            for w in warnings:
+                st.warning(w)
+        else:  # a long list must not push the documents off the screen
+            with st.expander(f"{len(warnings)} warnings (relevance checks, dropped facts)"):
+                for w in warnings:
+                    st.warning(w)
         b = run["budget"]
         c = st.columns(4)
         c[0].metric("Documents", len(run["documents"]))
@@ -224,7 +230,7 @@ with tabs[2]:
                 y=list(years.values()),
                 labels={"x": "Publication year", "y": "Documents"},
                 title="Documents by publication year",
-            ),
+            ).update_xaxes(type="category"),  # years are labels, not a number line
             width="stretch",
         )
         top = assignees.most_common(12)

@@ -108,8 +108,8 @@ def test_downloader_needs_key(tmp_path):
 
 def test_downloader_file_paths():
     assert (
-        PgpubDownloader.file_path_for("APPDT", "ipa241226.zip")
-        == "datasets/products/files/APPDT/2024/ipa241226.zip"
+        PgpubDownloader.file_path_for("APPXML", "ipa241226.zip")
+        == "datasets/products/files/APPXML/2024/ipa241226.zip"
     )
 
 
@@ -118,13 +118,13 @@ def test_downloader_lists_and_downloads_without_leaking_key(tmp_path):
     listing = {
         "bulkDataProductBag": [
             {
-                "productIdentifier": "APPDT",
+                "productIdentifier": "APPXML",
                 "productFileBag": {
                     "fileDataBag": [
                         {
                             "fileName": "ipa990101.zip",
                             "fileSize": 4,
-                            "fileDownloadURI": f"{ODP}/datasets/products/files/APPDT/2099/"
+                            "fileDownloadURI": f"{ODP}/datasets/products/files/APPXML/2099/"
                             "ipa990101.zip",
                             "fileDataFromDate": "2099-01-01",
                         }
@@ -133,10 +133,10 @@ def test_downloader_lists_and_downloads_without_leaking_key(tmp_path):
             }
         ]
     }
-    route = respx.get(f"{ODP}/datasets/products/appdt").mock(
+    route = respx.get(f"{ODP}/datasets/products/appxml").mock(
         return_value=httpx.Response(200, json=listing)
     )
-    respx.get(f"{ODP}/datasets/products/files/APPDT/2099/ipa990101.zip").mock(
+    respx.get(f"{ODP}/datasets/products/files/APPXML/2099/ipa990101.zip").mock(
         return_value=httpx.Response(302, headers={"location": "https://cdn.example.org/f.zip"})
     )
     cdn = respx.get("https://cdn.example.org/f.zip").mock(
@@ -152,7 +152,7 @@ def test_downloader_lists_and_downloads_without_leaking_key(tmp_path):
 
 @respx.mock
 def test_downloader_401_gives_key_help(tmp_path):
-    respx.get(f"{ODP}/datasets/products/appdt").mock(return_value=httpx.Response(401))
+    respx.get(f"{ODP}/datasets/products/appxml").mock(return_value=httpx.Response(401))
     d = PgpubDownloader(base_url=ODP, api_key="bad", cache_dir=tmp_path)
     with pytest.raises(OdpKeyError, match="401"):
         d.list_files(date(2099, 1, 1), date(2099, 1, 7))

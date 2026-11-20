@@ -95,13 +95,18 @@ class OpenAICompatibleClient(LLMClient):
             try:
                 r = self.client.post("chat/completions", json=body)
             except httpx.TransportError as e:
-                last = LLMError(f"cannot reach model server: {e}")
+                last = LLMError(f"cannot reach model server: {e}", kind="transport")
             else:
                 if r.status_code >= 500 or r.status_code == 429:
-                    last = LLMError(f"model server HTTP {r.status_code}")
+                    last = LLMError(f"model server HTTP {r.status_code}", kind="transport")
                 elif r.is_error:
+                    # LM Studio answers 400 "... greater than the context length ..." when the
+                    # prompt does not fit; the caller can split the input and try again.
+                    too_long = r.status_code == 400 and "context length" in r.text.lower()
                     raise LLMError(
-                        f"model server HTTP {r.status_code}: {r.text[:300]}", retryable=False
+                        f"model server HTTP {r.status_code}: {r.text[:300]}",
+                        retryable=False,
+                        kind="context" if too_long else "other",
                     )
                 else:
                     data = r.json()
