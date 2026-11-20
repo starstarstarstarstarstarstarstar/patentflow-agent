@@ -72,42 +72,56 @@ A smoke test of whether the same method works on examination records. The pass m
 before the runs: at least 90% of quotes found in the cited passage.
 Full table: [benchmarks/prosecution/RESULTS.md](benchmarks/prosecution/RESULTS.md).
 
-| Measure | Result |
-|---|---|
-| File-wrapper documents read | 19 of 22 (3 are offered by USPTO as PDF only) |
-| Facts extracted | 67 |
-| Quotes found in the passage they cite | 67 of 67 (100%), pass |
-| Facts the verifier let into reports | 42 (62.7%) |
-| Facts the verifier held back | 25 (16 partial, 9 unsupported) |
-| Time for all three | 4.7 min |
+| Measure | First pass | Second pass |
+|---|---|---|
+| File-wrapper documents read | 19 of 22 | 19 of 22 (3 are offered by USPTO as PDF only) |
+| Facts extracted | 67 | 79 |
+| Quotes found in the passage they cite | 67 of 67 | 75 of 79 (94.9%), pass |
+| Facts the verifier accepts | 42 (62.7%) | 65 (82.3%) |
+| Claim-amendment facts accepted | 11 of 33 | 35 of 45 |
+| Facts the verifier holds back | 25 | 14 (6 partial, 8 unsupported) |
+| Time for all three | 4.7 min | 4.2 min |
 
-**Independent audit.** Of 24 sampled facts the verifier had accepted, 22 were graded correct,
-2 partly correct and none wrong. Of 5 it had held back, 3 were in fact correct.
+**What changed between the passes.** USPTO marks a claim amendment letter by letter in places
+(`p` + `lurality of` + `p` + `lenums ...`), and the first parser passed those fragments on and
+repeated nested claim text. The parser now joins the marks and ends an amended claim with a note
+the model can quote, such as `[Claim 1 as amended by this paper. Added: each of the plurality of
+plenums having uniform dimensions throughout]`. The second pass took three runs, because the
+model miscopied two earlier wordings of that note; all three are in
+`benchmarks/prosecution/intermediate/` and the first pass is in `benchmarks/prosecution/first_pass/`.
+
+**Independent audit of the second pass.** Of 24 sampled facts the verifier accepts, 23 were
+graded correct, 1 partly correct and none wrong. Of 5 it holds back, 4 are in fact correct; the
+fifth has a quote the model miscopied (`#` where the document has `§`).
 
 ![Prosecution report: rejections, the applicant's argument and the allowance, each with a citation](docs/img/prosecution_report.png)
 
 Example: for application 18/519,290 the report shows the rejection of claims 1-9 under
-35 U.S.C. 103 over Inagaki in view of Senzaki, the applicant's argument that Inagaki's plenums
-"do not have uniform dimensions throughout as claimed", and the examiner's withdrawal of the
-rejection "in light of the amendments". The whole report is in
-[examples/outputs/prosecution/](examples/outputs/prosecution/).
+35 U.S.C. 103 over Inagaki in view of Senzaki, the amendment that added "each of the plurality
+of plenums having uniform dimensions throughout" to claim 1, the applicant's argument that claim 1
+is then not obvious, and the examiner's withdrawal of the rejection "in light of the amendments".
+The whole report is in [examples/outputs/prosecution/](examples/outputs/prosecution/).
 
 ### What these numbers do not show
 
 - **The verifier still holds back true facts.** In the metallurgy question 79 of 252 facts are
   held back. Of the 16 held-back facts in the audit sample, 7 were graded correct. A reviewer
   has to rescue those by hand.
-- **Example reports predate the verifier change.** The reports in `examples/outputs/` and the
-  summaries stored for the benchmark runs were written from version 1 verdicts.
+- **The landscape example report predates the verifier change.** It and the summaries stored for
+  the 16 benchmark runs were written from version 1 verdicts. The prosecution example is current.
 - **Retrieval is the weak stage.** Two questions (polishing slurries 3/10, ceramics 4/10) got
   mostly off-class documents from a one-week corpus. More weeks of text is the likely fix; it has
   not been measured.
 - **Three applications are not a benchmark.** The prosecution test shows the method transfers.
-  It does not show how often it is right across art units or rejection types.
+  It does not show how often it is right across art units or rejection types. The amendment
+  note was also adjusted on these same three applications, so the second pass shows a defect
+  fixed here, not a rate on unseen applications.
 - **Summary sentences are checked less than facts.** They must cite verified facts and may not
-  contain numbers that are not in those quotes, but their wording is the model's.
-- **Amendment marks are raw.** USPTO's XML records insertions letter by letter in places, so an
-  amended claim can list fragments such as `"p"; "lurality of"`.
+  contain numbers that are not in those quotes, but their wording is the model's. The prosecution
+  example has a bad one: "The examiner rejected the application based on the grounds that Claim 1
+  was amended by adding ...". The fact it cites is right; the sentence around it is not.
+- **Apostrophe style still costs facts.** 3 of the 14 held-back prosecution facts have a quote
+  that differs from the document only by a straight apostrophe where the document has a curly one.
 - **Applicant replies are USPTO's OCR of scanned pages.** Quotes are checked against that OCR text.
 
 ## What it guarantees

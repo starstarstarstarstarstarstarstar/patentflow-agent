@@ -5,11 +5,6 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_261dbfcfe851",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_aec7b3b601c0",
   "grade": "partly",
   "reason": "Quote says latent amine-based curing agents; statement generalizes to all suitable curing agents."
@@ -20,27 +15,12 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_a1a1fac4414d",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_0a6fab36de5d",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
   "fact_id": "F_e745555bf5cd",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_8195aa5a1f31",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_21534d4bc61d",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -60,27 +40,7 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_dc0ce428d505",
-  "grade": "partly",
-  "reason": "Statement is a literal list of diff fragments ('g','ate'), not a coherent description of the amendment."
- },
- {
   "fact_id": "F_8087d62a537d",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_66f96828bafc",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_626ae002d6e6",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_782a841b0b6f",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -115,32 +75,12 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_c8497cc0e422",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_1c722d5a96d4",
   "grade": "partly",
   "reason": "Quote is in the passage but is a bare fragment that does not state a claim."
  },
  {
-  "fact_id": "F_096aa304463f",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_716730777d46",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_df1cb3e52374",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_a3217e384d77",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -153,16 +93,6 @@
   "fact_id": "F_1b70db5fac87",
   "grade": "partly",
   "reason": "Claim 1 continues with many further required elements after 'sides;'; statement presents the clause as the whole structure."
- },
- {
-  "fact_id": "F_543921a97d55",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_272dcd9f0ebc",
-  "grade": "partly",
-  "reason": "Claim 35 text lists those reactants, but passage shows the amendment only deleted 'and is'; it did not add the reactants."
  },
  {
   "fact_id": "F_bc72e9e1c322",
@@ -190,31 +120,6 @@
   "reason": "'Y is C' is from claim 7 but is a meaningless fragment without the compound context."
  },
  {
-  "fact_id": "F_c2afd0d9f293",
-  "grade": "partly",
-  "reason": "Additions exist, but statement is vague and omits that the additions concern uniform plenum dimensions."
- },
- {
-  "fact_id": "F_364d52da7853",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_90578acd9f02",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_12e2bb3ce216",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_82b3c661056f",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_830d8c91bfc7",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
@@ -230,22 +135,7 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_f77c32cecaeb",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_de9e41a00a86",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_704a88794183",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_f5d31b4cb183",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -330,22 +220,12 @@
   "reason": "Passage gives this as one alternative (a or b) in the layer-laying step; fragment omits that context."
  },
  {
-  "fact_id": "F_0639325b1cb2",
-  "grade": "partly",
-  "reason": "Claim text matches, but passage does not say the claim was amended."
- },
- {
   "fact_id": "F_02ba9c47430e",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
   "fact_id": "F_687bab908d4f",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_07fbb0bad462",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -360,27 +240,12 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_10ab60dbf8bc",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_d341284173d4",
   "grade": "partly",
   "reason": "Quote is spliced; 1,200 C is one entry in a long list of lower/upper limits and the statement drops that context."
  },
  {
   "fact_id": "F_2a9f06cde9ce",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_55ba5bf7578b",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
-  "fact_id": "F_9045023cf353",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -435,11 +300,6 @@
   "reason": "Quote is in claim 9 but Formula I/II are not defined in the passage; dangling fragment."
  },
  {
-  "fact_id": "F_6cb0050a2781",
-  "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
- },
- {
   "fact_id": "F_a3422413fe6a",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
@@ -455,13 +315,153 @@
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_d204d48ebe5f",
+  "fact_id": "F_fa9a9f247d72",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
  {
-  "fact_id": "F_fa9a9f247d72",
+  "fact_id": "F_581774f3e7fb",
   "grade": "correct",
-  "reason": "Quote found in passage and statement matches what the passage states."
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_ca713162fc07",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_aa8719408a92",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_dd102fe3a26e",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_208974257fec",
+  "grade": "correct",
+  "reason": "Statement matches the amendment note: claim 11, added film for a|gate|gate|R1-CH2-, deleted R1-CH2."
+ },
+ {
+  "fact_id": "F_710a41e097f0",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_0f6896abcec7",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_34425fc608cb",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_84545e6bafe7",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_c7f7735c8944",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_bf1b32ce9cf2",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_857b3526b5b5",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_1ebfdac1fae8",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_bab156ae25ea",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_46dc7e7a5240",
+  "grade": "wrong",
+  "reason": "Quote is not in the passage (it has \"35 U.S.C. # 103\" where the passage has \"§ 103\"); the statement itself matches the passage content."
+ },
+ {
+  "fact_id": "F_252bee73e4ab",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_4eab19d7863e",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_2ec406c6d6c9",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_866f53f65fa2",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_d0e2541c6a4c",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_bb11d21e92cd",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_2c2dc84ee89f",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_92b77a80da14",
+  "grade": "partly",
+  "reason": "Claim 1 text matches the quote, but the passage is an unmarked claim and does not say the applicant amended claim 1."
+ },
+ {
+  "fact_id": "F_d21a05177149",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_8b7d03b1c65a",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_209c0c4e2310",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_d22503d502c3",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_f881c7a30a81",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
+ },
+ {
+  "fact_id": "F_85513f46ddb6",
+  "grade": "correct",
+  "reason": "Quote present in passage and every element of the statement is stated."
  }
 ]

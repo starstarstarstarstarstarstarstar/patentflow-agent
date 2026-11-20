@@ -1,0 +1,263 @@
+[
+ {
+  "fact_id": "F_261dbfcfe851",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a1a1fac4414d",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_8195aa5a1f31",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "unsupported",
+  "verifier_v1": "unsupported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_21534d4bc61d",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_dc0ce428d505",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "unsupported",
+  "verifier_v1": "unsupported",
+  "grade": "partly",
+  "reason": "Statement is a literal list of diff fragments ('g','ate'), not a coherent description of the amendment."
+ },
+ {
+  "fact_id": "F_66f96828bafc",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_626ae002d6e6",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_782a841b0b6f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_c8497cc0e422",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_096aa304463f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_df1cb3e52374",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a3217e384d77",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "partial",
+  "verifier_v1": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_543921a97d55",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_272dcd9f0ebc",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "partly",
+  "reason": "Claim 35 text lists those reactants, but passage shows the amendment only deleted 'and is'; it did not add the reactants."
+ },
+ {
+  "fact_id": "F_c2afd0d9f293",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "unsupported",
+  "verifier_v1": "unsupported",
+  "grade": "partly",
+  "reason": "Additions exist, but statement is vague and omits that the additions concern uniform plenum dimensions."
+ },
+ {
+  "fact_id": "F_364d52da7853",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_90578acd9f02",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_12e2bb3ce216",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_82b3c661056f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_f77c32cecaeb",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_704a88794183",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_f5d31b4cb183",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_0639325b1cb2",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "partly",
+  "reason": "Claim text matches, but passage does not say the claim was amended."
+ },
+ {
+  "fact_id": "F_07fbb0bad462",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_10ab60dbf8bc",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_55ba5bf7578b",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_9045023cf353",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_6cb0050a2781",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "verifier_v1": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_d204d48ebe5f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "partial",
+  "verifier_v1": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ }
+]

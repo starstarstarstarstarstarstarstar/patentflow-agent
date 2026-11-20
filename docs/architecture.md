@@ -68,7 +68,11 @@ application number
 - `prosecution/fetch.py` lists and downloads the documents (rate-limited, cached, key sent to
   USPTO hosts only). `prosecution/parse.py` turns each ST.96 document into one `PatentDocument`
   whose passages are paragraphs of an Office action, joined OCR paragraphs of an applicant
-  reply, or single claims. An amended claim carries the text the amendment added and deleted.
+  reply, or single claims. USPTO marks an amendment letter by letter in places; the parser joins
+  those marks and ends an amended claim with a note the model can quote, for example
+  `[Claim 1 as amended by this paper. Added: each of the plurality of plenums having uniform
+  dimensions throughout]`. The note has no quotation marks: a model that must put one inside a JSON
+  string tends to add a backslash, and the quote then fails the verbatim check.
 - Of each claim set only independent claims and claims that paper added, amended or cancelled
   are read, so an unchanged dependent claim is not extracted again at every amendment.
 - Each run kind offers the model only its own fact categories, so a landscape run can never

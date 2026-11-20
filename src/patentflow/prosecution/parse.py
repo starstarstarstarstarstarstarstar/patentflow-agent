@@ -105,35 +105,89 @@ def _descendants(el: ET.Element, name: str):
     return [d for d in el.iter() if local(d.tag) == name]
 
 
+def _segments(el: ET.Element, mode: str = "keep"):
+    """Yield (mode, text) pieces of a claim in reading order; mode is keep, ins or del.
+
+    USPTO marks an amendment with `Ins` and `Del` elements, often one or two letters at a time
+    and wrapped in OCR elements ("p" + "lurality of " + "p" + "lenums ..."), so the pieces are
+    collected as one stream and joined afterwards.
+    """
+    yield mode, el.text or ""
+    for child in el:
+        name = local(child.tag)
+        if name not in SKIP:
+            child_mode = {"Ins": "ins", "Del": "del"}.get(name, mode)
+            if name == "ClaimText":
+                yield mode, " "  # a nested claim element starts on a new line
+            yield from _segments(child, child_mode)
+        yield mode, child.tail or ""
+
+
+def _merge_runs(segments) -> list[tuple[str, str]]:
+    """Join neighbouring pieces of the same mode, ignoring empty pieces between them."""
+    runs: list[list[str]] = []
+    for mode, text in segments:
+        if not text:
+            continue
+        if runs and runs[-1][0] == mode:
+            runs[-1][1] += text
+        else:
+            runs.append([mode, text])
+    merged: list[list[str]] = []
+    for i, (mode, text) in enumerate(runs):
+        nxt = runs[i + 1][0] if i + 1 < len(runs) else None
+        # white space between two inserted (or two deleted) pieces belongs to that change
+        if (
+            mode == "keep"
+            and not text.strip()
+            and merged
+            and merged[-1][0] == nxt != "keep"
+            or merged
+            and merged[-1][0] == mode
+        ):
+            merged[-1][1] += text
+        else:
+            merged.append([mode, text])
+    return [(m, t) for m, t in merged]
+
+
 def _claim_passages(root: ET.Element, pub: str) -> list[Passage]:
     out: list[Passage] = []
     used: dict[str, int] = {}
     for claim in _descendants(root, "Claim"):
-        number = (
-            _clean("".join(_descendants(claim, "ClaimNumber")[0].itertext()))
-            if (_descendants(claim, "ClaimNumber"))
-            else ""
-        )
+        numbers = _descendants(claim, "ClaimNumber")
+        number = _clean("".join(numbers[0].itertext())) if numbers else ""
         status = _clean(
             " ".join("".join(s.itertext()) for s in _descendants(claim, "ClaimStatusCategory"))
         )
-        texts = _descendants(claim, "ClaimText")
-        body = _clean(" ".join(_inline_text(t, drop=frozenset({"Del"})) for t in texts))
-        added = [_clean("".join(i.itertext())) for t in texts for i in _descendants(t, "Ins")]
-        removed = [_clean("".join(d.itertext())) for t in texts for d in _descendants(t, "Del")]
-        added, removed = [a for a in added if a], [r for r in removed if r]
+        # direct children only: nested ClaimText elements are walked by _segments
+        texts = [c for c in claim if local(c.tag) == "ClaimText"]
+        runs = _merge_runs(seg for t in texts for seg in (*_segments(t), ("keep", " ")))
+        body = _clean("".join(text for mode, text in runs if mode != "del"))
+        added = [a for a in (_clean(t) for m, t in runs if m == "ins") if a]
+        removed = [r for r in (_clean(t) for m, t in runs if m == "del") if r]
         depends = any(_descendants(t, "ClaimReference") for t in texts)
         if len(body) < 8:
             continue
         # Keep what moves prosecution: independent claims and claims this paper changed.
         if depends and not (added or removed or CHANGED_STATUS.search(status)):
             continue
-        if added:
-            body += " [Text added by this amendment: " + "; ".join(f'"{a}"' for a in added) + "]"
-        if removed:
-            body += (
-                " [Text deleted by this amendment: " + "; ".join(f'"{r}"' for r in removed) + "]"
-            )
+        # Notes written from the markup, so a fact about the change itself can be quoted.
+        # No quotation marks in the note: a model that must put '"' inside a JSON string tends
+        # to add a backslash, and the quote then no longer matches the passage.
+        label = f"Claim {number}" if number else "This claim"
+        if added or removed:
+            # Trailing punctuation of a piece is dropped: "throughout,." is easy to miscopy.
+            added = [a for a in (x.rstrip(" ,;:.") for x in added) if a]
+            removed = [r for r in (x.rstrip(" ,;:.") for x in removed) if r]
+            parts = []
+            if added:
+                parts.append("Added: " + " | ".join(added))
+            if removed:
+                parts.append("Deleted: " + " | ".join(removed))
+            body += f" [{label} as amended by this paper. {'. '.join(parts)}]"
+        elif re.search(r"\bnew\b", status, re.IGNORECASE):
+            body += f" [{label} is a new claim added by this paper]"
         key = number or str(len(out) + 1)
         used[key] = used.get(key, 0) + 1
         suffix = f"-{used[key]}" if used[key] > 1 else ""

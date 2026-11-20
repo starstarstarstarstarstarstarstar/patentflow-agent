@@ -1,0 +1,190 @@
+{
+ "application": "18519290",
+ "title": "Systems and methods for homogenous intermixing of precursors in alloy atomic layer deposition",
+ "why": "same rule (2nd match)",
+ "run_id": "run_ee51f352ff81",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 43.1,
+ "log_tail": "run run_ee51f352ff81: awaiting_review\n  file-wrapper documents: 6 (6 with text)  facts: 21  verification: {'supported': 19, 'unsupported': 2}\n  model calls: 14\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ee51f352ff81.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ee51f352ff81.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ee51f352ff81.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ee51f352ff81.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ee51f352ff81_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_ee51f352ff81\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+ "documents": [
+  {
+   "id": "APP18519290-CLM-2023-11-27",
+   "title": "Claims (2023-11-27), filed by the applicant",
+   "passages": 1,
+   "chars": 1001,
+   "facts": 0
+  },
+  {
+   "id": "APP18519290-CLM-2023-11-27-2",
+   "title": "Claims (2023-11-27), filed by the applicant",
+   "passages": 1,
+   "chars": 1001,
+   "facts": 0
+  },
+  {
+   "id": "APP18519290-CTNF-2024-11-18",
+   "title": "Non-Final Rejection (2024-11-18), issued by the USPTO",
+   "passages": 53,
+   "chars": 12568,
+   "facts": 6
+  },
+  {
+   "id": "APP18519290-CLM-2025-02-13",
+   "title": "Claims (2025-02-13), filed by the applicant",
+   "passages": 1,
+   "chars": 1207,
+   "facts": 1
+  },
+  {
+   "id": "APP18519290-REM-2025-02-13",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-02-13), filed by the applicant",
+   "passages": 3,
+   "chars": 3081,
+   "facts": 12
+  },
+  {
+   "id": "APP18519290-NOA-2025-02-27",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-02-27), issued by the USPTO",
+   "passages": 12,
+   "chars": 2511,
+   "facts": 2
+  }
+ ],
+ "documents_total": 6,
+ "documents_with_text": 6,
+ "facts": 21,
+ "categories": {
+  "rejection": 6,
+  "prior_art": 4,
+  "amendment": 2,
+  "procedural": 1,
+  "argument": 6,
+  "allowance": 2
+ },
+ "verification": {
+  "supported": 19,
+  "unsupported": 2
+ },
+ "quote_in_cited_passage": 20,
+ "quote_accuracy": 0.952,
+ "report_facts": 19,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Obviousness (35 U.S.C. 103)",
+  "Rejections and their grounds",
+  "Applicant's arguments",
+  "References the examiner relied on",
+  "Allowable subject matter",
+  "Allowance",
+  "Claim amendments",
+  "Procedural steps"
+ ],
+ "llm_calls": 14,
+ "warnings": [],
+ "audit_sample": [
+  {
+   "fact_id": "F_8cb1e9ee2bee",
+   "publication_number": "APP18519290-CTNF-2024-11-18",
+   "passage_id": "APP18519290-CTNF-2024-11-18:p11",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant",
+   "quote": "Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant",
+   "passage_text": "Inagaki does not specifically teach that the first gas, second gas and third gas are first metal precursor, second metal precursor and reactant. However, Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant (see Senzaki paragraph [0038]-[0040] and [0056]). It would have been obvious to a person of skill in the art at the time of the effective filing date that the showerhead of Inagaki could have supplied first and second metal precursors and a reactant because Senzaki teaches that this allows for deposition of a variety of nitrides or oxides that include two metals (see Senzaki paragraph [0046])."
+  },
+  {
+   "fact_id": "F_5ed1329005f5",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p1",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Upon entry of this amendment, claims 1-14 will be pending.",
+   "quote": "Upon entry of this amendment, claims 1-14 will be pending.",
+   "passage_text": "REMARKS Upon entry of this amendment, claims 1-14 will be pending. Claim 1 is amended. Support for the amendment can be found in FIG. 5A. Therefore, no new matter is added. The Examiner is respectfully requested to reconsider and withdraw the rejections in view of the amendments and remarks contained herein. INTERVIEW SUMMARY Applicant thanks Examiner Evan Garrett Clinton for courtesies extended during the telephone interview of December 4, 2024. Examiner Clinton and Applicant's representative Hemant M. Keskar participated in the interview. No exhibit was shown, nor demonstration conducted. The pending rejections and prior art references mentioned below were generally discussed. Applicant's representative offered reasons for patentability similar to those presented below. Agreement was reached that, subject to further search and consideration, the above claim amendments define over the art of record."
+  },
+  {
+   "fact_id": "F_93bc12c39742",
+   "publication_number": "APP18519290-CTNF-2024-11-18",
+   "passage_id": "APP18519290-CTNF-2024-11-18:p35",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim 10 is rejected under 35 U.S.C. 103 as being unpatentable over Inagaki in view of Senzaki, further in view of Kwong et al. (CN 105026614)",
+   "quote": "Claim 10 is rejected under 35 U.S.C. 103 as being unpatentable over Inagaki in view of Senzaki, further in view of Kwong et al. (CN 105026614)",
+   "passage_text": "Claim 10 is rejected under 35 U.S.C. 103 as being unpatentable over Inagaki in view of Senzaki, further in view of Kwong et al. (CN 105026614)"
+  },
+  {
+   "fact_id": "F_18993b8a37c4",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p2",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 1-9 stand rejected under 35 U.S.C. \u00a7 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\").",
+   "quote": "Claims 1-9 stand rejected under 35 U.S.C. \u00a7 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\")",
+   "passage_text": "REJECTION UNDER 35 U.S.C. # 103 Claims 1-9 stand rejected under 35 U.S.C. \u00a7 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\"); Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\"); Claims 11-14 stand rejected under 35 U.S.C. 9 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of U.S. Pub. No. 2017/0029947 (\"Kawahara\"). These rejections are respectfully traversed. Claim 1 recites \"the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout.\" In contrast, Inagaki's FIGS. 1 and 7 show that Inagaki's plenums 13A, 14B, and 15C do not have uniform dimensions throughout as claimed. Therefore, as the Examiner agreed during the interview, claim 1 is not obvious over the cited art for at least these reasons. Senazaki and Kawahara do not cure Inagaki's deficiencies regarding claim 1. Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite."
+  },
+  {
+   "fact_id": "F_dba61c926b7c",
+   "publication_number": "APP18519290-CTNF-2024-11-18",
+   "passage_id": "APP18519290-CTNF-2024-11-18:p40",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Kawahara teaches that different reactants only need to be isolated if they react with one another",
+   "quote": "Kawahara teaches that different reactants only need to be isolated if they react with one another",
+   "passage_text": "Senzaki does not specifically teach whether or not the second reactant is through the plenum used to supply the reactant. However, Kawahara teaches that different reactants only need to be isolated if they react with one another (see Kawahara paragraph [0069]). It would have been obvious to a person of skill in the art at the time of the effective filing date that the first reactant (nitrogen) and second reactant (oxygen) of Senzaki could have used the same plenum because they do not react with one another and reusing the same plenum for both significantly reduces the complexity of the gas supply system and injector required."
+  },
+  {
+   "fact_id": "F_72221a602ed0",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p2",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\").",
+   "quote": "Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\")",
+   "passage_text": "REJECTION UNDER 35 U.S.C. # 103 Claims 1-9 stand rejected under 35 U.S.C. \u00a7 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\"); Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\"); Claims 11-14 stand rejected under 35 U.S.C. 9 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of U.S. Pub. No. 2017/0029947 (\"Kawahara\"). These rejections are respectfully traversed. Claim 1 recites \"the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout.\" In contrast, Inagaki's FIGS. 1 and 7 show that Inagaki's plenums 13A, 14B, and 15C do not have uniform dimensions throughout as claimed. Therefore, as the Examiner agreed during the interview, claim 1 is not obvious over the cited art for at least these reasons. Senazaki and Kawahara do not cure Inagaki's deficiencies regarding claim 1. Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite."
+  },
+  {
+   "fact_id": "F_ba56b5cc6d8b",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p3",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant requests that the Examiner reconsider and withdraw all presently outstanding rejections.",
+   "quote": "Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections.",
+   "passage_text": "CONCLUSION It is believed that all of the stated grounds of rejection have been properly traversed, accommodated, or rendered moot. Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections. It is believed that a full and complete response has been made to the outstanding Office Action and that the present application is in condition for allowance. Thus, prompt and favorable consideration of this response is respectfully requested. If the Examiner believes that personal communication will expedite prosecution of this application, the Examiner is invited to telephone the undersigned at (248) 641- 1600. Respectfully submitted,Dated: February 13, 2025 By: Hemant M. KeskarReg. No. 61,776HARNESS, DICKEY & PIERCE, P.L.C.P.O. Box 828Bloomfield Hills, Michigan 48303(248) 641-1600MDW/HMK/hjp28789547.1"
+  },
+  {
+   "fact_id": "F_e57648ca1ba0",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p1",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant requests the Examiner to reconsider and withdraw the rejections in view of the amendments and remarks contained herein.",
+   "quote": "The Examiner is respectfully requested to reconsider and withdraw the rejections in view of the amendments and remarks contained herein.",
+   "passage_text": "REMARKS Upon entry of this amendment, claims 1-14 will be pending. Claim 1 is amended. Support for the amendment can be found in FIG. 5A. Therefore, no new matter is added. The Examiner is respectfully requested to reconsider and withdraw the rejections in view of the amendments and remarks contained herein. INTERVIEW SUMMARY Applicant thanks Examiner Evan Garrett Clinton for courtesies extended during the telephone interview of December 4, 2024. Examiner Clinton and Applicant's representative Hemant M. Keskar participated in the interview. No exhibit was shown, nor demonstration conducted. The pending rejections and prior art references mentioned below were generally discussed. Applicant's representative offered reasons for patentability similar to those presented below. Agreement was reached that, subject to further search and consideration, the above claim amendments define over the art of record."
+  },
+  {
+   "fact_id": "F_230d477ccb36",
+   "publication_number": "APP18519290-CLM-2025-02-13",
+   "passage_id": "APP18519290-CLM-2025-02-13:claim1",
+   "verifier": "unsupported",
+   "category": "amendment",
+   "statement": "Claim 1 was amended by adding the wording 'each of the plurality of plenums having uniform dimensions throughout'.",
+   "quote": "[Claim 1 as amended by this paper: added \\\"each of the plurality of plenums having uniform dimensions throughout,\\\"]",
+   "passage_text": "1. (Currently Amended) A showerhead comprising: a plurality of plenums stacked in a sequential order in an axial direction perpendicular to a semiconductor substrate, the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout, the plurality of plenums being disjoint from each other and configured to respectively supply a first metal precursor, a second metal precursor, and a reactant via the respective plenums without intermixing the first metal precursor, the second metal precursor, and the reactant in the plurality of plenums; and a plurality of through holes positioned in the plurality of plenums, the through holes of the respective plenums being arranged in a radial direction, the radial direction being perpendicular to the axial direction, in the same sequential order as the sequential order of the plenums; the through holes of the plenums opening along a flat surface at a bottom of the showerhead, the flat surface extending radially fully across the bottom of the showerhead. [Claim 1 as amended by this paper: added \"each of the plurality of plenums having uniform dimensions throughout,\"]"
+  },
+  {
+   "fact_id": "F_d791b9c2cd26",
+   "publication_number": "APP18519290-REM-2025-02-13",
+   "passage_id": "APP18519290-REM-2025-02-13:p2",
+   "verifier": "unsupported",
+   "category": "argument",
+   "statement": "The applicant traverses the rejections and argues that claim 1 is not obvious over the cited art because Inagaki's plenums do not have uniform dimensions throughout as claimed.",
+   "quote": "Therefore, as the Examiner agreed during the interview, claim 1 is not obvious over the cited art for at least these reasons.",
+   "passage_text": "REJECTION UNDER 35 U.S.C. # 103 Claims 1-9 stand rejected under 35 U.S.C. \u00a7 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\"); Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\"); Claims 11-14 stand rejected under 35 U.S.C. 9 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of U.S. Pub. No. 2017/0029947 (\"Kawahara\"). These rejections are respectfully traversed. Claim 1 recites \"the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout.\" In contrast, Inagaki's FIGS. 1 and 7 show that Inagaki's plenums 13A, 14B, and 15C do not have uniform dimensions throughout as claimed. Therefore, as the Examiner agreed during the interview, claim 1 is not obvious over the cited art for at least these reasons. Senazaki and Kawahara do not cure Inagaki's deficiencies regarding claim 1. Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite."
+  }
+ ],
+ "verifier_version": 2
+}

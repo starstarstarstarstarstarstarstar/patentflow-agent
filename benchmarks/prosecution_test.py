@@ -12,6 +12,12 @@ and applicant remarks in XML.
 Pass mark, set in advance: the independent quote check (does each fact's quote occur in the
 passage it cites) should be at least 90%, close to the 91.4% of the landscape benchmark.
 The audit sample is graded separately by a reviewer who does not see the verifier's label.
+
+Second pass (2026-11-20): the first pass held back 25 of 67 facts, mostly claim amendments,
+because USPTO marks insertions letter by letter and the claim number was not in the quotable
+text. After the parser fix the three applications were run again. Marks set before that run:
+quote check still at least 90%; share of facts the verifier accepts above the first pass's
+62.7%; at most 1 audited accepted fact graded wrong. First-pass files: `first_pass/`.
 """
 
 from __future__ import annotations
@@ -55,6 +61,7 @@ def run_one(app: str, timeout: int) -> dict:
 def measure(entry: dict, base: dict) -> dict:
     sys.path.insert(0, str(ROOT / "src"))
     from patentflow.cli import _service
+    from patentflow.pipeline.verification import VERIFIER_VERSION
 
     res = {**entry, **base}
     run = _service().store.get(base["run_id"]) if base["run_id"] else None
@@ -76,6 +83,7 @@ def measure(entry: dict, base: dict) -> dict:
         facts=len(run.facts),
         categories=dict(Counter(f.category.value for f in run.facts)),
         verification=dict(statuses),
+        verifier_version=VERIFIER_VERSION,
         quote_in_cited_passage=len(quote_ok),
         quote_accuracy=round(len(quote_ok) / len(run.facts), 3) if run.facts else None,
         report_facts=len(run.report_fact_ids()),
@@ -137,6 +145,43 @@ def summarize() -> None:
               f"{PASS_MARK:.0%}: **{'PASS' if rate >= PASS_MARK else 'FAIL'}**",
               "- Facts by category: " + ", ".join(f"{k} {n}" for k, n in cats.most_common()),
               f"- Time: {tot['wall'] / 60:.1f} min in total"]
+    first = [json.loads(p.read_text()) for p in sorted((BENCH / "first_pass").glob("[0-9]*.json"))]
+    if first:
+        f = Counter()
+        for r in first:
+            v = r.get("verification_v1", r["verification"])
+            f["facts"] += r["facts"]
+            f["sup"] += v.get("supported", 0)
+            f["q"] += r["quote_in_cited_passage"]
+            f["amend"] += r.get("categories", {}).get("amendment", 0)
+        lines += ["", "## Compared with the first pass", "",
+                  "The first pass read claim amendments as USPTO marks them, letter by letter, and repeated nested "
+                  "claim text. The parser now joins those marks into the wording that was added or deleted and "
+                  "writes it, with the claim number, as a note the model can quote.", "",
+                  "| | First pass | This pass |", "|---|---|---|",
+                  f"| Facts extracted | {f['facts']} | {tot['facts']} |",
+                  f"| Accepted by the verifier | {f['sup']} ({pct(f['sup'], f['facts'])}) | "
+                  f"{tot['supported']} ({pct(tot['supported'], tot['facts'])}) |",
+                  f"| Quotes found in cited passage | {f['q']}/{f['facts']} | "
+                  f"{tot['quote_in_cited_passage']}/{tot['facts']} |",
+                  f"| Amendment facts | {f['amend']} | {cats.get('amendment', 0)} |",
+                  "", "First-pass files and their audit grades: `first_pass/`."]
+        inter = []
+        for name, folder in (("with quotation marks around each piece", BENCH / "intermediate"),
+                             ("without quotation marks, ending in a full stop", BENCH / "intermediate" / "run_b")):
+            rs = [json.loads(p.read_text()) for p in sorted(folder.glob("[0-9]*.json"))]
+            if rs:
+                n = sum(r["facts"] for r in rs)
+                a = sum(r["verification"].get("supported", 0) for r in rs)
+                q = sum(r["quote_in_cited_passage"] for r in rs)
+                inter.append(f"- Note written {name}: {n} facts, {a} accepted ({pct(a, n)}), {q}/{n} quotes found.")
+        if inter:
+            lines += ["", "This pass took three runs. The wording of the amendment note was changed twice because the "
+                      "model miscopied it (a backslash before each quotation mark, then a dropped full stop), which "
+                      "made the verifier reject the most important amendment of application 18519290. The table "
+                      "above is the third run. The two earlier runs, kept in `intermediate/`:", ""] + inter
+            lines += ["", "The note wording was adjusted on these same three applications, so this pass shows the "
+                      "defect is fixed here. It is not a measurement on unseen applications."]
     ids = {s["fact_id"]: s for r in rows for s in r.get("audit_sample", [])}
     graded = {i: audit[i] for i in ids if i in audit}
     if graded:

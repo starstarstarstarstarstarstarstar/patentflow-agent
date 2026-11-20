@@ -1,0 +1,181 @@
+{
+ "application": "18522056",
+ "title": "Scandium precursor for Sc2O3 or Sc2S3 atomic layer deposition",
+ "why": "rule: most recently filed patented application, filed 2021-2023, title contains 'atomic layer deposition', with a Non-Final Rejection and remarks in XML (1st of 137 matches)",
+ "run_id": "run_58546b72625c",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 37.8,
+ "log_tail": "run run_58546b72625c: awaiting_review\n  file-wrapper documents: 5 (5 with text)  facts: 18  verification: {'supported': 10, 'partial': 4, 'unsupported': 4}\n  model calls: 11\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_58546b72625c.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_58546b72625c.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_58546b72625c.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_58546b72625c.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_58546b72625c_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_58546b72625c\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+ "documents": [
+  {
+   "id": "APP18522056-CLM-2023-11-28",
+   "title": "Claims (2023-11-28), filed by the applicant",
+   "passages": 2,
+   "chars": 937,
+   "facts": 2
+  },
+  {
+   "id": "APP18522056-CTNF-2024-11-18",
+   "title": "Non-Final Rejection (2024-11-18), issued by the USPTO",
+   "passages": 28,
+   "chars": 5622,
+   "facts": 6
+  },
+  {
+   "id": "APP18522056-CLM-2025-02-14",
+   "title": "Claims (2025-02-14), filed by the applicant",
+   "passages": 2,
+   "chars": 1204,
+   "facts": 2
+  },
+  {
+   "id": "APP18522056-REM-2025-02-14",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-02-14), filed by the applicant",
+   "passages": 2,
+   "chars": 1562,
+   "facts": 2
+  },
+  {
+   "id": "APP18522056-NOA-2025-03-10",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-03-10), issued by the USPTO",
+   "passages": 16,
+   "chars": 3160,
+   "facts": 6
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 18,
+ "categories": {
+  "amendment": 9,
+  "procedural": 4,
+  "rejection": 2,
+  "prior_art": 2,
+  "allowance": 1
+ },
+ "verification": {
+  "supported": 10,
+  "partial": 4,
+  "unsupported": 4
+ },
+ "quote_in_cited_passage": 16,
+ "quote_accuracy": 0.889,
+ "report_facts": 10,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Allowable subject matter",
+  "Claim amendments",
+  "Procedural steps",
+  "Rejections and their grounds",
+  "References the examiner relied on",
+  "Allowance"
+ ],
+ "llm_calls": 11,
+ "warnings": [],
+ "audit_sample": [
+  {
+   "fact_id": "F_06bb3200fdb9",
+   "publication_number": "APP18522056-CLM-2023-11-28",
+   "passage_id": "APP18522056-CLM-2023-11-28:claim1",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "The applicant amended claim 1 to a method of fabricating an electronic device comprising forming a dielectric film comprising scandium using a precursor compound with a specific structural formula where R1, R2, and R3 are selected from alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+   "quote": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+   "passage_text": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group."
+  },
+  {
+   "fact_id": "F_fb8de420311c",
+   "publication_number": "APP18522056-CTNF-2024-11-18",
+   "passage_id": "APP18522056-CTNF-2024-11-18:p22",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "References Rouffignac et al. (Electrochemical and Solid-State Letters, 9 (6) F45-F48 (2006), provided on IDS on 11/29/2023) in view of Kongkanand (US 2015/0364772 Al, provided on IDS on 11/29/2023) describe most of the limitations of independent claims 1 and 11, however fail to teach or suggest herein R3 is a group different from an R1-CH2- group.",
+   "quote": "References Rouffignac et al. (Electrochemical and Solid-State Letters, 9 (6) F45-F48 (2006), provided on IDS on 11/29/2023) in view of Kongkanand (US 2015/0364772 Al, provided on IDS on 11/29/2023) describe most of the limitations of independent claims 1 and 11, however fail to teach or suggest herein R3 is a group different from an R1-CH2- group.",
+   "passage_text": ". References Rouffignac et al. (Electrochemical and Solid-State Letters, 9 (6) F45-F48 (2006), provided on IDS on 11/29/2023) in view of Kongkanand (US 2015/0364772 Al, provided on IDS on 11/29/2023) describe most of the limitations of independent claims 1 and 11, however fail to teach or suggest herein R3 is a group different from an R1-CH2- group."
+  },
+  {
+   "fact_id": "F_9c8a2060e3e2",
+   "publication_number": "APP18522056-CTNF-2024-11-18",
+   "passage_id": "APP18522056-CTNF-2024-11-18:p8",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line.",
+   "quote": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line.",
+   "passage_text": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required."
+  },
+  {
+   "fact_id": "F_7083dc98358e",
+   "publication_number": "APP18522056-CTNF-2024-11-18",
+   "passage_id": "APP18522056-CTNF-2024-11-18:p21",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Regarding claims 1-20, there is no art rejection. Claims 1-20 are rejected under 112b.",
+   "quote": "Regarding claims 1-20, there is no art rejection. Claims 1-20 are rejected under 112b.",
+   "passage_text": "Regarding claims 1-20, there is no art rejection. Claims 1-20 are rejected under 112b."
+  },
+  {
+   "fact_id": "F_b45dec97e066",
+   "publication_number": "APP18522056-NOA-2025-03-10",
+   "passage_id": "APP18522056-NOA-2025-03-10:p8",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 21 was added as a new claim: The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+   "quote": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+   "passage_text": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film."
+  },
+  {
+   "fact_id": "F_cfa98048d630",
+   "publication_number": "APP18522056-CLM-2023-11-28",
+   "passage_id": "APP18522056-CLM-2023-11-28:claim11",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "The applicant amended claim 11 to a method of fabricating a gate insulator comprising forming a dielectric film comprising scandium using a precursor compound with a specific structural formula where R1, R2, and R3 are selected from alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+   "quote": "11. A method of fabricating a gate insulator, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+   "passage_text": "11. A method of fabricating a gate insulator, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group."
+  },
+  {
+   "fact_id": "F_5b4c7f197c59",
+   "publication_number": "APP18522056-CTNF-2024-11-18",
+   "passage_id": "APP18522056-CTNF-2024-11-18:p15",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 1-20 are rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention.",
+   "quote": "Claims 1-20 are rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention.",
+   "passage_text": "Claims 1-20 are rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention."
+  },
+  {
+   "fact_id": "F_f960ec7e495c",
+   "publication_number": "APP18522056-CTNF-2024-11-18",
+   "passage_id": "APP18522056-CTNF-2024-11-18:p23",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+   "quote": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+   "passage_text": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20."
+  },
+  {
+   "fact_id": "F_2a67ba082807",
+   "publication_number": "APP18522056-REM-2025-02-14",
+   "passage_id": "APP18522056-REM-2025-02-14:p1",
+   "verifier": "unsupported",
+   "category": "amendment",
+   "statement": "Applicant amends independent claims 1 and 11 to address indefiniteness under 35 U.S.C. \u00a7 112(b) or 35 U.S.C. \u00a7 112 (pre-AIA), second paragraph.",
+   "quote": "Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments.",
+   "passage_text": "REMARKS Claim Objections Claims 1 and 11 are objected to because of informalities. Applicant herein amends claims 1 and 11, and respectfully requests reconsideration of claims 1 and 11 in view of the amendments. Claim Rejection under 35 U.S.C. 4 112 Claims 1-20 are rejected under 35 U.S.C. \u00a7 112(b) or 35 U.S.C. \u00a7 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre- AIA 35 U.S.C. \u00a7 112, the applicant), regards as the invention. Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments."
+  },
+  {
+   "fact_id": "F_69f43ab10624",
+   "publication_number": "APP18522056-NOA-2025-03-10",
+   "passage_id": "APP18522056-NOA-2025-03-10:p6",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 4 was amended by deleting \u201calkyls selected from\u201d and changing \u201cor\u201d to \u201cand\u201d.",
+   "quote": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
+   "passage_text": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d."
+  }
+ ],
+ "verifier_version": 2
+}

@@ -94,9 +94,34 @@ def test_claims_keep_independent_and_changed_claims_and_show_the_amendment():
         p.passage_id.split(":")[-1]: p.text for p in parse_wrapper_xml(CLAIMS, "APP1-CLM", "claims")
     }
     assert set(ps) == {"claim1", "claim3"}  # unchanged dependent claim 2 is dropped
-    body, _, notes = ps["claim1"].partition(" [Text added")
+    body, _, note = ps["claim1"].partition(" [Claim 1 as amended by this paper. ")
     assert "at a temperature below 150 °C" in body and "at 250 °C" not in body
-    assert '"at a temperature below 150 °C"' in notes and '"at 250 °C"' in notes.split("deleted")[1]
+    assert note == "Added: at a temperature below 150 °C. Deleted: at 250 °C]"
+    assert '"' not in note  # nothing a model would have to escape inside a JSON string
+
+
+# Live shape: letter-level insert marks wrapped in OCR elements, and nested claim elements.
+FRAGMENTED = f"""<?xml version="1.0"?><uspat:ClaimsDocument {NS}><uspat:Claims>
+<uspat:Claim><pat:ClaimNumber>1</pat:ClaimNumber><uspat:ClaimText>1. (Currently Amended) A showerhead comprising:<uspat:ClaimText>a plurality of plenums, <com:Ins>each of the </com:Ins><uscom:OCRConfidenceData><com:Ins>p</com:Ins></uscom:OCRConfidenceData><com:Ins>lurality of </com:Ins><uscom:OCRConfidenceData><com:Ins>p</com:Ins></uscom:OCRConfidenceData><com:Ins>lenums having uniform dimensions throughout, </com:Ins>the plenums being disjoint; and</uspat:ClaimText><uspat:ClaimText>a plurality of through holes.</uspat:ClaimText></uspat:ClaimText>
+<uspat:ClaimStatusCategory>Currently amended</uspat:ClaimStatusCategory></uspat:Claim>
+<uspat:Claim><pat:ClaimNumber>15</pat:ClaimNumber><uspat:ClaimText>15. (New) The showerhead of
+ <uspat:ClaimReference>claim 1</uspat:ClaimReference>, made of aluminium.</uspat:ClaimText>
+<uspat:ClaimStatusCategory>New</uspat:ClaimStatusCategory></uspat:Claim>
+</uspat:Claims></uspat:ClaimsDocument>""".encode()
+
+
+def test_letter_level_insert_marks_are_joined_into_the_wording_that_was_added():
+    ps = {
+        p.passage_id.split(":")[-1]: p.text
+        for p in parse_wrapper_xml(FRAGMENTED, "APP1-CLM", "claims")
+    }
+    assert ps["claim1"] == (
+        "1. (Currently Amended) A showerhead comprising: a plurality of plenums, each of the "
+        "plurality of plenums having uniform dimensions throughout, the plenums being disjoint; "
+        "and a plurality of through holes. [Claim 1 as amended by this paper. Added: "
+        "each of the plurality of plenums having uniform dimensions throughout]"
+    )  # nested claim elements appear once, in order
+    assert ps["claim15"].endswith("[Claim 15 is a new claim added by this paper]")
 
 
 class FakeUspto:

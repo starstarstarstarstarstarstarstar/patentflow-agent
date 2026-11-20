@@ -1,0 +1,152 @@
+[
+ {
+  "fact_id": "F_6c8affaeafde",
+  "grade": "correct",
+  "reason": "Quote verbatim; statement matches."
+ },
+ {
+  "fact_id": "F_dba61c926b7c",
+  "grade": "correct",
+  "reason": "Verbatim and in passage."
+ },
+ {
+  "fact_id": "F_35072ffe427a",
+  "grade": "correct",
+  "reason": "Quote present (curly apostrophe); matches."
+ },
+ {
+  "fact_id": "F_9f4332b5efed",
+  "grade": "correct",
+  "reason": "Passage is exactly this sentence."
+ },
+ {
+  "fact_id": "F_e4e01747256d",
+  "grade": "correct",
+  "reason": "Matches the bracketed note: added four items, deleted R1-CH2, claim 11."
+ },
+ {
+  "fact_id": "F_88dab87a3575",
+  "grade": "correct",
+  "reason": "Verbatim and in passage."
+ },
+ {
+  "fact_id": "F_e57648ca1ba0",
+  "grade": "correct",
+  "reason": "Quote present; applicant request to reconsider/withdraw rejections matches."
+ },
+ {
+  "fact_id": "F_dfb1e0a3a5d2",
+  "grade": "correct",
+  "reason": "Verbatim; claim 35 deleted 'deposited by'."
+ },
+ {
+  "fact_id": "F_0856accd1393",
+  "grade": "correct",
+  "reason": "Quote present; terminal disclaimers to remove ODP rejections."
+ },
+ {
+  "fact_id": "F_d1007459425c",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_853a5b5f1775",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_ec6fa9e20153",
+  "grade": "correct",
+  "reason": "Claims 1-30 (Canceled) matches."
+ },
+ {
+  "fact_id": "F_72221a602ed0",
+  "grade": "correct",
+  "reason": "Claim 10 rejection over Inagaki/Senzaki/CN105026614 stated in passage."
+ },
+ {
+  "fact_id": "F_a81615e41c90",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_d791b9c2cd26",
+  "grade": "correct",
+  "reason": "Passage says rejections traversed and Inagaki plenums lack uniform dimensions; claim 1 not obvious."
+ },
+ {
+  "fact_id": "F_18993b8a37c4",
+  "grade": "correct",
+  "reason": "Claims 1-9 rejection over Inagaki/Senzaki stated in passage."
+ },
+ {
+  "fact_id": "F_8cb1e9ee2bee",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_5a0100246bf8",
+  "grade": "correct",
+  "reason": "Note says claim 33 is new."
+ },
+ {
+  "fact_id": "F_91b306dad7b6",
+  "grade": "correct",
+  "reason": "Note says claim 38 is new."
+ },
+ {
+  "fact_id": "F_5df3fb42a10a",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_5ed1329005f5",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_93bc12c39742",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_0c28f27c44f0",
+  "grade": "partly",
+  "reason": "Claim 1 text is accurate, but the passage is a bare claim with no amendment note, so 'amended' is unsupported."
+ },
+ {
+  "fact_id": "F_54510015be97",
+  "grade": "correct",
+  "reason": "Quote present; matches."
+ },
+ {
+  "fact_id": "F_230d477ccb36",
+  "grade": "correct",
+  "reason": "Note says claim 1 added that wording (backslash typographic only)."
+ },
+ {
+  "fact_id": "F_ba56b5cc6d8b",
+  "grade": "correct",
+  "reason": "Quote present; matches."
+ },
+ {
+  "fact_id": "F_fe643352b1f4",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_4cfc7ccf0ef0",
+  "grade": "correct",
+  "reason": "Note says claim 51 is new."
+ },
+ {
+  "fact_id": "F_0e41c3c25ceb",
+  "grade": "correct",
+  "reason": "Verbatim."
+ },
+ {
+  "fact_id": "F_af5a0063f6d9",
+  "grade": "correct",
+  "reason": "Quote present; matches."
+ }
+]

@@ -1,0 +1,227 @@
+{
+ "application": "19049395",
+ "title": "Pharmaceutical container with pH protective layer deposited by atomic layer deposition",
+ "why": "first application looked at when the API key was tested (2026-11-20); chosen before the test was designed",
+ "run_id": "run_c088bedc6d63",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 162.1,
+ "log_tail": "g_review\n  warning: 3 of 11 prosecution documents are offered by USPTO as PDF only and were not read.\n  file-wrapper documents: 11 (8 with text)  facts: 42  verification: {'supported': 36, 'partial': 3, 'unsupported': 3}\n  model calls: 19\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c088bedc6d63.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c088bedc6d63.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c088bedc6d63.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c088bedc6d63.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c088bedc6d63_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_c088bedc6d63\n2026-11-20 14:40:53,564 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-20 14:41:42,016 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-20 14:41:42,016 WARNING patentflow.pipeline.orchestrator: extract batch of 23 passages from APP19049395-CLM-2025-02-10-3 failed (output); splitting\n",
+ "error": null,
+ "objective": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+ "documents": [
+  {
+   "id": "APP19049395-CLM-2025-02-10",
+   "title": "Claims (2025-02-10), filed by the applicant",
+   "passages": 1,
+   "chars": 347,
+   "facts": 0
+  },
+  {
+   "id": "APP19049395-CLM-2025-02-10-2",
+   "title": "Claims (2025-02-10), filed by the applicant",
+   "passages": 1,
+   "chars": 479,
+   "facts": 1
+  },
+  {
+   "id": "APP19049395-REM-2025-02-10",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-02-10), filed by the applicant",
+   "passages": 2,
+   "chars": 836,
+   "facts": 3
+  },
+  {
+   "id": "APP19049395-CLM-2025-02-10-3",
+   "title": "Claims (2025-02-10), filed by the applicant",
+   "passages": 23,
+   "chars": 22285,
+   "facts": 23
+  },
+  {
+   "id": "APP19049395-CTNF-2025-03-11",
+   "title": "Non-Final Rejection (2025-03-11), issued by the USPTO",
+   "passages": 15,
+   "chars": 6156,
+   "facts": 5
+  },
+  {
+   "id": "APP19049395-REM-2025-05-27",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-05-27), filed by the applicant",
+   "passages": 2,
+   "chars": 1539,
+   "facts": 3
+  },
+  {
+   "id": "APP19049395-NOA-2025-06-09",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-06-09), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  },
+  {
+   "id": "APP19049395-NOA-2025-07-22",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-07-22), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  },
+  {
+   "id": "APP19049395-CLM-2025-09-04",
+   "title": "Claims (2025-09-04), filed by the applicant",
+   "passages": 5,
+   "chars": 3649,
+   "facts": 5
+  },
+  {
+   "id": "APP19049395-REM-2025-09-04",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-09-04), filed by the applicant",
+   "passages": 3,
+   "chars": 743,
+   "facts": 2
+  },
+  {
+   "id": "APP19049395-NOA-2025-09-19",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-09-19), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 11,
+ "documents_with_text": 8,
+ "facts": 42,
+ "categories": {
+  "amendment": 33,
+  "argument": 3,
+  "rejection": 2,
+  "prior_art": 2,
+  "allowance": 2
+ },
+ "verification": {
+  "supported": 36,
+  "partial": 3,
+  "unsupported": 3
+ },
+ "quote_in_cited_passage": 42,
+ "quote_accuracy": 1.0,
+ "report_facts": 36,
+ "summary_sentences_dropped": 3,
+ "themes": [
+  "Claim amendments",
+  "Obviousness (35 U.S.C. 103)",
+  "Double patenting",
+  "Applicant's arguments",
+  "Allowable subject matter",
+  "Rejections and their grounds",
+  "References the examiner relied on",
+  "Allowance"
+ ],
+ "llm_calls": 19,
+ "warnings": [
+  "3 of 11 prosecution documents are offered by USPTO as PDF only and were not read."
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_fe643352b1f4",
+   "publication_number": "APP19049395-CTNF-2025-03-11",
+   "passage_id": "APP19049395-CTNF-2025-03-11:p8",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 31-52 are provisionally rejected on the ground of non-statutory double patenting as being unpatentable over the claims of record of co-pending Application No. 18/825,247 (reference application).",
+   "quote": "Claims 31-52 are provisionally rejected on the ground of non-statutory double patenting as being unpatentable over the claims of record of co-pending Application No. 18/825,247 (reference application).",
+   "passage_text": "Claims 31-52 are provisionally rejected on the ground of non-statutory double patenting as being unpatentable over the claims of record of co-pending Application No. 18/825,247 (reference application). Although the claims at issue are not identical, they are not patentably distinct from each other because it would have been obvious in view of the reference application claims to provide the pharmaceutical container and pH protective layer disposed in a glass container claimed in the instant application, in order to provide a more economical container and/or in order to provide a more durable container and/or in order to provide a container that was more attractive to a user thereof."
+  },
+  {
+   "fact_id": "F_54510015be97",
+   "publication_number": "APP19049395-REM-2025-02-10",
+   "passage_id": "APP19049395-REM-2025-02-10:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "The new claims 31-52 are directed to embodiments of the invention as supported by the original disclosure.",
+   "quote": "new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure",
+   "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12"
+  },
+  {
+   "fact_id": "F_91b306dad7b6",
+   "publication_number": "APP19049395-CLM-2025-02-10-3",
+   "passage_id": "APP19049395-CLM-2025-02-10-3:claim38",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 38 was added as a new claim.",
+   "quote": "38. (New) The pharmaceutical container of claim 31, which further contains a pharmaceutical composition. [Claim 38 is a new claim added by this paper]",
+   "passage_text": "38. (New) The pharmaceutical container of claim 31, which further contains a pharmaceutical composition. [Claim 38 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_dfb1e0a3a5d2",
+   "publication_number": "APP19049395-REM-2025-09-04",
+   "passage_id": "APP19049395-REM-2025-09-04:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "claim 35 has been amended to delete the term \"deposited by\" as unnecessary",
+   "quote": "claim 35 has been amended to delete the term \"deposited by\" as unnecessary",
+   "passage_text": "REMARKS Discussion of Claim Amendment Applicant has amended the allowed claims solely to further sharpen the claim language, and not in acquiescence of any patentability concerns. Thus, claim 35 has been amended to delete the term \"deposited by\" as unnecessary and claim 42 has been amended to replace \"deposit\" with \"deposited\" to improve readability. No new matter has been added by way of these amendments."
+  },
+  {
+   "fact_id": "F_0856accd1393",
+   "publication_number": "APP19049395-REM-2025-05-27",
+   "passage_id": "APP19049395-REM-2025-05-27:p2",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant submits terminal disclaimers to remove obviousness-type double patenting rejections.",
+   "quote": "Applicant submits herewith e-terminal disclaimers with respect to the '173 patent and the '461 patent, merely as an administrative convenience to remove the obviousness-type double patenting rejections.",
+   "passage_text": "REMARKS The Office Action and Applicant's Response The Office Action sets forth the following grounds for rejection: (1) Claims 31-52 stand rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in U.S. Patent No. 12,109,173 Bl. (2) Claims 31-52 stand provisionally rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in co-pending application No. 18/825,247 (which has since issued as US Patent No. 12,303,461 B1). Applicant submits herewith e-terminal disclaimers with respect to the '173 patent and the '461 patent, merely as an administrative convenience to remove the obviousness-type double patenting rejections. See Quad Environmental Technologies Corp. v. Union Sanitary District, 946 F.2d 870, 20 USPQ2d 1392 (Fed. Cir. 1991). The filing of the terminal disclaimers is not an admission that the subject matter of the present claims is obvious over the claims of the above two patents. In view of the foregoing, the obviousness-type double patenting rejections cannot stand and should be withdrawn Conclusion The application is in good and proper form for allowance. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. /Xavier Pillai/ Xavier Pillai, Ph.D., Reg. No. 39,799 L g Telephone: 312-616-5600 Lc~ iigFacsimile: 312-616-5700 Date: May 27, 2025 Page 2 of2"
+  },
+  {
+   "fact_id": "F_a81615e41c90",
+   "publication_number": "APP19049395-REM-2025-02-10",
+   "passage_id": "APP19049395-REM-2025-02-10:p2",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "No new matter has been added by way of these amendments.",
+   "quote": "No new matter has been added by way of these amendments.",
+   "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12"
+  },
+  {
+   "fact_id": "F_5a0100246bf8",
+   "publication_number": "APP19049395-CLM-2025-02-10-3",
+   "passage_id": "APP19049395-CLM-2025-02-10-3:claim33",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 33 was added as a new claim.",
+   "quote": "33. (New) The pharmaceutical container of claim 31, wherein the container is a syringe. [Claim 33 is a new claim added by this paper]",
+   "passage_text": "33. (New) The pharmaceutical container of claim 31, wherein the container is a syringe. [Claim 33 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_4cfc7ccf0ef0",
+   "publication_number": "APP19049395-CLM-2025-02-10-3",
+   "passage_id": "APP19049395-CLM-2025-02-10-3:claim51",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 51 was added as a new claim to the application.",
+   "quote": "[Claim 51 is a new claim added by this paper]",
+   "passage_text": "51. (New) The pharmaceutical container according to claim 46, wherein the at least one molecular layer of ZrO2 is applied by alternatively pulsing a reactant selected from the group consisting of tetrakisdimethylamidozirconium (Zr(NMe2)4), tetrakisethylmethylamidozirconium Zr(NMeEt)4, and tetrakisdiethylamidozirconium Zr(NEt2)4, and a combination thereof, and a reactant selected from water and ozone. [Claim 51 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_ec6fa9e20153",
+   "publication_number": "APP19049395-CLM-2025-09-04",
+   "passage_id": "APP19049395-CLM-2025-09-04:claim1",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claims 1-30 were canceled.",
+   "quote": "1. - 30. (Canceled)",
+   "passage_text": "1. - 30. (Canceled)"
+  },
+  {
+   "fact_id": "F_af5a0063f6d9",
+   "publication_number": "APP19049395-REM-2025-02-10",
+   "passage_id": "APP19049395-REM-2025-02-10:p2",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claims 1-30 have been canceled and new claims 31-52 have been added.",
+   "quote": "Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added",
+   "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12"
+  }
+ ],
+ "verifier_version": 2
+}

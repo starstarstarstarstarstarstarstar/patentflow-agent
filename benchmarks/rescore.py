@@ -6,6 +6,9 @@
 Verifier version 2 lets words of a statement come from the sentence around the quote (see
 `pipeline/verification.py`). This script applies it to the facts and passages stored for every
 benchmark run. The first verdicts are kept in each result file as `verification_v1`.
+Runs made after the change (the prosecution second pass) carry `verifier_version` from the start
+and get no version 1 label. `VERIFIER-V2.md` was written before that second pass: `--report`
+now reads the newer prosecution runs, so do not regenerate it expecting the same table.
 
 Facts that change from held back to accepted ("flips") are the risk of a looser rule, so a
 fixed random sample of them goes to a blind grader (benchmarks/audit/flip_samples.json, same
@@ -67,14 +70,18 @@ def rescore() -> tuple[list[dict], dict]:
                 if old == "supported" and v.status.value != "supported":
                     raise SystemExit(f"{f.fact_id} lost its accepted status: the new rule must only add")
             counts = Counter(new.values())
-            r.setdefault("verification_v1", r["verification"])
+            # Only a run that was first scored by version 1 has version 1 verdicts to keep.
+            had_v1 = "verification_v1" in r or r.get("verifier_version", 1) == 1
+            if had_v1:
+                r.setdefault("verification_v1", r["verification"])
             r["verification"] = dict(counts)
             r["verifier_version"] = VERIFIER_VERSION
             r["report_facts"] = counts.get("supported", 0)
             r["partial_claims"] = counts.get("partial", 0)
             r["unsupported_claims"] = counts.get("unsupported", 0) + counts.get("invalid_citation", 0)
             for s in r.get("audit_sample", []):
-                s.setdefault("verifier_v1", s["verifier"])
+                if had_v1:
+                    s.setdefault("verifier_v1", s["verifier"])
                 s["verifier"] = new[s["fact_id"]]
             path.write_text(json.dumps(r, indent=1, default=str))
         totals[kind] = {"before": dict(before), "after": dict(after)}

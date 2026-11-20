@@ -155,7 +155,10 @@ def prosecution_prompt(
         "statement: one short sentence that reuses the wording of the quote; keep every claim "
         "number, patent or application number, statute section and date exactly as in the "
         "quote. quote: copied character-for-character from that one passage, the shortest span "
-        "that supports the statement. Do not combine passages. Skip general legal boilerplate "
+        "that supports the statement. Do not combine passages. A claim may end with a note in "
+        "square brackets that lists the wording an amendment added or deleted, or says the claim "
+        "is new. For a fact about what an amendment changed, quote that note and name the added "
+        "or deleted wording in the statement. Skip general legal boilerplate "
         "that says nothing specific about this application (explanations of statutes, "
         "instructions on how to reply, contact details). Do not add facts the passage does not "
         'state. If nothing is relevant return {"facts": []}. Return ONLY JSON: '

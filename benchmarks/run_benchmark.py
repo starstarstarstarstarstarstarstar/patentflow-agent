@@ -72,6 +72,7 @@ def run_query(q: dict, timeout: int) -> dict:
 def measure(q: dict, base: dict) -> dict:
     sys.path.insert(0, str(ROOT / "src"))
     from patentflow.cli import _service
+    from patentflow.pipeline.verification import VERIFIER_VERSION
 
     res = {**q, **base}
     run = _service().store.get(base["run_id"]) if base["run_id"] else None
@@ -97,6 +98,7 @@ def measure(q: dict, base: dict) -> dict:
         retrieval_precision=round(len(on_class) / len(docs), 3) if docs else None,
         facts=len(run.facts),
         verification=dict(statuses),
+        verifier_version=VERIFIER_VERSION,
         quote_in_cited_passage=len(quote_ok),
         quote_accuracy=round(len(quote_ok) / len(run.facts), 3) if run.facts else None,
         report_facts=len(run.report_fact_ids()),
