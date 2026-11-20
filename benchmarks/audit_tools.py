@@ -59,7 +59,8 @@ def merge() -> None:
         seen.add(fid)
         s = labels[fid]
         out.append({"fact_id": fid, "kind": s["kind"], "source": s["source"],
-                    "verifier": s["verifier"], "grade": g["grade"], "reason": g.get("reason", "")})
+                    "verifier": s["verifier"], "verifier_v1": s.get("verifier_v1", s["verifier"]),
+                    "grade": g["grade"], "reason": g.get("reason", "")})
     missing = sorted(set(labels) - seen)
     if missing:
         raise SystemExit(f"{len(missing)} samples have no grade: {missing[:5]}")

@@ -245,6 +245,41 @@ def formulas(text: str) -> list[str]:
     return out
 
 
+# Version of the acceptance rule, recorded with benchmark results.
+# 1: at least 80% of the statement's content words must be in the quote.
+# 2: as 1, or the missing words are in the sentence around the quote (see `quote_context`).
+VERIFIER_VERSION = 2
+CONTEXT_CHARS = 300
+_SENTENCE_END = re.compile(r"[.!?]\s+")
+_SYMBOL = re.compile(r"(?<![A-Za-z])([A-Z][a-z])(?![a-z])")
+# Two-letter element symbols that are also ordinary capitalised English words.
+_SYMBOL_WORDS = {"In", "As", "At", "Be", "He", "No", "Am"}
+
+
+def quote_context(passage_norm: str, quote_norm: str) -> str:
+    """The sentence(s) of the passage that hold the quote, at most CONTEXT_CHARS either side.
+
+    Both arguments are already normalised. Sentences are cut at ". ", so an abbreviation
+    ("e.g. ", "Fig. 3") only makes the context shorter, which is the safe direction.
+    """
+    i = passage_norm.find(quote_norm)
+    if i < 0 or not quote_norm:
+        return ""
+    j = i + len(quote_norm)
+    start = 0
+    for m in _SENTENCE_END.finditer(passage_norm, 0, i):
+        start = m.end()
+    m = _SENTENCE_END.search(passage_norm, max(j - 1, 0))
+    end = m.start() + 1 if m else len(passage_norm)
+    return passage_norm[max(start, i - CONTEXT_CHARS) : min(end, j + CONTEXT_CHARS)]
+
+
+def element_symbols(text: str) -> set[str]:
+    """Two-letter element symbols written in the text (Si, Fe, Cu), also inside formulas."""
+    t = unicodedata.normalize("NFKC", text)
+    return {m for m in _SYMBOL.findall(t) if m in ELEMENTS and m not in _SYMBOL_WORDS}
+
+
 def content_terms(text: str, extra_label_words: frozenset[str] = frozenset()) -> list[str]:
     toks = re.findall(r"[a-zα-ω][a-zα-ω0-9/+\-]{2,}", normalize(text))
     return [t for t in toks if t not in LABEL_WORDS and t not in extra_label_words]
@@ -323,16 +358,39 @@ def check_fact(
 
     terms = content_terms(statement, extra_label_words)
     found = [t for t in terms if _term_in(t, q_norm)]
-    ratio = len(found) / len(terms) if terms else 1.0
+    quote_ratio = len(found) / len(terms) if terms else 1.0
+    ratio = quote_ratio
+    via_context = False
+    detail = f"{len(found)}/{len(terms)} statement terms in quote"
+    if quote_ratio < 0.8 and quote_ok:
+        # A short quote ("0.1% <=Si<=0.5%") often leaves out words the statement needs
+        # ("aluminium alloy contains"). Those words may come from the sentence around the
+        # quote, but only if the quote still anchors the statement (its numbers, or at least
+        # half its words) and names every element symbol the statement names.
+        context = quote_context(p_norm, q_norm)
+        in_context = [t for t in terms if t not in found and _term_in(t, context)]
+        anchored = bool(stmt_nums) or quote_ratio >= 0.5
+        stray_symbols = sorted(element_symbols(statement) - element_symbols(fact.quote))
+        if in_context and anchored and not stray_symbols:
+            ratio = (len(found) + len(in_context)) / len(terms)
+            via_context = ratio >= 0.8
+            found = found + in_context
+            detail += f", {len(in_context)} more in the sentence around it"
+        elif in_context and stray_symbols:
+            detail += f"; element not in quote: {', '.join(stray_symbols)}"
     missing_terms = [t for t in terms if t not in found]
     checks.append(
         CheckResult(
             name="terms_supported",
             passed=ratio >= 0.8,
-            detail=f"{len(found)}/{len(terms)} statement terms in quote"
-            + (f"; missing: {', '.join(missing_terms[:6])}" if missing_terms else ""),
+            detail=detail + (f"; missing: {', '.join(missing_terms[:6])}" if missing_terms else ""),
         )
     )
+    if via_context:
+        warnings.append(
+            "some words of the statement come from the sentence around the quote, not from "
+            "the quote itself; read the passage"
+        )
 
     q_compact = q_norm.replace(" ", "")
     bad_formulas = [f for f in formulas(statement) if f.lower() not in q_compact]

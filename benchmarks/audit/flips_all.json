@@ -1,0 +1,722 @@
+[
+ {
+  "fact_id": "F_fd908d5d50e8",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_8792d59dd5cc",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_6390d125fa0c",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_71ead86eb6fd",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_ee95951f2bdc",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_5f1a9ea7fd7b",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_01357ae9f0bd",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_3530dc722bbe",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_21f65f6b79d6",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_2b61097cee98",
+  "kind": "landscape",
+  "source": "Q02",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_01d50b1398e2",
+  "kind": "landscape",
+  "source": "Q03",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_ceaa660d9f97",
+  "kind": "landscape",
+  "source": "Q03",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e206c5abb318",
+  "kind": "landscape",
+  "source": "Q03",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_4867f2ae0f86",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_b51c6fa6f27f",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_a288a5acde42",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_6407139bb73c",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_2fb2b1466b39",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_a49522b164dd",
+  "kind": "landscape",
+  "source": "Q04",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_664b23a08187",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_4fd6fde1b412",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_692e26b13c03",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_56cada738e52",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_f25a2987ed81",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_d2ba5d937c48",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_6c7a6f0576e6",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_188a932e63a7",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e4230d32b7a1",
+  "kind": "landscape",
+  "source": "Q05",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_607a65b0c742",
+  "kind": "landscape",
+  "source": "Q06",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_9909f7e0b6cf",
+  "kind": "landscape",
+  "source": "Q06",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_0d3ec34a8630",
+  "kind": "landscape",
+  "source": "Q06",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_cd5a0070d020",
+  "kind": "landscape",
+  "source": "Q06",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e4aea783b929",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_1d8bd989e683",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_178b38260099",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_50e84c8830e1",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_11699562691a",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_f79423aeda34",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_36c4a2263542",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_6ff6e818762e",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e788f7588336",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_2559e4ec6494",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_3f65fae8375b",
+  "kind": "landscape",
+  "source": "Q07",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_b2283319d0f4",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_6203d1131a6e",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_61ac98b80df2",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_9c04a590731b",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_54d89cfd28e8",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_b826fc17329e",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e2f8d20d6070",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_ea62c0a01f22",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_6aa0a0700f5b",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_88f8baa27e1f",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_ac62802c1fe1",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e807dc2850d2",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e12fa2d74a9b",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_69620a847e99",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_b201ef54860e",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e5023bfa2c66",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_41335dc1dd30",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e9405a33e4a8",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_5b42710b7974",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_b6e794fd87eb",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_89ebd0bbdc9d",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_bec229c4c31e",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_d56437014240",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_bc72e9e1c322",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_8bfd2e538b5e",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_3b54853a0d3c",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_1ff4f515466f",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_c2f28fdb84c6",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_cc33c9c28394",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_30632ebe67a7",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_8e5ae532ce5a",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_3df806f23c94",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_cc74570abde0",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_07fa32612cea",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_fb30aec183fe",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_04648d9b51f9",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_00c1be8540ae",
+  "kind": "landscape",
+  "source": "Q09",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_62eb0b4e0fc5",
+  "kind": "landscape",
+  "source": "Q10",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_36942aaf61f7",
+  "kind": "landscape",
+  "source": "Q10",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_c7b7d846e64b",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_7560cc5ba6ed",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_3dff14606eeb",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_03bab328bc6b",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_fea9b15b5ae1",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_5c376c61dbda",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_bf0860bbe730",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e05d65b6b41b",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_29aeb48eac16",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_558c52aa72b3",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_837da0ddc2a2",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_8ff6fbce6f80",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_537af1e0685e",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_31b7e6f44b36",
+  "kind": "landscape",
+  "source": "Q11",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_a4d4e0220f17",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_d08ab9a355d2",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_fbf2f157a9ff",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_f578fd32aa62",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_204c38bcd71a",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_003bdfa30fd1",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_42f187f0f2fd",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_c3305bfb7027",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e7c82a4782aa",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_e69598daf59c",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_b7eb702b7566",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_e6075e38bab9",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_97ca1c35a6bc",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_b500a87eb5a5",
+  "kind": "landscape",
+  "source": "Q12",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_b814e5d731d4",
+  "kind": "landscape",
+  "source": "Q13",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_9ac22cda0ef2",
+  "kind": "landscape",
+  "source": "Q13",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_65f6a51bcfdc",
+  "kind": "landscape",
+  "source": "Q14",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_4d05f6687fb1",
+  "kind": "landscape",
+  "source": "Q15",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_0a6fab36de5d",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_d87fbf98f9f0",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "unsupported"
+ },
+ {
+  "fact_id": "F_fca2d939887c",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_a60bf13000af",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_5a508435d05d",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "partial"
+ },
+ {
+  "fact_id": "F_c6640ab6efa4",
+  "kind": "landscape",
+  "source": "Q16",
+  "was": "partial"
+ }
+]

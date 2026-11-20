@@ -18,15 +18,15 @@
  "retrieval_precision": 0.9,
  "facts": 128,
  "verification": {
-  "supported": 115,
+  "supported": 118,
   "unsupported": 9,
-  "partial": 4
+  "partial": 1
  },
  "quote_in_cited_passage": 119,
  "quote_accuracy": 0.93,
- "report_facts": 115,
+ "report_facts": 118,
  "unsupported_claims": 9,
- "partial_claims": 4,
+ "partial_claims": 1,
  "summary_sentences_dropped": 0,
  "themes": [
   "Channel",
@@ -58,7 +58,8 @@
    "category": "composition",
    "statement": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
    "quote": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
-   "passage_text": "2. The method of claim 1, wherein the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin, wherein the forming includes at least one of deposition of the germanium layer or diffusion of germanium to form the germanium layer."
+   "passage_text": "2. The method of claim 1, wherein the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin, wherein the forming includes at least one of deposition of the germanium layer or diffusion of germanium to form the germanium layer.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_fa9a9f247d72",
@@ -68,7 +69,8 @@
    "category": "composition",
    "statement": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
    "quote": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
-   "passage_text": "6. The method of claim 1, wherein the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer."
+   "passage_text": "6. The method of claim 1, wherein the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_52f6aab4675c",
@@ -78,7 +80,8 @@
    "category": "composition",
    "statement": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
    "quote": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
-   "passage_text": "The contact structures including the staircase contacts 1738 and the BSG contacts 1762, 1764, 1766 can be formed by disposing a conductive material in the contact holes. In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof. The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof. In some embodiments, the contact structures can also include a metal silicide, including WSix, CoSix, NiSix, or AlSix, etc. In some embodiments, the contact structures can be coplanar with the insulating layer 1682 using a planarization process, for example, a CMP process."
+   "passage_text": "The contact structures including the staircase contacts 1738 and the BSG contacts 1762, 1764, 1766 can be formed by disposing a conductive material in the contact holes. In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof. The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof. In some embodiments, the contact structures can also include a metal silicide, including WSix, CoSix, NiSix, or AlSix, etc. In some embodiments, the contact structures can be coplanar with the insulating layer 1682 using a planarization process, for example, a CMP process.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_604bee88dd2f",
@@ -88,7 +91,14 @@
    "category": "condition",
    "statement": "the temperature may be between about 50\u00b0 C. and about 100\u00b0 C.",
    "quote": "The temperature may be between about 50\u00b0 C. and about 100\u00b0 C.",
-   "passage_text": "The temperature may be between about 20\u00b0 C. and about 250\u00b0 C., such as between about 20\u00b0 C. and about 50\u00b0 C., between about 50\u00b0 C. and about 100\u00b0 C., between about 100\u00b0 C. and about 150\u00b0 C., between about 150\u00b0 C. and about 200\u00b0 C., or between about 200\u00b0 C. and about 250\u00b0 C."
+   "passage_text": "The temperature may be between about 20\u00b0 C. and about 250\u00b0 C., such as between about 20\u00b0 C. and about 50\u00b0 C., between about 50\u00b0 C. and about 100\u00b0 C., between about 100\u00b0 C. and about 150\u00b0 C., between about 150\u00b0 C. and about 200\u00b0 C., or between about 200\u00b0 C. and about 250\u00b0 C.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 115,
+  "unsupported": 9,
+  "partial": 4
+ },
+ "verifier_version": 2
 }

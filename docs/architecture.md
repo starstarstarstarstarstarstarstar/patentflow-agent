@@ -97,7 +97,7 @@ For each fact, against the passage it cites:
 | numbers_supported | a number in the statement (sign kept, thousands separators removed) is not in the quote |
 | units_supported | a unit in the statement (°C, K, mAh/g, wt%, mol/L, nm, μm, h, min, m²/g, %) is not in the quote |
 | formulas_supported | a chemical formula in the statement (element symbols checked) is not in the quote |
-| terms_supported | fewer than 80% of the statement's content words are in the quote (below 50%: unsupported) |
+| terms_supported | fewer than 80% of the statement's content words are in the quote, or in the sentence around it (below 50%: unsupported). The sentence counts only when the quote holds all the statement's numbers or at least half its words, and names every two-letter element symbol the statement names; such a fact carries a warning |
 | negation_consistent | the statement negates something the quote does not (unsupported) or drops a negation (partial) |
 
 Status is `supported`, `partial`, `unsupported` or `invalid_citation`. Only `supported` facts

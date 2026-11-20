@@ -18,16 +18,15 @@
  "retrieval_precision": 1.0,
  "facts": 111,
  "verification": {
-  "supported": 90,
-  "partial": 9,
+  "supported": 99,
   "unsupported": 11,
   "invalid_citation": 1
  },
  "quote_in_cited_passage": 101,
  "quote_accuracy": 0.91,
- "report_facts": 90,
+ "report_facts": 99,
  "unsupported_claims": 12,
- "partial_claims": 9,
+ "partial_claims": 0,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -55,7 +54,8 @@
    "category": "composition",
    "statement": "particles of an inorganic material having a diameter or thickness from 2 nm to 10 \u03bcm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate",
    "quote": "particles of an inorganic material having a diameter or thickness from 2 nm to 10 \u03bcm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate",
-   "passage_text": "2. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (A) a polymer electrolyte, comprising from 0.1% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte having a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm; and (B) particles of an inorganic material having a diameter or thickness from 2 nm to 10 \u03bcm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate."
+   "passage_text": "2. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (A) a polymer electrolyte, comprising from 0.1% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte having a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm; and (B) particles of an inorganic material having a diameter or thickness from 2 nm to 10 \u03bcm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_996c91f52b4d",
@@ -65,7 +65,8 @@
    "category": "performance",
    "statement": "the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less",
    "quote": "the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less",
-   "passage_text": "2. The all-solid-state secondary battery of claim 1, wherein: a Young's modulus of the inorganic particles is greater than that of the sulfide-based solid electrolyte, the inorganic particles have a Young's modulus of 50 GPa to 1,000 GPa, and the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less."
+   "passage_text": "2. The all-solid-state secondary battery of claim 1, wherein: a Young's modulus of the inorganic particles is greater than that of the sulfide-based solid electrolyte, the inorganic particles have a Young's modulus of 50 GPa to 1,000 GPa, and the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_88df033ad114",
@@ -75,7 +76,8 @@
    "category": "composition",
    "statement": "The electrolyte comprises a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
    "quote": "An electrolyte for a lithium secondary battery, the electrolyte comprising: a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
-   "passage_text": "1. An electrolyte for a lithium secondary battery, the electrolyte comprising: a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent."
+   "passage_text": "1. An electrolyte for a lithium secondary battery, the electrolyte comprising: a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_e12255f20913",
@@ -85,7 +87,15 @@
    "category": "composition",
    "statement": "the first material composition can satisfy a chemical formula of LiALaBM\u2032CM\u2033DZrEOF, LiALaBM\u2032CM\u2033DTaEOF, or LiALaBM\u2032CM\u2033DNbEOF.",
    "quote": "the first material composition can satisfy a chemical formula of LiALaBM\u2032CM\u2033DZrEOF, LiALaBM\u2032CM\u2033DTaEOF, or LiALaBM\u2032CM\u2033DNbEOF.",
-   "passage_text": "In some embodiments, the first material composition, the second material composition, or both can include the element corresponding to the desired ion to be conducted, among other constituent elements. For example, when the ion-conducting structure is used as an SSE for an Li ion battery, the first material composition and/or the second material composition can comprise Li. In some embodiments, the first material composition can satisfy a chemical formula of LiALaBM\u2032CM\u2033DZrEOF, LiALaBM\u2032CM\u2033DTaEOF, or LiALaBM\u2032CM\u2033DNbEOF, where 4<A<8.5, 1.5<B<4, 0\u2264C\u22642, 0\u2264D\u22642, 0\u2264E<2, and 10<F<13, M\u2032 is a first one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta, and M\u2033 is a second one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta. Alternatively, is some embodiments, the first material composition can satisfy a chemical formula of LiALaBZrCAlDM\u2032\u2033EOF, where 5<A<7.7, 2<B<4, 0<C\u22642.5, 0\u2264D<2, 0\u2264E<2, and 10<F<13, and M\u2032\u2033 is Nb, Ta, V, W, Mo, or Sb. For example, the SSE formed by sintering of the first material composition can be selected from the group consisting of perovskite-type Li3xLa2/3\u2212xTiO3, NASICON-type Li1.3Al0.3Ti1.7(PO4)3, NASICON-type Li1+xAlxGe2\u2212x(PO4)3, garnet-type Li7La3Zr2O12 (LLZO), garnet-type Li7La3Zr1.4Ta0.6O12 (LLTZO), LISICON-type Li14Zn(GeO4)4, thio-LISICON-type Li4\u2212xGe1\u2212xPxS4, argyrodite-type Li6PS5Cl, and anti-perovskite-type Li3OCl. The properties of such exemplary SSE materials are provided below in Table 2."
+   "passage_text": "In some embodiments, the first material composition, the second material composition, or both can include the element corresponding to the desired ion to be conducted, among other constituent elements. For example, when the ion-conducting structure is used as an SSE for an Li ion battery, the first material composition and/or the second material composition can comprise Li. In some embodiments, the first material composition can satisfy a chemical formula of LiALaBM\u2032CM\u2033DZrEOF, LiALaBM\u2032CM\u2033DTaEOF, or LiALaBM\u2032CM\u2033DNbEOF, where 4<A<8.5, 1.5<B<4, 0\u2264C\u22642, 0\u2264D\u22642, 0\u2264E<2, and 10<F<13, M\u2032 is a first one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta, and M\u2033 is a second one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta. Alternatively, is some embodiments, the first material composition can satisfy a chemical formula of LiALaBZrCAlDM\u2032\u2033EOF, where 5<A<7.7, 2<B<4, 0<C\u22642.5, 0\u2264D<2, 0\u2264E<2, and 10<F<13, and M\u2032\u2033 is Nb, Ta, V, W, Mo, or Sb. For example, the SSE formed by sintering of the first material composition can be selected from the group consisting of perovskite-type Li3xLa2/3\u2212xTiO3, NASICON-type Li1.3Al0.3Ti1.7(PO4)3, NASICON-type Li1+xAlxGe2\u2212x(PO4)3, garnet-type Li7La3Zr2O12 (LLZO), garnet-type Li7La3Zr1.4Ta0.6O12 (LLTZO), LISICON-type Li14Zn(GeO4)4, thio-LISICON-type Li4\u2212xGe1\u2212xPxS4, argyrodite-type Li6PS5Cl, and anti-perovskite-type Li3OCl. The properties of such exemplary SSE materials are provided below in Table 2.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 90,
+  "partial": 9,
+  "unsupported": 11,
+  "invalid_citation": 1
+ },
+ "verifier_version": 2
 }

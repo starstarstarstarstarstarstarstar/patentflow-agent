@@ -59,7 +59,8 @@
    "category": "composition",
    "statement": "non-porous, and solid polishing pads",
    "quote": "non-porous, and solid polishing pads",
-   "passage_text": "A novel pad-in-a-bottle (PIB) technology and PIB-type advanced chemical-mechanical planarization (CMP) Copper or THROUGH-SILICON VIA (TSV) CMP compositions, systems and processes have been disclosed. The role of conventional polishing pad asperities is played by high-quality micron-size polyurethane (PU) beads that are comparable to the sizes of pores and asperities in polishing pads. The less expensive non-porous, and solid polishing pads were less expensive, have been employed for reducing electronic device fabrication cost. There are benefits for using PIB-type Cu CMP slurries vs Non-PIB type Cu CMP slurries. Increased Cu removal rates at different applied down forces and sliding velocities, reduced Cu line dishing across different sized Cu line features and slightly reduced averaged COF have been observed using PIB-type Cu CMP slurries."
+   "passage_text": "A novel pad-in-a-bottle (PIB) technology and PIB-type advanced chemical-mechanical planarization (CMP) Copper or THROUGH-SILICON VIA (TSV) CMP compositions, systems and processes have been disclosed. The role of conventional polishing pad asperities is played by high-quality micron-size polyurethane (PU) beads that are comparable to the sizes of pores and asperities in polishing pads. The less expensive non-porous, and solid polishing pads were less expensive, have been employed for reducing electronic device fabrication cost. There are benefits for using PIB-type Cu CMP slurries vs Non-PIB type Cu CMP slurries. Increased Cu removal rates at different applied down forces and sliding velocities, reduced Cu line dishing across different sized Cu line features and slightly reduced averaged COF have been observed using PIB-type Cu CMP slurries.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_daf587cc6dbe",
@@ -69,7 +70,8 @@
    "category": "composition",
    "statement": "the abrasive grains contain the metal oxide and the metal hydroxide",
    "quote": "the abrasive grains contain the metal oxide and the metal hydroxide",
-   "passage_text": "7. The slurry according to claim 4, wherein the abrasive grains contain the metal oxide and the metal hydroxide."
+   "passage_text": "7. The slurry according to claim 4, wherein the abrasive grains contain the metal oxide and the metal hydroxide.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_e745555bf5cd",
@@ -79,7 +81,8 @@
    "category": "performance",
    "statement": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
    "quote": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
-   "passage_text": "9. The slurry according to claim 1, wherein a zeta potential of the abrasive grains in the slurry is +10 mV or more."
+   "passage_text": "9. The slurry according to claim 1, wherein a zeta potential of the abrasive grains in the slurry is +10 mV or more.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_d341284173d4",
@@ -89,7 +92,14 @@
    "category": "condition",
    "statement": "the fuses can melt at a temperature of at least about 1,200\u00b0 C.",
    "quote": "the fuses can melt at a temperature of at least about 1,200\u00b0 C.",
-   "passage_text": "In some embodiments, the fuses can melt at a temperature of at least about 100\u00b0 C., at least about 150\u00b0 C., at least about 200\u00b0 C., at least about 250\u00b0 C., at least about 300\u00b0 C., at least about 350\u00b0 C., at least about 400\u00b0 C., at least about 450\u00b0 C., at least about 500\u00b0 C., at least about 550\u00b0 C., at least about 600\u00b0 C., at least about 650\u00b0 C., at least about 700\u00b0 C., at least about 750\u00b0 C., at least about 800\u00b0 C., at least about 850\u00b0 C., at least about 900\u00b0 C., at least about 950\u00b0 C., at least about 1,000\u00b0 C., at least about 1,050\u00b0 C., at least about 1,100\u00b0 C., at least about 1,150\u00b0 C., at least about 1,200\u00b0 C., at least about 1,250\u00b0 C., at least about 1,300\u00b0 C., at least about 1,350\u00b0 C., at least about 1,400\u00b0 C., or at least about 1,450\u00b0 C. In some embodiments, the fuses can melt at a temperature of no more than about 1,500\u00b0 C., no more than about 1,450\u00b0 C., no more than about 1,400\u00b0 C., no more than about 1,350\u00b0 C., no more than about 1,300\u00b0 C., no more than about 1,250\u00b0 C., no more than about 1,200\u00b0 C., no more than about 1,150\u00b0 C., no more than about 1,100\u00b0 C., no more than about 1,050\u00b0 C., no more than about 1,000\u00b0 C., no more than about 950\u00b0 C., no more than about 900\u00b0 C., no more than about 850\u00b0 C., no more than about 800\u00b0 C., no more than about 750\u00b0 C., no more than about 700\u00b0 C., no more than about 650\u00b0 C., no more than about 600\u00b0 C., no more than about 550\u00b0 C., no more than about 500\u00b0 C., no more than about 450\u00b0 C., no more than about 400\u00b0 C., no more than about 350\u00b0 C., no more than about 300\u00b0 C., no more than about 250\u00b0 C., no more than about 200\u00b0 C., or no more than about 150\u00b0 C. Combinations of the above-referenced fuse melting temperature are also possible (e.g., at least about 100\u00b0 C. and no more than about 1,500\u00b0 C. or at least about 200\u00b0 C. and no more than about 600\u00b0 C.), inclusive of all values and ranges therebetween. In some embodiments, the fuses can melt at a temperature of about 100\u00b0 C., about 150\u00b0 C., about 200\u00b0 C., about 250\u00b0 C., about 300\u00b0 C., about 350\u00b0 C., about 400\u00b0 C., about 450\u00b0 C., about 500\u00b0 C., about 550\u00b0 C., about 600\u00b0 C., about 650\u00b0 C., about 700\u00b0 C., about 750\u00b0 C., about 800\u00b0 C., about 850\u00b0 C., about 900\u00b0 C., about 950\u00b0 C., about 1,000\u00b0 C., about 1,050\u00b0 C., about 1,100\u00b0 C., about 1,150\u00b0 C., about 1,200\u00b0 C., about 1,250\u00b0 C., about 1,300\u00b0 C., about 1,350\u00b0 C., about 1,400\u00b0 C., about 1,450\u00b0 C., or about 1,500\u00b0 C."
+   "passage_text": "In some embodiments, the fuses can melt at a temperature of at least about 100\u00b0 C., at least about 150\u00b0 C., at least about 200\u00b0 C., at least about 250\u00b0 C., at least about 300\u00b0 C., at least about 350\u00b0 C., at least about 400\u00b0 C., at least about 450\u00b0 C., at least about 500\u00b0 C., at least about 550\u00b0 C., at least about 600\u00b0 C., at least about 650\u00b0 C., at least about 700\u00b0 C., at least about 750\u00b0 C., at least about 800\u00b0 C., at least about 850\u00b0 C., at least about 900\u00b0 C., at least about 950\u00b0 C., at least about 1,000\u00b0 C., at least about 1,050\u00b0 C., at least about 1,100\u00b0 C., at least about 1,150\u00b0 C., at least about 1,200\u00b0 C., at least about 1,250\u00b0 C., at least about 1,300\u00b0 C., at least about 1,350\u00b0 C., at least about 1,400\u00b0 C., or at least about 1,450\u00b0 C. In some embodiments, the fuses can melt at a temperature of no more than about 1,500\u00b0 C., no more than about 1,450\u00b0 C., no more than about 1,400\u00b0 C., no more than about 1,350\u00b0 C., no more than about 1,300\u00b0 C., no more than about 1,250\u00b0 C., no more than about 1,200\u00b0 C., no more than about 1,150\u00b0 C., no more than about 1,100\u00b0 C., no more than about 1,050\u00b0 C., no more than about 1,000\u00b0 C., no more than about 950\u00b0 C., no more than about 900\u00b0 C., no more than about 850\u00b0 C., no more than about 800\u00b0 C., no more than about 750\u00b0 C., no more than about 700\u00b0 C., no more than about 650\u00b0 C., no more than about 600\u00b0 C., no more than about 550\u00b0 C., no more than about 500\u00b0 C., no more than about 450\u00b0 C., no more than about 400\u00b0 C., no more than about 350\u00b0 C., no more than about 300\u00b0 C., no more than about 250\u00b0 C., no more than about 200\u00b0 C., or no more than about 150\u00b0 C. Combinations of the above-referenced fuse melting temperature are also possible (e.g., at least about 100\u00b0 C. and no more than about 1,500\u00b0 C. or at least about 200\u00b0 C. and no more than about 600\u00b0 C.), inclusive of all values and ranges therebetween. In some embodiments, the fuses can melt at a temperature of about 100\u00b0 C., about 150\u00b0 C., about 200\u00b0 C., about 250\u00b0 C., about 300\u00b0 C., about 350\u00b0 C., about 400\u00b0 C., about 450\u00b0 C., about 500\u00b0 C., about 550\u00b0 C., about 600\u00b0 C., about 650\u00b0 C., about 700\u00b0 C., about 750\u00b0 C., about 800\u00b0 C., about 850\u00b0 C., about 900\u00b0 C., about 950\u00b0 C., about 1,000\u00b0 C., about 1,050\u00b0 C., about 1,100\u00b0 C., about 1,150\u00b0 C., about 1,200\u00b0 C., about 1,250\u00b0 C., about 1,300\u00b0 C., about 1,350\u00b0 C., about 1,400\u00b0 C., about 1,450\u00b0 C., or about 1,500\u00b0 C.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 104,
+  "partial": 1,
+  "unsupported": 34
+ },
+ "verifier_version": 2
 }

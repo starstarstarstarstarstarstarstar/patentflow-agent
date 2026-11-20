@@ -1,0 +1,402 @@
+[
+ {
+  "fact_id": "F_fb30aec183fe",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240424596A1",
+  "statement": "In the primary energization step, an inclination angle between the welding electrodes and the plurality of overlapping steel sheets is 0.2 degrees or more.",
+  "quote": "(a) a state in which an inclination angle between the welding electrodes and the plurality of overlapping steel sheets is 0.2 degrees or more;",
+  "passage_text": "10. The resistance spot welding method for the resistance spot welded member according to claim 9, wherein, in the primary energization step, one or more selected from the following states (a) to (e) are satisfied in at least one welding spot immediately before the application of the pressure by the welding electrodes: (a) a state in which an inclination angle between the welding electrodes and the plurality of overlapping steel sheets is 0.2 degrees or more; (b) a state in which an amount of offset between the pair of welding electrodes is 0.1 mm or more; (c) a state in which a gap of 0.5 mm or more is present between one of the welding electrodes and the plurality of overlapping steel sheets; (d) a state in which a gap of 0.5 mm or more is present between at least one pair of steel sheets of the plurality of overlapping steel sheets; and (e) a state in which a shortest distance from a center of the welding spot to a steel sheet end face of the plurality of overlapping steel sheets is 10 mm or less.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b7eb702b7566",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425696A1",
+  "statement": "The emulsion-type epoxy resin composition of each example was applied using an applicator onto a base material under conditions of 23° C. and 50% R. H.",
+  "quote": "under conditions of 23° C. and 50% R. H.",
+  "passage_text": "The emulsion-type epoxy resin composition of each example was applied using an applicator onto a base material (zinc phosphate-treated iron plate, “SPCC-SD PB-N144” manufactured by Paltech Co., Ltd., 0.8×70×150 mm) under conditions of 23° C. and 50% R. H. to form a coating film (coating film thickness immediately after application: 100 μm or 200 μm). The appearance of the coating film obtained one week after application was visually observed, and the smoothness was evaluated by the following criteria.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_03bab328bc6b",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Active high-purity magnesium oxide has citric activity not more than 40 s",
+  "quote": "citric activity not more than 40 s",
+  "passage_text": "Active high-purity magnesium oxide, including the surface treated one, has BET specific surface area from 70 to 200 m2/g, average particle size (d50) determined by laser diffraction method not more than 10 microns, iodine activity in the range from 70 to 200 mg J/g MgO, citric activity not more than 40 s, pore volume in the range from 3.2×10−2 cm3/g to 10.2×10−2 cm3/g, diameter of 10% of the particles not more than 2 microns, diameter of 90% of the particles not more than 30 microns, mass fraction of residue on the 150 micron sieve not more than 1%, mass fraction of residue on the 45 micron sieve not more than 2%, mass fraction of chlorides not more than 0.1%, mass fraction of calcium not more than 0.1%, mass fraction of substances insoluble in hydrochloric acid not more than 0.05%, mass fraction of iron not more than 0.005%, mass fraction of impurities of each of Ti, Co, Mo, V, Sb, Ba cations not more than 1 ppm, Pb, Cd, As, Hg not more than 0.1 ppm.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_89ebd0bbdc9d",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0%≤Antimony≤0.1%.",
+  "quote": "0%≤Antimony≤0.1%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_bec229c4c31e",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0.0001%≤Calcium≤0.01%.",
+  "quote": "0.0001%≤Calcium≤0.01%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b2283319d0f4",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240424616A1",
+  "statement": "The nickel based active brazing material comprises in weight percentage (wt. %) of (4.5-8.5)% Cr, (4.2-6.5)% Ti, (5.0-9.5)% Zr, (3.0-4.5)% Hf, (0.5-1.6)% Ta, (1.0-3.5)% Al, (0.5-1.7)% Si, (0-12.0)% Fe, (0-0.2)% Mo, (0-0.05)% W, and nickel to balance.",
+  "quote": "comprising in weight percentage (wt. %) of (4.5-8.5)% Cr, (4.2-6.5)% Ti, (5.0-9.5)% Zr, (3.0-4.5)% Hf, (0.5-1.6)% Ta, (1.0-3.5)% Al, (0.5-1.7)% Si, (0-12.0)% Fe, (0-0.2)% Mo, (0-0.05)% W, and nickel to balance.",
+  "passage_text": "A nickel based active brazing material for high temperature furnace and laser brazing of stainless steels, nickel and cobalt based alloys and superalloys, refractory metals and alloys in vacuum and inert gases for manufacturing and repair of turbine engine components and other articles comprising in weight percentage (wt. %) of (4.5-8.5)% Cr, (4.2-6.5)% Ti, (5.0-9.5)% Zr, (3.0-4.5)% Hf, (0.5-1.6)% Ta, (1.0-3.5)% Al, (0.5-1.7)% Si, (0-12.0)% Fe, (0-0.2)% Mo, (0-0.05)% W, and nickel to balance.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c6640ab6efa4",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240429394A1",
+  "statement": "The conductive material paste comprises a structure in which the cellulose nanofibers are adsorbed to surfaces of the carbon nanotubes.",
+  "quote": "comprising a structure in which the cellulose nanofibers are adsorbed to surfaces of the carbon nanotubes.",
+  "passage_text": "3. The conductive material paste for a non-aqueous electrolyte solution secondary battery according to claim 1, comprising a structure in which the cellulose nanofibers are adsorbed to surfaces of the carbon nanotubes.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b500a87eb5a5",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425254A1",
+  "statement": "The adhesive layer has a storage elastic modulus exceeding 1.5 MPa at 120° C.",
+  "quote": "has a storage elastic modulus exceeding 1.5 MPa at 120° C.",
+  "passage_text": "A printed layered body for packaging has a basic layer structure including a barrier film, a printed layer, and an adhesive layer, and has a polyolefin content rate adjusted to 80 mass % or more. The barrier film includes a thermoplastic resin film and an inorganic coating formed on the surface of the film, and an adhesive layer has a storage elastic modulus exceeding 1.5 MPa at 120° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_00c1be8540ae",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240424595A1",
+  "statement": "In the post-weld tempering heat treatment step, a heating process is performed in which the resistance spot weld is energized at a current value It1 in kilo amperes shown in formula (10) for an energization time tt1 in milliseconds shown in formula (11)",
+  "quote": "a heating process in which the resistance spot weld is energized at a current value It1 in kilo amperes shown in formula (10) for an energization time tt1 in milliseconds shown in formula (11)",
+  "passage_text": "4. A resistance spot welding method for the resistance spot welded joint according to claim 1, comprising forming the resistance spot weld by holding, between a pair of welding electrodes, a sheet set including the two or more overlapping steel sheets including the at least one high strength steel sheet and then energizing the sheet set under application of pressure, wherein the energizing includes a primary energization step and a post-weld tempering heat treatment step, wherein, in the primary energization step, the sheet set is energized at a current value Im in kilo amperes to form the nugget, wherein the post-weld tempering heat treatment step includes the following processes performed in the following order: a cooling process in which a non-energization state is maintained for a cooling time tc in milliseconds shown in formula (9); a heating process in which the resistance spot weld is energized at a current value It1 in kilo amperes shown in formula (10) for an energization time tt1 in milliseconds shown in formula (11); and a transition process in which the resistance spot weld is energized in a downslope manner in which a current value is continuously reduced from a current value It2 in kilo amperes at a start of the energization shown in formula (12) to a current value It3 in kilo amperes at an end of the energization shown in formula (13) for an energization time tt2 in milliseconds shown in formula (14), 800 ≤ t c , ( 9 ) I m < I t ⁢ 1 < 2. × I m , ( 10 ) 0 < t t ⁢ 1 ≤ 400 , ( 11 ) I t ⁢ 2 < I t ⁢ 1 , ( 12 ) I t ⁢ 3 < I t ⁢ 2 , ( 13 ) 20 ≤ t t ⁢ 2 ≤ 3500. ( 14 )",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_f578fd32aa62",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240424714A1",
+  "statement": "The method comprises separating the expandable material from the cured composite material.",
+  "quote": "separating the expandable material from the cured composite material;",
+  "passage_text": "1. A method of curing a composite part, comprising: introducing a blowing agent into an expandable material to place the expandable material in a charged state; contacting the expandable material with an uncured composite part; subjecting the expandable material and the uncured composite part to a first temperature such that the expandable material transitions from a charged state to an activated state; maintaining the expandable material at the first temperature and in the charged state until the uncured composite part is a cured composite part; cooling the expandable material and the cured composite part to a second temperature; separating the expandable material from the cured composite material; and exposing the expandable material to a recovery condition; and wherein the expandable material comprises a polymer matrix configured to hold the blowing agent, and a flexible skin configured to: encapsulate the polymer matrix; and restrict escape of the blowing agent to control an expansion of the expandable material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_69620a847e99",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0%≤Vanadium≤0.5%.",
+  "quote": "0%≤Vanadium≤0.5%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_56cada738e52",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429442A1",
+  "statement": "The SPE comprises 0 to 70% (weight) of dopant.",
+  "quote": "0 to 70% (weight) of dopant",
+  "passage_text": "8. The SPE according to claim 1 comprising: 20 to 70% (weight) of said elastomer; 10 to 70% (weight) of said thermoplastic polymer; 15 to 45% (weight) of said electrolyte salt; 0 to 70% (weight) of dopant; and 0 to 20% (weight) of additives.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_cc74570abde0",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The hot rolled strip is heated to an annealing temperature Tsoak from Ac3 to Ac3+100° C.",
+  "quote": "heated, to an annealing temperature Tsoak which is from Ac3 to Ac3+100° C.",
+  "passage_text": "The hot rolled strip is then heated, to an annealing temperature Tsoak which is from Ac3 to Ac3+100° C., preferably from Ac3+10° C. to Ac3+100° C., at a heating rate HR1 which is from 1° C./s to 100° C./s. In a preferred embodiment, the heating rate HR1 is from 1° C./s to 50° C./s. Ac3 for the steel sheet is calculated by using the following formula:",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_1ff4f515466f",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The composition includes 0.02% to 0.06% of Aluminum.",
+  "quote": "0.02% to 0.06% of Aluminum.",
+  "passage_text": "19. The hot rolled steel sheet as recited in claim 15 wherein the composition includes 0.02% to 0.06% of Aluminum.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_188a932e63a7",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429374A1",
+  "statement": "The solid electrolyte included in the positive electrode may be one or more selected from, for example, Li2S—P2S5, Li2S—LiI—P2S5, Li2S—P2S5—LiCl, Li2S—LiI—Li2O—P2S5, Li2S—LiBr—P2S5, Li2S—Li2O—P2S5, Li2S—Li3PO4—P2S5, Li2S—P2S5—P2O5, Li2S—P2S5—SiS2, Li2S—P2S5—SnS, Li2S—P2S5—Al2S3, Li2S—GeS2 or Li2S—GeS2—ZnS, Li6PS5Cl, Li6PS5Br or Li6PS5ClxBr(1−x) (wherein x is 0.1≤x≤0.9) and combinations thereof",
+  "quote": "Li2S—P2S5, Li2S—LiI—P2S5, Li2S—P2S5—LiCl, Li2S—LiI—Li2O—P2S5, Li2S—LiBr—P2S5, Li2S—Li2O—P2S5, Li2S—Li3PO4—P2S5, Li2S—P2S5—P2O5, Li2S—P2S5—SiS2, Li2S—P2S5—SnS, Li2S—P2S5—Al2S3, Li2S—GeS2 or Li2S—GeS2—ZnS, Li6PS5Cl, Li6PS5Br or Li6PS5ClxBr(1−x) (wherein x is 0.1≤x≤0.9)",
+  "passage_text": "The solid electrolyte included in the positive electrode may be one or more selected from, for example, Li2S—P2S5, Li2S—LiI—P2S5, Li2S—P2S5—LiCl, Li2S—LiI—Li2O—P2S5, Li2S—LiBr—P2S5, Li2S—Li2O—P2S5, Li2S—Li3PO4—P2S5, Li2S—P2S5—P2O5, Li2S—P2S5—SiS2, Li2S—P2S5—SnS, Li2S—P2S5—Al2S3, Li2S—GeS2 or Li2S—GeS2—ZnS, Li6PS5Cl, Li6PS5Br or Li6PS5ClxBr(1−x) (wherein x is 0.1≤x≤0.9) and combinations thereof, and may preferably include Li6PS5Cl, Li6PS5Br or Li6PS5ClxBr(1−x) (wherein x is 0.1≤x≤0.9) with the Argyrodite structure or combinations thereof. The solid electrolyte may typically be comprised in a range of 1 to 30 wt %, 1 to 20 wts, or 1 to 15 wt %, based on 100 wt % of the electrode layer.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_fca2d939887c",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425895A1",
+  "statement": "An activation step was performed under flowing CO2 (10 sccm) at 950° C.",
+  "quote": "under flowing CO2 (10 sccm) at 950° C.",
+  "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80° C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050° C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of ˜0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_71ead86eb6fd",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429091A1",
+  "statement": "The flow rates of reactant mixtures are in some embodiments between about 10-10,000 sccm.",
+  "quote": "and are in some embodiments between about 10-10,000 sccm.",
+  "passage_text": "The substrate provided in 1101 is obtained after depositing, and optionally patterning, SnO2 layer and a layer of the second material (e.g., any combination of SiO2, SiC, SiN, SiOC, SiNO, SiCNO, and SiCN). The SnO2 layer is deposited by any suitable method such as by CVD (including PECVD), ALD (including PEALD), sputtering, etc. In some embodiments it is preferable to deposit the SnO2 film conformally, such that it follows the surface of the substrate, including the surfaces of any protrusions and recessed features on the substrate. In some embodiments the SnO2 layer is deposited conformally to a thickness of between about 20-100 Å. One of the suitable deposition methods of conformal SnO2 film is ALD. Thermal or plasma enhanced ALD can be used. In a typical thermal ALD method, the substrate is provided to an ALD process chamber and is sequentially exposed to a tin-containing precursor, and an oxygen-containing reactant, where the tin-containing precursor and the oxygen containing reactant are allowed to react on the surface of the substrate to form SnO2. The ALD process chamber is typically purged with an inert gas after the substrate is exposed to the tin-containing precursor, and before the oxygen-containing reactant is admitted to the process chamber to prevent reaction in the bulk of the process chamber. Further, the ALD process chamber is typically purged with an inert gas after the substrate has been treated with the oxygen-containing reactant. The sequential exposure is repeated for several cycles, e.g., between about 10-100 cycles can be performed until the SnO layer having desired thickness is deposited. Examples of suitable tin-containing precursors include halogenated tin-containing precursors (such as SnCl4, and SnBr4), and non-halogenated tin-containing precursors, such as organotin compounds, which include alkyl substituted tin amides and the like. Specific examples of alkyl substituted tin amides that are suitable for ALD are tetrakis(dimethylamino) tin, tetrakis(ethylmethylamino) tin, N2,N3-di-tert-butyl-butane-2,3-diamino-tin(II) and (1,3-bis(1,1-dimethylethyl)-4,5-dimethyl-(4R, 5R)-1,3,2-diazastannolidin-2-ylidene. Oxygen-containing reactants include without limitation oxygen, ozone, water, hydrogen peroxide, and NO. Mixtures of oxygen-containing reactants can also be used. The deposition conditions will vary depending on the choice of ALD reactants, where more reactive precursors will generally react at lower temperatures than less react",
+  "passage_truncated": true
+ },
+ {
+  "fact_id": "F_ee95951f2bdc",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429091A1",
+  "statement": "A method for processing a semiconductor substrate comprises etching the tin oxide dummy gate to form a recessed feature in place of the dummy gate.",
+  "quote": "(c) etching the tin oxide dummy gate to form a recessed feature in place of the dummy gate;",
+  "passage_text": "1. A method for processing a semiconductor substrate, the method comprising: (a) forming a tin oxide dummy gate on the semiconductor substrate; (b) processing the semiconductor substrate in a presence of the tin oxide dummy gate; (c) etching the tin oxide dummy gate to form a recessed feature in place of the dummy gate; (d) depositing a high-k dielectric material into the formed recessed feature to thereby form a gate in place of the dummy gate.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_ea62c0a01f22",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0.3%≤Chromium≤1%.",
+  "quote": "0.3%≤Chromium≤1%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_11699562691a",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240429051A1",
+  "statement": "method of manufacturing a semiconductor device includes performing an organic treatment to the photoresist layer by a hydrophobic organic compound",
+  "quote": "performing an organic treatment to the photoresist layer by a hydrophobic organic compound",
+  "passage_text": "1. A method of manufacturing a semiconductor device, comprising: forming a photoresist layer over a material layer on a substrate; exposing the photoresist layer; performing an organic treatment to the photoresist layer by a hydrophobic organic compound; after performing the organic treatment, developing the photoresist layer; and etching the material layer using the photoresist layer as a mask.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_97ca1c35a6bc",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425254A1",
+  "statement": "The printed layered body has a polyolefin content rate adjusted to 80 mass % or more.",
+  "quote": "has a polyolefin content rate adjusted to 80 mass % or more",
+  "passage_text": "A printed layered body for packaging has a basic layer structure including a barrier film, a printed layer, and an adhesive layer, and has a polyolefin content rate adjusted to 80 mass % or more. The barrier film includes a thermoplastic resin film and an inorganic coating formed on the surface of the film, and an adhesive layer has a storage elastic modulus exceeding 1.5 MPa at 120° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_01d50b1398e2",
+  "kind": "landscape",
+  "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+  "document": "US20240429104A1",
+  "statement": "forming the array of vertical thin film transistors comprises forming a gate dielectric material on sidewalls of the channel regions",
+  "quote": "forming a gate dielectric material on sidewalls of the channel regions",
+  "passage_text": "A method of forming a semiconductor structure comprises forming an array of vertical thin film transistors. Forming the array of vertical thin film transistors comprises forming a source region, forming a channel material comprising an oxide semiconductor material over the source region, exposing the channel material to a dry etchant comprising hydrogen bromide to pattern the channel material into channel regions of adjacent vertical thin film transistor structures, forming a gate dielectric material on sidewalls of the channel regions, forming a gate electrode material adjacent to the gate dielectric material, and forming a drain region over the channel regions. Related methods of forming semiconductor structures and an array of memory cells are also disclosed.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_4d05f6687fb1",
+  "kind": "landscape",
+  "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+  "document": "US20240426001A1",
+  "statement": "Pt nanomembranes consist of highly distorted Pt nanocrystals",
+  "quote": "highly distorted Pt nanocrystals",
+  "passage_text": "An easy-to-implement method has been developed to create ultrathin Pt nanomembranes, which catalyse the HER at a cost significantly lower than commercial Pt/C and comparable to non-noble metal electrocatalysts. These Pt nanomembranes consist of highly distorted Pt nanocrystals and exhibit a heterogeneous elastic strain field, a characteristic rarely seen in conventional crystals. This unique feature results in significantly higher electrocatalytic efficiency compared to various forms of Pt electrocatalysts, including Pt/C, Pt foils, and numerous Pt single-atom or single-cluster catalysts.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_8ff6fbce6f80",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Magnesium oxide surface treatment uses one or several surface treating agents selected from saturated and unsaturated group of fatty acids, containing from 8 to 20 carbon atoms.",
+  "quote": "one or several surface treating agents selected from saturated and unsaturated group of fatty acids, containing from 8 to 20 carbon atoms",
+  "passage_text": "9. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by magnesium oxide surface treatment with one or several silane coupling agents, selected from organofunctional trialkoxysilanes group, which includes alkyl triethoxysilanes, aklyl trimethoxysilanes, alkenyl triethoxysilanes, alkenyl trimethoxysilanes, and/or one or several surface treating agents selected from saturated and unsaturated group of fatty acids, containing from 8 to 20 carbon atoms, which includes stearic acid, oleic acid, palmitic acid, behenic acid, myristic acid, fatty acids of tall oil and/or their salts of alcali and/or alkaline-earth metals and/or their mixtures in the amount within the range from 0.1 to 5.0% of the magnesium oxide mass.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_837da0ddc2a2",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Liquid petroleum products are added in the amount of 0.0001-0.01% wt.",
+  "quote": "in the amount of 0.0001-0.01% wt.",
+  "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150° C., final boiling point not more than 400° C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_bc72e9e1c322",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The composition includes 0.2% to 0.6% of Silicon.",
+  "quote": "0.2% to 0.6% of Silicon.",
+  "passage_text": "16. The hot rolled steel sheet as recited in claim 15 wherein the composition includes 0.2% to 0.6% of Silicon.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_558c52aa72b3",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Liquid petroleum products have density within the range from 750 to 880 kg/m3.",
+  "quote": "density within the range from 750 to 880 kg/m3",
+  "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150° C., final boiling point not more than 400° C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_2b61097cee98",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240431111A1",
+  "statement": "The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof.",
+  "quote": "sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof",
+  "passage_text": "The contact structures including the staircase contacts 1738 and the BSG contacts 1762, 1764, 1766 can be formed by disposing a conductive material in the contact holes. In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof. The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof. In some embodiments, the contact structures can also include a metal silicide, including WSix, CoSix, NiSix, or AlSix, etc. In some embodiments, the contact structures can be coplanar with the insulating layer 1682 using a planarization process, for example, a CMP process.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_41335dc1dd30",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0%≤Nickel≤1%.",
+  "quote": "0%≤Nickel≤1%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_fd908d5d50e8",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429091A1",
+  "statement": "Etching of tin oxide is preferably performed at a temperature of less than about 100° C.",
+  "quote": "and is preferably performed at a temperature of less than about 100° C.",
+  "passage_text": "Tin oxide films are used to create air gaps during semiconductor substrate processing. Tin oxide films, disposed between exposed layers of other materials, such as SiO2 and SiN can be selectively etched using a plasma formed in an H2-containing process gas. The etching creates a recessed feature in place of the tin oxide between the surrounding materials. A third material, such as SiO2 is deposited over the resulting recessed feature without fully filling the recessed feature, forming an air gap. A method for selectively etching tin oxide in a presence of SiO2, SiC, SiN, SiOC, SiNO, SiCNO, or SiCN, includes, in some embodiments, contacting the substrate with a plasma formed in a process gas comprising at least about 50% H2. Etching of tin oxide can be performed without using an external bias at the substrate and is preferably performed at a temperature of less than about 100° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_50e84c8830e1",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240427246A1",
+  "statement": "The resist underlayer film-forming composition further comprises a crosslinking agent.",
+  "quote": "further comprising a crosslinking agent.",
+  "passage_text": "9. The resist underlayer film-forming composition according to claim 1, further comprising a crosslinking agent.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_204c38bcd71a",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240424714A1",
+  "statement": "The method comprises contacting the expandable material with an internal cavity of an uncured composite part.",
+  "quote": "contacting the expandable material with an internal cavity of an uncured composite part;",
+  "passage_text": "9. A method of curing a composite part, comprising: introducing a blowing agent into an expandable material to place the expandable material in a charged state; contacting the expandable material with an internal cavity of an uncured composite part; subjecting the expandable material and the internal cavity of the uncured composite part to a first temperature such that the expandable material transitions from a charged state to an activated state; maintaining the expandable material at the first temperature and in the charged state until the uncured composite part is a cured composite part; cooling the expandable material and the cured composite part to a second temperature; and wherein the expandable material comprises a polymer matrix configured to hold the blowing agent, and a flexible skin configured to: encapsulate the polymer matrix; and restrict escape of the blowing agent to control an expansion of the expandable material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b201ef54860e",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet composition includes 0%≤Niobium≤0.05%.",
+  "quote": "0%≤Niobium≤0.05%",
+  "passage_text": "A hot rolled steel sheet having a composition including the following elements 0.38%≤Carbon≤0.5%, 1%≤Manganese≤2%, 0.1%≤Silicon≤0.7%, 0 01%≤Aluminum≤0.1%, 0.3%≤Chromium≤1%, 0.002%≤Boron≤0.05%, 0.002%≤Phosphorus≤0.02%, 0%≤Sulfur≤0.005%, 0%≤Nitrogen≤0.01%, 0%≤Molybdenum≤0.5%, 0%≤Vanadium≤0.5%, 0%≤Niobium≤0.05%, 0.001%≤Titanium≤0.1%, 0%≤Nickel≤1%, 0%≤Copper≤1%, 0%≤Tin≤0.1%, 0%≤Lead≤0.1%, 0%≤Antimony≤0.1%, 0.0001%≤Calcium≤0.01%, 0%≤Magnesium≤0.0010%, the remainder composition being composed of iron and unavoidable impurities caused by processing, the microstructure of the steel sheet including in area fraction, at least 94% Martensite, 0% to 5% Residual Austenite and carbides of Chromium, Niobium, Vanadium and Iron from 0% to 5%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_9909f7e0b6cf",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429368A1",
+  "statement": "The composite material comprises silicon particles having a diameter of less than about 1000 nm.",
+  "quote": "a. silicon particles having a diameter of less than about 1000 nm",
+  "passage_text": "1. A composite material comprising void space, the composite material further comprising: a. silicon particles having a diameter of less than about 1000 nm; and b. a three-dimensional carbon network, wherein the three-dimensional carbon network comprises a carbon aerogel, a carbon xerogel, a carbon ambigel, a carbon aerogel-xerogel hybrid material, a carbon aerogel-ambigel hybrid material, a carbon aerogel-ambigel-xerogel hybrid material, or combinations thereof, wherein the carbon aerogel, carbon xerogel, carbon ambigel, carbon aerogel-xerogel hybrid material, carbon aerogel-ambigel hybrid material, carbon aerogel-ambigel-xerogel hybrid material, or combination thereof is derived from a polyimide, and wherein the void space is between an exterior surface of the silicon particles and the three-dimensional carbon network.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_3df806f23c94",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The steel sheet has a wear loss equal to or less than 0.085 mm3/s.",
+  "quote": "wear loss equal to or less than 0.085 mm3/s",
+  "passage_text": "21. The hot rolled steel sheet as recited in claim 15 wherein the steel sheet has a hardness of 580 Hv or more, and a wear loss equal to or less than 0.085 mm3/s.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_e69598daf59c",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425642A1",
+  "statement": "The epoxy resin has a polydispersity of average molecular weights (Mw/Mn) that satisfies the following Formula (1): 1.1 ≤ Mw / Mn ≤ 3.",
+  "quote": "a polydispersity of average molecular weights (Mw/Mn) that satisfies the following Formula (1): 1.1 ≤ Mw / Mn ≤ 3.",
+  "passage_text": "1. A stretchable resin composition comprising: an epoxy resin; and a curing agent, wherein the epoxy resin has a weight average molecular weight of 50,000 or more and 3,000,000 or less, and a polydispersity of average molecular weights (Mw/Mn) that satisfies the following Formula (1): 1.1 ≤ Mw / Mn ≤ 3. ( 1 ) wherein, Mn represents a number average molecular weight and Mw represents a weight average molecular weight in formula (1), the curing agent is a crystalline compound, and a glass transition temperature of a cured product of the stretchable resin composition is 60° C. or less.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_7560cc5ba6ed",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Active high-purity magnesium oxide has average particle size (d50) determined by laser diffraction method not more than 10 microns",
+  "quote": "average particle size (d50) determined by laser diffraction method not more than 10 microns",
+  "passage_text": "Active high-purity magnesium oxide, including the surface treated one, has BET specific surface area from 70 to 200 m2/g, average particle size (d50) determined by laser diffraction method not more than 10 microns, iodine activity in the range from 70 to 200 mg J/g MgO, citric activity not more than 40 s, pore volume in the range from 3.2×10−2 cm3/g to 10.2×10−2 cm3/g, diameter of 10% of the particles not more than 2 microns, diameter of 90% of the particles not more than 30 microns, mass fraction of residue on the 150 micron sieve not more than 1%, mass fraction of residue on the 45 micron sieve not more than 2%, mass fraction of chlorides not more than 0.1%, mass fraction of calcium not more than 0.1%, mass fraction of substances insoluble in hydrochloric acid not more than 0.05%, mass fraction of iron not more than 0.005%, mass fraction of impurities of each of Ti, Co, Mo, V, Sb, Ba cations not more than 1 ppm, Pb, Cd, As, Hg not more than 0.1 ppm.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_4867f2ae0f86",
+  "kind": "landscape",
+  "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+  "document": "US20240429467A1",
+  "statement": "the cathode active material may include lithium cobalt oxide (LiCoO2)",
+  "quote": "lithium cobalt oxide (LiCoO2)",
+  "passage_text": "In some embodiments, the cathode active material may include a lithium-transition metal oxide. For example, the cathode active material may include a lithium-transition metal oxide such as lithium cobalt oxide (LiCoO2), lithium manganese oxide (LiMn2O4), lithium nickel oxide (LiNiO2), and lithium iron phosphate (LFP)-based cathode active materials, etc., or a lithium-transition metal composite oxide in which some of these transition metals are substituted by another transition metal.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_607a65b0c742",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429435A1",
+  "statement": "the polymer electrolyte has a lithium ion conductivity from 10−8 to 5×10−2 S/cm",
+  "quote": "having a lithium ion conductivity from 10−8 to 5×10−2 S/cm",
+  "passage_text": "Multi-functional composite particulates for a lithium battery, wherein at least one of the composite particulates has a diameter from 100 nm to 50 μm and comprises (a) a polymer electrolyte, comprising from 0.1% to 50% by weight of a lithium salt dissolved or dispersed in the polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are encapsulated by, embedded in, dispersed in, or bonded by the polymer electrolyte having a lithium ion conductivity from 10−8 to 5×10−2 S/cm, wherein the primary particles occupy a weight fraction from 5% to 98%; (c) particles of an inorganic material occupying a weight fraction from 0% to 30% (preferably from 0.1% to 20%); and (d) an electron-conducting additive having a weight fraction of 0% to 30% (preferably from 0.1% to 20%) based on the total weight of the composite particulate.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_0a6fab36de5d",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425895A1",
+  "statement": "The mixture was then cast into glass molds and cured at 80° C. for 72 hours",
+  "quote": "cured at 80° C. for 72 hours",
+  "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80° C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050° C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of ˜0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950° C.",
+  "passage_truncated": false
+ }
+]

@@ -125,3 +125,52 @@ def test_conflicts_need_non_overlapping_ranges():
     c = fact("Temperature (calcination): 1,200° C.", "qqq", value="1200 °C")
     assert find_conflicts([a, b]) == []
     assert len(find_conflicts([a, c])) == 1
+
+
+# ------------------------------------------------------------------ verifier version 2
+ALLOY = (
+    "An aluminium alloy sheet is provided. The aluminium alloy comprises, in weight %, "
+    "0.1% ≤Si≤0.5%, 0.25% ≤Fe≤0.8%, Cu≤0.6%, the balance being aluminium. "
+    "The sheet is then annealed at 400° C. for 2 h."
+)
+
+
+def _alloy_docs():
+    from patentflow.schemas import Passage, PatentDocument
+
+    p = Passage(passage_id="A:1", publication_number="A", section="description", text=ALLOY)
+    return {"A": PatentDocument(publication_number="A", title="Alloy", provider="t", passages=[p])}
+
+
+def _alloy(stmt, quote):
+    return check_fact(fact(stmt, quote, pid="A:1", pn="A"), _alloy_docs())
+
+
+def test_words_around_a_short_quote_count_and_are_flagged():
+    v = _alloy("The aluminium alloy comprises Si at 0.1% to 0.5% in weight %.", "0.1% ≤Si≤0.5%")
+    assert v.status == SupportStatus.supported
+    assert any("sentence around the quote" in w for w in v.warnings)
+
+
+def test_context_never_supplies_the_wrong_element():
+    # numbers are in the quote and every other word is nearby, but the quote is about Si
+    v = _alloy("The aluminium alloy comprises Fe at 0.1% to 0.5% in weight %.", "0.1% ≤Si≤0.5%")
+    assert v.status != SupportStatus.supported
+    assert any("element not in quote: Fe" in c.detail for c in v.checks)
+
+
+def test_context_stops_at_the_sentence():
+    # "annealed" is in the passage, but in another sentence than the quoted range
+    v = _alloy("The aluminium alloy is annealed with Si at 0.1% to 0.5%.", "0.1% ≤Si≤0.5%")
+    assert v.status != SupportStatus.supported
+
+
+def test_context_needs_a_quote_that_anchors_the_statement():
+    # no number and almost no word of the statement in the quote: nothing ties the two together
+    v = _alloy("The aluminium alloy sheet comprises the balance.", "is provided")
+    assert v.status != SupportStatus.supported
+
+
+def test_context_never_supplies_numbers_or_units():
+    v = _alloy("The aluminium alloy comprises Si at 0.1% to 0.8% in weight %.", "0.1% ≤Si≤0.5%")
+    assert v.status == SupportStatus.unsupported

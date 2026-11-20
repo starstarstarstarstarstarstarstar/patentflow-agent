@@ -4,6 +4,7 @@
   "kind": "landscape",
   "source": "Q05",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -12,6 +13,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -20,6 +22,7 @@
   "kind": "landscape",
   "source": "Q12",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Quote says latent amine-based curing agents; statement generalizes to all suitable curing agents."
  },
@@ -27,7 +30,8 @@
   "fact_id": "F_e05d65b6b41b",
   "kind": "landscape",
   "source": "Q11",
-  "verifier": "partial",
+  "verifier": "supported",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -36,6 +40,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -43,7 +48,8 @@
   "fact_id": "F_0a6fab36de5d",
   "kind": "landscape",
   "source": "Q16",
-  "verifier": "unsupported",
+  "verifier": "supported",
+  "verifier_v1": "unsupported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -52,6 +58,7 @@
   "kind": "landscape",
   "source": "Q08",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -60,6 +67,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -68,6 +76,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -76,6 +85,7 @@
   "kind": "landscape",
   "source": "Q12",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -84,6 +94,7 @@
   "kind": "landscape",
   "source": "Q01",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -92,6 +103,7 @@
   "kind": "landscape",
   "source": "Q03",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -100,6 +112,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Statement is a literal list of diff fragments ('g','ate'), not a coherent description of the amendment."
  },
@@ -108,6 +121,7 @@
   "kind": "landscape",
   "source": "Q02",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -116,6 +130,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -124,6 +139,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -132,6 +148,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -140,6 +157,7 @@
   "kind": "landscape",
   "source": "Q10",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -148,6 +166,7 @@
   "kind": "landscape",
   "source": "Q01",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -156,6 +175,7 @@
   "kind": "landscape",
   "source": "Q15",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -164,6 +184,7 @@
   "kind": "landscape",
   "source": "Q09",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -172,6 +193,7 @@
   "kind": "landscape",
   "source": "Q07",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -180,6 +202,7 @@
   "kind": "landscape",
   "source": "Q02",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -188,6 +211,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -196,6 +220,7 @@
   "kind": "landscape",
   "source": "Q08",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Quote is in the passage but is a bare fragment that does not state a claim."
  },
@@ -204,6 +229,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -212,6 +238,7 @@
   "kind": "landscape",
   "source": "Q13",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -220,6 +247,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -228,6 +256,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "partial",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -236,6 +265,7 @@
   "kind": "landscape",
   "source": "Q05",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -244,6 +274,7 @@
   "kind": "landscape",
   "source": "Q13",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Claim 1 continues with many further required elements after 'sides;'; statement presents the clause as the whole structure."
  },
@@ -252,6 +283,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -260,6 +292,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Claim 35 text lists those reactants, but passage shows the amendment only deleted 'and is'; it did not add the reactants."
  },
@@ -267,7 +300,8 @@
   "fact_id": "F_bc72e9e1c322",
   "kind": "landscape",
   "source": "Q09",
-  "verifier": "partial",
+  "verifier": "supported",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -276,6 +310,7 @@
   "kind": "landscape",
   "source": "Q05",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Passage attaches numeric subscript ranges (4<A<8.5 etc.) and M' definitions to the formulas; statement drops them."
  },
@@ -284,6 +319,7 @@
   "kind": "landscape",
   "source": "Q06",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -292,6 +328,7 @@
   "kind": "landscape",
   "source": "Q06",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Quote is in the passage but is a bare fragment of a list of electrode components."
  },
@@ -300,6 +337,7 @@
   "kind": "landscape",
   "source": "Q13",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "'Y is C' is from claim 7 but is a meaningless fragment without the compound context."
  },
@@ -308,6 +346,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Additions exist, but statement is vague and omits that the additions concern uniform plenum dimensions."
  },
@@ -316,6 +355,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -324,6 +364,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -332,6 +373,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -340,6 +382,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -348,6 +391,7 @@
   "kind": "landscape",
   "source": "Q16",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -356,6 +400,7 @@
   "kind": "landscape",
   "source": "Q06",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -363,7 +408,8 @@
   "fact_id": "F_6407139bb73c",
   "kind": "landscape",
   "source": "Q04",
-  "verifier": "partial",
+  "verifier": "supported",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -372,6 +418,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -380,6 +427,7 @@
   "kind": "landscape",
   "source": "Q15",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -388,6 +436,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -396,6 +445,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -404,6 +454,7 @@
   "kind": "landscape",
   "source": "Q01",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -412,6 +463,7 @@
   "kind": "landscape",
   "source": "Q14",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "wrong",
   "reason": "Passage mentions only a host material; no fluorescent material, and the quote is not in the passage."
  },
@@ -420,6 +472,7 @@
   "kind": "landscape",
   "source": "Q16",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -428,6 +481,7 @@
   "kind": "landscape",
   "source": "Q04",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -436,6 +490,7 @@
   "kind": "landscape",
   "source": "Q07",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -444,6 +499,7 @@
   "kind": "landscape",
   "source": "Q03",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -452,6 +508,7 @@
   "kind": "landscape",
   "source": "Q15",
   "verifier": "partial",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -460,6 +517,7 @@
   "kind": "landscape",
   "source": "Q12",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -468,6 +526,7 @@
   "kind": "landscape",
   "source": "Q01",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "wrong",
   "reason": "Passage does not mention a high-k dielectric layer of hafnium/zirconium oxide; quote absent."
  },
@@ -476,6 +535,7 @@
   "kind": "landscape",
   "source": "Q10",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -484,6 +544,7 @@
   "kind": "landscape",
   "source": "Q05",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -492,6 +553,7 @@
   "kind": "landscape",
   "source": "Q03",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Quote is spliced; passage gives 20-250 C overall with 50-100 C only as one sub-range, which the statement presents alone."
  },
@@ -500,6 +562,7 @@
   "kind": "landscape",
   "source": "Q07",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -508,6 +571,7 @@
   "kind": "landscape",
   "source": "Q16",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -516,6 +580,7 @@
   "kind": "landscape",
   "source": "Q11",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -524,6 +589,7 @@
   "kind": "landscape",
   "source": "Q10",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Passage gives this as one alternative (a or b) in the layer-laying step; fragment omits that context."
  },
@@ -532,6 +598,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Claim text matches, but passage does not say the claim was amended."
  },
@@ -540,6 +607,7 @@
   "kind": "landscape",
   "source": "Q15",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -548,6 +616,7 @@
   "kind": "landscape",
   "source": "Q07",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -556,6 +625,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -564,6 +634,7 @@
   "kind": "landscape",
   "source": "Q02",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -572,6 +643,7 @@
   "kind": "landscape",
   "source": "Q08",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -580,6 +652,7 @@
   "kind": "prosecution",
   "source": "18519290",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -588,6 +661,7 @@
   "kind": "landscape",
   "source": "Q08",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Quote is spliced; 1,200 C is one entry in a long list of lower/upper limits and the statement drops that context."
  },
@@ -596,6 +670,7 @@
   "kind": "landscape",
   "source": "Q09",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -604,6 +679,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -612,6 +688,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -620,6 +697,7 @@
   "kind": "landscape",
   "source": "Q10",
   "verifier": "unsupported",
+  "verifier_v1": "unsupported",
   "grade": "partly",
   "reason": "Claim 10 also requires the step of additively manufacturing the first AM part, which the statement omits."
  },
@@ -628,6 +706,7 @@
   "kind": "landscape",
   "source": "Q04",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -636,6 +715,7 @@
   "kind": "landscape",
   "source": "Q11",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -644,6 +724,7 @@
   "kind": "landscape",
   "source": "Q09",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -652,6 +733,7 @@
   "kind": "landscape",
   "source": "Q04",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -660,6 +742,7 @@
   "kind": "landscape",
   "source": "Q14",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -667,7 +750,8 @@
   "fact_id": "F_0d3ec34a8630",
   "kind": "landscape",
   "source": "Q06",
-  "verifier": "partial",
+  "verifier": "supported",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -676,6 +760,7 @@
   "kind": "landscape",
   "source": "Q02",
   "verifier": "partial",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -684,6 +769,7 @@
   "kind": "landscape",
   "source": "Q14",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -692,6 +778,7 @@
   "kind": "landscape",
   "source": "Q14",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "partly",
   "reason": "Quote is in claim 9 but Formula I/II are not defined in the passage; dangling fragment."
  },
@@ -700,6 +787,7 @@
   "kind": "prosecution",
   "source": "18522056",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -708,6 +796,7 @@
   "kind": "landscape",
   "source": "Q13",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -716,6 +805,7 @@
   "kind": "landscape",
   "source": "Q11",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -724,6 +814,7 @@
   "kind": "landscape",
   "source": "Q12",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -732,6 +823,7 @@
   "kind": "prosecution",
   "source": "19049395",
   "verifier": "partial",
+  "verifier_v1": "partial",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  },
@@ -740,6 +832,7 @@
   "kind": "landscape",
   "source": "Q03",
   "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote found in passage and statement matches what the passage states."
  }

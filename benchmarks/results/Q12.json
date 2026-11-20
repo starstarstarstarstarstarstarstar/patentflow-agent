@@ -19,15 +19,15 @@
  "retrieval_precision": 0.5,
  "facts": 170,
  "verification": {
-  "supported": 147,
-  "partial": 13,
-  "unsupported": 10
+  "supported": 161,
+  "unsupported": 8,
+  "partial": 1
  },
  "quote_in_cited_passage": 162,
  "quote_accuracy": 0.953,
- "report_facts": 147,
- "unsupported_claims": 10,
- "partial_claims": 13,
+ "report_facts": 161,
+ "unsupported_claims": 8,
+ "partial_claims": 1,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -59,7 +59,8 @@
    "category": "condition",
    "statement": "The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200\u00b0 C. for periods from 30 minutes to 200 minutes.",
    "quote": "The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200\u00b0 C. for periods from 30 minutes to 200 minutes.",
-   "passage_text": "In an embodiment, after the lignin-based coating is applied onto the target surface, it is preferable to force the system to reticulate at high temperature. This process removes the residual solvent in the formulation, increasing the solid content of the coating resulting in the waterproof effect. This stage is of utmost importance to obtain durable and water-repellent surfaces. After that, the material behaves as a crosslinked thermosetting polymer. The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200\u00b0 C. for periods from 30 minutes to 200 minutes. More preferably, temperatures between 100-110\u00b0 C. for 100-120 minutes are suggested for a standard 30 \u03bcm-thick coating."
+   "passage_text": "In an embodiment, after the lignin-based coating is applied onto the target surface, it is preferable to force the system to reticulate at high temperature. This process removes the residual solvent in the formulation, increasing the solid content of the coating resulting in the waterproof effect. This stage is of utmost importance to obtain durable and water-repellent surfaces. After that, the material behaves as a crosslinked thermosetting polymer. The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200\u00b0 C. for periods from 30 minutes to 200 minutes. More preferably, temperatures between 100-110\u00b0 C. for 100-120 minutes are suggested for a standard 30 \u03bcm-thick coating.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_aec7b3b601c0",
@@ -69,7 +70,8 @@
    "category": "condition",
    "statement": "Suitable curing agents are activated at elevated temperatures (e.g. temperature above 150\u00b0 F. (65\u00b0 C.)).",
    "quote": "Suitable curing agents include a variety of latent amine-based curing agents, which are activated at elevated temperatures (e.g. temperature above 150\u00b0 F. (65\u00b0 C.)).",
-   "passage_text": "Suitable curing agents include a variety of latent amine-based curing agents, which are activated at elevated temperatures (e.g. temperature above 150\u00b0 F. (65\u00b0 C.)). The term \u201camine-based\u201d means containing an amine compound or group. Examples of suitable curing agents include dicyandiamide (DICY), 4, 4\u2032-diamino-diphenylsulfone (4,4\u2032DDS), and 3,3\u2032-diaminodiphenylsulfone (3,3\u2032DDS), guanamine, guanidine, aminoguanidine, piperidine, combinations and derivatives thereof. Compounds in the class of imidazoles and amine complexes may also be used. In an embodiment, the curing agent is dicyandiamide. The amine curing agent is present in an amount within the range of about 1% to about 5% by weight based on the total weight of the resin film composition."
+   "passage_text": "Suitable curing agents include a variety of latent amine-based curing agents, which are activated at elevated temperatures (e.g. temperature above 150\u00b0 F. (65\u00b0 C.)). The term \u201camine-based\u201d means containing an amine compound or group. Examples of suitable curing agents include dicyandiamide (DICY), 4, 4\u2032-diamino-diphenylsulfone (4,4\u2032DDS), and 3,3\u2032-diaminodiphenylsulfone (3,3\u2032DDS), guanamine, guanidine, aminoguanidine, piperidine, combinations and derivatives thereof. Compounds in the class of imidazoles and amine complexes may also be used. In an embodiment, the curing agent is dicyandiamide. The amine curing agent is present in an amount within the range of about 1% to about 5% by weight based on the total weight of the resin film composition.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_a3daac160b73",
@@ -79,7 +81,8 @@
    "category": "structure",
    "statement": "coating film thickness immediately after application: 100 \u03bcm or 200 \u03bcm",
    "quote": "coating film thickness immediately after application: 100 \u03bcm or 200 \u03bcm",
-   "passage_text": "The emulsion-type epoxy resin composition of each example was applied using an applicator onto a base material (zinc phosphate-treated iron plate, \u201cSPCC-SD PB-N144\u201d manufactured by Paltech Co., Ltd., 0.8\u00d770\u00d7150 mm) under conditions of 23\u00b0 C. and 50% R. H. to form a coating film (coating film thickness immediately after application: 100 \u03bcm or 200 \u03bcm). The appearance of the coating film obtained one week after application was visually observed, and the smoothness was evaluated by the following criteria."
+   "passage_text": "The emulsion-type epoxy resin composition of each example was applied using an applicator onto a base material (zinc phosphate-treated iron plate, \u201cSPCC-SD PB-N144\u201d manufactured by Paltech Co., Ltd., 0.8\u00d770\u00d7150 mm) under conditions of 23\u00b0 C. and 50% R. H. to form a coating film (coating film thickness immediately after application: 100 \u03bcm or 200 \u03bcm). The appearance of the coating film obtained one week after application was visually observed, and the smoothness was evaluated by the following criteria.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_5b671053ed04",
@@ -89,7 +92,14 @@
    "category": "process",
    "statement": "Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil.",
    "quote": "Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil.",
-   "passage_text": "The raised features comprise an organic polymer. Exemplary polymers include thermosetting polymers as described for the at least partially cured binders hereinbefore and/or thermoplastic organic polymers. For example, thermoplastic raised features may be melt extruded or coated from a needle/nozzle dispenser (e.g., as a mixture in solvent) as continuous stripes onto the back side of the fabric backing. Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil). Of these, needle coating, is often preferred, and has the advantage that heating is typically not required, although it may be desired to include a solvent and/or reactive diluent. Such methods are within the capability of those having ordinary skill in the art."
+   "passage_text": "The raised features comprise an organic polymer. Exemplary polymers include thermosetting polymers as described for the at least partially cured binders hereinbefore and/or thermoplastic organic polymers. For example, thermoplastic raised features may be melt extruded or coated from a needle/nozzle dispenser (e.g., as a mixture in solvent) as continuous stripes onto the back side of the fabric backing. Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil). Of these, needle coating, is often preferred, and has the advantage that heating is typically not required, although it may be desired to include a solvent and/or reactive diluent. Such methods are within the capability of those having ordinary skill in the art.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 147,
+  "partial": 13,
+  "unsupported": 10
+ },
+ "verifier_version": 2
 }

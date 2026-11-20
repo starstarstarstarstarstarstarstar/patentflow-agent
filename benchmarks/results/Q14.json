@@ -19,15 +19,15 @@
  "retrieval_precision": 1.0,
  "facts": 261,
  "verification": {
-  "supported": 233,
+  "supported": 234,
   "unsupported": 20,
-  "partial": 8
+  "partial": 7
  },
  "quote_in_cited_passage": 242,
  "quote_accuracy": 0.927,
- "report_facts": 233,
+ "report_facts": 234,
  "unsupported_claims": 20,
- "partial_claims": 8,
+ "partial_claims": 7,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -60,7 +60,8 @@
    "category": "material",
    "statement": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
    "quote": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
-   "passage_text": "In some embodiments, the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material."
+   "passage_text": "In some embodiments, the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_073c467e240b",
@@ -70,7 +71,8 @@
    "category": "material",
    "statement": "R1 is a group selected from Formula I or Formula II as defined above",
    "quote": "R1 is a group selected from Formula I or Formula II as defined above",
-   "passage_text": "9. A compound of Formula III or Formula IV wherein X1\u2014X4 are each independently C or N; wherein N\u2032 is an integer of 2 to 4; wherein moieties A, B, C and D are each independently a monocyclic ring or a polycyclic fused ring system, wherein the monocyclic ring or each ring of the polycyclic fused ring system is independently a 5-membered to 10-membered carbocyclic or heterocyclic ring; wherein R1 is a group selected from Formula I or Formula II as defined above; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh each independently represent mono to the maximum allowable substitution, or no substitution; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh are each independently a hydrogen or a substituent selected from the group consisting of deuterium, halogen, alkyl, cycloalkyl, heteroalkyl, heterocycloalkyl, arylalkyl, alkoxy, aryloxy, amino, silyl, germyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, alkynyl, aryl, heteroaryl, acyl, carboxylic acid, ether, ester, nitrile, isonitrile, sulfanyl, sulfinyl, sulfonyl, phosphino, boryl, selenyl, and combinations thereof; with the proviso that the compound is not one of the following two compounds:"
+   "passage_text": "9. A compound of Formula III or Formula IV wherein X1\u2014X4 are each independently C or N; wherein N\u2032 is an integer of 2 to 4; wherein moieties A, B, C and D are each independently a monocyclic ring or a polycyclic fused ring system, wherein the monocyclic ring or each ring of the polycyclic fused ring system is independently a 5-membered to 10-membered carbocyclic or heterocyclic ring; wherein R1 is a group selected from Formula I or Formula II as defined above; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh each independently represent mono to the maximum allowable substitution, or no substitution; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh are each independently a hydrogen or a substituent selected from the group consisting of deuterium, halogen, alkyl, cycloalkyl, heteroalkyl, heterocycloalkyl, arylalkyl, alkoxy, aryloxy, amino, silyl, germyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, alkynyl, aryl, heteroaryl, acyl, carboxylic acid, ether, ester, nitrile, isonitrile, sulfanyl, sulfinyl, sulfonyl, phosphino, boryl, selenyl, and combinations thereof; with the proviso that the compound is not one of the following two compounds:",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_1b3dfa2af8d8",
@@ -80,7 +82,8 @@
    "category": "composition",
    "statement": "Each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
    "quote": "2. The compound of claim 1, wherein each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
-   "passage_text": "2. The compound of claim 1, wherein each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof."
+   "passage_text": "2. The compound of claim 1, wherein each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_c86f862e24a0",
@@ -90,7 +93,14 @@
    "category": "material",
    "statement": "The light-emitting layer includes a host material and a fluorescent material.",
    "quote": "the light-emitting layer includes a host material and a fluorescent material",
-   "passage_text": "8. The light-emitting element according to claim 3, further comprising: a hole-transport layer in contact with the light-emitting layer, wherein the hole-transport layer comprises a second material, and wherein a LUMO level of the second material is higher than the LUMO level of the host material."
+   "passage_text": "8. The light-emitting element according to claim 3, further comprising: a hole-transport layer in contact with the light-emitting layer, wherein the hole-transport layer comprises a second material, and wherein a LUMO level of the second material is higher than the LUMO level of the host material.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 233,
+  "unsupported": 20,
+  "partial": 8
+ },
+ "verifier_version": 2
 }

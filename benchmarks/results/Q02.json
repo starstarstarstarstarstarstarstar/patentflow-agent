@@ -19,15 +19,15 @@
  "retrieval_precision": 1.0,
  "facts": 176,
  "verification": {
-  "supported": 142,
-  "partial": 20,
-  "unsupported": 14
+  "supported": 152,
+  "unsupported": 13,
+  "partial": 11
  },
  "quote_in_cited_passage": 167,
  "quote_accuracy": 0.949,
- "report_facts": 142,
- "unsupported_claims": 14,
- "partial_claims": 20,
+ "report_facts": 152,
+ "unsupported_claims": 13,
+ "partial_claims": 11,
  "summary_sentences_dropped": 0,
  "themes": [
   "Processes and methods",
@@ -60,7 +60,8 @@
    "category": "process",
    "statement": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
    "quote": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
-   "passage_text": "8. The method of claim 1, further comprising: forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles."
+   "passage_text": "8. The method of claim 1, further comprising: forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_8087d62a537d",
@@ -70,7 +71,8 @@
    "category": "process",
    "statement": "a thermal CVD method may be used.",
    "quote": "Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used.",
-   "passage_text": "Note that the films included in the transistor 150 (the insulating film, the metal oxide film, the oxide semiconductor film, the conductive film, and the like) can be formed by, other than the above methods, a sputtering method, a chemical vapor deposition (CVD) method, a vacuum evaporation method, a pulsed laser deposition (PLD) method, or an ALD method. Alternatively, a coating method or a printing method can be used. Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used. As an example of a thermal CVD method, a metal organic chemical vapor deposition (MOCVD) method can be given."
+   "passage_text": "Note that the films included in the transistor 150 (the insulating film, the metal oxide film, the oxide semiconductor film, the conductive film, and the like) can be formed by, other than the above methods, a sputtering method, a chemical vapor deposition (CVD) method, a vacuum evaporation method, a pulsed laser deposition (PLD) method, or an ALD method. Alternatively, a coating method or a printing method can be used. Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used. As an example of a thermal CVD method, a metal organic chemical vapor deposition (MOCVD) method can be given.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_951a21491c91",
@@ -80,7 +82,8 @@
    "category": "process",
    "statement": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
    "quote": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
-   "passage_text": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor. Atomic layer deposition is one of chemical deposition methods capable of adjusting the thickness of an insulating film or a thin film by adjusting the number of cycles, that is, capable of controlling a monoatomic layer."
+   "passage_text": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor. Atomic layer deposition is one of chemical deposition methods capable of adjusting the thickness of an insulating film or a thin film by adjusting the number of cycles, that is, capable of controlling a monoatomic layer.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_c2ab62a5163c",
@@ -90,7 +93,14 @@
    "category": "composition",
    "statement": "examples of suitable dielectric materials include various low-k dielectric materials known in the arts",
    "quote": "Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts",
-   "passage_text": "In an embodiment, as used throughout the present description, interlayer dielectric (ILD) material is composed of or includes a layer of a dielectric or insulating material. Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts, and combinations thereof. The interlayer dielectric material may be formed by techniques, such as, for example, chemical vapor deposition (CVD), physical vapor deposition (PVD), or by other deposition methods."
+   "passage_text": "In an embodiment, as used throughout the present description, interlayer dielectric (ILD) material is composed of or includes a layer of a dielectric or insulating material. Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts, and combinations thereof. The interlayer dielectric material may be formed by techniques, such as, for example, chemical vapor deposition (CVD), physical vapor deposition (PVD), or by other deposition methods.",
+   "verifier_v1": "partial"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 142,
+  "partial": 20,
+  "unsupported": 14
+ },
+ "verifier_version": 2
 }

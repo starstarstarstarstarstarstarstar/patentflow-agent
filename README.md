@@ -43,15 +43,23 @@ Full table: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 | Retrieved documents in an expected CPC class | 128 of 160 (80.0%) |
 | Facts extracted | 2,576 |
 | Quotes found in the passage they cite (independent re-check) | 2,360 of 2,576 (91.6%) |
-| Facts the verifier let into reports | 2,112 (82.0%) |
-| Facts the verifier held back | 464 (140 partial, 324 unsupported) |
+| Facts the verifier accepts | 2,232 (86.6%) |
+| Facts the verifier holds back | 344 (55 partial, 289 unsupported) |
 | Median time per question | 232 s |
 
 **Independent audit.** A second model graded 64 sampled facts from the passage text alone,
-without seeing the verifier's verdict. Of 48 facts the verifier had accepted, 42 were graded
-correct, 6 partly correct and none wrong. Both facts graded wrong in the sample were ones the
-verifier had already held back. The "partly" cases are mostly fragments that are true but say
-too little on their own, such as a clause quoted without the rest of its claim.
+without seeing the verifier's verdict. Of the 53 the verifier accepts, 47 were graded correct,
+6 partly correct and none wrong. Both facts graded wrong in the sample are ones the verifier
+holds back. The "partly" cases are mostly fragments that are true but say too little on their
+own, such as a clause quoted without the rest of its claim.
+
+**The verifier was loosened once, and the change was audited.** The first version accepted
+2,112 facts (82.0%) and held back many true ones whose quote was a bare range such as
+`0.1% ≤Si≤0.5%`. Version 2 lets the other words of a statement come from the sentence around
+the quote; numbers, units and formulas must still be in the quote. Re-scoring the stored runs
+(no model calls) accepted 120 more facts. A blind audit of 40 of those graded 38 correct,
+1 partly correct and none wrong; one could not be judged from the excerpt the grader was given.
+Details: [benchmarks/VERIFIER-V2.md](benchmarks/VERIFIER-V2.md).
 
 Two questions failed on the first pass: one batch of dense text overflowed the model's context
 window, and one made the model run to its token limit mid-answer. Extraction now splits a batch
@@ -86,10 +94,11 @@ rejection "in light of the amendments". The whole report is in
 
 ### What these numbers do not show
 
-- **The verifier is strict, and that costs recall.** In the metallurgy question 97 of 252 facts
-  were held back, 70 of them only because the model quoted a bare range such as `0.1% ≤Si≤0.5%`
-  and the statement's other words were not in that quote. Most of those are probably correct
-  facts that a reviewer has to rescue by hand.
+- **The verifier still holds back true facts.** In the metallurgy question 79 of 252 facts are
+  held back. Of the 16 held-back facts in the audit sample, 7 were graded correct. A reviewer
+  has to rescue those by hand.
+- **Example reports predate the verifier change.** The reports in `examples/outputs/` and the
+  summaries stored for the benchmark runs were written from version 1 verdicts.
 - **Retrieval is the weak stage.** Two questions (polishing slurries 3/10, ceramics 4/10) got
   mostly off-class documents from a one-week corpus. More weeks of text is the likely fix; it has
   not been measured.
@@ -107,7 +116,9 @@ rejection "in light of the amendments". The whole report is in
   only from the data provider. The model never writes them.
 - **Every reported fact has a verbatim quote** that occurs in the cited passage of the cited
   document, and every number (with its sign), unit and chemical formula in the statement
-  appears in that quote. Facts that fail go to an "uncertainty flags" section, not the findings.
+  appears in that quote. The statement's other words must be in the quote or in the sentence
+  around it; a fact accepted the second way carries a warning to read the passage. Facts that
+  fail go to an "uncertainty flags" section, not the findings.
 - **Synthesis sentences must cite facts**, and sentences containing numbers that are not in the
   cited quotes are dropped.
 - **A model judge can only downgrade** a fact, never upgrade one.
@@ -222,6 +233,7 @@ python benchmarks/run_benchmark.py            # 16 landscape questions -> benchm
 python benchmarks/prosecution_test.py         # 3 applications -> benchmarks/prosecution/RESULTS.md
 python benchmarks/audit_tools.py samples      # blind sample for an independent grader
 python benchmarks/audit_tools.py merge        # grades -> benchmarks/audit/grades.json
+python benchmarks/rescore.py --report         # re-score stored runs after a verifier change
 patentflow eval                               # verifier on 40 labelled items (offline)
 ```
 

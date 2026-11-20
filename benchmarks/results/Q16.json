@@ -20,15 +20,15 @@
  "retrieval_precision": 0.8,
  "facts": 156,
  "verification": {
-  "supported": 142,
-  "partial": 5,
-  "unsupported": 9
+  "supported": 148,
+  "partial": 2,
+  "unsupported": 6
  },
  "quote_in_cited_passage": 151,
  "quote_accuracy": 0.968,
- "report_facts": 142,
- "unsupported_claims": 9,
- "partial_claims": 5,
+ "report_facts": 148,
+ "unsupported_claims": 6,
+ "partial_claims": 2,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -58,7 +58,8 @@
    "category": "material",
    "statement": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
    "quote": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
-   "passage_text": "Graphenic carbon nanoparticles that are dispersed in solvents through the use of dispersant resins are disclosed. The graphenic carbon nanoparticles may be milled prior to dispersion. The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof. The solvents may be aqueous, non-aqueous, inorganic and/or organic solvents. The dispersions are highly stable and may contain relatively high loadings of the graphenic carbon nanoparticles."
+   "passage_text": "Graphenic carbon nanoparticles that are dispersed in solvents through the use of dispersant resins are disclosed. The graphenic carbon nanoparticles may be milled prior to dispersion. The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof. The solvents may be aqueous, non-aqueous, inorganic and/or organic solvents. The dispersions are highly stable and may contain relatively high loadings of the graphenic carbon nanoparticles.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_830d8c91bfc7",
@@ -68,7 +69,8 @@
    "category": "material",
    "statement": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
    "quote": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
-   "passage_text": "The filler comprises at least one material selected from carbonaceous materials, carbon black, silica, nanocellulose, lignin, clays, nanoclays, metal oxides, metal carbonates, pyrolysis carbon, graphenes, graphene oxides, reduced graphene oxides, carbon nanotubes, single-wall carbon nanotubes, multi-wall carbon nanotubes, or combinations thereof, and coated and treated materials thereof; the filler comprises at least one material selected from carbon black, silica, and coated and treated materials thereof (e.g., carbon black and/or silica and/or silicon-treated carbon black); at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof; at least 90 wt % of the filler is selected from carbon black and coated and treated materials thereof."
+   "passage_text": "The filler comprises at least one material selected from carbonaceous materials, carbon black, silica, nanocellulose, lignin, clays, nanoclays, metal oxides, metal carbonates, pyrolysis carbon, graphenes, graphene oxides, reduced graphene oxides, carbon nanotubes, single-wall carbon nanotubes, multi-wall carbon nanotubes, or combinations thereof, and coated and treated materials thereof; the filler comprises at least one material selected from carbon black, silica, and coated and treated materials thereof (e.g., carbon black and/or silica and/or silicon-treated carbon black); at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof; at least 90 wt % of the filler is selected from carbon black and coated and treated materials thereof.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_b055f060daf5",
@@ -78,17 +80,25 @@
    "category": "performance",
    "statement": "The graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
    "quote": "the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
-   "passage_text": "3. The dispersion of claim 1, wherein the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion."
+   "passage_text": "3. The dispersion of claim 1, wherein the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_0a6fab36de5d",
    "publication_number": "US20240425895A1",
    "passage_id": "US20240425895A1:[0221]",
-   "verifier": "unsupported",
+   "verifier": "supported",
    "category": "condition",
    "statement": "The mixture was then cast into glass molds and cured at 80\u00b0 C. for 72 hours",
    "quote": "cured at 80\u00b0 C. for 72 hours",
-   "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80\u00b0 C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050\u00b0 C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of \u02dc0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950\u00b0 C."
+   "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80\u00b0 C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050\u00b0 C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of \u02dc0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950\u00b0 C.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 142,
+  "partial": 5,
+  "unsupported": 9
+ },
+ "verifier_version": 2
 }

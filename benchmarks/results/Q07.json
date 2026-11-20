@@ -17,15 +17,15 @@
  "retrieval_precision": 0.8,
  "facts": 137,
  "verification": {
-  "supported": 105,
-  "partial": 16,
-  "unsupported": 16
+  "supported": 116,
+  "unsupported": 16,
+  "partial": 5
  },
  "quote_in_cited_passage": 124,
  "quote_accuracy": 0.905,
- "report_facts": 105,
+ "report_facts": 116,
  "unsupported_claims": 16,
- "partial_claims": 16,
+ "partial_claims": 5,
  "summary_sentences_dropped": 0,
  "themes": [
   "Photoresist",
@@ -56,7 +56,8 @@
    "category": "material",
    "statement": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
    "quote": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
-   "passage_text": "4. The method of claim 3, wherein the halogen-containing gas comprises one or more of a halogen gas and a halide gas."
+   "passage_text": "4. The method of claim 3, wherein the halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_687bab908d4f",
@@ -66,7 +67,8 @@
    "category": "condition",
    "statement": "Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C.",
    "quote": "Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C.",
-   "passage_text": "Example bias voltages range from 0 V to \u2212500 V, 0 to \u221280 V, for example \u221250 V. Bias voltage may also be expressed in terms of magnitude, e.g., 0 to 500 V, 0 to 80 V, or 0 to 50 V. Example flow rates at the deposition step range from 1 sccm to 2000 sccm, from 1 to 300 sccm, or 100 sccm. Example flow rates at the treatment step range from 1 to 2000 sccm, 1 to 500 sccm, or 300 sccm. Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C. Deposition and treatment exposure time may range from 0.5 s to 20 s in some embodiments, or from 3 s to 10 s, or 4 s to 6 s, with an example of a process time for the multi-cycle process. In some examples, between 10 and 100 cycles are performed."
+   "passage_text": "Example bias voltages range from 0 V to \u2212500 V, 0 to \u221280 V, for example \u221250 V. Bias voltage may also be expressed in terms of magnitude, e.g., 0 to 500 V, 0 to 80 V, or 0 to 50 V. Example flow rates at the deposition step range from 1 sccm to 2000 sccm, from 1 to 300 sccm, or 100 sccm. Example flow rates at the treatment step range from 1 to 2000 sccm, 1 to 500 sccm, or 300 sccm. Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C. Deposition and treatment exposure time may range from 0.5 s to 20 s in some embodiments, or from 3 s to 10 s, or 4 s to 6 s, with an example of a process time for the multi-cycle process. In some examples, between 10 and 100 cycles are performed.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_6e18b8b875aa",
@@ -76,7 +78,8 @@
    "category": "composition",
    "statement": "The acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
    "quote": "wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
-   "passage_text": "2. The resist underlayer film-forming composition according to claim 1, wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms."
+   "passage_text": "2. The resist underlayer film-forming composition according to claim 1, wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_75d2e872006b",
@@ -86,7 +89,14 @@
    "category": "process",
    "statement": "method of manufacturing a semiconductor device comprises developing the photoresist layer",
    "quote": "developing the photoresist layer",
-   "passage_text": "8. A method of manufacturing a semiconductor device, comprising: forming a photoresist layer over a material layer on a substrate, wherein the photoresist layer comprises a transition metal complex having a metal-carbon bond; crosslinking a region of the photoresist layer using an EUV radiation; crosslinking the region of the photoresist layer using a hydrophobic organic compound; developing the photoresist layer; and etching the material layer using the photoresist layer as a mask."
+   "passage_text": "8. A method of manufacturing a semiconductor device, comprising: forming a photoresist layer over a material layer on a substrate, wherein the photoresist layer comprises a transition metal complex having a metal-carbon bond; crosslinking a region of the photoresist layer using an EUV radiation; crosslinking the region of the photoresist layer using a hydrophobic organic compound; developing the photoresist layer; and etching the material layer using the photoresist layer as a mask.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 105,
+  "partial": 16,
+  "unsupported": 16
+ },
+ "verifier_version": 2
 }

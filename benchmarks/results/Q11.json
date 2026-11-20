@@ -19,15 +19,15 @@
  "retrieval_precision": 0.4,
  "facts": 142,
  "verification": {
-  "supported": 94,
-  "unsupported": 26,
-  "partial": 22
+  "supported": 108,
+  "unsupported": 23,
+  "partial": 11
  },
  "quote_in_cited_passage": 123,
  "quote_accuracy": 0.866,
- "report_facts": 94,
- "unsupported_claims": 26,
- "partial_claims": 22,
+ "report_facts": 108,
+ "unsupported_claims": 23,
+ "partial_claims": 11,
  "summary_sentences_dropped": 0,
  "themes": [
   "Composition",
@@ -58,7 +58,8 @@
    "category": "condition",
    "statement": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
    "quote": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
-   "passage_text": "Clause 33. The method of any clause or example herein, in particular, any one of Clauses 31-32, wherein the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature."
+   "passage_text": "Clause 33. The method of any clause or example herein, in particular, any one of Clauses 31-32, wherein the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_ce31dad540b5",
@@ -68,7 +69,8 @@
    "category": "process",
    "statement": "said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C.",
    "quote": "said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C.",
-   "passage_text": "5. The process according to claim 1 wherein said cured extruded filament is produced by extruding a gel at a pressure of from about 500 kPa to about 4000 kPa to form an extruded filament and then thermally curing said extruded filament at a temperature of about 70\u00b0 C. to about 250\u00b0 C. to form a cured extruded filament and wherein said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C."
+   "passage_text": "5. The process according to claim 1 wherein said cured extruded filament is produced by extruding a gel at a pressure of from about 500 kPa to about 4000 kPa to form an extruded filament and then thermally curing said extruded filament at a temperature of about 70\u00b0 C. to about 250\u00b0 C. to form a cured extruded filament and wherein said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_c0edbbc49f23",
@@ -78,17 +80,25 @@
    "category": "process",
    "statement": "Magnesium hydroxide crystals are calcined in a calcining furnace at the temperature range from 300 to 700\u00b0 C.",
    "quote": "calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700\u00b0 C.",
-   "passage_text": "8. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700\u00b0 C."
+   "passage_text": "8. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700\u00b0 C.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_e05d65b6b41b",
    "publication_number": "US20240425382A1",
    "passage_id": "US20240425382A1:claim4",
-   "verifier": "partial",
+   "verifier": "supported",
    "category": "composition",
    "statement": "Liquid petroleum products have initial boiling point not less than 150\u00b0 C.",
    "quote": "initial boiling point not less than 150\u00b0 C.",
-   "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150\u00b0 C., final boiling point not more than 400\u00b0 C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution."
+   "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150\u00b0 C., final boiling point not more than 400\u00b0 C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution.",
+   "verifier_v1": "partial"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 94,
+  "unsupported": 26,
+  "partial": 22
+ },
+ "verifier_version": 2
 }

@@ -84,7 +84,8 @@
    "category": "amendment",
    "statement": "The applicant amended claim 1 to a method of fabricating an electronic device comprising forming a dielectric film with scandium using a precursor compound with a specific structural formula.",
    "quote": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
-   "passage_text": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group."
+   "passage_text": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_261dbfcfe851",
@@ -94,7 +95,8 @@
    "category": "prior_art",
    "statement": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
    "quote": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
-   "passage_text": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20."
+   "passage_text": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_df1cb3e52374",
@@ -104,7 +106,8 @@
    "category": "amendment",
    "statement": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
    "quote": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
-   "passage_text": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d."
+   "passage_text": "Claim 4: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_21534d4bc61d",
@@ -114,7 +117,8 @@
    "category": "procedural",
    "statement": "Authorization for this examiner\u2019s amendment was given in an interview with Justin Brask on 2/25/2025.",
    "quote": "Authorization for this examiner\u2019s amendment was given in an interview with Justin Brask on 2/25/2025.",
-   "passage_text": "Authorization for this examiner\u2019s amendment was given in an interview with Justin Brask on 2/25/2025."
+   "passage_text": "Authorization for this examiner\u2019s amendment was given in an interview with Justin Brask on 2/25/2025.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_c8497cc0e422",
@@ -124,7 +128,8 @@
    "category": "procedural",
    "statement": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line.",
    "quote": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required.",
-   "passage_text": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required."
+   "passage_text": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_6cb0050a2781",
@@ -134,7 +139,8 @@
    "category": "amendment",
    "statement": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
    "quote": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
-   "passage_text": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film."
+   "passage_text": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_66f96828bafc",
@@ -144,7 +150,8 @@
    "category": "amendment",
    "statement": "Claim 5: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
    "quote": "Claim 5: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
-   "passage_text": "Claim 5: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d."
+   "passage_text": "Claim 5: delete \u201calkyls selected from\u201d and change \u201cor\u201d to \u201cand\u201d.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_f77c32cecaeb",
@@ -154,7 +161,8 @@
    "category": "procedural",
    "statement": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof.",
    "quote": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof. When two claims in an application are duplicates or else are so close in content that they both cover the same thing, despite a slight difference in wording, it is proper after allowing one claim to object to the other as being a substantial duplicate of the allowed claim. See MPEP \u00a7 706.03(k).",
-   "passage_text": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof. When two claims in an application are duplicates or else are so close in content that they both cover the same thing, despite a slight difference in wording, it is proper after allowing one claim to object to the other as being a substantial duplicate of the allowed claim. See MPEP \u00a7 706.03(k)."
+   "passage_text": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof. When two claims in an application are duplicates or else are so close in content that they both cover the same thing, despite a slight difference in wording, it is proper after allowing one claim to object to the other as being a substantial duplicate of the allowed claim. See MPEP \u00a7 706.03(k).",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_dc0ce428d505",
@@ -164,7 +172,8 @@
    "category": "amendment",
    "statement": "Claim 11 was amended to add 'film for a' and 'g' and 'ate' and 'gate' and 'g' and 'ate' and 'gate' and 'R' and '1' and '-CH' and '2' and '-' and delete 'R1-CH' and '2'.",
    "quote": "[Text added by this amendment: \"film for a\"; \"g\"; \"ate\"; \"gate\"; \"g\"; \"ate\"; \"gate\"; \"R\"; \"1\"; \"-CH\"; \"2\"; \"-\"] [Text deleted by this amendment: \"R1-CH\"; \"2\"]",
-   "passage_text": "11. (Currently Amended) A method of fabricating a film for a gate insulator, the method comprising:forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein [[R3]] R3 is a group different from an R1-CH2- - group. [Text added by this amendment: \"film for a\"; \"g\"; \"ate\"; \"gate\"; \"g\"; \"ate\"; \"gate\"; \"R\"; \"1\"; \"-CH\"; \"2\"; \"-\"] [Text deleted by this amendment: \"R1-CH\"; \"2\"]"
+   "passage_text": "11. (Currently Amended) A method of fabricating a film for a gate insulator, the method comprising:forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein [[R3]] R3 is a group different from an R1-CH2- - group. [Text added by this amendment: \"film for a\"; \"g\"; \"ate\"; \"gate\"; \"g\"; \"ate\"; \"gate\"; \"R\"; \"1\"; \"-CH\"; \"2\"; \"-\"] [Text deleted by this amendment: \"R1-CH\"; \"2\"]",
+   "verifier_v1": "unsupported"
   },
   {
    "fact_id": "F_8195aa5a1f31",
@@ -174,7 +183,16 @@
    "category": "amendment",
    "statement": "Applicant amends independent claims 1 and 11 to address informalities and indefiniteness rejections.",
    "quote": "Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments.",
-   "passage_text": "REMARKS Claim Objections Claims 1 and 11 are objected to because of informalities. Applicant herein amends claims 1 and 11, and respectfully requests reconsideration of claims 1 and 11 in view of the amendments. Claim Rejection under 35 U.S.C. 4 112 Claims 1-20 are rejected under 35 U.S.C. \u00a7 112(b) or 35 U.S.C. \u00a7 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre- AIA 35 U.S.C. \u00a7 112, the applicant), regards as the invention. Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments."
+   "passage_text": "REMARKS Claim Objections Claims 1 and 11 are objected to because of informalities. Applicant herein amends claims 1 and 11, and respectfully requests reconsideration of claims 1 and 11 in view of the amendments. Claim Rejection under 35 U.S.C. 4 112 Claims 1-20 are rejected under 35 U.S.C. \u00a7 112(b) or 35 U.S.C. \u00a7 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre- AIA 35 U.S.C. \u00a7 112, the applicant), regards as the invention. Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 15,
+  "partial": 1,
+  "unsupported": 3
+ },
+ "verifier_version": 2,
+ "partial_claims": 1,
+ "unsupported_claims": 3
 }

@@ -19,15 +19,14 @@
  "retrieval_precision": 1.0,
  "facts": 123,
  "verification": {
-  "supported": 104,
-  "unsupported": 15,
-  "partial": 4
+  "supported": 108,
+  "unsupported": 15
  },
  "quote_in_cited_passage": 108,
  "quote_accuracy": 0.878,
- "report_facts": 104,
+ "report_facts": 108,
  "unsupported_claims": 15,
- "partial_claims": 4,
+ "partial_claims": 0,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -55,7 +54,8 @@
    "category": "composition",
    "statement": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode).",
    "quote": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode).",
-   "passage_text": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode). For both types of anode electrodes, electrochemical measurements were carried out using CR2032 (3V) coin-type cells with lithium metal as the counter/reference electrode, Celgard 2400 membrane as separator, and 1 M LiPF6 electrolyte solution dissolved in a mixture of ethylene carbonate (EC) and diethyl carbonate (DEC) (EC-DEC, 1:1 v/v). The cell assembly was performed in an argon-filled glove-box. The first cycle efficiency of the secondary particle-based graphite anode was found to be 94.6% and first cycle delithiation capacity was 341 mAh/g. In contrast, with activation and carbon precursor infiltration, the resulting graphite-based anode material exhibits a first cycle efficiency was 95.7 and first cycle delithiation capacity was 353 mAh/g. The physical density of the carbon precursor filled AC-derived graphite is approximately 1.95 g/cm3, but that of the secondary particles-derived graphite is 1.62 g/cm3; the former delivers a much higher capacity per unit volume, leading to a higher volumetric energy density. The differences are quite significant."
+   "passage_text": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode). For both types of anode electrodes, electrochemical measurements were carried out using CR2032 (3V) coin-type cells with lithium metal as the counter/reference electrode, Celgard 2400 membrane as separator, and 1 M LiPF6 electrolyte solution dissolved in a mixture of ethylene carbonate (EC) and diethyl carbonate (DEC) (EC-DEC, 1:1 v/v). The cell assembly was performed in an argon-filled glove-box. The first cycle efficiency of the secondary particle-based graphite anode was found to be 94.6% and first cycle delithiation capacity was 341 mAh/g. In contrast, with activation and carbon precursor infiltration, the resulting graphite-based anode material exhibits a first cycle efficiency was 95.7 and first cycle delithiation capacity was 353 mAh/g. The physical density of the carbon precursor filled AC-derived graphite is approximately 1.95 g/cm3, but that of the secondary particles-derived graphite is 1.62 g/cm3; the former delivers a much higher capacity per unit volume, leading to a higher volumetric energy density. The differences are quite significant.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_cea33cda6489",
@@ -65,7 +65,8 @@
    "category": "composition",
    "statement": "the polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm",
    "quote": "wherein said polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm",
-   "passage_text": "1. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are embedded or dispersed in or bonded by said polymer electrolyte, wherein said polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm and wherein said active material primary particles have a diameter or thickness from 1 nm to 20 \u03bcm and occupy a weight fraction from 5% to 98% based on the total weight of the composite particulate; (c) particles of an inorganic material having a diameter or thickness from 2 nm to 20 \u03bcm and occupying a weight fraction from 0% to 30% based on the total weight of the composite particulate; and (d) an electron-conducting additive having a weight fraction of 0% to 30% based on the total weight of the composite particulate."
+   "passage_text": "1. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are embedded or dispersed in or bonded by said polymer electrolyte, wherein said polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm and wherein said active material primary particles have a diameter or thickness from 1 nm to 20 \u03bcm and occupy a weight fraction from 5% to 98% based on the total weight of the composite particulate; (c) particles of an inorganic material having a diameter or thickness from 2 nm to 20 \u03bcm and occupying a weight fraction from 0% to 30% based on the total weight of the composite particulate; and (d) an electron-conducting additive having a weight fraction of 0% to 30% based on the total weight of the composite particulate.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_a021ad0dcadf",
@@ -75,17 +76,25 @@
    "category": "composition",
    "statement": "optional particles of a non-ionically conducting polymer binder",
    "quote": "optional particles of a non-ionically conducting polymer binder",
-   "passage_text": "In another aspect, the invention provides all-solid-state energy device comprising at least one positive electrode and at least one negative electrode pair, wherein the negative electrode is an alloying or an insertion type solid state negative electrode, comprising a dry electrode composition including: particles of an electrochemically active material selected from hard carbon, graphite; silicon; phosphorus; selenium; antimony; bismuth; lithium alloys such as lithium titanates, particularly lithium titanium oxide; or metallic anode materials such as lithium metal and sodium metal; optional particles of electronically conductive additive; optional particles of a non-ionically conducting polymer binder; and an internal ionic binder in the form of a preformed intimate composite of organic ionic plastic crystal (OIPC) selected from the group consisting of: C2mpyrBF4; C2mpyrFSI; and C2mpyrTFSI, and transport ion salt selected from the group consisting of LiFSI, LiBF4, LiTFSI, LiOTf2, NaFSI, NaBF4, NaTSI, NaTFSI, or NaOTf2."
+   "passage_text": "In another aspect, the invention provides all-solid-state energy device comprising at least one positive electrode and at least one negative electrode pair, wherein the negative electrode is an alloying or an insertion type solid state negative electrode, comprising a dry electrode composition including: particles of an electrochemically active material selected from hard carbon, graphite; silicon; phosphorus; selenium; antimony; bismuth; lithium alloys such as lithium titanates, particularly lithium titanium oxide; or metallic anode materials such as lithium metal and sodium metal; optional particles of electronically conductive additive; optional particles of a non-ionically conducting polymer binder; and an internal ionic binder in the form of a preformed intimate composite of organic ionic plastic crystal (OIPC) selected from the group consisting of: C2mpyrBF4; C2mpyrFSI; and C2mpyrTFSI, and transport ion salt selected from the group consisting of LiFSI, LiBF4, LiTFSI, LiOTf2, NaFSI, NaBF4, NaTSI, NaTFSI, or NaOTf2.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_0d3ec34a8630",
    "publication_number": "US20240429369A1",
    "passage_id": "US20240429369A1:claim59",
-   "verifier": "partial",
+   "verifier": "supported",
    "category": "material",
    "statement": "The beads have an average pore diameter in a range from about 10 nm to about 50 nm.",
    "quote": "an average pore diameter in a range from about 10 nm to about 50 nm",
-   "passage_text": "59. The porous carbon composition of claim 51, wherein the beads have: a tap density in a range of about 0.2 g/cm3 to about 1.5 g/cm3; a diameter in a range of about 1 \u03bcm to about 15 \u03bcm; an average pore diameter in a range from about 10 nm to about 50 nm; and a BET surface area in a range from about 0 to about 500 m2/g."
+   "passage_text": "59. The porous carbon composition of claim 51, wherein the beads have: a tap density in a range of about 0.2 g/cm3 to about 1.5 g/cm3; a diameter in a range of about 1 \u03bcm to about 15 \u03bcm; an average pore diameter in a range from about 10 nm to about 50 nm; and a BET surface area in a range from about 0 to about 500 m2/g.",
+   "verifier_v1": "partial"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 104,
+  "unsupported": 15,
+  "partial": 4
+ },
+ "verifier_version": 2
 }

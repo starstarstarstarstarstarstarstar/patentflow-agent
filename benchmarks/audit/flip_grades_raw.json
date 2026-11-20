@@ -1,0 +1,202 @@
+[
+ {
+  "fact_id": "F_fb30aec183fe",
+  "grade": "partly",
+  "reason": "Passage says one or more of states (a)-(e) are satisfied; statement asserts (a) as unconditional."
+ },
+ {
+  "fact_id": "F_b7eb702b7566",
+  "grade": "correct",
+  "reason": "Applied by applicator at 23 C and 50% RH, matches."
+ },
+ {
+  "fact_id": "F_03bab328bc6b",
+  "grade": "correct",
+  "reason": "Citric activity not more than 40 s is stated for the active MgO."
+ },
+ {
+  "fact_id": "F_89ebd0bbdc9d",
+  "grade": "correct",
+  "reason": "Antimony range matches the composition list."
+ },
+ {
+  "fact_id": "F_bec229c4c31e",
+  "grade": "correct",
+  "reason": "Calcium range matches."
+ },
+ {
+  "fact_id": "F_b2283319d0f4",
+  "grade": "correct",
+  "reason": "All element ranges match the passage."
+ },
+ {
+  "fact_id": "F_c6640ab6efa4",
+  "grade": "correct",
+  "reason": "Claim 3 text matches."
+ },
+ {
+  "fact_id": "F_b500a87eb5a5",
+  "grade": "correct",
+  "reason": "Adhesive layer storage modulus exceeds 1.5 MPa at 120 C."
+ },
+ {
+  "fact_id": "F_00c1be8540ae",
+  "grade": "correct",
+  "reason": "Heating process in post-weld tempering step matches claim 4."
+ },
+ {
+  "fact_id": "F_f578fd32aa62",
+  "grade": "correct",
+  "reason": "Claim 1 step matches."
+ },
+ {
+  "fact_id": "F_69620a847e99",
+  "grade": "correct",
+  "reason": "Vanadium range matches."
+ },
+ {
+  "fact_id": "F_56cada738e52",
+  "grade": "correct",
+  "reason": "Claim 8 gives 0 to 70 wt% dopant."
+ },
+ {
+  "fact_id": "F_cc74570abde0",
+  "grade": "correct",
+  "reason": "Tsoak from Ac3 to Ac3+100 C stated."
+ },
+ {
+  "fact_id": "F_1ff4f515466f",
+  "grade": "correct",
+  "reason": "Claim 19 gives 0.02-0.06% Al."
+ },
+ {
+  "fact_id": "F_188a932e63a7",
+  "grade": "correct",
+  "reason": "List of sulfide electrolytes matches, 'may be' preserved."
+ },
+ {
+  "fact_id": "F_fca2d939887c",
+  "grade": "correct",
+  "reason": "CO2 10 sccm at 950 C activation stated."
+ },
+ {
+  "fact_id": "F_71ead86eb6fd",
+  "grade": "unknown",
+  "reason": "Quote and 10-10,000 sccm not in the visible text; passage is truncated."
+ },
+ {
+  "fact_id": "F_ee95951f2bdc",
+  "grade": "correct",
+  "reason": "Step (c) of claim 1 matches."
+ },
+ {
+  "fact_id": "F_ea62c0a01f22",
+  "grade": "correct",
+  "reason": "Chromium range matches."
+ },
+ {
+  "fact_id": "F_11699562691a",
+  "grade": "correct",
+  "reason": "Claim 1 step matches."
+ },
+ {
+  "fact_id": "F_97ca1c35a6bc",
+  "grade": "correct",
+  "reason": "Polyolefin content 80 mass% or more stated."
+ },
+ {
+  "fact_id": "F_01d50b1398e2",
+  "grade": "correct",
+  "reason": "Gate dielectric on channel sidewalls stated."
+ },
+ {
+  "fact_id": "F_4d05f6687fb1",
+  "grade": "correct",
+  "reason": "Pt nanomembranes consist of highly distorted Pt nanocrystals."
+ },
+ {
+  "fact_id": "F_8ff6fbce6f80",
+  "grade": "correct",
+  "reason": "Fatty acid agents with 8-20 carbons in claim 9."
+ },
+ {
+  "fact_id": "F_837da0ddc2a2",
+  "grade": "correct",
+  "reason": "Petroleum products amount 0.0001-0.01% wt in claim 4."
+ },
+ {
+  "fact_id": "F_bc72e9e1c322",
+  "grade": "correct",
+  "reason": "Claim 16 gives 0.2-0.6% Si."
+ },
+ {
+  "fact_id": "F_558c52aa72b3",
+  "grade": "correct",
+  "reason": "Density 750-880 kg/m3 for petroleum products."
+ },
+ {
+  "fact_id": "F_2b61097cee98",
+  "grade": "correct",
+  "reason": "Deposition methods list matches for metal/metallic compound."
+ },
+ {
+  "fact_id": "F_41335dc1dd30",
+  "grade": "correct",
+  "reason": "Nickel range matches."
+ },
+ {
+  "fact_id": "F_fd908d5d50e8",
+  "grade": "correct",
+  "reason": "Etching preferably below about 100 C stated."
+ },
+ {
+  "fact_id": "F_50e84c8830e1",
+  "grade": "correct",
+  "reason": "Claim 9 adds crosslinking agent."
+ },
+ {
+  "fact_id": "F_204c38bcd71a",
+  "grade": "correct",
+  "reason": "Claim 9 step matches."
+ },
+ {
+  "fact_id": "F_b201ef54860e",
+  "grade": "correct",
+  "reason": "Niobium range matches."
+ },
+ {
+  "fact_id": "F_9909f7e0b6cf",
+  "grade": "correct",
+  "reason": "Claim 1 silicon particles under about 1000 nm."
+ },
+ {
+  "fact_id": "F_3df806f23c94",
+  "grade": "correct",
+  "reason": "Claim 21 wear loss 0.085 mm3/s or less."
+ },
+ {
+  "fact_id": "F_e69598daf59c",
+  "grade": "correct",
+  "reason": "Formula (1) range matches, applies to the epoxy resin."
+ },
+ {
+  "fact_id": "F_7560cc5ba6ed",
+  "grade": "correct",
+  "reason": "d50 not more than 10 microns stated."
+ },
+ {
+  "fact_id": "F_4867f2ae0f86",
+  "grade": "correct",
+  "reason": "May include LiCoO2, matches."
+ },
+ {
+  "fact_id": "F_607a65b0c742",
+  "grade": "correct",
+  "reason": "Polymer electrolyte conductivity 1e-8 to 5e-2 S/cm stated."
+ },
+ {
+  "fact_id": "F_0a6fab36de5d",
+  "grade": "correct",
+  "reason": "Cured at 80 C for 72 h stated."
+ }
+]

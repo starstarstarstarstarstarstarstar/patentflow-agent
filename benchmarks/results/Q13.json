@@ -20,15 +20,15 @@
  "retrieval_precision": 0.9,
  "facts": 279,
  "verification": {
-  "supported": 257,
+  "supported": 259,
   "unsupported": 16,
-  "partial": 6
+  "partial": 4
  },
  "quote_in_cited_passage": 266,
  "quote_accuracy": 0.953,
- "report_facts": 257,
+ "report_facts": 259,
  "unsupported_claims": 16,
- "partial_claims": 6,
+ "partial_claims": 4,
  "summary_sentences_dropped": 0,
  "themes": [
   "Materials and compositions",
@@ -60,7 +60,8 @@
    "category": "composition",
    "statement": "Y is C",
    "quote": "Y is C",
-   "passage_text": "7. The compound of claim 1, wherein Y is C."
+   "passage_text": "7. The compound of claim 1, wherein Y is C.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_716730777d46",
@@ -70,7 +71,8 @@
    "category": "process",
    "statement": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2.",
    "quote": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2.",
-   "passage_text": "The mixed CsPbBrI2 IPNCs were synthesized using a modified multi-step process. First, PbI2 and PbBr2 precursors were prepared as follows: 0.174 g PbI2 (or 0.138 g PbBr2) were put into a 100 mL three-neck-round-bottom flask, followed by successive injections of 10 mL ODE, 1 mL OLA, 1 mL OA, and 2 mL TOP. Alternative vacuum pumping and Ar refilling were carried out in a standard Schlenk-line system for 20 min before heating the flask to 120\u00b0 C. for 1 h under Ar flow. Next, the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2. The temperature of the mixed PbI2 and PbBr2 precursor solution was raised to 150\u00b0 C. and then 1.2 mL of the Cs-oleate precursor was injected at 150\u00b0 C. for 10 s to form CsPbBrI2 IPNCs. The reaction was terminated after 10 s, followed by cooling the sample in an ice-water bath to obtain the mixed CsPbBrI2 IPNCs."
+   "passage_text": "The mixed CsPbBrI2 IPNCs were synthesized using a modified multi-step process. First, PbI2 and PbBr2 precursors were prepared as follows: 0.174 g PbI2 (or 0.138 g PbBr2) were put into a 100 mL three-neck-round-bottom flask, followed by successive injections of 10 mL ODE, 1 mL OLA, 1 mL OA, and 2 mL TOP. Alternative vacuum pumping and Ar refilling were carried out in a standard Schlenk-line system for 20 min before heating the flask to 120\u00b0 C. for 1 h under Ar flow. Next, the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2. The temperature of the mixed PbI2 and PbBr2 precursor solution was raised to 150\u00b0 C. and then 1.2 mL of the Cs-oleate precursor was injected at 150\u00b0 C. for 10 s to form CsPbBrI2 IPNCs. The reaction was terminated after 10 s, followed by cooling the sample in an ice-water bath to obtain the mixed CsPbBrI2 IPNCs.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_a3422413fe6a",
@@ -80,7 +82,8 @@
    "category": "composition",
    "statement": "The metal oxide precursor includes a metal acetate.",
    "quote": "wherein the metal oxide precursor includes a metal acetate.",
-   "passage_text": "3. The composition according to claim 1, wherein the metal oxide precursor includes a metal acetate."
+   "passage_text": "3. The composition according to claim 1, wherein the metal oxide precursor includes a metal acetate.",
+   "verifier_v1": "supported"
   },
   {
    "fact_id": "F_1b70db5fac87",
@@ -90,7 +93,14 @@
    "category": "structure",
    "statement": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
    "quote": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
-   "passage_text": "1. An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides; wherein at least some of the photodetectors comprise P-doped and N-doped regions and are configured to respond to illumination with light in selected visible and infrared wavelengths by generating electrical charge carriers; one or more holes that are deliberately formed at the light-receiving surface of each of at least some of the photodetectors, have elongated or other shapes at the light-receiving surfaces, extend into the photodetectors to a depth of 100 to 10000 nm, and are filled at least partly with solid dielectric material; side-isolation comprising solid material between at least portions of the sides of at least some of the photodetectors; a solid dielectric material forming a base dielectric region for the array; electrical contacts configured to provide electrical pathways coupled electrically to at least some of the photodetectors, including for selected reverse-biasing thereof; wherein the presence of said one or more holes increases by a factor of at least 1.1 the absorption of the light by at least some of the photodetectors relative to like photodetectors lacking said holes."
+   "passage_text": "1. An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides; wherein at least some of the photodetectors comprise P-doped and N-doped regions and are configured to respond to illumination with light in selected visible and infrared wavelengths by generating electrical charge carriers; one or more holes that are deliberately formed at the light-receiving surface of each of at least some of the photodetectors, have elongated or other shapes at the light-receiving surfaces, extend into the photodetectors to a depth of 100 to 10000 nm, and are filled at least partly with solid dielectric material; side-isolation comprising solid material between at least portions of the sides of at least some of the photodetectors; a solid dielectric material forming a base dielectric region for the array; electrical contacts configured to provide electrical pathways coupled electrically to at least some of the photodetectors, including for selected reverse-biasing thereof; wherein the presence of said one or more holes increases by a factor of at least 1.1 the absorption of the light by at least some of the photodetectors relative to like photodetectors lacking said holes.",
+   "verifier_v1": "unsupported"
   }
- ]
+ ],
+ "verification_v1": {
+  "supported": 257,
+  "unsupported": 16,
+  "partial": 6
+ },
+ "verifier_version": 2
 }

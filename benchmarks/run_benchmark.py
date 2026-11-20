@@ -179,7 +179,8 @@ def summarize() -> None:
         lines += ["", "## Independent audit of sampled facts", "",
                   "Graded blind (the grader did not see the verifier's verdict) by a second model, "
                   "claude-sonnet, from the passage text alone. Sample: up to 3 accepted and 1 held-back fact "
-                  "per question, drawn with a fixed seed.", "",
+                  "per question (by the version 1 verdict), drawn with a fixed seed. Counts below use the current "
+                  "verdicts.", "",
                   f"- Facts graded: {len(audit)}; grades: {dict(g)}",
                   f"- Of facts the verifier marked supported: {sup_g.get('correct', 0)}/{n_sup} graded correct "
                   f"({pct(sup_g.get('correct', 0), n_sup)}), {sup_g.get('partly', 0)} partly, "
@@ -200,6 +201,18 @@ def summarize() -> None:
                          f"(`{(old_r.get('error') or '')[:110]}`). Rerun: {new_r.get('status')}, "
                          f"{new_r.get('facts', 0)} facts, {nv.get('supported', 0)} supported.")
         lines += ["", "Every other row is from the first pass and was not rerun."]
+    v1 = Counter()
+    for r in rows:
+        for k, n in r.get("verification_v1", {}).items():
+            v1[k] += n
+    if v1:
+        lines += ["", "## Verifier version", "",
+                  f"The table and totals use verifier version {rows[0].get('verifier_version', 2)}, applied to the "
+                  "stored facts without calling the model again. Version 1, which the runs were first scored with, "
+                  f"accepted {v1.get('supported', 0)} facts ({pct(v1.get('supported', 0), tot['facts'])}), with "
+                  f"{v1.get('partial', 0)} partial and "
+                  f"{v1.get('unsupported', 0) + v1.get('invalid_citation', 0)} unsupported. What changed, and a blind "
+                  "audit of the newly accepted facts: [VERIFIER-V2.md](VERIFIER-V2.md)."]
     lines += ["", "## Method", "",
               "- Corpus: USPTO pre-grant publication full text, weekly file ipa241226 (2024-12-26), all 8,116 applications indexed.",
               "- Model: qwen/qwen3.5-9b (Q4_K_M) in LM Studio on one RTX 4090, 16k context, temperature 0.",
