@@ -174,3 +174,24 @@ def test_context_needs_a_quote_that_anchors_the_statement():
 def test_context_never_supplies_numbers_or_units():
     v = _alloy("The aluminium alloy comprises Si at 0.1% to 0.8% in weight %.", "0.1% ≤Si≤0.5%")
     assert v.status == SupportStatus.unsupported
+
+
+def test_quotation_mark_style_does_not_decide_whether_a_quote_is_found():
+    from patentflow.schemas import Passage, PatentDocument
+
+    pn, pid = "APP1-NOA", "APP1-NOA:p1"
+    text = "An examiner’s amendment to the record appears below. The film is called “dense”."
+    passage = Passage(passage_id=pid, publication_number=pn, section="office_action", text=text)
+    docs = {
+        pn: PatentDocument(publication_number=pn, title="t", provider="test", passages=[passage])
+    }
+    for quote in (
+        "An examiner's amendment to the record appears below.",
+        'The film is called "dense".',
+    ):
+        assert (
+            check_fact(fact(quote, quote, pid=pid, pn=pn), docs).status == SupportStatus.supported
+        )
+    # a different word is still a different quote
+    other = "An applicant's amendment to the record appears below."
+    assert check_fact(fact(other, other, pid=pid, pn=pn), docs).status != SupportStatus.supported

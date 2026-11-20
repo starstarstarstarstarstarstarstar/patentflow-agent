@@ -101,9 +101,15 @@ PROSECUTION_LABEL_WORDS = frozenset(
 )
 
 
+_QUOTE_MARKS = str.maketrans({"‘": "'", "’": "'", "‚": "'", "‛": "'", "“": '"', "”": '"', "„": '"'})
+
+
 def normalize(text: str) -> str:
     t = unicodedata.normalize("NFKC", text)
     t = t.replace("−", "-").replace("–", "-").replace("—", "-").replace("µ", "μ")
+    # Version 3: quotation-mark style is typography, not content. Documents use curly marks,
+    # a model copying a quote usually writes straight ones.
+    t = t.translate(_QUOTE_MARKS)
     t = _WS.sub(" ", t).strip().lower()
     return t
 
@@ -248,7 +254,7 @@ def formulas(text: str) -> list[str]:
 # Version of the acceptance rule, recorded with benchmark results.
 # 1: at least 80% of the statement's content words must be in the quote.
 # 2: as 1, or the missing words are in the sentence around the quote (see `quote_context`).
-VERIFIER_VERSION = 2
+VERIFIER_VERSION = 3
 CONTEXT_CHARS = 300
 _SENTENCE_END = re.compile(r"[.!?]\s+")
 _SYMBOL = re.compile(r"(?<![A-Za-z])([A-Z][a-z])(?![a-z])")

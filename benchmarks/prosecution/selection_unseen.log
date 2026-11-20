@@ -1,0 +1,25 @@
+1612: 25 candidates, picked ['18400333']
+1662: 25 candidates, picked ['18401414']
+1712: 25 candidates, picked ['18397004', '18573597']
+1762: 25 candidates, picked ['18401204', '18400275']
+2112: 25 candidates, picked ['18400782']
+2162: 25 candidates, picked ['18400048']
+2412: 25 candidates, picked ['18575692']
+2462: 25 candidates, picked ['18399366']
+2612: 25 candidates, picked ['18400575']
+2662: 25 candidates, picked ['18396920']
+2812: 25 candidates, picked ['18401484', '18575361']
+2862: search failed (ProviderError)
+2862: 0 candidates, picked []
+2863: 25 candidates, picked ['18400543', '18530622']
+3612: 25 candidates, picked ['18399685']
+3662: 25 candidates, picked ['18401248']
+3712: search failed (ProviderError)
+3712: 0 candidates, picked []
+3713: search failed (ProviderError)
+3713: 0 candidates, picked []
+3714: search failed (ProviderError)
+3714: 0 candidates, picked []
+3715: 25 candidates, picked ['18401062']
+3762: 25 candidates, picked ['18400932']
+requests made: 47
