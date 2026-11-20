@@ -1,0 +1,94 @@
+{
+ "id": "Q10",
+ "tech": "Additive manufacturing",
+ "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+ "cpc": [
+  "B22F",
+  "B33Y",
+  "C22"
+ ],
+ "run_id": "run_8a3732b346c8",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 202.9,
+ "log_tail": "ept because it matches additive manufacturing, density, direct metal laser sintering, electron beam melting, laser melting, powder bed fusion, selective laser melting, sintering. Check relevance.\n  warning: US20240428954A1: available text does not mention metal powder, additive manufacturing; kept because it matches additive manufacturing, density, laser melting, selective laser melting, sintering. Check relevance.\n  warning: US20240424735A1: available text does not mention metal powder, additive manufacturing; kept because it matches additive manufacturing, density, laser melting, layer thickness, selective laser melting. Check relevance.\n  warning: US20240427178A1: available text does not mention metal powder, additive manufacturing; kept because it matches beam diameter, density, heat treatment, metal powder, sintering. Check relevance.\n  documents: 10  facts: 163  verification: {'supported': 139, 'unsupported': 22, 'partial': 2}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8a3732b346c8.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8a3732b346c8.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8a3732b346c8.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8a3732b346c8.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8a3732b346c8_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_8a3732b346c8\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 163,
+ "verification": {
+  "supported": 139,
+  "unsupported": 22,
+  "partial": 2
+ },
+ "quote_in_cited_passage": 142,
+ "quote_accuracy": 0.871,
+ "report_facts": 139,
+ "unsupported_claims": 22,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Additive manufacturing",
+  "Processes and methods",
+  "Materials and compositions",
+  "Process conditions",
+  "Metal powder",
+  "Properties and performance",
+  "Process parameters",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 51974,
+ "completion_tokens": 25214,
+ "stage_seconds": {
+  "plan": 3.8,
+  "retrieve": 0.7,
+  "extract": 167.0,
+  "verify": 0.0,
+  "synthesize": 30.9
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_693c27ae2320",
+   "publication_number": "US20240424356A1",
+   "passage_id": "US20240424356A1:[0426]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM).",
+   "quote": "In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM).",
+   "passage_text": "In one embodiment the unitary construction of the frame 10000 comprises cast metal alloy, while further unitary construction embodiments may be formed by forging, stamping, metal injection molding (MIM), metal additive manufacturing (metal AM), and/or freeform injection molding that combines MIM and metal AM. Metal additive manufacturing (metal AM) includes, but is not limited to, powder bed additive manufacturing, metal binder jetting manufacturing, sheet lamination manufacturing, direct energy deposition manufacturing, and bound powder extrusion. One such embodiment utilizes powder bed fusion (PBF) methods employing the use of either a laser or electron beam to melt and fuse the metal powder into a solid. This technique includes the following metal additive manufacturing methods: electron beam melting (EBM), direct metal laser sintering (DMLS), selective heat sintering (SHS), selective laser melting (SLM), and selective laser sintering (SLS). One such metal binder jetting manufacturing embodiment utilizes metal powders that are jetted onto a build platform to print objects using either a continuous or drop on demand (DOD) approach, followed by application of a liquid binder combine the powder layer by layer, building the desired object, followed by post-processing steps of sintering and/or infiltration to be strengthened. One such sheet lamination process includes the joining of sheets, or strips, of material together layer by layer through bonding, ultrasonic welding or ultrasonic additive manufacturing, or brazing to build an object. Sheet lamination methods are low-temperature processes and can bond different materials together. In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM)."
+  },
+  {
+   "fact_id": "F_54ea24652d3e",
+   "publication_number": "US20240424559A1",
+   "passage_id": "US20240424559A1:claim7",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "a temperature of the heating is higher than 70\u00b0 C. and lower than a melting point or a melting temperature of the powder material by 5\u00b0 C. or more",
+   "quote": "wherein a temperature of the heating is higher than 70\u00b0 C. and lower than a melting point or a melting temperature of the powder material by 5\u00b0 C. or more",
+   "passage_text": "7. The printing method according to claim 6, wherein after applying the first liquid material and the second liquid material at the second ratio in the non-molding area of the powder material layer according to the layer printing data, the three-dimensional object printing method further comprises: heating the powder material layer to which the second liquid material is applied; wherein a temperature of the heating is higher than 70\u00b0 C. and lower than a melting point or a melting temperature of the powder material by 5\u00b0 C. or more, so as to promote evaporation of water from the second liquid material, and/or to promote dissolution of the powder material by the first liquid material and to promote the polymerization reaction of the first liquid material."
+  },
+  {
+   "fact_id": "F_406e2deeaf9d",
+   "publication_number": "US20240424555A1",
+   "passage_id": "US20240424555A1:[0006]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "at least 60% of particles of a size greater than 80 microns",
+   "quote": "at least 60% of particles of a size greater than 80 microns",
+   "passage_text": "In some aspects, the techniques described herein relate to a method of manufacturing an in-mold manufactured article, comprising: (a) laying down into a mold a first layer of particles of a material comprising at least one of a) at least 50% of non-regular particles, and b) at least 60% of particles of a size greater than 80 microns; (b) closing the mold; (c) in-mold processing the first layer of particles present in the mold by heating up content of the mold to exert the particles of the material to fuse at least partially with each other to generate a first manufactured layer; (d) decreasing temperature; repeating steps (a) to (d) at least once, whereby a second layer of particles of the material is laid over the first manufactured layer to obtain a second manufactured layer at least partially fused with the first manufactured layer; and demolding the in-mold manufactured article comprising the first manufactured layer and the second manufactured layer. Resulting from that technique, in at least one of the first manufactured layer and the second manufactured layer, the particles are at least partially fused without having melt."
+  },
+  {
+   "fact_id": "F_e705e2fddc71",
+   "publication_number": "US20240424573A1",
+   "passage_id": "US20240424573A1:claim10",
+   "verifier": "unsupported",
+   "category": "process",
+   "statement": "A method, comprising: attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part.",
+   "quote": "A method, comprising: attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part.",
+   "passage_text": "10. A method, comprising: additively manufacturing a first additively manufactured (AM) part configured to connect to a second part via a primary connection applied to an interface between the first AM part and the second part; and attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part."
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "id": "Q09",
+ "tech": "Metallurgy",
+ "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+ "cpc": [
+  "C21",
+  "C22",
+  "B22F"
+ ],
+ "run_id": "run_01ef651ab5b4",
+ "status": "failed",
+ "exit": 2,
+ "wall_s": 797.1,
+ "log_tail": "11-18 02:32:19,704 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-18 02:33:06,085 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 3): model output contained no JSON object\n2026-11-18 02:33:54,405 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-18 02:35:55,065 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-18 02:36:41,460 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-18 02:37:27,781 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 3): model output contained no JSON object\n2026-11-18 02:38:18,060 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-18 02:40:24,183 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-18 02:41:10,640 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-18 02:41:57,032 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 3): model output contained no JSON object\n  error: extract failed: model never produced valid ExtractOutput: model output contained no JSON object\n",
+ "error": "extract failed: model never produced valid ExtractOutput: model output contained no JSON object",
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 7,
+ "retrieval_precision": 0.7,
+ "facts": 49,
+ "verification": {},
+ "quote_in_cited_passage": 43,
+ "quote_accuracy": 0.878,
+ "report_facts": 0,
+ "unsupported_claims": 0,
+ "partial_claims": 0,
+ "summary_sentences_dropped": null,
+ "themes": [],
+ "llm_calls": 22,
+ "prompt_tokens": 64575,
+ "completion_tokens": 101826,
+ "stage_seconds": {
+  "plan": 5.0,
+  "retrieve": 0.8,
+  "extract": 265.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_2d9241eb2f6b",
+   "publication_number": "US20240425952A2",
+   "passage_id": "US20240425952A2:claim2",
+   "verifier": null,
+   "category": "composition",
+   "statement": "The aluminium alloy contains Mn in the range of 0.8% to 1.1% by weight.",
+   "quote": "0.8% \u2264Mn\u22641.1%,",
+   "passage_text": "2. Battery cell housing according to claim 1, wherein, the aluminium alloy strip or sheet has an aluminium alloy with the following alloy constituents in wt %: 0. 2% \u2264Si\u22640.4%, preferably 0.2% \u2264Si\u22640.35%, 0.3% \u2264Fe\u22640.7%, preferably 0.4% \u2264Fe\u22640.7%, Cu\u22640.3%, preferably 0.1% \u2264Cu\u22640.2%, 0.8% \u2264Mn\u22641.1%, 0.8% \u2264Mg\u22641.5%, preferably 0.8% \u2264Mg\u22641.2%, Cr\u22640.1%, preferably Cr\u22640.05%, 0.02% \u2264Zn\u22640.25%, preferably 0.04% \u2264Zn\u22640.25%, 0.005% \u2264Ti\u22640.1%, preferably 0.005% \u2264Ti\u22640.05%, the remainder being Al and unavoidable impurities, individually at most 0.05% and in total at most 0.15%."
+  }
+ ]
+}

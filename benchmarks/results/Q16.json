@@ -1,0 +1,94 @@
+{
+ "id": "Q16",
+ "tech": "Nanomaterials",
+ "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+ "cpc": [
+  "C01B",
+  "B82",
+  "C08K",
+  "H01M"
+ ],
+ "run_id": "run_376b5f21136f",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 231.6,
+ "log_tail": ". Check relevance.\n  warning: US20240424778A1: available text does not mention carbon nanotube, graphene; kept because it matches graphene, oxidation. Check relevance.\n  warning: US20240431034A1: available text does not mention carbon nanotube, graphene; kept because it matches chemical vapor deposition, laser ablation. Check relevance.\n  warning: US20240429377A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 156  verification: {'supported': 142, 'partial': 5, 'unsupported': 9}\n  model calls: 18  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_376b5f21136f.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_376b5f21136f.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_376b5f21136f.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_376b5f21136f.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_376b5f21136f_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_376b5f21136f\n2026-11-18 03:08:27,367 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429377A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the composite particles ...m about 0.4 to about 2.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 156,
+ "verification": {
+  "supported": 142,
+  "partial": 5,
+  "unsupported": 9
+ },
+ "quote_in_cited_passage": 151,
+ "quote_accuracy": 0.968,
+ "report_facts": 142,
+ "unsupported_claims": 9,
+ "partial_claims": 5,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Graphene",
+  "Process conditions",
+  "Carbon nanotube",
+  "Processes and methods",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 51863,
+ "completion_tokens": 29082,
+ "stage_seconds": {
+  "plan": 3.7,
+  "retrieve": 0.8,
+  "extract": 188.2,
+  "verify": 0.0,
+  "synthesize": 38.5
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_a10e8cdb8eb1",
+   "publication_number": "US20240425375A1",
+   "passage_id": "US20240425375A1:abs1",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
+   "quote": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
+   "passage_text": "Graphenic carbon nanoparticles that are dispersed in solvents through the use of dispersant resins are disclosed. The graphenic carbon nanoparticles may be milled prior to dispersion. The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof. The solvents may be aqueous, non-aqueous, inorganic and/or organic solvents. The dispersions are highly stable and may contain relatively high loadings of the graphenic carbon nanoparticles."
+  },
+  {
+   "fact_id": "F_830d8c91bfc7",
+   "publication_number": "US20240425652A1",
+   "passage_id": "US20240425652A1:[0110]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
+   "quote": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
+   "passage_text": "The filler comprises at least one material selected from carbonaceous materials, carbon black, silica, nanocellulose, lignin, clays, nanoclays, metal oxides, metal carbonates, pyrolysis carbon, graphenes, graphene oxides, reduced graphene oxides, carbon nanotubes, single-wall carbon nanotubes, multi-wall carbon nanotubes, or combinations thereof, and coated and treated materials thereof; the filler comprises at least one material selected from carbon black, silica, and coated and treated materials thereof (e.g., carbon black and/or silica and/or silicon-treated carbon black); at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof; at least 90 wt % of the filler is selected from carbon black and coated and treated materials thereof."
+  },
+  {
+   "fact_id": "F_b055f060daf5",
+   "publication_number": "US20240425375A1",
+   "passage_id": "US20240425375A1:claim3",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+   "quote": "the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+   "passage_text": "3. The dispersion of claim 1, wherein the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion."
+  },
+  {
+   "fact_id": "F_0a6fab36de5d",
+   "publication_number": "US20240425895A1",
+   "passage_id": "US20240425895A1:[0221]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "The mixture was then cast into glass molds and cured at 80\u00b0 C. for 72 hours",
+   "quote": "cured at 80\u00b0 C. for 72 hours",
+   "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80\u00b0 C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050\u00b0 C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of \u02dc0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950\u00b0 C."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "Q02",
+ "tech": "Semiconductor fab",
+ "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_8ec6d9b4dd61",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 256.6,
+ "log_tail": "tches ald, atomic layer deposition, chemical vapor deposition, cvd, evaporation, high-k dielectric, metal oxide, physical vapor deposition, precursor, pvd, semiconductor substrate. Check relevance.\n  warning: US20240429055A1: available text does not mention thin film, semiconductor substrate; kept because it matches ald, atomic layer deposition, cvd, deposition method, metal oxide, precursor, process temperature, semiconductor substrate. Check relevance.\n  documents: 10  facts: 176  verification: {'supported': 142, 'partial': 20, 'unsupported': 14}\n  model calls: 21  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8ec6d9b4dd61.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8ec6d9b4dd61.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8ec6d9b4dd61.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8ec6d9b4dd61.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8ec6d9b4dd61_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_8ec6d9b4dd61\n2026-11-18 02:02:55,823 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429319A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The method comprises ste...r in the third opening.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 176,
+ "verification": {
+  "supported": 142,
+  "partial": 20,
+  "unsupported": 14
+ },
+ "quote_in_cited_passage": 167,
+ "quote_accuracy": 0.949,
+ "report_facts": 142,
+ "unsupported_claims": 14,
+ "partial_claims": 20,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Processes and methods",
+  "Materials and compositions",
+  "Dielectric thin film",
+  "Semiconductor substrate",
+  "Process conditions",
+  "Metal thin film",
+  "Precursor",
+  "Deposition method",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 54710,
+ "completion_tokens": 29975,
+ "stage_seconds": {
+  "plan": 5.1,
+  "retrieve": 0.8,
+  "extract": 208.8,
+  "verify": 0.0,
+  "synthesize": 41.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_a57fd3150d31",
+   "publication_number": "US20240429043A1",
+   "passage_id": "US20240429043A1:claim8",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
+   "quote": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
+   "passage_text": "8. The method of claim 1, further comprising: forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles."
+  },
+  {
+   "fact_id": "F_8087d62a537d",
+   "publication_number": "US20240429287A1",
+   "passage_id": "US20240429287A1:[0259]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "a thermal CVD method may be used.",
+   "quote": "Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used.",
+   "passage_text": "Note that the films included in the transistor 150 (the insulating film, the metal oxide film, the oxide semiconductor film, the conductive film, and the like) can be formed by, other than the above methods, a sputtering method, a chemical vapor deposition (CVD) method, a vacuum evaporation method, a pulsed laser deposition (PLD) method, or an ALD method. Alternatively, a coating method or a printing method can be used. Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used. As an example of a thermal CVD method, a metal organic chemical vapor deposition (MOCVD) method can be given."
+  },
+  {
+   "fact_id": "F_951a21491c91",
+   "publication_number": "US20240429043A1",
+   "passage_id": "US20240429043A1:[0003]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
+   "quote": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
+   "passage_text": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor. Atomic layer deposition is one of chemical deposition methods capable of adjusting the thickness of an insulating film or a thin film by adjusting the number of cycles, that is, capable of controlling a monoatomic layer."
+  },
+  {
+   "fact_id": "F_c2ab62a5163c",
+   "publication_number": "US20240429126A1",
+   "passage_id": "US20240429126A1:[0159]",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "examples of suitable dielectric materials include various low-k dielectric materials known in the arts",
+   "quote": "Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts",
+   "passage_text": "In an embodiment, as used throughout the present description, interlayer dielectric (ILD) material is composed of or includes a layer of a dielectric or insulating material. Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts, and combinations thereof. The interlayer dielectric material may be formed by techniques, such as, for example, chemical vapor deposition (CVD), physical vapor deposition (PVD), or by other deposition methods."
+  }
+ ]
+}

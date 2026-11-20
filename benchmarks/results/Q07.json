@@ -1,0 +1,92 @@
+{
+ "id": "Q07",
+ "tech": "Lithography",
+ "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+ "cpc": [
+  "G03F"
+ ],
+ "run_id": "run_a8440b943e0f",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 215.3,
+ "log_tail": "toresist, EUV; kept because it matches negative electrode, positive electrode, solvent. Check relevance.\n  warning: US20240425626A1: available text does not mention photoresist, EUV; kept because it matches negative electrode, positive electrode, solvent. Check relevance.\n  warning: US20240427243A1: available text does not mention photoresist, EUV; kept because it matches acid generator, additive, line width roughness, photoacid generator, resolution, sensitivity, solvent. Check relevance.\n  warning: US20240429559A1: available text does not mention photoresist, EUV; kept because it matches additive, negative electrode, positive electrode, solvent. Check relevance.\n  warning: US20240429435A1: available text does not mention photoresist, EUV; kept because it matches additive, negative electrode, positive electrode, solvent. Check relevance.\n  documents: 10  facts: 137  verification: {'supported': 105, 'partial': 16, 'unsupported': 16}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_a8440b943e0f.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_a8440b943e0f.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_a8440b943e0f.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_a8440b943e0f.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_a8440b943e0f_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_a8440b943e0f\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 137,
+ "verification": {
+  "supported": 105,
+  "partial": 16,
+  "unsupported": 16
+ },
+ "quote_in_cited_passage": 124,
+ "quote_accuracy": 0.905,
+ "report_facts": 105,
+ "unsupported_claims": 16,
+ "partial_claims": 16,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Photoresist",
+  "Materials and compositions",
+  "Process conditions",
+  "EUV",
+  "Processes and methods",
+  "ArF",
+  "Exposure condition",
+  "Properties and performance"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 51918,
+ "completion_tokens": 22483,
+ "stage_seconds": {
+  "plan": 5.8,
+  "retrieve": 1.3,
+  "extract": 178.0,
+  "verify": 0.0,
+  "synthesize": 29.7
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_8c3b2223fd0d",
+   "publication_number": "US20240429045A1",
+   "passage_id": "US20240429045A1:claim4",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+   "quote": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+   "passage_text": "4. The method of claim 3, wherein the halogen-containing gas comprises one or more of a halogen gas and a halide gas."
+  },
+  {
+   "fact_id": "F_687bab908d4f",
+   "publication_number": "US20240429045A1",
+   "passage_id": "US20240429045A1:[0144]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C.",
+   "quote": "Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C.",
+   "passage_text": "Example bias voltages range from 0 V to \u2212500 V, 0 to \u221280 V, for example \u221250 V. Bias voltage may also be expressed in terms of magnitude, e.g., 0 to 500 V, 0 to 80 V, or 0 to 50 V. Example flow rates at the deposition step range from 1 sccm to 2000 sccm, from 1 to 300 sccm, or 100 sccm. Example flow rates at the treatment step range from 1 to 2000 sccm, 1 to 500 sccm, or 300 sccm. Example substrate temperatures range from 40\u00b0 C. to 250\u00b0 or 60\u00b0 C. to 120\u00b0 C. Deposition and treatment exposure time may range from 0.5 s to 20 s in some embodiments, or from 3 s to 10 s, or 4 s to 6 s, with an example of a process time for the multi-cycle process. In some examples, between 10 and 100 cycles are performed."
+  },
+  {
+   "fact_id": "F_6e18b8b875aa",
+   "publication_number": "US20240427246A1",
+   "passage_id": "US20240427246A1:claim2",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+   "quote": "wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+   "passage_text": "2. The resist underlayer film-forming composition according to claim 1, wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms."
+  },
+  {
+   "fact_id": "F_75d2e872006b",
+   "publication_number": "US20240429051A1",
+   "passage_id": "US20240429051A1:claim8",
+   "verifier": "unsupported",
+   "category": "process",
+   "statement": "method of manufacturing a semiconductor device comprises developing the photoresist layer",
+   "quote": "developing the photoresist layer",
+   "passage_text": "8. A method of manufacturing a semiconductor device, comprising: forming a photoresist layer over a material layer on a substrate, wherein the photoresist layer comprises a transition metal complex having a metal-carbon bond; crosslinking a region of the photoresist layer using an EUV radiation; crosslinking the region of the photoresist layer using a hydrophobic organic compound; developing the photoresist layer; and etching the material layer using the photoresist layer as a mask."
+  }
+ ]
+}

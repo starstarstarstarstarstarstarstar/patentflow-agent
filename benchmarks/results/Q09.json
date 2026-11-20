@@ -1,0 +1,96 @@
+{
+ "id": "Q09",
+ "tech": "Metallurgy",
+ "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+ "cpc": [
+  "C21",
+  "C22",
+  "B22F"
+ ],
+ "run_id": "run_b1622697abde",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 694.7,
+ "log_tail": "me/star/Projects/patentflow-agent/var/reports/patentflow_run_b1622697abde.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b1622697abde.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b1622697abde.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b1622697abde.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b1622697abde_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_b1622697abde\n2026-11-20 12:43:20,092 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-20 12:45:22,871 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-20 12:46:10,099 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-20 12:46:10,099 WARNING patentflow.pipeline.orchestrator: extract batch of 15 passages from US20240424616A1 failed (output); splitting\n2026-11-20 12:47:48,953 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-20 12:48:36,352 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-20 12:48:36,352 WARNING patentflow.pipeline.orchestrator: extract batch of 15 passages from US20240425946A1 failed (output); splitting\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 7,
+ "retrieval_precision": 0.7,
+ "facts": 252,
+ "verification": {
+  "supported": 136,
+  "unsupported": 97,
+  "partial": 19
+ },
+ "quote_in_cited_passage": 233,
+ "quote_accuracy": 0.925,
+ "report_facts": 136,
+ "unsupported_claims": 97,
+ "partial_claims": 19,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Steel",
+  "Materials and compositions",
+  "Processes and methods",
+  "Temperature",
+  "Process conditions",
+  "Alloy",
+  "Aluminium",
+  "Composition",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 28,
+ "prompt_tokens": 104628,
+ "completion_tokens": 77931,
+ "stage_seconds": {
+  "plan": 5.3,
+  "retrieve": 69.8,
+  "extract": 566.1,
+  "verify": 0.0,
+  "synthesize": 53.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_2a9f06cde9ce",
+   "publication_number": "US20240424596A1",
+   "passage_id": "US20240424596A1:claim4",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "Im denotes an average current value (kA) in the primary energization step.",
+   "quote": "where: Im denotes an average current value (kA) in the primary energization step, Ip denotes an average current value (kA) in the secondary energization step, and tp denotes a total energization time (ms) in the secondary energization step.",
+   "passage_text": "4. A resistance spot welding method for the resistance spot welded member according to claim 1, the method comprising: a primary energization step of holding the plurality of overlapping steel sheets between a pair of welding electrodes and energizing the steel sheets under application of pressure to join the steel sheets together to thereby form the nugget; and a secondary energization step of performing post-heat treatment after the formation of the nugget, wherein the primary and secondary energization steps satisfy the following formula (5): ( Ip / Im ) 2 \u00d7 tp \u2265 20 \u00d7 C Si + 50 , ( 5 ) where: Im denotes an average current value (kA) in the primary energization step, Ip denotes an average current value (kA) in the secondary energization step, and tp denotes a total energization time (ms) in the secondary energization step."
+  },
+  {
+   "fact_id": "F_aa0411f6a378",
+   "publication_number": "US20240425956A1",
+   "passage_id": "US20240425956A1:[0050]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%.",
+   "quote": "Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%.",
+   "passage_text": "Nitrogen is limited to 0.025% in order to avoid ageing of material and to minimize the precipitation of nitrides during solidification which are detrimental for mechanical properties of the Steel. Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%."
+  },
+  {
+   "fact_id": "F_4af77078cfbb",
+   "publication_number": "US20240424596A1",
+   "passage_id": "US20240424596A1:abs1",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface.",
+   "quote": "At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface.",
+   "passage_text": "A resistance spot welded member includes overlapping steel sheets resistance-spot-welded together at a spot-shaped weld called a nugget, and a Zn alloy layer formed between two of the overlapping steel sheets. At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface. The resistance spot welded member satisfies the following formulas (1) and (2):"
+  },
+  {
+   "fact_id": "F_bc72e9e1c322",
+   "publication_number": "US20240425944A1",
+   "passage_id": "US20240425944A1:claim16",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "The composition includes 0.2% to 0.6% of Silicon.",
+   "quote": "0.2% to 0.6% of Silicon.",
+   "passage_text": "16. The hot rolled steel sheet as recited in claim 15 wherein the composition includes 0.2% to 0.6% of Silicon."
+  }
+ ]
+}

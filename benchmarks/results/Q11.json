@@ -1,0 +1,94 @@
+{
+ "id": "Q11",
+ "tech": "Ceramics",
+ "question": "What ceramic compositions and sintering temperatures are disclosed?",
+ "cpc": [
+  "C04",
+  "C03",
+  "H01G"
+ ],
+ "run_id": "run_0276b75e91fa",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 218.8,
+ "log_tail": "ects/patentflow-agent/var/reports/patentflow_run_0276b75e91fa.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0276b75e91fa.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0276b75e91fa_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_0276b75e91fa\n2026-11-18 02:45:44,258 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240427178A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A paramagnetic garnet-ty...l path length of 25 mm.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 02:47:21,522 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240423677A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The disclosure provides ...d combinations thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 02:47:21,523 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240423677A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Some examples of biocomp...d combinations thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 4,
+ "retrieval_precision": 0.4,
+ "facts": 142,
+ "verification": {
+  "supported": 94,
+  "unsupported": 26,
+  "partial": 22
+ },
+ "quote_in_cited_passage": 123,
+ "quote_accuracy": 0.866,
+ "report_facts": 94,
+ "unsupported_claims": 26,
+ "partial_claims": 22,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Composition",
+  "Sintering",
+  "Materials and compositions",
+  "Process conditions",
+  "Ceramic",
+  "Processes and methods",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 59066,
+ "completion_tokens": 27249,
+ "stage_seconds": {
+  "plan": 4.2,
+  "retrieve": 0.3,
+  "extract": 179.9,
+  "verify": 0.0,
+  "synthesize": 33.9
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_d218a844a292",
+   "publication_number": "US20240429439A1",
+   "passage_id": "US20240429439A1:[0167]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+   "quote": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+   "passage_text": "Clause 33. The method of any clause or example herein, in particular, any one of Clauses 31-32, wherein the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature."
+  },
+  {
+   "fact_id": "F_ce31dad540b5",
+   "publication_number": "US20240425418A1",
+   "passage_id": "US20240425418A1:claim5",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C.",
+   "quote": "said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C.",
+   "passage_text": "5. The process according to claim 1 wherein said cured extruded filament is produced by extruding a gel at a pressure of from about 500 kPa to about 4000 kPa to form an extruded filament and then thermally curing said extruded filament at a temperature of about 70\u00b0 C. to about 250\u00b0 C. to form a cured extruded filament and wherein said cured extruded filament is pyrolyzed at a temperature of about 600\u00b0 C. to about 900\u00b0 C."
+  },
+  {
+   "fact_id": "F_c0edbbc49f23",
+   "publication_number": "US20240425382A1",
+   "passage_id": "US20240425382A1:claim8",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "Magnesium hydroxide crystals are calcined in a calcining furnace at the temperature range from 300 to 700\u00b0 C.",
+   "quote": "calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700\u00b0 C.",
+   "passage_text": "8. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700\u00b0 C."
+  },
+  {
+   "fact_id": "F_e05d65b6b41b",
+   "publication_number": "US20240425382A1",
+   "passage_id": "US20240425382A1:claim4",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "Liquid petroleum products have initial boiling point not less than 150\u00b0 C.",
+   "quote": "initial boiling point not less than 150\u00b0 C.",
+   "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150\u00b0 C., final boiling point not more than 400\u00b0 C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution."
+  }
+ ]
+}

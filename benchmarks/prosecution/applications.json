@@ -1,0 +1,8 @@
+[
+ {"application": "19049395", "title": "Pharmaceutical container with pH protective layer deposited by atomic layer deposition",
+  "why": "first application looked at when the API key was tested (2026-11-20); chosen before the test was designed"},
+ {"application": "18522056", "title": "Scandium precursor for Sc2O3 or Sc2S3 atomic layer deposition",
+  "why": "rule: most recently filed patented application, filed 2021-2023, title contains 'atomic layer deposition', with a Non-Final Rejection and remarks in XML (1st of 137 matches)"},
+ {"application": "18519290", "title": "Systems and methods for homogenous intermixing of precursors in alloy atomic layer deposition",
+  "why": "same rule (2nd match)"}
+]

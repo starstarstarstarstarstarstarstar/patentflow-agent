@@ -169,15 +169,37 @@ def summarize() -> None:
               f"({pct(tot['quote_in_cited_passage'], tot['facts'])})",
               f"- Summary sentences dropped for missing/invalid citations: {tot['dropped']}",
               f"- Time: total {tot['wall'] / 60:.1f} min; median completed run {med:.0f} s; model calls {tot['llm_calls']}"]
+    own = {s["fact_id"] for r in rows for s in r.get("audit_sample", [])}
+    audit = {k: v for k, v in audit.items() if k in own}  # the file also holds prosecution grades
     if audit:
         g = Counter(a["grade"] for a in audit.values())
         sup_g = Counter(a["grade"] for a in audit.values() if a.get("verifier") == "supported")
+        held_g = Counter(a["grade"] for a in audit.values() if a.get("verifier") != "supported")
         n_sup = sum(sup_g.values())
         lines += ["", "## Independent audit of sampled facts", "",
+                  "Graded blind (the grader did not see the verifier's verdict) by a second model, "
+                  "claude-sonnet, from the passage text alone. Sample: up to 3 accepted and 1 held-back fact "
+                  "per question, drawn with a fixed seed.", "",
                   f"- Facts graded: {len(audit)}; grades: {dict(g)}",
                   f"- Of facts the verifier marked supported: {sup_g.get('correct', 0)}/{n_sup} graded correct "
-                  f"({pct(sup_g.get('correct', 0), n_sup)})",
+                  f"({pct(sup_g.get('correct', 0), n_sup)}), {sup_g.get('partly', 0)} partly, "
+                  f"{sup_g.get('wrong', 0)} wrong",
+                  f"- Of facts the verifier held back: {dict(held_g)}",
                   "- Grader instructions and every grade with its reason: `benchmarks/audit/`"]
+    first = sorted((RESULTS / "first_pass").glob("Q*.json"))
+    if first:
+        lines += ["", "## Reruns", "",
+                  f"{len(first)} of {len(rows)} queries failed on the first pass (2026-11-18) and were rerun on "
+                  "2026-11-20 after a fix: a batch of passages the model cannot answer is now split in half and "
+                  "retried instead of failing the run. Their first-pass results are kept in `results/first_pass/`.", ""]
+        for fp in first:
+            old_r = json.loads(fp.read_text())
+            new_r = next((r for r in rows if r["id"] == old_r["id"]), {})
+            nv = new_r.get("verification", {})
+            lines.append(f"- {old_r['id']} first pass: {old_r['status']} after {old_r['wall_s']:.0f} s "
+                         f"(`{(old_r.get('error') or '')[:110]}`). Rerun: {new_r.get('status')}, "
+                         f"{new_r.get('facts', 0)} facts, {nv.get('supported', 0)} supported.")
+        lines += ["", "Every other row is from the first pass and was not rerun."]
     lines += ["", "## Method", "",
               "- Corpus: USPTO pre-grant publication full text, weekly file ipa241226 (2024-12-26), all 8,116 applications indexed.",
               "- Model: qwen/qwen3.5-9b (Q4_K_M) in LM Studio on one RTX 4090, 16k context, temperature 0.",

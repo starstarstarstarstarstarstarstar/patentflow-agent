@@ -1,0 +1,94 @@
+{
+ "id": "Q03",
+ "tech": "Oxide semiconductors",
+ "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+ "cpc": [
+  "H01L",
+  "H10"
+ ],
+ "run_id": "run_6fcc45b340e9",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 199.8,
+ "log_tail": " channel; kept because it matches ald, atomic layer deposition, channel layer, chemical vapor deposition, cvd, deposition, spin coating. Check relevance.\n  warning: US20240431148A1: available text does not mention thin film transistor, channel; kept because it matches active layer, ald, atomic layer deposition, chemical vapor deposition, cvd, deposition, evaporation, indium gallium zinc oxide, oxide semiconductor, spin coating, sputtering. Check relevance.\n  documents: 10  facts: 128  verification: {'supported': 115, 'unsupported': 9, 'partial': 4}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_6fcc45b340e9.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_6fcc45b340e9.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_6fcc45b340e9.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_6fcc45b340e9.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_6fcc45b340e9_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_6fcc45b340e9\n2026-11-18 02:04:52,165 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240431172A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The oxide-based semicond...de (IGZO) and the like.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 128,
+ "verification": {
+  "supported": 115,
+  "unsupported": 9,
+  "partial": 4
+ },
+ "quote_in_cited_passage": 119,
+ "quote_accuracy": 0.93,
+ "report_facts": 115,
+ "unsupported_claims": 9,
+ "partial_claims": 4,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Channel",
+  "Materials and compositions",
+  "Deposition",
+  "Processes and methods",
+  "Metal oxide semiconductor",
+  "IGZO",
+  "Process conditions",
+  "Thin film transistor",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 56325,
+ "completion_tokens": 23907,
+ "stage_seconds": {
+  "plan": 3.7,
+  "retrieve": 0.8,
+  "extract": 151.2,
+  "verify": 0.0,
+  "synthesize": 43.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_b113ee01e72d",
+   "publication_number": "US20240429305A1",
+   "passage_id": "US20240429305A1:claim2",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
+   "quote": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
+   "passage_text": "2. The method of claim 1, wherein the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin, wherein the forming includes at least one of deposition of the germanium layer or diffusion of germanium to form the germanium layer."
+  },
+  {
+   "fact_id": "F_fa9a9f247d72",
+   "publication_number": "US20240429305A1",
+   "passage_id": "US20240429305A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
+   "quote": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
+   "passage_text": "6. The method of claim 1, wherein the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer."
+  },
+  {
+   "fact_id": "F_52f6aab4675c",
+   "publication_number": "US20240431111A1",
+   "passage_id": "US20240431111A1:[0168]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
+   "quote": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
+   "passage_text": "The contact structures including the staircase contacts 1738 and the BSG contacts 1762, 1764, 1766 can be formed by disposing a conductive material in the contact holes. In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof. The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof. In some embodiments, the contact structures can also include a metal silicide, including WSix, CoSix, NiSix, or AlSix, etc. In some embodiments, the contact structures can be coplanar with the insulating layer 1682 using a planarization process, for example, a CMP process."
+  },
+  {
+   "fact_id": "F_604bee88dd2f",
+   "publication_number": "US20240429104A1",
+   "passage_id": "US20240429104A1:[0065]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "the temperature may be between about 50\u00b0 C. and about 100\u00b0 C.",
+   "quote": "The temperature may be between about 50\u00b0 C. and about 100\u00b0 C.",
+   "passage_text": "The temperature may be between about 20\u00b0 C. and about 250\u00b0 C., such as between about 20\u00b0 C. and about 50\u00b0 C., between about 50\u00b0 C. and about 100\u00b0 C., between about 100\u00b0 C. and about 150\u00b0 C., between about 150\u00b0 C. and about 200\u00b0 C., or between about 200\u00b0 C. and about 250\u00b0 C."
+  }
+ ]
+}

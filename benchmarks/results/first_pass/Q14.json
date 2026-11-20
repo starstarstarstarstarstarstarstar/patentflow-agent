@@ -1,0 +1,49 @@
+{
+ "id": "Q14",
+ "tech": "OLED",
+ "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+ "cpc": [
+  "H10K",
+  "C09K",
+  "C07"
+ ],
+ "run_id": "run_306feeda1c59",
+ "status": "failed",
+ "exit": 2,
+ "wall_s": 196.0,
+ "log_tail": " US20240427148A1: available text does not mention organic, light-emitting; kept because it matches electron injection layer, emission layer, encapsulation layer, hole injection layer, substrate. Check relevance.\n  warning: US20240431171A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  warning: US20240425537A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n2026-11-18 02:59:59,784 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240431171A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A device comprising: a f...organic emissive layer.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 03:02:45,679 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240425537A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The moiety represented b...d combinations thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n  error: extract failed: model server HTTP 400: {\"error\":\"The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 16855>= n_ctx: 16384). Try to load the model with a larger context length, or provide a shorter input.\"}\n",
+ "error": "extract failed: model server HTTP 400: {\"error\":\"The number of tokens to keep from the initial prompt is greater than the context length (n_keep: 16855>= n_ctx: 16384). Try to load the model with a larger context length, or provide a shorter input.\"}",
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 175,
+ "verification": {},
+ "quote_in_cited_passage": 162,
+ "quote_accuracy": 0.926,
+ "report_facts": 0,
+ "unsupported_claims": 0,
+ "partial_claims": 0,
+ "summary_sentences_dropped": null,
+ "themes": [],
+ "llm_calls": 7,
+ "prompt_tokens": 18136,
+ "completion_tokens": 25035,
+ "stage_seconds": {
+  "plan": 5.3,
+  "retrieve": 0.8,
+  "extract": 189.5
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_878bfa375dc3",
+   "publication_number": "US20240431131A1",
+   "passage_id": "US20240431131A1:claim6",
+   "verifier": null,
+   "category": "performance",
+   "statement": "The fluorescent material has a first emission spectrum with a first peak wavelength.",
+   "quote": "the fluorescent material has a first emission spectrum with a first peak wavelength",
+   "passage_text": "6. A light-emitting element comprising: a pair of electrodes; a first EL layer and a second EL layer between the pair of electrodes; and a charge generation layer between the first EL layer and the second EL layer, wherein the first EL layer comprises a first light-emitting layer and a second light-emitting layer, wherein the first light-emitting layer comprises a fluorescent material and a first host material, wherein the second light-emitting layer comprises a first phosphorescent material, wherein the first host material has one of an anthracene skeleton and a tetracene skeleton, wherein a S1 level of the first host material is higher than the S1 level of the fluorescent material, wherein that the T1 level of the first host material is lower than the T1 level of the fluorescent material, wherein the second EL layer comprises a third light-emitting layer, wherein the third light-emitting layer comprises a second phosphorescent material, wherein the fluorescent material has a first emission spectrum with a first peak wavelength, wherein the first phosphorescent material has a second emission spectrum with a second peak wavelength, wherein each of the first peak wavelength and the second peak wavelength is 420 nm or more and 480 nm or less, wherein a difference between the first peak wavelength and the second peak wavelength is larger than or equal 0 nm and smaller than or equal to 30 nm, and wherein the first peak wavelength is shorter than or equal to the second peak wavelength."
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "Q15",
+ "tech": "Electrocatalysis",
+ "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+ "cpc": [
+  "C25B",
+  "B01J",
+  "C01B",
+  "H01M"
+ ],
+ "run_id": "run_e4e079b9b431",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 168.7,
+ "log_tail": "te, her, negative electrode, positive electrode. Check relevance.\n  warning: US20240424444A1: available text does not mention electrolysis, hydrogen; kept because it matches catalyst composition, catalyst material, her, metal catalyst. Check relevance.\n  warning: US20240429378A1: available text does not mention electrolysis, hydrogen; kept because it matches electrode composition, electrode material, electrolyte, her, negative electrode, positive electrode. Check relevance.\n  documents: 10  facts: 114  verification: {'supported': 112, 'partial': 2}\n  model calls: 21  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e4e079b9b431.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e4e079b9b431.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e4e079b9b431.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e4e079b9b431.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e4e079b9b431_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_e4e079b9b431\n2026-11-18 03:03:43,089 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240426008A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='proton-conductive fluori...or combinations thereof', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 114,
+ "verification": {
+  "supported": 112,
+  "partial": 2
+ },
+ "quote_in_cited_passage": 114,
+ "quote_accuracy": 1.0,
+ "report_facts": 112,
+ "unsupported_claims": 0,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Catalyst material",
+  "Hydrogen production",
+  "Structures and devices",
+  "Electrode material",
+  "Anode",
+  "Cathode",
+  "Process conditions",
+  "Processes and methods",
+  "Properties and performance"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 49544,
+ "completion_tokens": 20873,
+ "stage_seconds": {
+  "plan": 4.8,
+  "retrieve": 0.6,
+  "extract": 128.9,
+  "verify": 0.0,
+  "synthesize": 34.1
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_de9e41a00a86",
+   "publication_number": "US20240426008A1",
+   "passage_id": "US20240426008A1:[0044]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "cathode ink comprising Pt/C catalyst",
+   "quote": "a cathode ink comprising Pt/C catalyst",
+   "passage_text": "An anode ink comprising an IrO2 oxygen evolution reaction (OER) catalyst, water, a solution of poly(3,4-ethylenedioxythiophene) (PEDOT), EtOH, a Nafion\u00ae ionomer suspension, and glycerol was coated on the surface of the PAH/SPEEK polyelectrolyte bilayers of the CPEM membrane prepared in Example 1 using a Mayer rod coating method. After the anode coating, the anode catalyst-coated membrane was dried for 30 min at 60\u00b0 C. The anode IrO2 loading was about 1.0 mg/cm2. Then, a cathode ink comprising Pt/C catalyst, water, a PEDOT solution, EtOH, a Nafion\u00ae ionomer suspension, and glycerol was coated on a second surface of the CPEM membrane using the Mayer rod coating method to form a three-layer catalyst-coated membrane CPEM-CCM. The CPEM-CCM was dried for 30 min at 60\u00b0 C. and then for another 2 h at 100\u00b0 C. The cathode Pt loading was about 0.2 mg/cm2. The CPEM-CCM was soaked in 0.1M H2SO4 for 24 hours at room temperature, rinsed with ultra-pure water, and finally air dried for 16 h at room temperature."
+  },
+  {
+   "fact_id": "F_aa98fc024388",
+   "publication_number": "US20240426001A1",
+   "passage_id": "US20240426001A1:claim10",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst",
+   "quote": "polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst",
+   "passage_text": "10. The large-area and freestanding metal-based nanomembrane electrocatalyst of claim 9, wherein the polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst."
+  },
+  {
+   "fact_id": "F_02ba9c47430e",
+   "publication_number": "US20240429417A1",
+   "passage_id": "US20240429417A1:claim7",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less",
+   "quote": "wherein the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less",
+   "passage_text": "7. The electrode material according to claim 1, wherein the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less."
+  },
+  {
+   "fact_id": "F_6364b5aca97f",
+   "publication_number": "US20240425991A1",
+   "passage_id": "US20240425991A1:abs1",
+   "verifier": "partial",
+   "category": "structure",
+   "statement": "The particles of MnO are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower",
+   "quote": "and are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower",
+   "passage_text": "A method of generating oxygen including applying a potential of greater than 0 to 2.0 V to an electrochemical cell that is at least partially submerged in an aqueous solution such that on applying the potential the aqueous solution is oxidized thereby forming oxygen. The electrochemical cell includes an electrocatalyst and a counter electrode. The electrocatalyst includes a nickel foam substrate and a layer of particles of manganese oxide having a formula of MnxOy on a surface of the nickel foam substrate, where x is an integer from 1 to 7, and where y is an integer from 1 to 13. The particles of MnO have a spherical shape with an average diameter of 5-15 nanometers (nm) and are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower."
+  }
+ ]
+}

@@ -28,7 +28,8 @@ with sync_playwright() as p:
         pg.get_by_role("tab", name=tab).click()
         pg.wait_for_timeout(4000)
         if name == "ui_review":
-            pg.locator('[data-testid="stExpander"] summary').first.click()
+            # expanders of other tabs stay in the page but hidden: click the first visible one
+            pg.locator('[data-testid="stExpander"] summary >> visible=true').first.click()
             pg.wait_for_timeout(1500)
         pg.screenshot(path=str(out / f"{name}.png"), full_page=False)
         print("saved", name)

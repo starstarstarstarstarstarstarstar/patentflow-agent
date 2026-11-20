@@ -1,0 +1,96 @@
+{
+ "id": "Q13",
+ "tech": "Photovoltaics",
+ "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+ "cpc": [
+  "H10K",
+  "H10F",
+  "H01L",
+  "H02S"
+ ],
+ "run_id": "run_065518611194",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 369.1,
+ "log_tail": "rocess, spin coating, sputtering, transport layer. Check relevance.\n  documents: 10  facts: 279  verification: {'supported': 257, 'unsupported': 16, 'partial': 6}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_065518611194.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_065518611194.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_065518611194.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_065518611194.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_065518611194_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_065518611194\n2026-11-18 02:56:12,235 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429342A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='This is obtained by virt...or of 100 are obtained.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 02:56:12,235 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429342A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The method further compr... laser induced cutting.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 279,
+ "verification": {
+  "supported": 257,
+  "unsupported": 16,
+  "partial": 6
+ },
+ "quote_in_cited_passage": 266,
+ "quote_accuracy": 0.953,
+ "report_facts": 257,
+ "unsupported_claims": 16,
+ "partial_claims": 6,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Layer",
+  "Fabrication",
+  "Processes and methods",
+  "Material",
+  "Structures and devices",
+  "Perovskite solar cell",
+  "Process conditions",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 70628,
+ "completion_tokens": 46576,
+ "stage_seconds": {
+  "plan": 4.6,
+  "retrieve": 0.8,
+  "extract": 313.2,
+  "verify": 0.1,
+  "synthesize": 49.9
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_eca5b3b8e82b",
+   "publication_number": "US20240431198A1",
+   "passage_id": "US20240431198A1:claim7",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "Y is C",
+   "quote": "Y is C",
+   "passage_text": "7. The compound of claim 1, wherein Y is C."
+  },
+  {
+   "fact_id": "F_716730777d46",
+   "publication_number": "US20240424464A1",
+   "passage_id": "US20240424464A1:[0039]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2.",
+   "quote": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2.",
+   "passage_text": "The mixed CsPbBrI2 IPNCs were synthesized using a modified multi-step process. First, PbI2 and PbBr2 precursors were prepared as follows: 0.174 g PbI2 (or 0.138 g PbBr2) were put into a 100 mL three-neck-round-bottom flask, followed by successive injections of 10 mL ODE, 1 mL OLA, 1 mL OA, and 2 mL TOP. Alternative vacuum pumping and Ar refilling were carried out in a standard Schlenk-line system for 20 min before heating the flask to 120\u00b0 C. for 1 h under Ar flow. Next, the PbBr2 precursor was injected quickly into the PbI2 precursor at 120\u00b0 C. at a volume ratio of 1:2. The temperature of the mixed PbI2 and PbBr2 precursor solution was raised to 150\u00b0 C. and then 1.2 mL of the Cs-oleate precursor was injected at 150\u00b0 C. for 10 s to form CsPbBrI2 IPNCs. The reaction was terminated after 10 s, followed by cooling the sample in an ice-water bath to obtain the mixed CsPbBrI2 IPNCs."
+  },
+  {
+   "fact_id": "F_a3422413fe6a",
+   "publication_number": "US20240429112A1",
+   "passage_id": "US20240429112A1:claim3",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The metal oxide precursor includes a metal acetate.",
+   "quote": "wherein the metal oxide precursor includes a metal acetate.",
+   "passage_text": "3. The composition according to claim 1, wherein the metal oxide precursor includes a metal acetate."
+  },
+  {
+   "fact_id": "F_1b70db5fac87",
+   "publication_number": "US20240429332A1",
+   "passage_id": "US20240429332A1:claim1",
+   "verifier": "unsupported",
+   "category": "structure",
+   "statement": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
+   "quote": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
+   "passage_text": "1. An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides; wherein at least some of the photodetectors comprise P-doped and N-doped regions and are configured to respond to illumination with light in selected visible and infrared wavelengths by generating electrical charge carriers; one or more holes that are deliberately formed at the light-receiving surface of each of at least some of the photodetectors, have elongated or other shapes at the light-receiving surfaces, extend into the photodetectors to a depth of 100 to 10000 nm, and are filled at least partly with solid dielectric material; side-isolation comprising solid material between at least portions of the sides of at least some of the photodetectors; a solid dielectric material forming a base dielectric region for the array; electrical contacts configured to provide electrical pathways coupled electrically to at least some of the photodetectors, including for selected reverse-biasing thereof; wherein the presence of said one or more holes increases by a factor of at least 1.1 the absorption of the light by at least some of the photodetectors relative to like photodetectors lacking said holes."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "Q04",
+ "tech": "Li-ion cathodes",
+ "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_476d9d979331",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 335.3,
+ "log_tail": "run_476d9d979331.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_476d9d979331_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_476d9d979331\n2026-11-18 02:08:44,899 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-18 02:09:56,616 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429436A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the sulfide-based solid ...xIx, wherein 0\u2264x\u22642', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 02:10:23,028 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429373A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The lithium transition m...0.9 and lower than 1.1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-18 02:12:38,404 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240429372A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A cathode active materia...n the total shell mass.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 171,
+ "verification": {
+  "supported": 143,
+  "unsupported": 21,
+  "partial": 7
+ },
+ "quote_in_cited_passage": 152,
+ "quote_accuracy": 0.889,
+ "report_facts": 143,
+ "unsupported_claims": 21,
+ "partial_claims": 7,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Synthesis",
+  "Cathode active material",
+  "Materials and compositions",
+  "Process conditions",
+  "Processes and methods",
+  "Calcination",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 60748,
+ "completion_tokens": 37480,
+ "stage_seconds": {
+  "plan": 3.2,
+  "retrieve": 0.5,
+  "extract": 286.4,
+  "verify": 0.0,
+  "synthesize": 44.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_1063dbcf2e96",
+   "publication_number": "US20240429386A1",
+   "passage_id": "US20240429386A1:[0055]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "the temperature for the first sintering processing is 292\u00b0 C., 295\u00b0 C., 298\u00b0 C., 300\u00b0 C., 302\u00b0 C., 305\u00b0 C., or 309\u00b0 C.",
+   "quote": "the temperature for the first sintering processing is 292\u00b0 C., 295\u00b0 C., 298\u00b0 C., 300\u00b0 C., 302\u00b0 C., 305\u00b0 C., or 309\u00b0 C.",
+   "passage_text": "In an implementation, the sintering includes: performing first sintering processing at 290-310\u00b0 C., and heating a temperature to 550-600\u00b0 C. for second sintering processing. In an implementation, the temperature for the first sintering processing is 292\u00b0 C., 295\u00b0 C., 298\u00b0 C., 300\u00b0 C., 302\u00b0 C., 305\u00b0 C., or 309\u00b0 C. In an implementation, the temperature for the second sintering processing includes, but is not limited to, 555\u00b0 C., 560\u00b0 C., 565\u00b0 C., 570\u00b0 C., 575\u00b0 C., 580\u00b0 C., 585\u00b0 C., 590\u00b0 C., 595\u00b0 C., or 600\u00b0 C."
+  },
+  {
+   "fact_id": "F_310feccff8c5",
+   "publication_number": "US20240429372A1",
+   "passage_id": "US20240429372A1:[0150]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm.",
+   "quote": "The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm.",
+   "passage_text": "The assembly of the 18650 cylindrical battery starts with calendering the cathode and the anode using an automatic calendering machine with a pressure of 2-10 tons to obtain the thickness of the cathode and the anode of 100-160 and 50-160 \u03bcm, respectively. Then, the cathode and the anode were cut into 5.5-6.0 cm in width and 55-70 cm in length using an automatic cutter. Then, the head portion of the cathode was welded with an aluminium strip using a welding machine and the end portion of the anode was welded with a nickel strip using a welding machine as well. Then, the electrodes were then wound together with a ceramic film between the two electrodes to prevent a short circuit using an automatic winding machine. The wound electrodes were then loaded into an 18650 cylindrical battery case. The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm. The electrolyte solution used was lithium hexafluorophosphate which was dissolved in a mixture of 90-70% wt carbonate-based electrolyte solution, e.g., ethyl carbonate, dimethyl carbonate, and ethyl methyl carbonate and 10-30% wt fluorinate-based electrolyte solution. The battery was then charged using an automatic battery charger before wrapping the battery with a polyvinyl chloride (PVC) sheet at a temperature of 120-160\u00b0 C. in a belt oven to obtain the exemplary 18650 cylindrical battery prepared from the cathode comprising the active material according to the present invention."
+  },
+  {
+   "fact_id": "F_ab58424f2e96",
+   "publication_number": "US20240429467A1",
+   "passage_id": "US20240429467A1:[0138]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "the cathode active material may include lithium iron phosphate (LFP)-based cathode active materials",
+   "quote": "lithium iron phosphate (LFP)-based cathode active materials",
+   "passage_text": "In some embodiments, the cathode active material may include a lithium-transition metal oxide. For example, the cathode active material may include a lithium-transition metal oxide such as lithium cobalt oxide (LiCoO2), lithium manganese oxide (LiMn2O4), lithium nickel oxide (LiNiO2), and lithium iron phosphate (LFP)-based cathode active materials, etc., or a lithium-transition metal composite oxide in which some of these transition metals are substituted by another transition metal."
+  },
+  {
+   "fact_id": "F_6407139bb73c",
+   "publication_number": "US20240429376A1",
+   "passage_id": "US20240429376A1:[0069]",
+   "verifier": "partial",
+   "category": "process",
+   "statement": "The composite fiber membrane was pre-sintered at 500\u00b0 C. for 2 hours under an air atmosphere",
+   "quote": "pre-sintered at 500\u00b0 C. for 2 hours under an air atmosphere",
+   "passage_text": "The above-mentioned composite fiber membrane was placed in a muffle furnace and pre-sintered at 500\u00b0 C. for 2 hours under an air atmosphere, and was placed in plasma equipment and sintered under an argon atmosphere for 2 hours, with a sintering temperature of 900\u00b0 C. and power of 200 W of the plasma equipment to obtain the composite anode material."
+  }
+ ]
+}

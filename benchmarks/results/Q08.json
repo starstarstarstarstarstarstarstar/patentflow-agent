@@ -1,0 +1,95 @@
+{
+ "id": "Q08",
+ "tech": "CMP",
+ "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+ "cpc": [
+  "C09G",
+  "C09K",
+  "H01L",
+  "B24B"
+ ],
+ "run_id": "run_0908323b5628",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 186.3,
+ "log_tail": "l, ph value. Check relevance.\n  warning: US20240424641A1: available text does not mention slurry, polishing; kept because it matches abrasive material, abrasive particles. Check relevance.\n  warning: US20240424154A1: available text does not mention slurry, polishing; kept because it matches abrasive material, ph level. Check relevance.\n  warning: US20240425723A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 139  verification: {'supported': 104, 'partial': 1, 'unsupported': 34}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0908323b5628.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0908323b5628.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0908323b5628.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0908323b5628.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0908323b5628_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_0908323b5628\n2026-11-18 02:25:59,693 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240425723A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the abrasives are select...nd combinations thereof', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 3,
+ "retrieval_precision": 0.3,
+ "facts": 139,
+ "verification": {
+  "supported": 104,
+  "partial": 1,
+  "unsupported": 34
+ },
+ "quote_in_cited_passage": 105,
+ "quote_accuracy": 0.755,
+ "report_facts": 104,
+ "unsupported_claims": 34,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Abrasive",
+  "Process conditions",
+  "Chemical mechanical polishing",
+  "Slurry",
+  "Properties and performance",
+  "PH",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 46703,
+ "completion_tokens": 23238,
+ "stage_seconds": {
+  "plan": 3.4,
+  "retrieve": 0.3,
+  "extract": 147.2,
+  "verify": 0.0,
+  "synthesize": 35.1
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_1c722d5a96d4",
+   "publication_number": "US20240425723A1",
+   "passage_id": "US20240425723A1:abs1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "non-porous, and solid polishing pads",
+   "quote": "non-porous, and solid polishing pads",
+   "passage_text": "A novel pad-in-a-bottle (PIB) technology and PIB-type advanced chemical-mechanical planarization (CMP) Copper or THROUGH-SILICON VIA (TSV) CMP compositions, systems and processes have been disclosed. The role of conventional polishing pad asperities is played by high-quality micron-size polyurethane (PU) beads that are comparable to the sizes of pores and asperities in polishing pads. The less expensive non-porous, and solid polishing pads were less expensive, have been employed for reducing electronic device fabrication cost. There are benefits for using PIB-type Cu CMP slurries vs Non-PIB type Cu CMP slurries. Increased Cu removal rates at different applied down forces and sliding velocities, reduced Cu line dishing across different sized Cu line features and slightly reduced averaged COF have been observed using PIB-type Cu CMP slurries."
+  },
+  {
+   "fact_id": "F_daf587cc6dbe",
+   "publication_number": "US20240425737A1",
+   "passage_id": "US20240425737A1:claim7",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the abrasive grains contain the metal oxide and the metal hydroxide",
+   "quote": "the abrasive grains contain the metal oxide and the metal hydroxide",
+   "passage_text": "7. The slurry according to claim 4, wherein the abrasive grains contain the metal oxide and the metal hydroxide."
+  },
+  {
+   "fact_id": "F_e745555bf5cd",
+   "publication_number": "US20240425737A1",
+   "passage_id": "US20240425737A1:claim9",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
+   "quote": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
+   "passage_text": "9. The slurry according to claim 1, wherein a zeta potential of the abrasive grains in the slurry is +10 mV or more."
+  },
+  {
+   "fact_id": "F_d341284173d4",
+   "publication_number": "US20240429399A1",
+   "passage_id": "US20240429399A1:[0033]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "the fuses can melt at a temperature of at least about 1,200\u00b0 C.",
+   "quote": "the fuses can melt at a temperature of at least about 1,200\u00b0 C.",
+   "passage_text": "In some embodiments, the fuses can melt at a temperature of at least about 100\u00b0 C., at least about 150\u00b0 C., at least about 200\u00b0 C., at least about 250\u00b0 C., at least about 300\u00b0 C., at least about 350\u00b0 C., at least about 400\u00b0 C., at least about 450\u00b0 C., at least about 500\u00b0 C., at least about 550\u00b0 C., at least about 600\u00b0 C., at least about 650\u00b0 C., at least about 700\u00b0 C., at least about 750\u00b0 C., at least about 800\u00b0 C., at least about 850\u00b0 C., at least about 900\u00b0 C., at least about 950\u00b0 C., at least about 1,000\u00b0 C., at least about 1,050\u00b0 C., at least about 1,100\u00b0 C., at least about 1,150\u00b0 C., at least about 1,200\u00b0 C., at least about 1,250\u00b0 C., at least about 1,300\u00b0 C., at least about 1,350\u00b0 C., at least about 1,400\u00b0 C., or at least about 1,450\u00b0 C. In some embodiments, the fuses can melt at a temperature of no more than about 1,500\u00b0 C., no more than about 1,450\u00b0 C., no more than about 1,400\u00b0 C., no more than about 1,350\u00b0 C., no more than about 1,300\u00b0 C., no more than about 1,250\u00b0 C., no more than about 1,200\u00b0 C., no more than about 1,150\u00b0 C., no more than about 1,100\u00b0 C., no more than about 1,050\u00b0 C., no more than about 1,000\u00b0 C., no more than about 950\u00b0 C., no more than about 900\u00b0 C., no more than about 850\u00b0 C., no more than about 800\u00b0 C., no more than about 750\u00b0 C., no more than about 700\u00b0 C., no more than about 650\u00b0 C., no more than about 600\u00b0 C., no more than about 550\u00b0 C., no more than about 500\u00b0 C., no more than about 450\u00b0 C., no more than about 400\u00b0 C., no more than about 350\u00b0 C., no more than about 300\u00b0 C., no more than about 250\u00b0 C., no more than about 200\u00b0 C., or no more than about 150\u00b0 C. Combinations of the above-referenced fuse melting temperature are also possible (e.g., at least about 100\u00b0 C. and no more than about 1,500\u00b0 C. or at least about 200\u00b0 C. and no more than about 600\u00b0 C.), inclusive of all values and ranges therebetween. In some embodiments, the fuses can melt at a temperature of about 100\u00b0 C., about 150\u00b0 C., about 200\u00b0 C., about 250\u00b0 C., about 300\u00b0 C., about 350\u00b0 C., about 400\u00b0 C., about 450\u00b0 C., about 500\u00b0 C., about 550\u00b0 C., about 600\u00b0 C., about 650\u00b0 C., about 700\u00b0 C., about 750\u00b0 C., about 800\u00b0 C., about 850\u00b0 C., about 900\u00b0 C., about 950\u00b0 C., about 1,000\u00b0 C., about 1,050\u00b0 C., about 1,100\u00b0 C., about 1,150\u00b0 C., about 1,200\u00b0 C., about 1,250\u00b0 C., about 1,300\u00b0 C., about 1,350\u00b0 C., about 1,400\u00b0 C., about 1,450\u00b0 C., or about 1,500\u00b0 C."
+  }
+ ]
+}

@@ -1,0 +1,932 @@
+[
+ {
+  "fact_id": "F_cef5285d8aad",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429435A1",
+  "statement": "particles of an inorganic material having a diameter or thickness from 2 nm to 10 μm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate",
+  "quote": "particles of an inorganic material having a diameter or thickness from 2 nm to 10 μm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate",
+  "passage_text": "2. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 μm and comprises (A) a polymer electrolyte, comprising from 0.1% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte having a lithium ion conductivity from 10−8 to 5×10−2 S/cm; and (B) particles of an inorganic material having a diameter or thickness from 2 nm to 10 μm and occupying a weight fraction from 1% to 98% based on the total weight of the composite particulate.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_261dbfcfe851",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-CTNF-2024-11-18",
+  "statement": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+  "quote": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+  "passage_text": "None of the prior art discovered describes all the limitations alone or in combination, thus the prior art fails to teach or suggest all the limitations of claims 1-20.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_aec7b3b601c0",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240424778A1",
+  "statement": "Suitable curing agents are activated at elevated temperatures (e.g. temperature above 150° F. (65° C.)).",
+  "quote": "Suitable curing agents include a variety of latent amine-based curing agents, which are activated at elevated temperatures (e.g. temperature above 150° F. (65° C.)).",
+  "passage_text": "Suitable curing agents include a variety of latent amine-based curing agents, which are activated at elevated temperatures (e.g. temperature above 150° F. (65° C.)). The term “amine-based” means containing an amine compound or group. Examples of suitable curing agents include dicyandiamide (DICY), 4, 4′-diamino-diphenylsulfone (4,4′DDS), and 3,3′-diaminodiphenylsulfone (3,3′DDS), guanamine, guanidine, aminoguanidine, piperidine, combinations and derivatives thereof. Compounds in the class of imidazoles and amine complexes may also be used. In an embodiment, the curing agent is dicyandiamide. The amine curing agent is present in an amount within the range of about 1% to about 5% by weight based on the total weight of the resin film composition.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_e05d65b6b41b",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Liquid petroleum products have initial boiling point not less than 150° C.",
+  "quote": "initial boiling point not less than 150° C.",
+  "passage_text": "4. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by adding liquid petroleum products that are products of direct and/or vacuum oil refining with initial boiling point not less than 150° C., final boiling point not more than 400° C., density within the range from 750 to 880 kg/m3 in the amount of 0.0001-0.01% wt., to magnesium chloride solution.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a1a1fac4414d",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-NOA-2025-02-27",
+  "statement": "The examiner withdrew the rejections under 35 U.S.C 103 in light of the amendments made in the reply of 2/13/2025.",
+  "quote": "The rejections under 35 U.S.C 103 are withdrawn in light of the amendments made in the reply of 2/13/2025.",
+  "passage_text": "The rejections under 35 U.S.C 103 are withdrawn in light of the amendments made in the reply of 2/13/2025.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_0a6fab36de5d",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425895A1",
+  "statement": "The mixture was then cast into glass molds and cured at 80° C. for 72 hours",
+  "quote": "cured at 80° C. for 72 hours",
+  "passage_text": "A carbon aerogel was produced via sol-gel polymerization of resorcinol and formaldehyde; acetic acid was used as a catalyst to create a micron-sized porous network [T. Baumann, et al., Journal of Non-Crystalline Solids, 354:3513-3515 (2008)]. Briefly, a 37% formaldehyde solution (17.9 g, 0.224 mol) and resorcinol (12.3 g, 0.112 mol) were dissolved in 15 mL water before adding glacial acetic acid (0.44 g, 0.007 mol). The mixture was then cast into glass molds and cured at 80° C. for 72 hours. Water was removed from the newly formed organic hydrogels by acetone wash, followed by drying with supercritical CO2. The organic aerogels were then carbonized at 1050° C. for 3 hours under an N2 atmosphere, creating aerogel monoliths with densities of ˜0.55 g/cm3. An activation step was performed under flowing CO2 (10 sccm) at 950° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_e745555bf5cd",
+  "kind": "landscape",
+  "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+  "document": "US20240425737A1",
+  "statement": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
+  "quote": "a zeta potential of the abrasive grains in the slurry is +10 mV or more",
+  "passage_text": "9. The slurry according to claim 1, wherein a zeta potential of the abrasive grains in the slurry is +10 mV or more.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_8195aa5a1f31",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-REM-2025-02-14",
+  "statement": "Applicant amends independent claims 1 and 11 to address informalities and indefiniteness rejections.",
+  "quote": "Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments.",
+  "passage_text": "REMARKS Claim Objections Claims 1 and 11 are objected to because of informalities. Applicant herein amends claims 1 and 11, and respectfully requests reconsideration of claims 1 and 11 in view of the amendments. Claim Rejection under 35 U.S.C. 4 112 Claims 1-20 are rejected under 35 U.S.C. § 112(b) or 35 U.S.C. § 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre- AIA 35 U.S.C. § 112, the applicant), regards as the invention. Applicant herein amends independent claims 1 and 11, and respectfully requests reconsideration of claims 1-20 in view of the amendments.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_21534d4bc61d",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-NOA-2025-03-10",
+  "statement": "Authorization for this examiner’s amendment was given in an interview with Justin Brask on 2/25/2025.",
+  "quote": "Authorization for this examiner’s amendment was given in an interview with Justin Brask on 2/25/2025.",
+  "passage_text": "Authorization for this examiner’s amendment was given in an interview with Justin Brask on 2/25/2025.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_5b671053ed04",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240424643A1",
+  "statement": "Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil.",
+  "quote": "Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil.",
+  "passage_text": "The raised features comprise an organic polymer. Exemplary polymers include thermosetting polymers as described for the at least partially cured binders hereinbefore and/or thermoplastic organic polymers. For example, thermoplastic raised features may be melt extruded or coated from a needle/nozzle dispenser (e.g., as a mixture in solvent) as continuous stripes onto the back side of the fabric backing. Likewise, a thermosetting polymer or a curable composition containing a thermosetting polymer may be coated from a needle/nozzle dispenser (a hollow needle or nozzle), gravure roll, or rotary stencil). Of these, needle coating, is often preferred, and has the advantage that heating is typically not required, although it may be desired to include a solvent and/or reactive diluent. Such methods are within the capability of those having ordinary skill in the art.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_15962fa85778",
+  "kind": "landscape",
+  "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+  "document": "US20240426895A1",
+  "statement": "high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide)",
+  "quote": "high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide)",
+  "passage_text": "Each gate structure 140 includes a gate dielectric layer such as, for example, a high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide). Examples of high-k materials also include, but are not limited to, metal oxides such as hafnium silicon oxynitride, lanthanum oxide, lanthanum aluminum oxide, zirconium oxide, zirconium silicon oxide, zirconium silicon oxynitride, tantalum oxide, titanium oxide, barium strontium titanium oxide, barium titanium oxide, strontium titanium oxide, yttrium oxide, aluminum oxide, lead scandium tantalum oxide, and lead zinc niobate. According to an embodiment, the gate structures 140 each include a gate region including a work-function metal (WFM) layer, including but not necessarily limited to, for a PFET, titanium nitride (TiN), tantalum nitride (TaN) or ruthenium (Ru), and for an NFET, TiN, titanium aluminum nitride (TiAlN), titanium aluminum carbon nitride (TiAlCN), titanium aluminum carbide (TiAlC), tantalum aluminum carbide (TaAlC), tantalum aluminum carbon nitride (TaAlCN) or lanthanum (La) doped TiN, TaN, which can be deposited on the gate dielectric layer. The gate regions can also each further include a gate metal layer including, but not necessarily limited to, metals, such as, for example, tungsten, cobalt, zirconium, tantalum, titanium, aluminum, ruthenium, copper, metal carbides, metal nitrides, transition metal aluminides, tantalum carbide, titanium carbide, tantalum magnesium carbide, or combinations thereof deposited on the WFM layer and the gate dielectric layer.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b113ee01e72d",
+  "kind": "landscape",
+  "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+  "document": "US20240429305A1",
+  "statement": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
+  "quote": "the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin",
+  "passage_text": "2. The method of claim 1, wherein the providing the germanium-comprising layer includes forming a germanium layer over a silicon fin, wherein the forming includes at least one of deposition of the germanium layer or diffusion of germanium to form the germanium layer.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_dc0ce428d505",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-CLM-2025-02-14",
+  "statement": "Claim 11 was amended to add 'film for a' and 'g' and 'ate' and 'gate' and 'g' and 'ate' and 'gate' and 'R' and '1' and '-CH' and '2' and '-' and delete 'R1-CH' and '2'.",
+  "quote": "[Text added by this amendment: \"film for a\"; \"g\"; \"ate\"; \"gate\"; \"g\"; \"ate\"; \"gate\"; \"R\"; \"1\"; \"-CH\"; \"2\"; \"-\"] [Text deleted by this amendment: \"R1-CH\"; \"2\"]",
+  "passage_text": "11. (Currently Amended) A method of fabricating a film for a gate insulator, the method comprising:forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: forming a gate dielectric film comprising scandium, wherein forming the gate dielectric film comprises using a precursor compound having the structural formula: wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein [[R3]] R3 is a group different from an R1-CH2- - group. [Text added by this amendment: \"film for a\"; \"g\"; \"ate\"; \"gate\"; \"g\"; \"ate\"; \"gate\"; \"R\"; \"1\"; \"-CH\"; \"2\"; \"-\"] [Text deleted by this amendment: \"R1-CH\"; \"2\"]",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_8087d62a537d",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429287A1",
+  "statement": "a thermal CVD method may be used.",
+  "quote": "Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used.",
+  "passage_text": "Note that the films included in the transistor 150 (the insulating film, the metal oxide film, the oxide semiconductor film, the conductive film, and the like) can be formed by, other than the above methods, a sputtering method, a chemical vapor deposition (CVD) method, a vacuum evaporation method, a pulsed laser deposition (PLD) method, or an ALD method. Alternatively, a coating method or a printing method can be used. Although a sputtering method and a PECVD method are typical examples of the deposition method, a thermal CVD method may be used. As an example of a thermal CVD method, a metal organic chemical vapor deposition (MOCVD) method can be given.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_66f96828bafc",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-NOA-2025-03-10",
+  "statement": "Claim 5: delete “alkyls selected from” and change “or” to “and”.",
+  "quote": "Claim 5: delete “alkyls selected from” and change “or” to “and”.",
+  "passage_text": "Claim 5: delete “alkyls selected from” and change “or” to “and”.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_626ae002d6e6",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-CTNF-2024-11-18",
+  "statement": "Kawahara teaches that different reactants only need to be isolated if they react with one another",
+  "quote": "Kawahara teaches that different reactants only need to be isolated if they react with one another (see Kawahara paragraph [0069])",
+  "passage_text": "Senzaki does not specifically teach whether or not the second reactant is through the plenum used to supply the reactant. However, Kawahara teaches that different reactants only need to be isolated if they react with one another (see Kawahara paragraph [0069]). It would have been obvious to a person of skill in the art at the time of the effective filing date that the first reactant (nitrogen) and second reactant (oxygen) of Senzaki could have used the same plenum because they do not react with one another and reusing the same plenum for both significantly reduces the complexity of the gas supply system and injector required.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_782a841b0b6f",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-09-04",
+  "statement": "The applicant states that the amendments were made solely to sharpen claim language and not in acquiescence of any patentability concerns.",
+  "quote": "Applicant has amended the allowed claims solely to further sharpen the claim language, and not in acquiescence of any patentability concerns.",
+  "passage_text": "REMARKS Discussion of Claim Amendment Applicant has amended the allowed claims solely to further sharpen the claim language, and not in acquiescence of any patentability concerns. Thus, claim 35 has been amended to delete the term \"deposited by\" as unnecessary and claim 42 has been amended to replace \"deposit\" with \"deposited\" to improve readability. No new matter has been added by way of these amendments.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_693c27ae2320",
+  "kind": "landscape",
+  "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+  "document": "US20240424356A1",
+  "statement": "In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM).",
+  "quote": "In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM).",
+  "passage_text": "In one embodiment the unitary construction of the frame 10000 comprises cast metal alloy, while further unitary construction embodiments may be formed by forging, stamping, metal injection molding (MIM), metal additive manufacturing (metal AM), and/or freeform injection molding that combines MIM and metal AM. Metal additive manufacturing (metal AM) includes, but is not limited to, powder bed additive manufacturing, metal binder jetting manufacturing, sheet lamination manufacturing, direct energy deposition manufacturing, and bound powder extrusion. One such embodiment utilizes powder bed fusion (PBF) methods employing the use of either a laser or electron beam to melt and fuse the metal powder into a solid. This technique includes the following metal additive manufacturing methods: electron beam melting (EBM), direct metal laser sintering (DMLS), selective heat sintering (SHS), selective laser melting (SLM), and selective laser sintering (SLS). One such metal binder jetting manufacturing embodiment utilizes metal powders that are jetted onto a build platform to print objects using either a continuous or drop on demand (DOD) approach, followed by application of a liquid binder combine the powder layer by layer, building the desired object, followed by post-processing steps of sintering and/or infiltration to be strengthened. One such sheet lamination process includes the joining of sheets, or strips, of material together layer by layer through bonding, ultrasonic welding or ultrasonic additive manufacturing, or brazing to build an object. Sheet lamination methods are low-temperature processes and can bond different materials together. In a direct energy deposition manufacturing embodiment a focused energy source, such as a laser or electron beam, is directed at the building material to melt it while it is simultaneously being deposited layer by layer, and/or may incorporate use of a heated nozzle to deposit melted material onto the specified surface where it solidifies, which may include powder DED such as laser metal deposition (LMD) and/or laser engineering net shaping (LENS), as well as wire DED techniques such as electron beam additive manufacturing (EBAM).",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_9391556e3d44",
+  "kind": "landscape",
+  "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+  "document": "US20240429279A1",
+  "statement": "The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like.",
+  "quote": "The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like.",
+  "passage_text": "A stack 104 is formed on the substrate 102. The stack 104 includes an etch stop layer 106, a first multilayer stack 108, a middle multilayer stack 110 and a second multilayer stack 112 formed on the substrate 102 in sequence. The etch stop layer 106 is formed on the substrate 102 and has an etch selectivity to the substrate 102. In some embodiments, the etch stop layer 106 includes a high-k dielectric material, and in these embodiments, the etch stop layer 106 may have a dielectric constant greater than about 7.0, and may include a metal oxide or a silicate of Hf, Al, Zr, La, Mg, Ba, Ti, or Pb, or combinations thereof. The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_aa98fc024388",
+  "kind": "landscape",
+  "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+  "document": "US20240426001A1",
+  "statement": "polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst",
+  "quote": "polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst",
+  "passage_text": "10. The large-area and freestanding metal-based nanomembrane electrocatalyst of claim 9, wherein the polymer surface buckling-enabled exfoliation comprises the following steps: using a polymer layer on a substrate as a scaffold to support a metal film; inducing controlled buckling on the polymer surface; and exfoliating the metal film to obtain the large-area and freestanding metal-based nanomembrane electrocatalyst.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_4af77078cfbb",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240424596A1",
+  "statement": "At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface.",
+  "quote": "At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface.",
+  "passage_text": "A resistance spot welded member includes overlapping steel sheets resistance-spot-welded together at a spot-shaped weld called a nugget, and a Zn alloy layer formed between two of the overlapping steel sheets. At least one of the steel sheets is a galvanized steel sheet having a Zn-based coated layer on its steel sheet surface. The resistance spot welded member satisfies the following formulas (1) and (2):",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_75d2e872006b",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240429051A1",
+  "statement": "method of manufacturing a semiconductor device comprises developing the photoresist layer",
+  "quote": "developing the photoresist layer",
+  "passage_text": "8. A method of manufacturing a semiconductor device, comprising: forming a photoresist layer over a material layer on a substrate, wherein the photoresist layer comprises a transition metal complex having a metal-carbon bond; crosslinking a region of the photoresist layer using an EUV radiation; crosslinking the region of the photoresist layer using a hydrophobic organic compound; developing the photoresist layer; and etching the material layer using the photoresist layer as a mask.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_951a21491c91",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429043A1",
+  "statement": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
+  "quote": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor",
+  "passage_text": "Atomic layer deposition is used as a process of forming an insulating film of a capacitor. Atomic layer deposition is one of chemical deposition methods capable of adjusting the thickness of an insulating film or a thin film by adjusting the number of cycles, that is, capable of controlling a monoatomic layer.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c8497cc0e422",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-CTNF-2024-11-18",
+  "statement": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line.",
+  "quote": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required.",
+  "passage_text": "Claims 1 and 11 are objected to because of the following informalities: Change R3 to R3 and R1 to R1 in last line. Appropriate correction is required.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_1c722d5a96d4",
+  "kind": "landscape",
+  "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+  "document": "US20240425723A1",
+  "statement": "non-porous, and solid polishing pads",
+  "quote": "non-porous, and solid polishing pads",
+  "passage_text": "A novel pad-in-a-bottle (PIB) technology and PIB-type advanced chemical-mechanical planarization (CMP) Copper or THROUGH-SILICON VIA (TSV) CMP compositions, systems and processes have been disclosed. The role of conventional polishing pad asperities is played by high-quality micron-size polyurethane (PU) beads that are comparable to the sizes of pores and asperities in polishing pads. The less expensive non-porous, and solid polishing pads were less expensive, have been employed for reducing electronic device fabrication cost. There are benefits for using PIB-type Cu CMP slurries vs Non-PIB type Cu CMP slurries. Increased Cu removal rates at different applied down forces and sliding velocities, reduced Cu line dishing across different sized Cu line features and slightly reduced averaged COF have been observed using PIB-type Cu CMP slurries.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_096aa304463f",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-05-27",
+  "statement": "The application is in good and proper form for allowance.",
+  "quote": "The application is in good and proper form for allowance.",
+  "passage_text": "REMARKS The Office Action and Applicant's Response The Office Action sets forth the following grounds for rejection: (1) Claims 31-52 stand rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in U.S. Patent No. 12,109,173 Bl. (2) Claims 31-52 stand provisionally rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in co-pending application No. 18/825,247 (which has since issued as US Patent No. 12,303,461 B1). Applicant submits herewith e-terminal disclaimers with respect to the '173 patent and the '461 patent, merely as an administrative convenience to remove the obviousness-type double patenting rejections. See Quad Environmental Technologies Corp. v. Union Sanitary District, 946 F.2d 870, 20 USPQ2d 1392 (Fed. Cir. 1991). The filing of the terminal disclaimers is not an admission that the subject matter of the present claims is obvious over the claims of the above two patents. In view of the foregoing, the obviousness-type double patenting rejections cannot stand and should be withdrawn Conclusion The application is in good and proper form for allowance. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. /Xavier Pillai/ Xavier Pillai, Ph.D., Reg. No. 39,799 L g Telephone: 312-616-5600 Lc~ iigFacsimile: 312-616-5700 Date: May 27, 2025 Page 2 of2",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_716730777d46",
+  "kind": "landscape",
+  "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+  "document": "US20240424464A1",
+  "statement": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120° C. at a volume ratio of 1:2.",
+  "quote": "the PbBr2 precursor was injected quickly into the PbI2 precursor at 120° C. at a volume ratio of 1:2.",
+  "passage_text": "The mixed CsPbBrI2 IPNCs were synthesized using a modified multi-step process. First, PbI2 and PbBr2 precursors were prepared as follows: 0.174 g PbI2 (or 0.138 g PbBr2) were put into a 100 mL three-neck-round-bottom flask, followed by successive injections of 10 mL ODE, 1 mL OLA, 1 mL OA, and 2 mL TOP. Alternative vacuum pumping and Ar refilling were carried out in a standard Schlenk-line system for 20 min before heating the flask to 120° C. for 1 h under Ar flow. Next, the PbBr2 precursor was injected quickly into the PbI2 precursor at 120° C. at a volume ratio of 1:2. The temperature of the mixed PbI2 and PbBr2 precursor solution was raised to 150° C. and then 1.2 mL of the Cs-oleate precursor was injected at 150° C. for 10 s to form CsPbBrI2 IPNCs. The reaction was terminated after 10 s, followed by cooling the sample in an ice-water bath to obtain the mixed CsPbBrI2 IPNCs.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_df1cb3e52374",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-NOA-2025-03-10",
+  "statement": "Claim 4: delete “alkyls selected from” and change “or” to “and”.",
+  "quote": "Claim 4: delete “alkyls selected from” and change “or” to “and”.",
+  "passage_text": "Claim 4: delete “alkyls selected from” and change “or” to “and”.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a3217e384d77",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-CLM-2025-02-10-3",
+  "statement": "Claims 1-30 were canceled.",
+  "quote": "1. - 30. (Canceled)",
+  "passage_text": "1. - 30. (Canceled)",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_996c91f52b4d",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429436A1",
+  "statement": "the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less",
+  "quote": "the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less",
+  "passage_text": "2. The all-solid-state secondary battery of claim 1, wherein: a Young's modulus of the inorganic particles is greater than that of the sulfide-based solid electrolyte, the inorganic particles have a Young's modulus of 50 GPa to 1,000 GPa, and the sulfide-based solid electrolyte has a Young's modulus of 40 GPa or less.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_1b70db5fac87",
+  "kind": "landscape",
+  "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+  "document": "US20240429332A1",
+  "statement": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
+  "quote": "An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides.",
+  "passage_text": "1. An integrated structure comprising: an array of pillars comprising SI, Ge, and/or SiGe alloy semiconductor material, wherein at least some of the pillars are configured as photodetectors that have respective light-receiving surfaces and respective sides; wherein at least some of the photodetectors comprise P-doped and N-doped regions and are configured to respond to illumination with light in selected visible and infrared wavelengths by generating electrical charge carriers; one or more holes that are deliberately formed at the light-receiving surface of each of at least some of the photodetectors, have elongated or other shapes at the light-receiving surfaces, extend into the photodetectors to a depth of 100 to 10000 nm, and are filled at least partly with solid dielectric material; side-isolation comprising solid material between at least portions of the sides of at least some of the photodetectors; a solid dielectric material forming a base dielectric region for the array; electrical contacts configured to provide electrical pathways coupled electrically to at least some of the photodetectors, including for selected reverse-biasing thereof; wherein the presence of said one or more holes increases by a factor of at least 1.1 the absorption of the light by at least some of the photodetectors relative to like photodetectors lacking said holes.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_543921a97d55",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-CTNF-2024-11-18",
+  "statement": "Kwong teaches that two reactants can be supplied through different injectors",
+  "quote": "Kwong teaches that two reactants can be supplied through different injectors (Kwong Fig. 5, first reactant injector A and second reactant injector B)",
+  "passage_text": "Inagaki in view of Senzaki does not teach the second reactant is supplied through a different plenum than one of the plenums used to supply the reactant. However, Kwong teaches that two reactants can be supplied through different injectors (Kwong Fig. 5, first reactant injector A and second reactant injector B). It would have been obvious to a person of skill in the art at the time of the effective filing date that the showerhead of Inagaki in view of Senzaki could have had an additional plenum and injector, through which the second reactant was supplied, because this avoids are reaction or contamination between the different reactants.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_272dcd9f0ebc",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-CLM-2025-09-04",
+  "statement": "Claim 35 was amended to specify reactants for TiO2, ZrO2, and MgO deposition.",
+  "quote": "35. (Currently Amended) The pharmaceutical container of claim 31, wherein (i) the pH protective layer comprises TiO2 deposited by utilizing tetrakis(dimethylamino)titanium (TDMAT), tetrakis(diethylamino)titanium (TDEAT), or tetrakis(ethylmethylamino)titanium (TEMAT) or a combination thereof, as a reactant or reactants; (ii) the pH protective layer comprises ZrO2 deposited by utilizing tetrakisdimethylamidozirconium (Zr(NMe2)4), tetrakisethylmethylamidozirconium Zr(NMeEt)4, or tetrakisdiethylamidozirconium Zr(NEt2)4, or a combination thereof, as a reactant or reactants; and/or (iii) the pH protective layer comprises MgOdeposited by utilizing Mg(thd)2(2,2,6,6-tetramethyl-3,5-heptanedionate magnesium), Mg(Cp)2(bis(cyclopentadienyl)magnesium), or Mg(EtCp)2 (bis(ethylcyclopentadienyl)magnesium), or a combination thereof, as a reactant or reactants. (iii) the pH protective layer comprises MgOdeposited by utilizing Mg(thd)2(2,2,6,6-tetramethyl-3,5-heptanedionate magnesium), Mg(Cp)2(bis(cyclopentadienyl)magnesium), or Mg(EtCp)2 (bis(ethylcyclopentadienyl)magnesium), or a combination thereof, as a reactant or reactants. [Text deleted by this amendment: \"and i\"; \"s\"; \"and i\"; \"s\"]",
+  "passage_text": "35. (Currently Amended) The pharmaceutical container of claim 31, wherein (i) the pH protective layer comprises TiO2 deposited by utilizing tetrakis(dimethylamino)titanium (TDMAT), tetrakis(diethylamino)titanium (TDEAT), or tetrakis(ethylmethylamino)titanium (TEMAT) or a combination thereof, as a reactant or reactants; (ii) the pH protective layer comprises ZrO2 deposited by utilizing tetrakisdimethylamidozirconium (Zr(NMe2)4), tetrakisethylmethylamidozirconium Zr(NMeEt)4, or tetrakisdiethylamidozirconium Zr(NEt2)4, or a combination thereof, as a reactant or reactants; and/or (iii) the pH protective layer comprises MgOdeposited by utilizing Mg(thd)2(2,2,6,6-tetramethyl-3,5-heptanedionate magnesium), Mg(Cp)2(bis(cyclopentadienyl)magnesium), or Mg(EtCp)2 (bis(ethylcyclopentadienyl)magnesium), or a combination thereof, as a reactant or reactants. (iii) the pH protective layer comprises MgOdeposited by utilizing Mg(thd)2(2,2,6,6-tetramethyl-3,5-heptanedionate magnesium), Mg(Cp)2(bis(cyclopentadienyl)magnesium), or Mg(EtCp)2 (bis(ethylcyclopentadienyl)magnesium), or a combination thereof, as a reactant or reactants. [Text deleted by this amendment: \"and i\"; \"s\"; \"and i\"; \"s\"]",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_bc72e9e1c322",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425944A1",
+  "statement": "The composition includes 0.2% to 0.6% of Silicon.",
+  "quote": "0.2% to 0.6% of Silicon.",
+  "passage_text": "16. The hot rolled steel sheet as recited in claim 15 wherein the composition includes 0.2% to 0.6% of Silicon.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_e12255f20913",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429439A1",
+  "statement": "the first material composition can satisfy a chemical formula of LiALaBM′CM″DZrEOF, LiALaBM′CM″DTaEOF, or LiALaBM′CM″DNbEOF.",
+  "quote": "the first material composition can satisfy a chemical formula of LiALaBM′CM″DZrEOF, LiALaBM′CM″DTaEOF, or LiALaBM′CM″DNbEOF.",
+  "passage_text": "In some embodiments, the first material composition, the second material composition, or both can include the element corresponding to the desired ion to be conducted, among other constituent elements. For example, when the ion-conducting structure is used as an SSE for an Li ion battery, the first material composition and/or the second material composition can comprise Li. In some embodiments, the first material composition can satisfy a chemical formula of LiALaBM′CM″DZrEOF, LiALaBM′CM″DTaEOF, or LiALaBM′CM″DNbEOF, where 4<A<8.5, 1.5<B<4, 0≤C≤2, 0≤D≤2, 0≤E<2, and 10<F<13, M′ is a first one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta, and M″ is a second one selected from Al, Mo, W, Nb, Sb, Ca, Ba, Sr, Ce, Hf, Rb, or Ta. Alternatively, is some embodiments, the first material composition can satisfy a chemical formula of LiALaBZrCAlDM′″EOF, where 5<A<7.7, 2<B<4, 0<C≤2.5, 0≤D<2, 0≤E<2, and 10<F<13, and M′″ is Nb, Ta, V, W, Mo, or Sb. For example, the SSE formed by sintering of the first material composition can be selected from the group consisting of perovskite-type Li3xLa2/3−xTiO3, NASICON-type Li1.3Al0.3Ti1.7(PO4)3, NASICON-type Li1+xAlxGe2−x(PO4)3, garnet-type Li7La3Zr2O12 (LLZO), garnet-type Li7La3Zr1.4Ta0.6O12 (LLTZO), LISICON-type Li14Zn(GeO4)4, thio-LISICON-type Li4−xGe1−xPxS4, argyrodite-type Li6PS5Cl, and anti-perovskite-type Li3OCl. The properties of such exemplary SSE materials are provided below in Table 2.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_cea33cda6489",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429435A1",
+  "statement": "the polymer electrolyte has a lithium ion conductivity from 10−8 to 5×10−2 S/cm",
+  "quote": "wherein said polymer electrolyte has a lithium ion conductivity from 10−8 to 5×10−2 S/cm",
+  "passage_text": "1. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 μm and comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are embedded or dispersed in or bonded by said polymer electrolyte, wherein said polymer electrolyte has a lithium ion conductivity from 10−8 to 5×10−2 S/cm and wherein said active material primary particles have a diameter or thickness from 1 nm to 20 μm and occupy a weight fraction from 5% to 98% based on the total weight of the composite particulate; (c) particles of an inorganic material having a diameter or thickness from 2 nm to 20 μm and occupying a weight fraction from 0% to 30% based on the total weight of the composite particulate; and (d) an electron-conducting additive having a weight fraction of 0% to 30% based on the total weight of the composite particulate.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a021ad0dcadf",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429391A1",
+  "statement": "optional particles of a non-ionically conducting polymer binder",
+  "quote": "optional particles of a non-ionically conducting polymer binder",
+  "passage_text": "In another aspect, the invention provides all-solid-state energy device comprising at least one positive electrode and at least one negative electrode pair, wherein the negative electrode is an alloying or an insertion type solid state negative electrode, comprising a dry electrode composition including: particles of an electrochemically active material selected from hard carbon, graphite; silicon; phosphorus; selenium; antimony; bismuth; lithium alloys such as lithium titanates, particularly lithium titanium oxide; or metallic anode materials such as lithium metal and sodium metal; optional particles of electronically conductive additive; optional particles of a non-ionically conducting polymer binder; and an internal ionic binder in the form of a preformed intimate composite of organic ionic plastic crystal (OIPC) selected from the group consisting of: C2mpyrBF4; C2mpyrFSI; and C2mpyrTFSI, and transport ion salt selected from the group consisting of LiFSI, LiBF4, LiTFSI, LiOTf2, NaFSI, NaBF4, NaTSI, NaTFSI, or NaOTf2.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_eca5b3b8e82b",
+  "kind": "landscape",
+  "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+  "document": "US20240431198A1",
+  "statement": "Y is C",
+  "quote": "Y is C",
+  "passage_text": "7. The compound of claim 1, wherein Y is C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c2afd0d9f293",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-CLM-2025-02-13",
+  "statement": "Claim 1 was amended to include specific text additions.",
+  "quote": "[Text added by this amendment: \"each of the\"; \"p\"; \"lurality of\"; \"p\"; \"lenums having uniform dimensions throughout,\"; \"each of the\"; \"p\"; \"lurality of\"; \"p\"; \"lenums having uniform dimensions throughout,\"]",
+  "passage_text": "1. (Currently Amended) A showerhead comprising:a plurality of plenums stacked in a sequential order in an axial direction perpendicular to a semiconductor substrate, the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout, the plurality of plenums being disjoint from each other and configured to respectively supply a first metal precursor, a second metal precursor, and a reactant via the respective plenums without intermixing the first metal precursor, the second metal precursor, and the reactant in the plurality of plenums; anda plurality of through holes positioned in the plurality of plenums, the through holes of the respective plenums being arranged in a radial direction, the radial direction being perpendicular to the axial direction, in the same sequential order as the sequential order of the plenums; the through holes of the plenums opening along a flat surface at a bottom of the showerhead, the flat surface extending radially fully across the bottom of the showerhead. a plurality of plenums stacked in a sequential order in an axial direction perpendicular to a semiconductor substrate, the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout, the plurality of plenums being disjoint from each other and configured to respectively supply a first metal precursor, a second metal precursor, and a reactant via the respective plenums without intermixing the first metal precursor, the second metal precursor, and the reactant in the plurality of plenums; and a plurality of through holes positioned in the plurality of plenums, the through holes of the respective plenums being arranged in a radial direction, the radial direction being perpendicular to the axial direction, in the same sequential order as the sequential order of the plenums; the through holes of the plenums opening along a flat surface at a bottom of the showerhead, the flat surface extending radially fully across the bottom of the showerhead. [Text added by this amendment: \"each of the\"; \"p\"; \"lurality of\"; \"p\"; \"lenums having uniform dimensions throughout,\"; \"each of the\"; \"p\"; \"lurality of\"; \"p\"; \"lenums having uniform dimensions throughout,\"]",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_364d52da7853",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-CTNF-2024-11-18",
+  "statement": "Claims 1-9 are rejected under 35 U.S.C. 103 as being unpatentable over Inagaki et al. (WO 2004/024982) in view of Senzaki (U.S. Publication No. 2006/0110930)",
+  "quote": "Claims 1-9 are rejected under 35 U.S.C. 103 as being unpatentable over Inagaki et al. (WO 2004/024982) in view of Senzaki (U.S. Publication No. 2006/0110930)",
+  "passage_text": "Claims 1-9 are rejected under 35 U.S.C. 103 as being unpatentable over Inagaki et al. (WO 2004/024982) in view of Senzaki (U.S. Publication No. 2006/0110930)",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_90578acd9f02",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-REM-2025-02-13",
+  "statement": "It is believed that a full and complete response has been made to the outstanding Office Action and that the present application is in condition for allowance.",
+  "quote": "It is believed that a full and complete response has been made to the outstanding Office Action and that the present application is in condition for allowance.",
+  "passage_text": "CONCLUSION It is believed that all of the stated grounds of rejection have been properly traversed, accommodated, or rendered moot. Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections. It is believed that a full and complete response has been made to the outstanding Office Action and that the present application is in condition for allowance. Thus, prompt and favorable consideration of this response is respectfully requested. If the Examiner believes that personal communication will expedite prosecution of this application, the Examiner is invited to telephone the undersigned at (248) 641- 1600. Respectfully submitted,Dated: February 13, 2025 By: Hemant M. KeskarReg. No. 61,776HARNESS, DICKEY & PIERCE, P.L.C.P.O. Box 828Bloomfield Hills, Michigan 48303(248) 641-1600MDW/HMK/hjp28789547.1",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_12e2bb3ce216",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-02-10",
+  "statement": "Applicant states that no new matter has been added by the amendments.",
+  "quote": "No new matter has been added by way of these amendments.",
+  "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_82b3c661056f",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-02-10",
+  "statement": "Applicant reserves the right to pursue claims directed to any appropriate subject matter in this and/or related patent applications.",
+  "quote": "Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications",
+  "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_830d8c91bfc7",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425652A1",
+  "statement": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
+  "quote": "at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof",
+  "passage_text": "The filler comprises at least one material selected from carbonaceous materials, carbon black, silica, nanocellulose, lignin, clays, nanoclays, metal oxides, metal carbonates, pyrolysis carbon, graphenes, graphene oxides, reduced graphene oxides, carbon nanotubes, single-wall carbon nanotubes, multi-wall carbon nanotubes, or combinations thereof, and coated and treated materials thereof; the filler comprises at least one material selected from carbon black, silica, and coated and treated materials thereof (e.g., carbon black and/or silica and/or silicon-treated carbon black); at least 50 wt % of the filler is selected from carbon black, and coated and treated materials thereof; at least 90 wt % of the filler is selected from carbon black and coated and treated materials thereof.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_2096a7e3ef9a",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429388A1",
+  "statement": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode).",
+  "quote": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode).",
+  "passage_text": "Each of the two anode material samples was separately mixed with SBR binder (6% by weight) and water to form a slurry, which was coated onto a surface of a Cu foil to form an anode (negative electrode). For both types of anode electrodes, electrochemical measurements were carried out using CR2032 (3V) coin-type cells with lithium metal as the counter/reference electrode, Celgard 2400 membrane as separator, and 1 M LiPF6 electrolyte solution dissolved in a mixture of ethylene carbonate (EC) and diethyl carbonate (DEC) (EC-DEC, 1:1 v/v). The cell assembly was performed in an argon-filled glove-box. The first cycle efficiency of the secondary particle-based graphite anode was found to be 94.6% and first cycle delithiation capacity was 341 mAh/g. In contrast, with activation and carbon precursor infiltration, the resulting graphite-based anode material exhibits a first cycle efficiency was 95.7 and first cycle delithiation capacity was 353 mAh/g. The physical density of the carbon precursor filled AC-derived graphite is approximately 1.95 g/cm3, but that of the secondary particles-derived graphite is 1.62 g/cm3; the former delivers a much higher capacity per unit volume, leading to a higher volumetric energy density. The differences are quite significant.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_6407139bb73c",
+  "kind": "landscape",
+  "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+  "document": "US20240429376A1",
+  "statement": "The composite fiber membrane was pre-sintered at 500° C. for 2 hours under an air atmosphere",
+  "quote": "pre-sintered at 500° C. for 2 hours under an air atmosphere",
+  "passage_text": "The above-mentioned composite fiber membrane was placed in a muffle furnace and pre-sintered at 500° C. for 2 hours under an air atmosphere, and was placed in plasma equipment and sintered under an argon atmosphere for 2 hours, with a sintering temperature of 900° C. and power of 200 W of the plasma equipment to obtain the composite anode material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_f77c32cecaeb",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-CTNF-2024-11-18",
+  "statement": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof.",
+  "quote": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof. When two claims in an application are duplicates or else are so close in content that they both cover the same thing, despite a slight difference in wording, it is proper after allowing one claim to object to the other as being a substantial duplicate of the allowed claim. See MPEP § 706.03(k).",
+  "passage_text": "Applicant is advised that should claims 1-10 be found allowable, claims 11-20 will be objected to under 37 CFR 1.75 as being a substantial duplicate thereof. When two claims in an application are duplicates or else are so close in content that they both cover the same thing, despite a slight difference in wording, it is proper after allowing one claim to object to the other as being a substantial duplicate of the allowed claim. See MPEP § 706.03(k).",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_de9e41a00a86",
+  "kind": "landscape",
+  "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+  "document": "US20240426008A1",
+  "statement": "cathode ink comprising Pt/C catalyst",
+  "quote": "a cathode ink comprising Pt/C catalyst",
+  "passage_text": "An anode ink comprising an IrO2 oxygen evolution reaction (OER) catalyst, water, a solution of poly(3,4-ethylenedioxythiophene) (PEDOT), EtOH, a Nafion® ionomer suspension, and glycerol was coated on the surface of the PAH/SPEEK polyelectrolyte bilayers of the CPEM membrane prepared in Example 1 using a Mayer rod coating method. After the anode coating, the anode catalyst-coated membrane was dried for 30 min at 60° C. The anode IrO2 loading was about 1.0 mg/cm2. Then, a cathode ink comprising Pt/C catalyst, water, a PEDOT solution, EtOH, a Nafion® ionomer suspension, and glycerol was coated on a second surface of the CPEM membrane using the Mayer rod coating method to form a three-layer catalyst-coated membrane CPEM-CCM. The CPEM-CCM was dried for 30 min at 60° C. and then for another 2 h at 100° C. The cathode Pt loading was about 0.2 mg/cm2. The CPEM-CCM was soaked in 0.1M H2SO4 for 24 hours at room temperature, rinsed with ultra-pure water, and finally air dried for 16 h at room temperature.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_704a88794183",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-REM-2025-02-13",
+  "statement": "Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite.",
+  "quote": "Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite.",
+  "passage_text": "REJECTION UNDER 35 U.S.C. # 103 Claims 1-9 stand rejected under 35 U.S.C. § 103 as being unpatentable over International Pub. No. WO2004/024982 (\"Inagaki\") in view of U.S. Pub. No. 2006/0110930 (\"Senzaki\"); Claim 10 stands rejected under 35 U.S.C. @ 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of Chinese Pub. No. CN1 05026614 (\"Senzaki\"); Claims 11-14 stand rejected under 35 U.S.C. 9 103 as being unpatentable over Inagaki in view Senzaki and yet further in view of U.S. Pub. No. 2017/0029947 (\"Kawahara\"). These rejections are respectfully traversed. Claim 1 recites \"the plurality of plenums extending radially fully across the semiconductor substrate, each of the plurality of plenums having uniform dimensions throughout.\" In contrast, Inagaki's FIGS. 1 and 7 show that Inagaki's plenums 13A, 14B, and 15C do not have uniform dimensions throughout as claimed. Therefore, as the Examiner agreed during the interview, claim 1 is not obvious over the cited art for at least these reasons. Senazaki and Kawahara do not cure Inagaki's deficiencies regarding claim 1. Claims 2-14 depend from claim 1 and are therefore also not obvious over the cited art for at least similar reasons as claim 1 and further due to the additional distinguishing limitations they recite.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_f5d31b4cb183",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-REM-2025-02-13",
+  "statement": "Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections.",
+  "quote": "Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections.",
+  "passage_text": "CONCLUSION It is believed that all of the stated grounds of rejection have been properly traversed, accommodated, or rendered moot. Applicant therefore respectfully requests that the Examiner reconsider and withdraw all presently outstanding rejections. It is believed that a full and complete response has been made to the outstanding Office Action and that the present application is in condition for allowance. Thus, prompt and favorable consideration of this response is respectfully requested. If the Examiner believes that personal communication will expedite prosecution of this application, the Examiner is invited to telephone the undersigned at (248) 641- 1600. Respectfully submitted,Dated: February 13, 2025 By: Hemant M. KeskarReg. No. 61,776HARNESS, DICKEY & PIERCE, P.L.C.P.O. Box 828Bloomfield Hills, Michigan 48303(248) 641-1600MDW/HMK/hjp28789547.1",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_3cd071f5ae17",
+  "kind": "landscape",
+  "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+  "document": "US20240429091A1",
+  "statement": "Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds.",
+  "quote": "Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds.",
+  "passage_text": "A specific example of thermal ALD process conditions that are suitable for depositing a conformal SnO2 layer provided herein is described in an article by Li et al. titled “Tin Oxide with Controlled Morphology and Crystallinity by Atomic Layer Deposition onto Graphene Nanosheets for Enhanced Lithium Storage” (Advanced Functional Materials, 2012, 22, 8, 1647-1654) which is herein incorporated by reference in its entirety. The process includes sequentially and alternately exposing the substrate in an ALD vacuum chamber to SnCl4 (the tin-containing precursor) and deionized water (the oxygen-containing reactant) at a temperature of 200-400° C. In a specific example of an ALD cycle, a mixture of SnCl4 vapor with N2 carrier gas is introduced into the ALD process chamber for 0.5 seconds, and is then exposed to the substrate for 3 seconds. Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds. Next, the ALD process chamber is purged with N2 and the cycle is repeated. The ALD process is performed at subatmospheric pressure (e.g., 0.4 Torr) and at a temperature of 200-400° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c86f862e24a0",
+  "kind": "landscape",
+  "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+  "document": "US20240431130A1",
+  "statement": "The light-emitting layer includes a host material and a fluorescent material.",
+  "quote": "the light-emitting layer includes a host material and a fluorescent material",
+  "passage_text": "8. The light-emitting element according to claim 3, further comprising: a hole-transport layer in contact with the light-emitting layer, wherein the hole-transport layer comprises a second material, and wherein a LUMO level of the second material is higher than the LUMO level of the host material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a10e8cdb8eb1",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425375A1",
+  "statement": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
+  "quote": "The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof.",
+  "passage_text": "Graphenic carbon nanoparticles that are dispersed in solvents through the use of dispersant resins are disclosed. The graphenic carbon nanoparticles may be milled prior to dispersion. The dispersant resins may comprise a polymeric dispersant resin comprising an addition polymer comprising the residue of a vinyl heterocyclic amide, an addition polymer comprising a homopolymer, a block (co)polymer, a random (co)polymer, an alternating (co)polymer, a graft (co)polymer, a brush (co)polymer, a star (co)polymer, a telechelic (co)polymer, or a combination thereof. The solvents may be aqueous, non-aqueous, inorganic and/or organic solvents. The dispersions are highly stable and may contain relatively high loadings of the graphenic carbon nanoparticles.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_ab58424f2e96",
+  "kind": "landscape",
+  "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+  "document": "US20240429467A1",
+  "statement": "the cathode active material may include lithium iron phosphate (LFP)-based cathode active materials",
+  "quote": "lithium iron phosphate (LFP)-based cathode active materials",
+  "passage_text": "In some embodiments, the cathode active material may include a lithium-transition metal oxide. For example, the cathode active material may include a lithium-transition metal oxide such as lithium cobalt oxide (LiCoO2), lithium manganese oxide (LiMn2O4), lithium nickel oxide (LiNiO2), and lithium iron phosphate (LFP)-based cathode active materials, etc., or a lithium-transition metal composite oxide in which some of these transition metals are substituted by another transition metal.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_6e18b8b875aa",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240427246A1",
+  "statement": "The acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+  "quote": "wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+  "passage_text": "2. The resist underlayer film-forming composition according to claim 1, wherein the acyclic aliphatic hydrocarbon group is an acyclic aliphatic hydrocarbon group having less than 12 carbon atoms.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_52f6aab4675c",
+  "kind": "landscape",
+  "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+  "document": "US20240431111A1",
+  "statement": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
+  "quote": "In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof.",
+  "passage_text": "The contact structures including the staircase contacts 1738 and the BSG contacts 1762, 1764, 1766 can be formed by disposing a conductive material in the contact holes. In some embodiments, the contact structures can include a metal or metallic compound, such as tungsten, cobalt, nickel, copper, aluminum, titanium, tantalum, tantalum nitride (TaN), and/or any combination thereof. The metal or metallic compound can be formed by any suitable deposition methods, for example, sputtering, thermal evaporation, e-beam evaporation, ALD, PVD, and/or any combination thereof. In some embodiments, the contact structures can also include a metal silicide, including WSix, CoSix, NiSix, or AlSix, etc. In some embodiments, the contact structures can be coplanar with the insulating layer 1682 using a planarization process, for example, a CMP process.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_6364b5aca97f",
+  "kind": "landscape",
+  "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+  "document": "US20240425991A1",
+  "statement": "The particles of MnO are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower",
+  "quote": "and are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower",
+  "passage_text": "A method of generating oxygen including applying a potential of greater than 0 to 2.0 V to an electrochemical cell that is at least partially submerged in an aqueous solution such that on applying the potential the aqueous solution is oxidized thereby forming oxygen. The electrochemical cell includes an electrocatalyst and a counter electrode. The electrocatalyst includes a nickel foam substrate and a layer of particles of manganese oxide having a formula of MnxOy on a surface of the nickel foam substrate, where x is an integer from 1 to 7, and where y is an integer from 1 to 13. The particles of MnO have a spherical shape with an average diameter of 5-15 nanometers (nm) and are aggregated with an average aggregate size of 500-1,000 nm in the shape of a cauliflower.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_df7b4e1f1023",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425651A1",
+  "statement": "The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200° C. for periods from 30 minutes to 200 minutes.",
+  "quote": "The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200° C. for periods from 30 minutes to 200 minutes.",
+  "passage_text": "In an embodiment, after the lignin-based coating is applied onto the target surface, it is preferable to force the system to reticulate at high temperature. This process removes the residual solvent in the formulation, increasing the solid content of the coating resulting in the waterproof effect. This stage is of utmost importance to obtain durable and water-repellent surfaces. After that, the material behaves as a crosslinked thermosetting polymer. The conditions for post-curing this class of coatings comprise a convection oven capable to maintain temperatures between 100-200° C. for periods from 30 minutes to 200 minutes. More preferably, temperatures between 100-110° C. for 100-120 minutes are suggested for a standard 30 μm-thick coating.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_36623199a2f3",
+  "kind": "landscape",
+  "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+  "document": "US20240429285A1",
+  "statement": "high-k dielectric layer can include hafnium oxide, zirconium oxide, or other suitable high-k dielectric materials",
+  "quote": "In some embodiments, the high-k dielectric layer can include hafnium oxide, zirconium oxide, or other suitable high-k dielectric materials.",
+  "passage_text": "First isolation layer 106 and second isolation layer 120 can provide electrical isolation between transistors 102A-102C and from neighboring transistors (not shown) on substrate 104 and/or neighboring active and passive elements (not shown) integrated with or deposited on substrate 104. In some embodiments, first isolation layer 106 and second isolation layer 120 can include the same dielectric material. In some embodiments, first isolation layer 106 and second isolation layer 120 can include different dielectric materials. In some embodiments, first isolation layer 106 and second isolation layer 120 can include silicon oxide, silicon nitride, silicon oxynitride, fluorine-doped silicate glass (FSG), a low-k dielectric material, and/or other suitable insulating materials. In some embodiments, second isolation layer 120 can include a dielectric material deposited using a deposition method suitable for flowable dielectric materials. For example, flowable silicon oxide can be deposited using flowable chemical vapor deposition (FCVD). In some embodiments, the dielectric material can be deposited by CVD, atomic layer deposition (ALD), and other suitable deposition processes.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_54ea24652d3e",
+  "kind": "landscape",
+  "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+  "document": "US20240424559A1",
+  "statement": "a temperature of the heating is higher than 70° C. and lower than a melting point or a melting temperature of the powder material by 5° C. or more",
+  "quote": "wherein a temperature of the heating is higher than 70° C. and lower than a melting point or a melting temperature of the powder material by 5° C. or more",
+  "passage_text": "7. The printing method according to claim 6, wherein after applying the first liquid material and the second liquid material at the second ratio in the non-molding area of the powder material layer according to the layer printing data, the three-dimensional object printing method further comprises: heating the powder material layer to which the second liquid material is applied; wherein a temperature of the heating is higher than 70° C. and lower than a melting point or a melting temperature of the powder material by 5° C. or more, so as to promote evaporation of water from the second liquid material, and/or to promote dissolution of the powder material by the first liquid material and to promote the polymerization reaction of the first liquid material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_88df033ad114",
+  "kind": "landscape",
+  "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+  "document": "US20240429441A1",
+  "statement": "The electrolyte comprises a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
+  "quote": "An electrolyte for a lithium secondary battery, the electrolyte comprising: a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
+  "passage_text": "1. An electrolyte for a lithium secondary battery, the electrolyte comprising: a polymer electrolyte containing a hydrocarbon-based polymer compound including a cationic functional group; a flame-retardant liquid electrolyte; and a cross-linking agent.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_604bee88dd2f",
+  "kind": "landscape",
+  "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+  "document": "US20240429104A1",
+  "statement": "the temperature may be between about 50° C. and about 100° C.",
+  "quote": "The temperature may be between about 50° C. and about 100° C.",
+  "passage_text": "The temperature may be between about 20° C. and about 250° C., such as between about 20° C. and about 50° C., between about 50° C. and about 100° C., between about 100° C. and about 150° C., between about 150° C. and about 200° C., or between about 200° C. and about 250° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_8c3b2223fd0d",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240429045A1",
+  "statement": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+  "quote": "The halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+  "passage_text": "4. The method of claim 3, wherein the halogen-containing gas comprises one or more of a halogen gas and a halide gas.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_b055f060daf5",
+  "kind": "landscape",
+  "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+  "document": "US20240425375A1",
+  "statement": "The graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+  "quote": "the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+  "passage_text": "3. The dispersion of claim 1, wherein the graphenic carbon nanoparticles comprise greater than 3 weight percent based on the total weight of the dispersion.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c0edbbc49f23",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425382A1",
+  "statement": "Magnesium hydroxide crystals are calcined in a calcining furnace at the temperature range from 300 to 700° C.",
+  "quote": "calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700° C.",
+  "passage_text": "8. The method for the production of active high-purity magnesium oxide according to claim 1 characterized by calcinating of washed magnesium hydroxide crystals in a calcining furnace at the temperature range from 300 to 700° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_406e2deeaf9d",
+  "kind": "landscape",
+  "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+  "document": "US20240424555A1",
+  "statement": "at least 60% of particles of a size greater than 80 microns",
+  "quote": "at least 60% of particles of a size greater than 80 microns",
+  "passage_text": "In some aspects, the techniques described herein relate to a method of manufacturing an in-mold manufactured article, comprising: (a) laying down into a mold a first layer of particles of a material comprising at least one of a) at least 50% of non-regular particles, and b) at least 60% of particles of a size greater than 80 microns; (b) closing the mold; (c) in-mold processing the first layer of particles present in the mold by heating up content of the mold to exert the particles of the material to fuse at least partially with each other to generate a first manufactured layer; (d) decreasing temperature; repeating steps (a) to (d) at least once, whereby a second layer of particles of the material is laid over the first manufactured layer to obtain a second manufactured layer at least partially fused with the first manufactured layer; and demolding the in-mold manufactured article comprising the first manufactured layer and the second manufactured layer. Resulting from that technique, in at least one of the first manufactured layer and the second manufactured layer, the particles are at least partially fused without having melt.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_0639325b1cb2",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-CLM-2023-11-28",
+  "statement": "The applicant amended claim 1 to a method of fabricating an electronic device comprising forming a dielectric film with scandium using a precursor compound with a specific structural formula.",
+  "quote": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+  "passage_text": "1. A method of fabricating an electronic device, the method comprising: forming a dielectric film comprising scandium, wherein forming the dielectric film comprises using a precursor compound having the structural formula: , wherein R1, R2 and R3 are selected from the group consisting of alkyls, allyls, aryls, heteroaryls, hydrogen, non-metals and metalloids and where R1, R2 and R3 are different or the same, and wherein R3 is a group different from an R1-CH2- group.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_02ba9c47430e",
+  "kind": "landscape",
+  "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+  "document": "US20240429417A1",
+  "statement": "the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less",
+  "quote": "wherein the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less",
+  "passage_text": "7. The electrode material according to claim 1, wherein the electrode catalyst particles included in the electrode catalyst composite body of the electrode material (B) have a particle size of 1 nm or more and 10 nm or less.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_687bab908d4f",
+  "kind": "landscape",
+  "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+  "document": "US20240429045A1",
+  "statement": "Example substrate temperatures range from 40° C. to 250° or 60° C. to 120° C.",
+  "quote": "Example substrate temperatures range from 40° C. to 250° or 60° C. to 120° C.",
+  "passage_text": "Example bias voltages range from 0 V to −500 V, 0 to −80 V, for example −50 V. Bias voltage may also be expressed in terms of magnitude, e.g., 0 to 500 V, 0 to 80 V, or 0 to 50 V. Example flow rates at the deposition step range from 1 sccm to 2000 sccm, from 1 to 300 sccm, or 100 sccm. Example flow rates at the treatment step range from 1 to 2000 sccm, 1 to 500 sccm, or 300 sccm. Example substrate temperatures range from 40° C. to 250° or 60° C. to 120° C. Deposition and treatment exposure time may range from 0.5 s to 20 s in some embodiments, or from 3 s to 10 s, or 4 s to 6 s, with an example of a process time for the multi-cycle process. In some examples, between 10 and 100 cycles are performed.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_07fbb0bad462",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-02-10",
+  "statement": "The new claims 31-52 are directed to embodiments of the invention supported by the original disclosure.",
+  "quote": "new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure",
+  "passage_text": "REMARKS Claims 1-30 have been canceled without prejudice and new claims 31-52 have been added as directed to embodiments of the invention, as supported by the original disclosure, e.g., [0025], [0026], and [0028]. With the entry of the amendment, claims 31-52 are pending. No new matter has been added by way of these amendments. Applicant reserves the right to pursue claims directed to any appropriate subject matter, whether previously claimed or unclaimed, in this and/or related patent applications in accordance with U.S. patent practice. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. L . a [] [] Date: February 10, 2025 Page 12 of 12",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a57fd3150d31",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429043A1",
+  "statement": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
+  "quote": "forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles",
+  "passage_text": "8. The method of claim 1, further comprising: forming a plurality of material layers by repeatedly performing the forming of the first material layer in a plurality of cycles.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_daf587cc6dbe",
+  "kind": "landscape",
+  "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+  "document": "US20240425737A1",
+  "statement": "the abrasive grains contain the metal oxide and the metal hydroxide",
+  "quote": "the abrasive grains contain the metal oxide and the metal hydroxide",
+  "passage_text": "7. The slurry according to claim 4, wherein the abrasive grains contain the metal oxide and the metal hydroxide.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_10ab60dbf8bc",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18519290: SYSTEMS AND METHODS FOR HOMOGENOUS INTERMIXING OF PRECURSORS IN ALLOY ATOMIC LAYER DEPOSITION",
+  "document": "APP18519290-CTNF-2024-11-18",
+  "statement": "Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant",
+  "quote": "Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant (see Senzaki paragraph [0038]-[0040] and [0056])",
+  "passage_text": "Inagaki does not specifically teach that the first gas, second gas and third gas are first metal precursor, second metal precursor and reactant. However, Senzaki teaches that first, second and third gases supplied in a separated gas delivery system can be a first metal precursor, second metal precursor, and reactant (see Senzaki paragraph [0038]-[0040] and [0056]). It would have been obvious to a person of skill in the art at the time of the effective filing date that the showerhead of Inagaki could have supplied first and second metal precursors and a reactant because Senzaki teaches that this allows for deposition of a variety of nitrides or oxides that include two metals (see Senzaki paragraph [0046]).",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_d341284173d4",
+  "kind": "landscape",
+  "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+  "document": "US20240429399A1",
+  "statement": "the fuses can melt at a temperature of at least about 1,200° C.",
+  "quote": "the fuses can melt at a temperature of at least about 1,200° C.",
+  "passage_text": "In some embodiments, the fuses can melt at a temperature of at least about 100° C., at least about 150° C., at least about 200° C., at least about 250° C., at least about 300° C., at least about 350° C., at least about 400° C., at least about 450° C., at least about 500° C., at least about 550° C., at least about 600° C., at least about 650° C., at least about 700° C., at least about 750° C., at least about 800° C., at least about 850° C., at least about 900° C., at least about 950° C., at least about 1,000° C., at least about 1,050° C., at least about 1,100° C., at least about 1,150° C., at least about 1,200° C., at least about 1,250° C., at least about 1,300° C., at least about 1,350° C., at least about 1,400° C., or at least about 1,450° C. In some embodiments, the fuses can melt at a temperature of no more than about 1,500° C., no more than about 1,450° C., no more than about 1,400° C., no more than about 1,350° C., no more than about 1,300° C., no more than about 1,250° C., no more than about 1,200° C., no more than about 1,150° C., no more than about 1,100° C., no more than about 1,050° C., no more than about 1,000° C., no more than about 950° C., no more than about 900° C., no more than about 850° C., no more than about 800° C., no more than about 750° C., no more than about 700° C., no more than about 650° C., no more than about 600° C., no more than about 550° C., no more than about 500° C., no more than about 450° C., no more than about 400° C., no more than about 350° C., no more than about 300° C., no more than about 250° C., no more than about 200° C., or no more than about 150° C. Combinations of the above-referenced fuse melting temperature are also possible (e.g., at least about 100° C. and no more than about 1,500° C. or at least about 200° C. and no more than about 600° C.), inclusive of all values and ranges therebetween. In some embodiments, the fuses can melt at a temperature of about 100° C., about 150° C., about 200° C., about 250° C., about 300° C., about 350° C., about 400° C., about 450° C., about 500° C., about 550° C., about 600° C., about 650° C., about 700° C., about 750° C., about 800° C., about 850° C., about 900° C., about 950° C., about 1,000° C., about 1,050° C., about 1,100° C., about 1,150° C., about 1,200° C., about 1,250° C., about 1,300° C., about 1,350° C., about 1,400° C., about 1,450° C., or about 1,500° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_2a9f06cde9ce",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240424596A1",
+  "statement": "Im denotes an average current value (kA) in the primary energization step.",
+  "quote": "where: Im denotes an average current value (kA) in the primary energization step, Ip denotes an average current value (kA) in the secondary energization step, and tp denotes a total energization time (ms) in the secondary energization step.",
+  "passage_text": "4. A resistance spot welding method for the resistance spot welded member according to claim 1, the method comprising: a primary energization step of holding the plurality of overlapping steel sheets between a pair of welding electrodes and energizing the steel sheets under application of pressure to join the steel sheets together to thereby form the nugget; and a secondary energization step of performing post-heat treatment after the formation of the nugget, wherein the primary and secondary energization steps satisfy the following formula (5): ( Ip / Im ) 2 × tp ≥ 20 × C Si + 50 , ( 5 ) where: Im denotes an average current value (kA) in the primary energization step, Ip denotes an average current value (kA) in the secondary energization step, and tp denotes a total energization time (ms) in the secondary energization step.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_55ba5bf7578b",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-05-27",
+  "statement": "The applicant argues that the filing of terminal disclaimers is not an admission that the subject matter of the present claims is obvious over the claims of the above two patents.",
+  "quote": "The filing of the terminal disclaimers is not an admission that the subject matter of the present claims is obvious over the claims of the above two patents.",
+  "passage_text": "REMARKS The Office Action and Applicant's Response The Office Action sets forth the following grounds for rejection: (1) Claims 31-52 stand rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in U.S. Patent No. 12,109,173 Bl. (2) Claims 31-52 stand provisionally rejected for an obviousness-type double patenting as allegedly unpatentable over the claims of record in co-pending application No. 18/825,247 (which has since issued as US Patent No. 12,303,461 B1). Applicant submits herewith e-terminal disclaimers with respect to the '173 patent and the '461 patent, merely as an administrative convenience to remove the obviousness-type double patenting rejections. See Quad Environmental Technologies Corp. v. Union Sanitary District, 946 F.2d 870, 20 USPQ2d 1392 (Fed. Cir. 1991). The filing of the terminal disclaimers is not an admission that the subject matter of the present claims is obvious over the claims of the above two patents. In view of the foregoing, the obviousness-type double patenting rejections cannot stand and should be withdrawn Conclusion The application is in good and proper form for allowance. If, in the opinion of the Examiner, a telephone conference would expedite the prosecution of the present application, the Examiner is invited to call the undersigned attorney. /Xavier Pillai/ Xavier Pillai, Ph.D., Reg. No. 39,799 L g Telephone: 312-616-5600 Lc~ iigFacsimile: 312-616-5700 Date: May 27, 2025 Page 2 of2",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_9045023cf353",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-REM-2025-09-04",
+  "statement": "The applicant amended claim 35 to delete the term \"deposited by\" and claim 42 to replace \"deposit\" with \"deposited\".",
+  "quote": "claim 35 has been amended to delete the term \"deposited by\" as unnecessary and claim 42 has been amended to replace \"deposit\" with \"deposited\" to improve readability.",
+  "passage_text": "REMARKS Discussion of Claim Amendment Applicant has amended the allowed claims solely to further sharpen the claim language, and not in acquiescence of any patentability concerns. Thus, claim 35 has been amended to delete the term \"deposited by\" as unnecessary and claim 42 has been amended to replace \"deposit\" with \"deposited\" to improve readability. No new matter has been added by way of these amendments.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_e705e2fddc71",
+  "kind": "landscape",
+  "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+  "document": "US20240424573A1",
+  "statement": "A method, comprising: attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part.",
+  "quote": "A method, comprising: attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part.",
+  "passage_text": "10. A method, comprising: additively manufacturing a first additively manufactured (AM) part configured to connect to a second part via a primary connection applied to an interface between the first AM part and the second part; and attaching the second part to the first AM part using at least one retention element comprising a secondary connection, the secondary connection comprising a first adhesive configured to secure the first AM part and the second part, and located to provide a connection between the first AM part and the second part.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_1063dbcf2e96",
+  "kind": "landscape",
+  "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+  "document": "US20240429386A1",
+  "statement": "the temperature for the first sintering processing is 292° C., 295° C., 298° C., 300° C., 302° C., 305° C., or 309° C.",
+  "quote": "the temperature for the first sintering processing is 292° C., 295° C., 298° C., 300° C., 302° C., 305° C., or 309° C.",
+  "passage_text": "In an implementation, the sintering includes: performing first sintering processing at 290-310° C., and heating a temperature to 550-600° C. for second sintering processing. In an implementation, the temperature for the first sintering processing is 292° C., 295° C., 298° C., 300° C., 302° C., 305° C., or 309° C. In an implementation, the temperature for the second sintering processing includes, but is not limited to, 555° C., 560° C., 565° C., 570° C., 575° C., 580° C., 585° C., 590° C., 595° C., or 600° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_ce31dad540b5",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240425418A1",
+  "statement": "said cured extruded filament is pyrolyzed at a temperature of about 600° C. to about 900° C.",
+  "quote": "said cured extruded filament is pyrolyzed at a temperature of about 600° C. to about 900° C.",
+  "passage_text": "5. The process according to claim 1 wherein said cured extruded filament is produced by extruding a gel at a pressure of from about 500 kPa to about 4000 kPa to form an extruded filament and then thermally curing said extruded filament at a temperature of about 70° C. to about 250° C. to form a cured extruded filament and wherein said cured extruded filament is pyrolyzed at a temperature of about 600° C. to about 900° C.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_aa0411f6a378",
+  "kind": "landscape",
+  "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+  "document": "US20240425956A1",
+  "statement": "Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%.",
+  "quote": "Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%.",
+  "passage_text": "Nitrogen is limited to 0.025% in order to avoid ageing of material and to minimize the precipitation of nitrides during solidification which are detrimental for mechanical properties of the Steel. Hence the preferable upper limit for nitrogen is 0.02% and more preferably 0.005%.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_310feccff8c5",
+  "kind": "landscape",
+  "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+  "document": "US20240429372A1",
+  "statement": "The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm.",
+  "quote": "The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm.",
+  "passage_text": "The assembly of the 18650 cylindrical battery starts with calendering the cathode and the anode using an automatic calendering machine with a pressure of 2-10 tons to obtain the thickness of the cathode and the anode of 100-160 and 50-160 μm, respectively. Then, the cathode and the anode were cut into 5.5-6.0 cm in width and 55-70 cm in length using an automatic cutter. Then, the head portion of the cathode was welded with an aluminium strip using a welding machine and the end portion of the anode was welded with a nickel strip using a welding machine as well. Then, the electrodes were then wound together with a ceramic film between the two electrodes to prevent a short circuit using an automatic winding machine. The wound electrodes were then loaded into an 18650 cylindrical battery case. The case containing the electrodes was then subjected to a case grooving process. Then, a battery cap was welded to the electrodes inside the battery case before filling with 4-6 g electrolyte per one battery in an atmosphere-controlled chamber with the humidity and oxygen level lower than 0.1 ppm. The electrolyte solution used was lithium hexafluorophosphate which was dissolved in a mixture of 90-70% wt carbonate-based electrolyte solution, e.g., ethyl carbonate, dimethyl carbonate, and ethyl methyl carbonate and 10-30% wt fluorinate-based electrolyte solution. The battery was then charged using an automatic battery charger before wrapping the battery with a polyvinyl chloride (PVC) sheet at a temperature of 120-160° C. in a belt oven to obtain the exemplary 18650 cylindrical battery prepared from the cathode comprising the active material according to the present invention.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_1b3dfa2af8d8",
+  "kind": "landscape",
+  "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+  "document": "US20240425537A1",
+  "statement": "Each Rα, Rβ, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+  "quote": "2. The compound of claim 1, wherein each Rα, Rβ, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+  "passage_text": "2. The compound of claim 1, wherein each Rα, Rβ, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_0d3ec34a8630",
+  "kind": "landscape",
+  "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+  "document": "US20240429369A1",
+  "statement": "The beads have an average pore diameter in a range from about 10 nm to about 50 nm.",
+  "quote": "an average pore diameter in a range from about 10 nm to about 50 nm",
+  "passage_text": "59. The porous carbon composition of claim 51, wherein the beads have: a tap density in a range of about 0.2 g/cm3 to about 1.5 g/cm3; a diameter in a range of about 1 μm to about 15 μm; an average pore diameter in a range from about 10 nm to about 50 nm; and a BET surface area in a range from about 0 to about 500 m2/g.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_c2ab62a5163c",
+  "kind": "landscape",
+  "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+  "document": "US20240429126A1",
+  "statement": "examples of suitable dielectric materials include various low-k dielectric materials known in the arts",
+  "quote": "Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts",
+  "passage_text": "In an embodiment, as used throughout the present description, interlayer dielectric (ILD) material is composed of or includes a layer of a dielectric or insulating material. Examples of suitable dielectric materials include, but are not limited to, oxides of silicon (e.g., silicon dioxide (SiO2)), doped oxides of silicon, fluorinated oxides of silicon, carbon doped oxides of silicon, various low-k dielectric materials known in the arts, and combinations thereof. The interlayer dielectric material may be formed by techniques, such as, for example, chemical vapor deposition (CVD), physical vapor deposition (PVD), or by other deposition methods.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_5495980893e4",
+  "kind": "landscape",
+  "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+  "document": "US20240425750A1",
+  "statement": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
+  "quote": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
+  "passage_text": "In some embodiments, the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_073c467e240b",
+  "kind": "landscape",
+  "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+  "document": "US20240425750A1",
+  "statement": "R1 is a group selected from Formula I or Formula II as defined above",
+  "quote": "R1 is a group selected from Formula I or Formula II as defined above",
+  "passage_text": "9. A compound of Formula III or Formula IV wherein X1—X4 are each independently C or N; wherein N′ is an integer of 2 to 4; wherein moieties A, B, C and D are each independently a monocyclic ring or a polycyclic fused ring system, wherein the monocyclic ring or each ring of the polycyclic fused ring system is independently a 5-membered to 10-membered carbocyclic or heterocyclic ring; wherein R1 is a group selected from Formula I or Formula II as defined above; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh each independently represent mono to the maximum allowable substitution, or no substitution; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh are each independently a hydrogen or a substituent selected from the group consisting of deuterium, halogen, alkyl, cycloalkyl, heteroalkyl, heterocycloalkyl, arylalkyl, alkoxy, aryloxy, amino, silyl, germyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, alkynyl, aryl, heteroaryl, acyl, carboxylic acid, ether, ester, nitrile, isonitrile, sulfanyl, sulfinyl, sulfonyl, phosphino, boryl, selenyl, and combinations thereof; with the proviso that the compound is not one of the following two compounds:",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_6cb0050a2781",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 18522056: SCANDIUM PRECURSOR FOR SC2O3 OR SC2S3 ATOMIC LAYER DEPOSITION",
+  "document": "APP18522056-NOA-2025-03-10",
+  "statement": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+  "quote": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+  "passage_text": "Claim 21 (NEW): The method of claim 1, wherein the dielectric film is a gate dielectric film.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a3422413fe6a",
+  "kind": "landscape",
+  "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+  "document": "US20240429112A1",
+  "statement": "The metal oxide precursor includes a metal acetate.",
+  "quote": "wherein the metal oxide precursor includes a metal acetate.",
+  "passage_text": "3. The composition according to claim 1, wherein the metal oxide precursor includes a metal acetate.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_d218a844a292",
+  "kind": "landscape",
+  "question": "What ceramic compositions and sintering temperatures are disclosed?",
+  "document": "US20240429439A1",
+  "statement": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+  "quote": "the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+  "passage_text": "Clause 33. The method of any clause or example herein, in particular, any one of Clauses 31-32, wherein the heating the initial pellet at the second sintering temperature comprises subjecting the initial pellet to another high-temperature heating pulse so as to convert the initial pellet into a sintered structure, the another high-temperature heating pulse comprising exposure to the second sintering temperature for a duration of less than or equal to 60 seconds, the second sintering temperature being greater than the first sintering temperature.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_a3daac160b73",
+  "kind": "landscape",
+  "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+  "document": "US20240425696A1",
+  "statement": "coating film thickness immediately after application: 100 μm or 200 μm",
+  "quote": "coating film thickness immediately after application: 100 μm or 200 μm",
+  "passage_text": "The emulsion-type epoxy resin composition of each example was applied using an applicator onto a base material (zinc phosphate-treated iron plate, “SPCC-SD PB-N144” manufactured by Paltech Co., Ltd., 0.8×70×150 mm) under conditions of 23° C. and 50% R. H. to form a coating film (coating film thickness immediately after application: 100 μm or 200 μm). The appearance of the coating film obtained one week after application was visually observed, and the smoothness was evaluated by the following criteria.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_d204d48ebe5f",
+  "kind": "prosecution",
+  "question": "Prosecution history of US application 19049395: PHARMACEUTICAL CONTAINER WITH PH PROTECTIVE LAYER DEPOSITED BY ATOMIC LAYER DEPOSITION",
+  "document": "APP19049395-CLM-2025-02-10-3",
+  "statement": "Claim 33 was added as a new claim.",
+  "quote": "33. (New) The pharmaceutical container of claim 31, wherein the container is a syringe.",
+  "passage_text": "33. (New) The pharmaceutical container of claim 31, wherein the container is a syringe.",
+  "passage_truncated": false
+ },
+ {
+  "fact_id": "F_fa9a9f247d72",
+  "kind": "landscape",
+  "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+  "document": "US20240429305A1",
+  "statement": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
+  "quote": "the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer",
+  "passage_text": "6. The method of claim 1, wherein the providing the germanium-comprising layer includes: providing a silicon substrate; etching a recess in the silicon substrate; growing the germanium-comprising layer in the recess; and etching a fin structure including a portion of the silicon substrate and the germanium-comprising layer.",
+  "passage_truncated": false
+ }
+]

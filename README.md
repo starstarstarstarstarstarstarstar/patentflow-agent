@@ -1,19 +1,112 @@
 # PatentFlow Agent
 
-Evidence-backed patent landscape research that runs on your own machine. You ask a technical
-question; PatentFlow plans a search, retrieves patent publications, extracts technical facts,
-checks every fact against a verbatim quote from the cited passage, lets a human accept, edit or
-exclude each fact, and exports a cited report (Markdown, HTML, CSV, JSON).
+Evidence-backed patent research that runs on your own machine, with a local model and public
+USPTO data. It does two jobs:
+
+- **Landscape research.** You ask a technical question. PatentFlow plans a search, retrieves
+  patent publications, extracts technical facts, and checks every fact against a verbatim quote
+  from the passage it cites.
+- **Prosecution history.** You give a US application number. PatentFlow reads the examiner's
+  rejections, the applicant's replies and the claim amendments from the public file wrapper, and
+  reports what was rejected, over which references, what was argued or changed, and what was
+  allowed. Every statement cites the paragraph it came from.
+
+In both, a human accepts, edits or excludes each fact before a report is final, and reports
+export as Markdown, HTML, CSV and JSON.
 
 > PatentFlow produces technical research summaries. It does not give patentability, validity,
 > infringement or freedom-to-operate opinions, and it is not legal advice.
+
+![Verification and review screen: one fact with its quote, source passage and every check](docs/img/ui_review.png)
+
+## How it works
+
+![Pipeline: plan, retrieve, extract, verify, synthesize, human review](docs/img/architecture.png)
+
+The model proposes; code decides. A fact reaches a report only if its quote occurs in the cited
+passage and every number, unit and chemical formula in the statement is in that quote. The model
+never writes a publication number, a title or an assignee. Details: [docs/architecture.md](docs/architecture.md).
+
+## Results on real USPTO data
+
+All numbers below come from runs on one RTX 4090 with `qwen/qwen3.5-9b` (a 9-billion-parameter
+model, 6 GB) in LM Studio. Nothing was sent to a cloud model.
+
+### Landscape benchmark: 16 questions, 8 technology areas
+
+Corpus: every application in one USPTO weekly file (`ipa241226`, 8,116 applications).
+Full table: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
+
+| Measure | Result |
+|---|---|
+| Questions completed | 16 of 16 (14 on the first pass; 2 after a fix, see below) |
+| Retrieved documents in an expected CPC class | 128 of 160 (80.0%) |
+| Facts extracted | 2,576 |
+| Quotes found in the passage they cite (independent re-check) | 2,360 of 2,576 (91.6%) |
+| Facts the verifier let into reports | 2,112 (82.0%) |
+| Facts the verifier held back | 464 (140 partial, 324 unsupported) |
+| Median time per question | 232 s |
+
+**Independent audit.** A second model graded 64 sampled facts from the passage text alone,
+without seeing the verifier's verdict. Of 48 facts the verifier had accepted, 42 were graded
+correct, 6 partly correct and none wrong. Both facts graded wrong in the sample were ones the
+verifier had already held back. The "partly" cases are mostly fragments that are true but say
+too little on their own, such as a clause quoted without the rest of its claim.
+
+Two questions failed on the first pass: one batch of dense text overflowed the model's context
+window, and one made the model run to its token limit mid-answer. Extraction now splits a batch
+it cannot answer and retries the halves; both questions then completed. Their first-pass results
+are kept in `benchmarks/results/first_pass/`.
+
+### Prosecution-history test: 3 applications
+
+A smoke test of whether the same method works on examination records. The pass mark was set
+before the runs: at least 90% of quotes found in the cited passage.
+Full table: [benchmarks/prosecution/RESULTS.md](benchmarks/prosecution/RESULTS.md).
+
+| Measure | Result |
+|---|---|
+| File-wrapper documents read | 19 of 22 (3 are offered by USPTO as PDF only) |
+| Facts extracted | 67 |
+| Quotes found in the passage they cite | 67 of 67 (100%), pass |
+| Facts the verifier let into reports | 42 (62.7%) |
+| Facts the verifier held back | 25 (16 partial, 9 unsupported) |
+| Time for all three | 4.7 min |
+
+**Independent audit.** Of 24 sampled facts the verifier had accepted, 22 were graded correct,
+2 partly correct and none wrong. Of 5 it had held back, 3 were in fact correct.
+
+![Prosecution report: rejections, the applicant's argument and the allowance, each with a citation](docs/img/prosecution_report.png)
+
+Example: for application 18/519,290 the report shows the rejection of claims 1-9 under
+35 U.S.C. 103 over Inagaki in view of Senzaki, the applicant's argument that Inagaki's plenums
+"do not have uniform dimensions throughout as claimed", and the examiner's withdrawal of the
+rejection "in light of the amendments". The whole report is in
+[examples/outputs/prosecution/](examples/outputs/prosecution/).
+
+### What these numbers do not show
+
+- **The verifier is strict, and that costs recall.** In the metallurgy question 97 of 252 facts
+  were held back, 70 of them only because the model quoted a bare range such as `0.1% ≤Si≤0.5%`
+  and the statement's other words were not in that quote. Most of those are probably correct
+  facts that a reviewer has to rescue by hand.
+- **Retrieval is the weak stage.** Two questions (polishing slurries 3/10, ceramics 4/10) got
+  mostly off-class documents from a one-week corpus. More weeks of text is the likely fix; it has
+  not been measured.
+- **Three applications are not a benchmark.** The prosecution test shows the method transfers.
+  It does not show how often it is right across art units or rejection types.
+- **Summary sentences are checked less than facts.** They must cite verified facts and may not
+  contain numbers that are not in those quotes, but their wording is the model's.
+- **Amendment marks are raw.** USPTO's XML records insertions letter by letter in places, so an
+  amended claim can list fragments such as `"p"; "lurality of"`.
+- **Applicant replies are USPTO's OCR of scanned pages.** Quotes are checked against that OCR text.
 
 ## What it guarantees
 
 - **No invented references.** Publication numbers, titles, assignees, inventors and text come
   only from the data provider. The model never writes them.
 - **Every reported fact has a verbatim quote** that occurs in the cited passage of the cited
-  publication, and every number (with its sign), unit and chemical formula in the statement
+  document, and every number (with its sign), unit and chemical formula in the statement
   appears in that quote. Facts that fail go to an "uncertainty flags" section, not the findings.
 - **Synthesis sentences must cite facts**, and sentences containing numbers that are not in the
   cited quotes are dropped.
@@ -23,18 +116,21 @@ exclude each fact, and exports a cited report (Markdown, HTML, CSV, JSON).
 - **Offline data is labelled as such** in every run, warning and report.
 - **Retrieved text is treated as untrusted data.** Prompts wrap document text as escaped JSON with
   explicit rules not to follow instructions found inside documents.
+- **One bad passage cannot fail a run.** A batch the model cannot answer is split and retried; a
+  single passage that still fails is skipped with a warning.
 
 ## Data sources
 
-| Provider | What it is | Full text | Needs |
+| Source | What it is | Full text | Needs |
 |---|---|---|---|
-| `uspto_bulk_xml` (primary) | Weekly USPTO pre-grant publication full-text XML (ODP product `APPDT`, files `ipaYYMMDD.zip`), parsed by a streaming Red Book (ST.36-based) and ST.96 parser into a local SQLite FTS5 index | yes | the weekly files: downloaded with an ODP API key, or placed by hand |
-| `uspto_odp` | USPTO Open Data Portal application search (metadata); enriched with text from the bulk index when present | only via bulk index | ODP API key |
+| `uspto_bulk_xml` (primary) | Weekly USPTO pre-grant publication full text (ODP product `APPXML`, `ipaYYMMDD.zip`, about 200 MB a week), parsed into a local SQLite FTS5 index | yes | ODP API key, or files placed by hand |
+| `patentflow prosecution` | The public file wrapper of one application: Office actions, applicant remarks and claim sets that USPTO offers as XML | yes | ODP API key |
+| `uspto_odp` | USPTO Open Data Portal application search (metadata only: titles, applicants, dates); enriched with text from the bulk index when present | only via bulk index | ODP API key |
 | `offline` | 10 real public sodium-ion anode documents with short verbatim excerpts, for demos and tests | excerpts only | nothing |
 | `patentsview` | Retired in 2026; kept as a stub that refuses to run | n/a | n/a |
 
 See [docs/data-sources.md](docs/data-sources.md) for the details, the API key steps and what is
-not used (no scraping of unsupported sites, no confidential USPTO material).
+not used (no scraping of unsupported sites, no unpublished or confidential USPTO material).
 
 ## Quick start (offline demo, no keys, no model)
 
@@ -50,28 +146,59 @@ patentflow approve RUN_ID --out var/reports
 
 The finished example from exactly this flow is in [examples/outputs/](examples/outputs/).
 
-## With a local model (LM Studio)
+## Real data, start to finish
+
+These commands were run as written on 2026-11-20. You need a free USPTO Open Data Portal key
+(steps in [docs/data-sources.md](docs/data-sources.md)) and LM Studio with `qwen/qwen3.5-9b`.
 
 ```bash
-cp .env.example .env
-# in .env: PATENTFLOW_LLM_BACKEND=openai_compatible, PATENTFLOW_LLM_MODEL=qwen/qwen3.5-9b
-patentflow models                    # checks LM Studio is reachable and lists models
-patentflow run "..." --llm openai_compatible --model qwen/qwen3.5-9b
+export USPTO_ODP_API_KEY=...                      # never commit it
+
+# 1. One week of published applications: 207 MB, downloaded in 4 s
+patentflow pgpub-list --from 2026-11-01 --to 2026-11-20
+patentflow pgpub-download --file ipa261119.zip
+
+# 2. Index the part you care about: 185 applications in 43 s
+patentflow ingest-bulk data/uspto_bulk/ipa261119.zip --keep "atomic layer deposition"
+
+# 3. Load the model (16k context) and point PatentFlow at it
+lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
+export PATENTFLOW_PROVIDER=uspto_bulk_xml PATENTFLOW_LLM_BACKEND=openai_compatible
+export PATENTFLOW_MAX_DOCUMENTS=10 PATENTFLOW_PASSAGES_PER_DOCUMENT=15 PATENTFLOW_LLM_MAX_TOKENS=6000
+
+# 4. Ask
+patentflow run "What ALD precursors and temperatures are disclosed for high-k dielectric films?" --out var/reports
 ```
+
+A report from this question on the benchmark corpus (10 documents, 54 facts, 49 verified, 115 s)
+is in [examples/outputs/live/](examples/outputs/live/). Leave out `--keep` to index a whole week
+(about 8,000 applications and a 3 GB index).
+
+## Prosecution history
+
+```bash
+export USPTO_ODP_API_KEY=... PATENTFLOW_LLM_BACKEND=openai_compatible PATENTFLOW_LLM_MAX_TOKENS=6000
+patentflow prosecution 18519290 --out var/reports
+```
+
+The command lists the application's file wrapper, downloads the Office actions, applicant remarks
+and claim sets that USPTO offers as XML, and runs them through the same extract, verify and
+review steps. Requests are spaced out and cached under `var/cache/file_wrapper/`, so a second
+run of the same application makes no requests. Documents offered as PDF only are listed in the
+report as not read.
+
+## Local models
+
+The pipeline talks to any OpenAI-compatible server. Small local models need two things that are
+easy to miss, both found the hard way on real data:
+
+- **Send a JSON schema, and keep it simple.** Qwen 3.5 in LM Studio writes reasoning text until
+  it runs out of tokens unless the request carries `response_format: json_schema`. If that schema
+  contains `maxLength` or `pattern`, LM Studio silently drops the whole constraint. PatentFlow
+  strips those keywords before sending and enforces them itself afterwards.
+- **Cap every list.** Without `maxItems` the model can repeat one list item until the token limit.
 
 See [docs/local-models.md](docs/local-models.md).
-
-## With real USPTO full text
-
-```bash
-export USPTO_ODP_API_KEY=...         # from data.uspto.gov (USPTO.gov account with MFA)
-patentflow pgpub-list --from 2026-10-01 --to 2026-10-31
-patentflow pgpub-download --file ipa261029.zip --ingest --keep "sodium|Na-ion"
-patentflow run "..." --provider uspto_bulk_xml
-```
-
-Without a key you can download weekly files in a browser and run
-`patentflow ingest-bulk path/to/ipaYYMMDD.zip --keep "sodium"`.
 
 ## API and UI
 
@@ -81,19 +208,25 @@ patentflow ui                        # Streamlit on http://localhost:8501
 ```
 
 The UI has five screens: Research (new question), Results (documents, plan, stage log),
-Analysis (Plotly charts and the comparison table), Verification & review (every fact with its
-quote, passage and check results; accept, edit or exclude), and Report & export (approve and
-download).
+Analysis (charts and the comparison table), Verification & review (every fact with its quote,
+passage and check results; accept, edit or exclude), and Report & export (approve and download).
 
-## Evaluation
+| Results | Analysis |
+|---|---|
+| ![Results screen](docs/img/ui_results.png) | ![Analysis screen](docs/img/ui_analysis.png) |
+
+## Reproducing the numbers
 
 ```bash
-patentflow eval                      # or: python -m patentflow.evaluation.metrics
+python benchmarks/run_benchmark.py            # 16 landscape questions -> benchmarks/RESULTS.md
+python benchmarks/prosecution_test.py         # 3 applications -> benchmarks/prosecution/RESULTS.md
+python benchmarks/audit_tools.py samples      # blind sample for an independent grader
+python benchmarks/audit_tools.py merge        # grades -> benchmarks/audit/grades.json
+patentflow eval                               # verifier on 40 labelled items (offline)
 ```
 
-Scores the verifier on 40 labelled statement/quote/passage items built from the offline corpus
-(including hard cases a string-level checker misses) and runs the pipeline end to end to check
-citation exactness. Current numbers are in [PROGRESS.md](PROGRESS.md).
+The audit sample hides the verifier's verdict from the grader; the grader's instructions and
+every grade with its reason are in [benchmarks/audit/](benchmarks/audit/).
 
 ## Tests
 
@@ -109,6 +242,7 @@ src/patentflow/
   schemas.py           data contracts
   config.py            settings from env / .env
   providers/           offline, uspto_bulk (Red Book), st96, pgpub_download, uspto_odp, http
+  prosecution/         file-wrapper download, ST.96 Office-action and claims parsing, run builder
   retrieval/index.py   SQLite FTS5 BM25 index
   llm/                 OpenAI-compatible client, deterministic mock, prompts
   pipeline/            orchestrator (state machine), verification, synthesis, review
@@ -118,9 +252,11 @@ src/patentflow/
   evaluation/metrics.py
   cli.py
 ui/streamlit_app.py
+benchmarks/            query set, harnesses, results, blind audit
 eval/verification_set.jsonl
 data/fixtures/sodium_ion_anode_snippets.json
 docs/                  architecture, data sources, Fedora setup, local models
+examples/outputs/      offline demo, a real landscape report, a real prosecution report
 ```
 
 ## License

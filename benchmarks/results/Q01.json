@@ -1,0 +1,91 @@
+{
+ "id": "Q01",
+ "tech": "Semiconductor fab",
+ "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_be4627d378ce",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 115.3,
+ "log_tail": " Check relevance.\n  warning: US20240429292A1: available text does not mention high-k dielectric, ALD; kept because it matches high-k dielectric, high-k dielectric layer. Check relevance.\n  warning: US20240429319A1: available text does not mention high-k dielectric, ALD; kept because it matches ald, atomic layer deposition, high-k material. Check relevance.\n  warning: US20240429261A1: available text does not mention high-k dielectric, ALD; kept because it matches high-k dielectric, high-k dielectric layer. Check relevance.\n  warning: US20240431098A1: available text does not mention high-k dielectric, ALD; kept because it matches ald, atomic layer deposition, high-k material. Check relevance.\n  warning: US20240425984A1: available text does not mention high-k dielectric, ALD; kept because it matches ald, atomic layer deposition. Check relevance.\n  documents: 10  facts: 54  verification: {'supported': 49, 'unsupported': 3, 'partial': 2}\n  model calls: 16  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_be4627d378ce.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_be4627d378ce.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_be4627d378ce.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_be4627d378ce.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_be4627d378ce_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_be4627d378ce\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 54,
+ "verification": {
+  "supported": 49,
+  "unsupported": 3,
+  "partial": 2
+ },
+ "quote_in_cited_passage": 51,
+ "quote_accuracy": 0.944,
+ "report_facts": 49,
+ "unsupported_claims": 3,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Processes and methods",
+  "ALD",
+  "Materials and compositions",
+  "High-k dielectric",
+  "Process conditions"
+ ],
+ "llm_calls": 16,
+ "prompt_tokens": 44109,
+ "completion_tokens": 11865,
+ "stage_seconds": {
+  "plan": 5.2,
+  "retrieve": 0.3,
+  "extract": 85.9,
+  "verify": 0.0,
+  "synthesize": 23.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_15962fa85778",
+   "publication_number": "US20240426895A1",
+   "passage_id": "US20240426895A1:[0038]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide)",
+   "quote": "high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide)",
+   "passage_text": "Each gate structure 140 includes a gate dielectric layer such as, for example, a high-K dielectric layer including, but not necessarily limited to, HfO2 (hafnium oxide), ZrO2 (zirconium dioxide), hafnium zirconium oxide, Al2O3 (aluminum oxide), and Ta2O5 (tantalum oxide). Examples of high-k materials also include, but are not limited to, metal oxides such as hafnium silicon oxynitride, lanthanum oxide, lanthanum aluminum oxide, zirconium oxide, zirconium silicon oxide, zirconium silicon oxynitride, tantalum oxide, titanium oxide, barium strontium titanium oxide, barium titanium oxide, strontium titanium oxide, yttrium oxide, aluminum oxide, lead scandium tantalum oxide, and lead zinc niobate. According to an embodiment, the gate structures 140 each include a gate region including a work-function metal (WFM) layer, including but not necessarily limited to, for a PFET, titanium nitride (TiN), tantalum nitride (TaN) or ruthenium (Ru), and for an NFET, TiN, titanium aluminum nitride (TiAlN), titanium aluminum carbon nitride (TiAlCN), titanium aluminum carbide (TiAlC), tantalum aluminum carbide (TaAlC), tantalum aluminum carbon nitride (TaAlCN) or lanthanum (La) doped TiN, TaN, which can be deposited on the gate dielectric layer. The gate regions can also each further include a gate metal layer including, but not necessarily limited to, metals, such as, for example, tungsten, cobalt, zirconium, tantalum, titanium, aluminum, ruthenium, copper, metal carbides, metal nitrides, transition metal aluminides, tantalum carbide, titanium carbide, tantalum magnesium carbide, or combinations thereof deposited on the WFM layer and the gate dielectric layer."
+  },
+  {
+   "fact_id": "F_3cd071f5ae17",
+   "publication_number": "US20240429091A1",
+   "passage_id": "US20240429091A1:[0033]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds.",
+   "quote": "Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds.",
+   "passage_text": "A specific example of thermal ALD process conditions that are suitable for depositing a conformal SnO2 layer provided herein is described in an article by Li et al. titled \u201cTin Oxide with Controlled Morphology and Crystallinity by Atomic Layer Deposition onto Graphene Nanosheets for Enhanced Lithium Storage\u201d (Advanced Functional Materials, 2012, 22, 8, 1647-1654) which is herein incorporated by reference in its entirety. The process includes sequentially and alternately exposing the substrate in an ALD vacuum chamber to SnCl4 (the tin-containing precursor) and deionized water (the oxygen-containing reactant) at a temperature of 200-400\u00b0 C. In a specific example of an ALD cycle, a mixture of SnCl4 vapor with N2 carrier gas is introduced into the ALD process chamber for 0.5 seconds, and is then exposed to the substrate for 3 seconds. Next the ALD process chamber is purged with N2 for 10 seconds to remove SnCl4 from the bulk of the process chamber, and a mixture of H2O vapor with N2 carrier gas is flowed into the process chamber for 1 second and is exposed to the substrate for 3 seconds. Next, the ALD process chamber is purged with N2 and the cycle is repeated. The ALD process is performed at subatmospheric pressure (e.g., 0.4 Torr) and at a temperature of 200-400\u00b0 C."
+  },
+  {
+   "fact_id": "F_9391556e3d44",
+   "publication_number": "US20240429279A1",
+   "passage_id": "US20240429279A1:[0045]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like.",
+   "quote": "The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like.",
+   "passage_text": "A stack 104 is formed on the substrate 102. The stack 104 includes an etch stop layer 106, a first multilayer stack 108, a middle multilayer stack 110 and a second multilayer stack 112 formed on the substrate 102 in sequence. The etch stop layer 106 is formed on the substrate 102 and has an etch selectivity to the substrate 102. In some embodiments, the etch stop layer 106 includes a high-k dielectric material, and in these embodiments, the etch stop layer 106 may have a dielectric constant greater than about 7.0, and may include a metal oxide or a silicate of Hf, Al, Zr, La, Mg, Ba, Ti, or Pb, or combinations thereof. The formation methods of the etch stop layer 106 may include chemical vapor deposition (CVD), physical vapor deposition (PVD), atomic layer deposition (ALD), or the like."
+  },
+  {
+   "fact_id": "F_36623199a2f3",
+   "publication_number": "US20240429285A1",
+   "passage_id": "US20240429285A1:[0026]",
+   "verifier": "unsupported",
+   "category": "material",
+   "statement": "high-k dielectric layer can include hafnium oxide, zirconium oxide, or other suitable high-k dielectric materials",
+   "quote": "In some embodiments, the high-k dielectric layer can include hafnium oxide, zirconium oxide, or other suitable high-k dielectric materials.",
+   "passage_text": "First isolation layer 106 and second isolation layer 120 can provide electrical isolation between transistors 102A-102C and from neighboring transistors (not shown) on substrate 104 and/or neighboring active and passive elements (not shown) integrated with or deposited on substrate 104. In some embodiments, first isolation layer 106 and second isolation layer 120 can include the same dielectric material. In some embodiments, first isolation layer 106 and second isolation layer 120 can include different dielectric materials. In some embodiments, first isolation layer 106 and second isolation layer 120 can include silicon oxide, silicon nitride, silicon oxynitride, fluorine-doped silicate glass (FSG), a low-k dielectric material, and/or other suitable insulating materials. In some embodiments, second isolation layer 120 can include a dielectric material deposited using a deposition method suitable for flowable dielectric materials. For example, flowable silicon oxide can be deposited using flowable chemical vapor deposition (FCVD). In some embodiments, the dielectric material can be deposited by CVD, atomic layer deposition (ALD), and other suitable deposition processes."
+  }
+ ]
+}

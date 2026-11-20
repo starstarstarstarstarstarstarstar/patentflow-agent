@@ -1,0 +1,746 @@
+[
+ {
+  "fact_id": "F_cef5285d8aad",
+  "kind": "landscape",
+  "source": "Q05",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_261dbfcfe851",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_aec7b3b601c0",
+  "kind": "landscape",
+  "source": "Q12",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Quote says latent amine-based curing agents; statement generalizes to all suitable curing agents."
+ },
+ {
+  "fact_id": "F_e05d65b6b41b",
+  "kind": "landscape",
+  "source": "Q11",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a1a1fac4414d",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_0a6fab36de5d",
+  "kind": "landscape",
+  "source": "Q16",
+  "verifier": "unsupported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_e745555bf5cd",
+  "kind": "landscape",
+  "source": "Q08",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_8195aa5a1f31",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "unsupported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_21534d4bc61d",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_5b671053ed04",
+  "kind": "landscape",
+  "source": "Q12",
+  "verifier": "unsupported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_15962fa85778",
+  "kind": "landscape",
+  "source": "Q01",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_b113ee01e72d",
+  "kind": "landscape",
+  "source": "Q03",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_dc0ce428d505",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Statement is a literal list of diff fragments ('g','ate'), not a coherent description of the amendment."
+ },
+ {
+  "fact_id": "F_8087d62a537d",
+  "kind": "landscape",
+  "source": "Q02",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_66f96828bafc",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_626ae002d6e6",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_782a841b0b6f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_693c27ae2320",
+  "kind": "landscape",
+  "source": "Q10",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_9391556e3d44",
+  "kind": "landscape",
+  "source": "Q01",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_aa98fc024388",
+  "kind": "landscape",
+  "source": "Q15",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_4af77078cfbb",
+  "kind": "landscape",
+  "source": "Q09",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_75d2e872006b",
+  "kind": "landscape",
+  "source": "Q07",
+  "verifier": "unsupported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_951a21491c91",
+  "kind": "landscape",
+  "source": "Q02",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_c8497cc0e422",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_1c722d5a96d4",
+  "kind": "landscape",
+  "source": "Q08",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Quote is in the passage but is a bare fragment that does not state a claim."
+ },
+ {
+  "fact_id": "F_096aa304463f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_716730777d46",
+  "kind": "landscape",
+  "source": "Q13",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_df1cb3e52374",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a3217e384d77",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_996c91f52b4d",
+  "kind": "landscape",
+  "source": "Q05",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_1b70db5fac87",
+  "kind": "landscape",
+  "source": "Q13",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Claim 1 continues with many further required elements after 'sides;'; statement presents the clause as the whole structure."
+ },
+ {
+  "fact_id": "F_543921a97d55",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_272dcd9f0ebc",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Claim 35 text lists those reactants, but passage shows the amendment only deleted 'and is'; it did not add the reactants."
+ },
+ {
+  "fact_id": "F_bc72e9e1c322",
+  "kind": "landscape",
+  "source": "Q09",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_e12255f20913",
+  "kind": "landscape",
+  "source": "Q05",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Passage attaches numeric subscript ranges (4<A<8.5 etc.) and M' definitions to the formulas; statement drops them."
+ },
+ {
+  "fact_id": "F_cea33cda6489",
+  "kind": "landscape",
+  "source": "Q06",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a021ad0dcadf",
+  "kind": "landscape",
+  "source": "Q06",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Quote is in the passage but is a bare fragment of a list of electrode components."
+ },
+ {
+  "fact_id": "F_eca5b3b8e82b",
+  "kind": "landscape",
+  "source": "Q13",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "'Y is C' is from claim 7 but is a meaningless fragment without the compound context."
+ },
+ {
+  "fact_id": "F_c2afd0d9f293",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Additions exist, but statement is vague and omits that the additions concern uniform plenum dimensions."
+ },
+ {
+  "fact_id": "F_364d52da7853",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_90578acd9f02",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_12e2bb3ce216",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_82b3c661056f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_830d8c91bfc7",
+  "kind": "landscape",
+  "source": "Q16",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_2096a7e3ef9a",
+  "kind": "landscape",
+  "source": "Q06",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_6407139bb73c",
+  "kind": "landscape",
+  "source": "Q04",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_f77c32cecaeb",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_de9e41a00a86",
+  "kind": "landscape",
+  "source": "Q15",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_704a88794183",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_f5d31b4cb183",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_3cd071f5ae17",
+  "kind": "landscape",
+  "source": "Q01",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_c86f862e24a0",
+  "kind": "landscape",
+  "source": "Q14",
+  "verifier": "unsupported",
+  "grade": "wrong",
+  "reason": "Passage mentions only a host material; no fluorescent material, and the quote is not in the passage."
+ },
+ {
+  "fact_id": "F_a10e8cdb8eb1",
+  "kind": "landscape",
+  "source": "Q16",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_ab58424f2e96",
+  "kind": "landscape",
+  "source": "Q04",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_6e18b8b875aa",
+  "kind": "landscape",
+  "source": "Q07",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_52f6aab4675c",
+  "kind": "landscape",
+  "source": "Q03",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_6364b5aca97f",
+  "kind": "landscape",
+  "source": "Q15",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_df7b4e1f1023",
+  "kind": "landscape",
+  "source": "Q12",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_36623199a2f3",
+  "kind": "landscape",
+  "source": "Q01",
+  "verifier": "unsupported",
+  "grade": "wrong",
+  "reason": "Passage does not mention a high-k dielectric layer of hafnium/zirconium oxide; quote absent."
+ },
+ {
+  "fact_id": "F_54ea24652d3e",
+  "kind": "landscape",
+  "source": "Q10",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_88df033ad114",
+  "kind": "landscape",
+  "source": "Q05",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_604bee88dd2f",
+  "kind": "landscape",
+  "source": "Q03",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Quote is spliced; passage gives 20-250 C overall with 50-100 C only as one sub-range, which the statement presents alone."
+ },
+ {
+  "fact_id": "F_8c3b2223fd0d",
+  "kind": "landscape",
+  "source": "Q07",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_b055f060daf5",
+  "kind": "landscape",
+  "source": "Q16",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_c0edbbc49f23",
+  "kind": "landscape",
+  "source": "Q11",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_406e2deeaf9d",
+  "kind": "landscape",
+  "source": "Q10",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Passage gives this as one alternative (a or b) in the layer-laying step; fragment omits that context."
+ },
+ {
+  "fact_id": "F_0639325b1cb2",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Claim text matches, but passage does not say the claim was amended."
+ },
+ {
+  "fact_id": "F_02ba9c47430e",
+  "kind": "landscape",
+  "source": "Q15",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_687bab908d4f",
+  "kind": "landscape",
+  "source": "Q07",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_07fbb0bad462",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a57fd3150d31",
+  "kind": "landscape",
+  "source": "Q02",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_daf587cc6dbe",
+  "kind": "landscape",
+  "source": "Q08",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_10ab60dbf8bc",
+  "kind": "prosecution",
+  "source": "18519290",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_d341284173d4",
+  "kind": "landscape",
+  "source": "Q08",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Quote is spliced; 1,200 C is one entry in a long list of lower/upper limits and the statement drops that context."
+ },
+ {
+  "fact_id": "F_2a9f06cde9ce",
+  "kind": "landscape",
+  "source": "Q09",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_55ba5bf7578b",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_9045023cf353",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_e705e2fddc71",
+  "kind": "landscape",
+  "source": "Q10",
+  "verifier": "unsupported",
+  "grade": "partly",
+  "reason": "Claim 10 also requires the step of additively manufacturing the first AM part, which the statement omits."
+ },
+ {
+  "fact_id": "F_1063dbcf2e96",
+  "kind": "landscape",
+  "source": "Q04",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_ce31dad540b5",
+  "kind": "landscape",
+  "source": "Q11",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_aa0411f6a378",
+  "kind": "landscape",
+  "source": "Q09",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_310feccff8c5",
+  "kind": "landscape",
+  "source": "Q04",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_1b3dfa2af8d8",
+  "kind": "landscape",
+  "source": "Q14",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_0d3ec34a8630",
+  "kind": "landscape",
+  "source": "Q06",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_c2ab62a5163c",
+  "kind": "landscape",
+  "source": "Q02",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_5495980893e4",
+  "kind": "landscape",
+  "source": "Q14",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_073c467e240b",
+  "kind": "landscape",
+  "source": "Q14",
+  "verifier": "supported",
+  "grade": "partly",
+  "reason": "Quote is in claim 9 but Formula I/II are not defined in the passage; dangling fragment."
+ },
+ {
+  "fact_id": "F_6cb0050a2781",
+  "kind": "prosecution",
+  "source": "18522056",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a3422413fe6a",
+  "kind": "landscape",
+  "source": "Q13",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_d218a844a292",
+  "kind": "landscape",
+  "source": "Q11",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_a3daac160b73",
+  "kind": "landscape",
+  "source": "Q12",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_d204d48ebe5f",
+  "kind": "prosecution",
+  "source": "19049395",
+  "verifier": "partial",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ },
+ {
+  "fact_id": "F_fa9a9f247d72",
+  "kind": "landscape",
+  "source": "Q03",
+  "verifier": "supported",
+  "grade": "correct",
+  "reason": "Quote found in passage and statement matches what the passage states."
+ }
+]

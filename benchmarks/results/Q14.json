@@ -1,0 +1,96 @@
+{
+ "id": "Q14",
+ "tech": "OLED",
+ "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+ "cpc": [
+  "H10K",
+  "C09K",
+  "C07"
+ ],
+ "run_id": "run_7ff4ca753f5b",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 513.4,
+ "log_tail": "opped extracted item from US20240431203A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the emission layer (EML)...oryl)dibenzofuran (PPF)', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 12:59:45,672 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240431198A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A compound of Formula I:...n to form a fused ring.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 12:59:45,672 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240431198A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='An organic light emittin...n to form a fused ring.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 13:00:27,111 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240425539A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='at least one of the at l...heteroaryl, isocyanate.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 261,
+ "verification": {
+  "supported": 233,
+  "unsupported": 20,
+  "partial": 8
+ },
+ "quote_in_cited_passage": 242,
+ "quote_accuracy": 0.927,
+ "report_facts": 233,
+ "unsupported_claims": 20,
+ "partial_claims": 8,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Structures and devices",
+  "Emissive layer",
+  "Properties and performance",
+  "Charge injection layer",
+  "Process conditions",
+  "Electron transport layer",
+  "Hole transport layer",
+  "Cathode material",
+  "Processes and methods"
+ ],
+ "llm_calls": 31,
+ "prompt_tokens": 169163,
+ "completion_tokens": 59454,
+ "stage_seconds": {
+  "plan": 5.5,
+  "retrieve": 36.2,
+  "extract": 424.0,
+  "verify": 0.0,
+  "synthesize": 47.3
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_5495980893e4",
+   "publication_number": "US20240425750A1",
+   "passage_id": "US20240425750A1:[0170]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
+   "quote": "the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material",
+   "passage_text": "In some embodiments, the compound is a host, and the organic layer is an emissive layer that comprises a phosphorescent or fluorescent material."
+  },
+  {
+   "fact_id": "F_073c467e240b",
+   "publication_number": "US20240425750A1",
+   "passage_id": "US20240425750A1:claim9",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "R1 is a group selected from Formula I or Formula II as defined above",
+   "quote": "R1 is a group selected from Formula I or Formula II as defined above",
+   "passage_text": "9. A compound of Formula III or Formula IV wherein X1\u2014X4 are each independently C or N; wherein N\u2032 is an integer of 2 to 4; wherein moieties A, B, C and D are each independently a monocyclic ring or a polycyclic fused ring system, wherein the monocyclic ring or each ring of the polycyclic fused ring system is independently a 5-membered to 10-membered carbocyclic or heterocyclic ring; wherein R1 is a group selected from Formula I or Formula II as defined above; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh each independently represent mono to the maximum allowable substitution, or no substitution; wherein Ra, Rb, Rc, Rd, Re, Rf, Rg and Rh are each independently a hydrogen or a substituent selected from the group consisting of deuterium, halogen, alkyl, cycloalkyl, heteroalkyl, heterocycloalkyl, arylalkyl, alkoxy, aryloxy, amino, silyl, germyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, alkynyl, aryl, heteroaryl, acyl, carboxylic acid, ether, ester, nitrile, isonitrile, sulfanyl, sulfinyl, sulfonyl, phosphino, boryl, selenyl, and combinations thereof; with the proviso that the compound is not one of the following two compounds:"
+  },
+  {
+   "fact_id": "F_1b3dfa2af8d8",
+   "publication_number": "US20240425537A1",
+   "passage_id": "US20240425537A1:claim2",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "Each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+   "quote": "2. The compound of claim 1, wherein each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof.",
+   "passage_text": "2. The compound of claim 1, wherein each R\u03b1, R\u03b2, RA, RB, RC, and RD is independently a hydrogen or a substituent selected from the group consisting of deuterium, fluorine, alkyl, cycloalkyl, heteroalkyl, alkoxy, aryloxy, amino, silyl, boryl, alkenyl, cycloalkenyl, heteroalkenyl, aryl, heteroaryl, nitrile, isonitrile, sulfanyl, and combinations thereof."
+  },
+  {
+   "fact_id": "F_c86f862e24a0",
+   "publication_number": "US20240431130A1",
+   "passage_id": "US20240431130A1:claim8",
+   "verifier": "unsupported",
+   "category": "material",
+   "statement": "The light-emitting layer includes a host material and a fluorescent material.",
+   "quote": "the light-emitting layer includes a host material and a fluorescent material",
+   "passage_text": "8. The light-emitting element according to claim 3, further comprising: a hole-transport layer in contact with the light-emitting layer, wherein the hole-transport layer comprises a second material, and wherein a LUMO level of the second material is higher than the LUMO level of the host material."
+  }
+ ]
+}

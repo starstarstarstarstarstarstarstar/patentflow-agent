@@ -45,6 +45,36 @@ question
   fails the run rather than looping.
 - Every attempt is logged as a stage event with timing (`GET /runs/{id}/events`).
 
+- Extraction is failure-local: when a batch of passages overflows the model's context window
+  or the model never returns usable JSON, the batch is split in half and each half is tried
+  again. A single passage that still fails is skipped with a warning. A model server that is
+  down still fails the stage.
+
+## Prosecution-history runs
+
+`patentflow prosecution <application number>` reuses stages 3 to 6 on a different kind of
+source: the application's public examination record.
+
+```
+application number
+  -> fixed plan        no model call decides what is read
+  -> fetch             USPTO ODP file wrapper: Office actions, applicant remarks, claim sets (XML)
+  -> extract           model: rejection | prior_art | argument | amendment | allowance | procedural
+  -> verify            the same deterministic checks, on Office-action and reply text
+  -> synthesize        headings by fact type, plus legal ground when it separates the facts
+  -> review, approve, export   unchanged
+```
+
+- `prosecution/fetch.py` lists and downloads the documents (rate-limited, cached, key sent to
+  USPTO hosts only). `prosecution/parse.py` turns each ST.96 document into one `PatentDocument`
+  whose passages are paragraphs of an Office action, joined OCR paragraphs of an applicant
+  reply, or single claims. An amended claim carries the text the amendment added and deleted.
+- Of each claim set only independent claims and claims that paper added, amended or cancelled
+  are read, so an unchanged dependent claim is not extracted again at every amendment.
+- Each run kind offers the model only its own fact categories, so a landscape run can never
+  label a technical disclosure a "rejection".
+- Documents USPTO offers as PDF only are listed in the report as not read.
+
 ## Retrieval
 
 - `CorpusIndex` keeps documents and passages in SQLite FTS5 tables (porter + unicode61
