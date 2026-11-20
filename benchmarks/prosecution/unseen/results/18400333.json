@@ -1,0 +1,142 @@
+{
+ "application": "18400333",
+ "filed": "2023-12-29",
+ "title": "[4,4-BIS(4-NITROPHENYL)-2,5-DIOXOIMIDAZOLIDIN-1-YL]ACETIC ACID AS AN ANTIMICROBIAL COMPOUND",
+ "art_unit": 1612,
+ "why": "rule: art unit 1612, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_033a12ef1e73",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 67.1,
+ "log_tail": "run run_033a12ef1e73: awaiting_review\n  file-wrapper documents: 6 (6 with text)  facts: 24  verification: {'partial': 2, 'supported': 17, 'unsupported': 5}\n  model calls: 13\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_033a12ef1e73.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_033a12ef1e73.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_033a12ef1e73.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_033a12ef1e73.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_033a12ef1e73_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_033a12ef1e73\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400333: [4,4-BIS(4-NITROPHENYL)-2,5-DIOXOIMIDAZOLIDIN-1-YL]ACETIC ACID AS AN ANTIMICROBIAL COMPOUND",
+ "documents": [
+  {
+   "id": "APP18400333-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 1,
+   "chars": 107,
+   "facts": 1
+  },
+  {
+   "id": "APP18400333-CTNF-2024-03-14",
+   "title": "Non-Final Rejection (2024-03-14), issued by the USPTO",
+   "passages": 26,
+   "chars": 4720,
+   "facts": 10
+  },
+  {
+   "id": "APP18400333-CLM-2024-04-08",
+   "title": "Claims (2024-04-08), filed by the applicant",
+   "passages": 5,
+   "chars": 882,
+   "facts": 5
+  },
+  {
+   "id": "APP18400333-REM-2024-04-08",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-04-08), filed by the applicant",
+   "passages": 3,
+   "chars": 2688,
+   "facts": 4
+  },
+  {
+   "id": "APP18400333-NOA-2024-04-22",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-04-22), issued by the USPTO",
+   "passages": 12,
+   "chars": 2510,
+   "facts": 3
+  },
+  {
+   "id": "APP18400333-NOA-2024-05-01",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-05-01), issued by the USPTO",
+   "passages": 11,
+   "chars": 2092,
+   "facts": 1
+  }
+ ],
+ "documents_total": 6,
+ "documents_with_text": 6,
+ "facts": 24,
+ "categories": {
+  "amendment": 11,
+  "procedural": 2,
+  "rejection": 6,
+  "allowance": 4,
+  "prior_art": 1
+ },
+ "amendment_accepted": 4,
+ "verification": {
+  "partial": 2,
+  "supported": 17,
+  "unsupported": 5
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 24,
+ "quote_accuracy": 1.0,
+ "report_facts": 17,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Allowable subject matter",
+  "Rejections and their grounds",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Allowance",
+  "Claim amendments",
+  "Procedural steps",
+  "References the examiner relied on"
+ ],
+ "llm_calls": 13,
+ "warnings": [],
+ "audit_sample": [
+  {
+   "fact_id": "F_a46dd30a5725",
+   "publication_number": "APP18400333-CTNF-2024-03-14",
+   "passage_id": "APP18400333-CTNF-2024-03-14:p5",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Non-patent literature entries #4 and #5 are lined-through because they are each drawn to two distinct published documents.",
+   "quote": "Non-patent literature entries #4 and #5 are lined-through because they are each drawn to two distinct published documents. Each published document in these combined entries should be listed separately.",
+   "passage_text": "Non-patent literature entries #4 and #5 are lined-through because they are each drawn to two distinct published documents. Each published document in these combined entries should be listed separately."
+  },
+  {
+   "fact_id": "F_50f7c3a58955",
+   "publication_number": "APP18400333-CTNF-2024-03-14",
+   "passage_id": "APP18400333-CTNF-2024-03-14:p17",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim 6 is rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention.",
+   "quote": "Claim 6 is rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention.",
+   "passage_text": "Claim 6 is rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention."
+  },
+  {
+   "fact_id": "F_6d94c9673795",
+   "publication_number": "APP18400333-CTNF-2024-03-14",
+   "passage_id": "APP18400333-CTNF-2024-03-14:p15",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "The term \u2018effective amount\u2019 (\u201c\u2026therapeutically effective amount\u2026\u201d) is indefinite where the claim fails to state the function which is to be rendered effective.",
+   "quote": "The term \u2018effective amount\u2019 (\u201c\u2026therapeutically effective amount\u2026\u201d) is indefinite where the claim fails to state the function which is to be rendered effective. Note MPEP 2173.05(c)(III). Therapeutically effective for what?",
+   "passage_text": "The term \u2018effective amount\u2019 (\u201c\u2026therapeutically effective amount\u2026\u201d) is indefinite where the claim fails to state the function which is to be rendered effective. Note MPEP 2173.05(c)(III). Therapeutically effective for what?"
+  },
+  {
+   "fact_id": "F_e7183f17e3c8",
+   "publication_number": "APP18400333-REM-2024-04-08",
+   "passage_id": "APP18400333-REM-2024-04-08:p1",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claims 6-8 were amended and claim 3 was cancelled.",
+   "quote": "Claims 6-8 are amended and claim 3 is cancelled.",
+   "passage_text": "REMARKS Status Of The Claims Claims 1-2, and 4-15 are pending in this application with claim 1 being the sole independent claim. Claims 6-8 are amended and claim 3 is cancelled. The claim amendments made are solely for advancing prosecution of the application. The Applicant, by canceling or amending any claims herein, makes no admission as to the validity of any rejection made by the Examiner against any of these claims. Applicants reserve the right to reassert any of the claims canceled herein or the original claim scope of any claim amended herein in this or a continuing application. Applicant submits that the above amendments introduce no new matter within the meaning of 35 U.S.C. \u00a7 132, and respectfully request entry of the above amendments and favorable consideration of the application in view of the following. Summary Of The Office Action Claims 6-8 were objected to for informalities. Claims 3 and 6 were rejected under 35 U.S.C. \u00a7 112(b) or 35 U.S.C. \u00a7 112 (pre-AIA), second paragraph, as being indefinite. Claim Objections Claims 6-8 were objected to because \"Gram\" was not capitalized. Applicant thanks the Examiner for the recommendation to amend the claims to overcome this objection. The claims have been amended to capitalize the word \"Gram\" where appropriate. Reconsideration of the claim is respectfully requested."
+  },
+  {
+   "fact_id": "F_f76dde532205",
+   "publication_number": "APP18400333-CLM-2024-04-08",
+   "passage_id": "APP18400333-CLM-2024-04-08:claim7",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 7 was amended to specify the Gram positive bacteria is Staphylococcus aureus, with the added wording Gram positive.",
+   "quote": "[Claim 7 as amended by this paper. Added: Gram positive]",
+   "passage_text": "7. (Currently amended) The method of treating the microbial infection of claim 6, wherein the [[gram]] Gram positive bacteria is Staphylococcus aureus. [Claim 7 as amended by this paper. Added: Gram positive]"
+  }
+ ]
+}

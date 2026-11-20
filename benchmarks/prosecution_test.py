@@ -182,7 +182,11 @@ def summarize() -> None:
                   f"| Quotes found in cited passage | {f['q']}/{f['facts']} | "
                   f"{tot['quote_in_cited_passage']}/{tot['facts']} |",
                   f"| Amendment facts | {f['amend']} | {cats.get('amendment', 0)} |",
-                  "", "First-pass files and their audit grades: `first_pass/`."]
+                  "", "First-pass files and their audit grades: `first_pass/`.",
+                  "", "The verifier counts are from version 3, which ignores quotation-mark style when matching a "
+                  "quote (`../VERIFIER-V3.md`). The run itself was scored by version 2, which accepted 65 (82.3%): "
+                  "3 quotes differed from the document only by a straight apostrophe. The quote-found column was "
+                  "measured before that change and still counts those 3 as not found."]
         inter = []
         for name, folder in (("with quotation marks around each piece", BENCH / "intermediate"),
                              ("without quotation marks, ending in a full stop", BENCH / "intermediate" / "run_b")):

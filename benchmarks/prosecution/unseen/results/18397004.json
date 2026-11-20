@@ -1,0 +1,155 @@
+{
+ "application": "18397004",
+ "filed": "2023-12-27",
+ "title": "METHOD OF MANUFACTURING RESIN MEMBER, AND RESIN MEMBER",
+ "art_unit": 1712,
+ "why": "rule: art unit 1712, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_4777bee252a9",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 109.5,
+ "log_tail": "/var/reports/patentflow_run_4777bee252a9.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_4777bee252a9.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_4777bee252a9.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_4777bee252a9_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_4777bee252a9\n2026-11-20 15:15:25,980 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18397004-CTRS-2025-10-30: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The election of an inven... the elected invention.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:15:25,980 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18397004-CTRS-2025-10-30: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='In the event of rejoinde...es. See MPEP \u00a7 804.01.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18397004: METHOD OF MANUFACTURING RESIN MEMBER, AND RESIN MEMBER",
+ "documents": [
+  {
+   "id": "APP18397004-CLM-2023-12-27",
+   "title": "Claims (2023-12-27), filed by the applicant",
+   "passages": 3,
+   "chars": 666,
+   "facts": 0
+  },
+  {
+   "id": "APP18397004-CTRS-2025-10-30",
+   "title": "Requirement for Restriction/Election (2025-10-30), issued by the USPTO",
+   "passages": 19,
+   "chars": 6479,
+   "facts": 10
+  },
+  {
+   "id": "APP18397004-CTNF-2026-02-13",
+   "title": "Non-Final Rejection (2026-02-13), issued by the USPTO",
+   "passages": 32,
+   "chars": 10676,
+   "facts": 8
+  },
+  {
+   "id": "APP18397004-CLM-2026-05-12",
+   "title": "Claims (2026-05-12), filed by the applicant",
+   "passages": 9,
+   "chars": 2271,
+   "facts": 9
+  },
+  {
+   "id": "APP18397004-REM-2026-05-12",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-05-12), filed by the applicant",
+   "passages": 7,
+   "chars": 8818,
+   "facts": 9
+  },
+  {
+   "id": "APP18397004-NOA-2026-06-10",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-06-10), issued by the USPTO",
+   "passages": 12,
+   "chars": 3728,
+   "facts": 7
+  },
+  {
+   "id": "APP18397004-NOA-2026-09-01",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-09-01), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 7,
+ "documents_with_text": 6,
+ "facts": 43,
+ "categories": {
+  "procedural": 14,
+  "rejection": 8,
+  "prior_art": 1,
+  "amendment": 11,
+  "argument": 6,
+  "allowance": 3
+ },
+ "amendment_accepted": 10,
+ "verification": {
+  "supported": 41,
+  "unsupported": 2
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 42,
+ "quote_accuracy": 0.977,
+ "report_facts": 41,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Procedural steps",
+  "Claim amendments",
+  "Obviousness (35 U.S.C. 103)",
+  "Allowable subject matter",
+  "Rejections and their grounds",
+  "Applicant's arguments",
+  "Anticipation (35 U.S.C. 102)",
+  "Allowance",
+  "References the examiner relied on"
+ ],
+ "llm_calls": 15,
+ "warnings": [
+  "1 of 7 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18397004-CTRS-2025-10-30: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18397004-CTRS-2025-10-30: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_64fe5c908cce",
+   "publication_number": "APP18397004-CTNF-2026-02-13",
+   "passage_id": "APP18397004-CTNF-2026-02-13:p3",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Applicant's election of Group I (claims 1-7) in the reply filed on 12/22/25 is acknowledged.",
+   "quote": "Applicant\u2019s election of Group I (claims 1-7) in the reply filed on 12/22/25 is acknowledged.",
+   "passage_text": "Applicant\u2019s election of Group I (claims 1-7) in the reply filed on 12/22/25 is acknowledged. Because applicant did not distinctly and specifically point out the supposed errors in the restriction requirement, the election has been treated as an election without traverse (MPEP \u00a7 818.01(a))."
+  },
+  {
+   "fact_id": "F_d699cd1aab56",
+   "publication_number": "APP18397004-CLM-2026-05-12",
+   "passage_id": "APP18397004-CLM-2026-05-12:claim10",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 10 was withdrawn.",
+   "quote": "Claim 10 (Withdrawn): The resin member according to (Withdrawn): The resin member according to wherein the surface layer region mainly contains the diamond-like carbon.",
+   "passage_text": "Claim 10 (Withdrawn): The resin member according to (Withdrawn): The resin member according to wherein the surface layer region mainly contains the diamond-like carbon."
+  },
+  {
+   "fact_id": "F_9a89b04c3d8a",
+   "publication_number": "APP18397004-CLM-2026-05-12",
+   "passage_id": "APP18397004-CLM-2026-05-12:claim2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 2 was amended to delete the wording 'wherein a wavelength of the laser light is 550 nm or less, and'.",
+   "quote": "[Claim 2 as amended by this paper. Deleted: wherein a wavelength of the laser light is 550 nm or less, and]",
+   "passage_text": "Claim 2 (Currently Amended): The method of manufacturing a resin member according to (Currently Amended): The method of manufacturing a resin member according to wherein a fluence of the laser light is 0.1 mJ/cm2 or more. [Claim 2 as amended by this paper. Deleted: wherein a wavelength of the laser light is 550 nm or less, and]"
+  },
+  {
+   "fact_id": "F_74e9dde7a609",
+   "publication_number": "APP18397004-CTNF-2026-02-13",
+   "passage_id": "APP18397004-CTNF-2026-02-13:p11",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim(s) 1- 5 and 7 is/are rejected under 35 U.S.C. 102(a)(1) as being anticipated by Wang et al (\u201cAll-solid-state supercapacitors from natural lignin-based composite film by laser direct writing\u201d in Appl. Phys. Lett. 115, 083904 (2019) pg 1-5; hereafter Wang).",
+   "quote": "Claim(s) 1- 5 and 7 is/are rejected under 35 U.S.C. 102(a)(1) as being anticipated by Wang et al (\u201cAll-solid-state supercapacitors from natural lignin-based composite film by laser direct writing\u201d in Appl. Phys. Lett. 115, 083904 (2019) pg 1-5; hereafter Wang).",
+   "passage_text": "Claim(s) 1- 5 and 7 is/are rejected under 35 U.S.C. 102(a)(1) as being anticipated by Wang et al (\u201cAll-solid-state supercapacitors from natural lignin-based composite film by laser direct writing\u201d in Appl. Phys. Lett. 115, 083904 (2019) pg 1-5; hereafter Wang). {Bai et al (CN 101525487, citations directed to machine translation provided herein, hereafter Bai) relied upon as evidence only (claim 5)}"
+  },
+  {
+   "fact_id": "F_3655ba1904e5",
+   "publication_number": "APP18397004-NOA-2026-06-10",
+   "passage_id": "APP18397004-NOA-2026-06-10:p5",
+   "verifier": "unsupported",
+   "category": "allowance",
+   "statement": "The application is in condition for allowance except for the presence of claims 8-13 directed to an invention non-elected without traverse.",
+   "quote": "This application is in condition for allowance except for the presence of claims 8-13 directed to an invention non-elected without traverse.",
+   "passage_text": "The following is an examiner\u2019s statement of reasons for allowance: By 5/12/26 amendment claim 1 now additionally requires wherein a wavelength of the laser light is 550 nm or less and wherein the resin includes at least on material among polypropylene, nylon 6, and an ABS resin. Applicant argues that the relied upon wavelengths of 244 nm, 325 nm, and 532 nm derived from Wang are not referencing the wavelength of the claimed laser light, but rather are referencing \u201cexcitations\u201d for the \u201cRaman spectra\u201d used in analysis of the sample post carbonization. The applicant further argues that the presently claimed combination of the 550 nm or less wavelength and the further restrictions on material overcome the claimed combination with Gurijala as Gurijala does not overcome the deficiencies of the Wang, and as the combination does not adequately teach the predictability of producing DLC from such resins using such shorter range wavelength. The Applicant further notes that the amended combination of wavelength and resin materials \u201cdrastically reduces the required energy for DLC formation\u201d, as compared to Wang; and achieves \u201csuppressing thermal damage\u201d to the claimed resins. The examiner is convinced by Applicant\u2019s arguments and notes that in view of the foregoing, when all of the evidence is considered, the totality of the rebuttal evidence of nonobviousness outweighs the evidence of obviousness."
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "application": "18401248",
+ "filed": "2023-12-29",
+ "title": "SYSTEM AND METHOD FOR LEARNING SENSOR MEASUREMENT UNCERTAINTY",
+ "art_unit": 3662,
+ "why": "rule: art unit 3662, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_c9e80e23a6e8",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 111.5,
+ "log_tail": "hra discloses preferr... items at the location.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:47:16,404 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401248-CTNF-2025-05-02: 2 validation errors for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='In regards to claims 1, ...specification P[0067]).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\nquote\n  String should have at most 2000 characters [type=string_too_long, input_value='In regards to claims 1, ...specification P[0067]).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:47:24,091 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401248-CLM-2025-08-04: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value=\"Claim 11 was amended by ...performs | same | and'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18401248: SYSTEM AND METHOD FOR LEARNING SENSOR MEASUREMENT UNCERTAINTY",
+ "documents": [
+  {
+   "id": "APP18401248-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 3,
+   "chars": 4751,
+   "facts": 0
+  },
+  {
+   "id": "APP18401248-CTNF-2025-05-02",
+   "title": "Non-Final Rejection (2025-05-02), issued by the USPTO",
+   "passages": 69,
+   "chars": 25034,
+   "facts": 15
+  },
+  {
+   "id": "APP18401248-CLM-2025-08-04",
+   "title": "Claims (2025-08-04), filed by the applicant",
+   "passages": 10,
+   "chars": 6296,
+   "facts": 4
+  },
+  {
+   "id": "APP18401248-REM-2025-08-04",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-08-04), filed by the applicant",
+   "passages": 3,
+   "chars": 3762,
+   "facts": 7
+  },
+  {
+   "id": "APP18401248-NOA-2025-08-25",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-08-25), issued by the USPTO",
+   "passages": 20,
+   "chars": 4043,
+   "facts": 10
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 36,
+ "categories": {
+  "procedural": 10,
+  "rejection": 5,
+  "prior_art": 1,
+  "allowance": 3,
+  "amendment": 14,
+  "argument": 3
+ },
+ "amendment_accepted": 9,
+ "verification": {
+  "supported": 29,
+  "partial": 3,
+  "unsupported": 4
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 34,
+ "quote_accuracy": 0.944,
+ "report_facts": 29,
+ "summary_sentences_dropped": 3,
+ "themes": [
+  "Allowable subject matter",
+  "Procedural steps",
+  "Claim amendments",
+  "Rejections and their grounds",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Subject-matter eligibility (35 U.S.C. 101)",
+  "Allowance",
+  "References the examiner relied on",
+  "Applicant's arguments"
+ ],
+ "llm_calls": 14,
+ "warnings": [
+  "APP18401248-CTNF-2025-05-02: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401248-CTNF-2025-05-02: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401248-CTNF-2025-05-02: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401248-CLM-2025-08-04: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_4e4a5cee72eb",
+   "publication_number": "APP18401248-CTNF-2025-05-02",
+   "passage_id": "APP18401248-CTNF-2025-05-02:p15",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Claim 19 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 18 line 6.",
+   "quote": "Claim 19 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 18 line 6.",
+   "passage_text": "Claim 19 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 18 line 6. Appropriate correction is required."
+  },
+  {
+   "fact_id": "F_dc114abf3012",
+   "publication_number": "APP18401248-NOA-2025-08-25",
+   "passage_id": "APP18401248-NOA-2025-08-25:p14",
+   "verifier": "supported",
+   "category": "allowance",
+   "statement": "The reasons for allowance over the prior art of record are based on the claim amendments to move the previously indicated allowable subject matter into the independent claims (see previous office action of 5/2/2025).",
+   "quote": "The reasons for allowance over the prior art of record are based on the claim amendments to move the previously indicated allowable subject matter into the independent claims (see previous office action of 5/2/2025).",
+   "passage_text": "The following is an examiner\u2019s statement of reasons for allowance: The reasons for allowance over the prior art of record are based on the claim amendments to move the previously indicated allowable subject matter into the independent claims (see previous office action of 5/2/2025)."
+  },
+  {
+   "fact_id": "F_806760b73738",
+   "publication_number": "APP18401248-CTNF-2025-05-02",
+   "passage_id": "APP18401248-CTNF-2025-05-02:p13",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Claim 12 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 11 line 9.",
+   "quote": "Claim 12 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 11 line 9.",
+   "passage_text": "Claim 12 is objected to because of the following informalities: In line 2, the phrase \u201cthe particular modality\u201d should be \u201cthe particular sensor modality\u201d to agree the claim language of claim 11 line 9. Appropriate correction is required."
+  },
+  {
+   "fact_id": "F_52b15f265510",
+   "publication_number": "APP18401248-REM-2025-08-04",
+   "passage_id": "APP18401248-REM-2025-08-04:p2",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 1-5, 7-15, and 17-20 are rejected under 35 U.S.C. \u00a7 101 as directed to an abstract idea without significantly more.",
+   "quote": "Claims 1-5, 7-15, and 17-20 are rejected under 35 U.S.C. \u00a7 101. In particular, the Office asserts that the claimed invention is directed to an abstract idea without significantly more.",
+   "passage_text": "Claim Objections The Office Action includes objections to the claims for informalities. In particular, the Office asserts that the recitation of \"the confident levels\" should be \"the plurality of confident levels\" in claims 1, 11, and 18. The Office also asserts that the recitation of \"the particular modality\" should be \"the particular sensor modality\" in claims 2, 12, and 19. Claims 1-2 and 11-12 have been amended in view of the claim objections. Also, claims 18-19 have been cancelled. Accordingly, Applicant respectfully requests withdrawal of each of the claim objections. Claim Rejections - 35 U.S.C. \u00a7 112 Claims 1-20 are rejected under 35 U.S.C. \u00a7 112. second paragraph as being indefinite for filing to particularly point out and distinctly claim the subject matter. In particular, the Office asserts that the recitation of \"same\" is unclear and should be deleted. Claims 1 and 11 have been amended in view of the 35 U.S.C. \u00a7 112, second paragraph rejection. Claims 18-20 have been cancelled. Accordingly, Applicanit respectfullv requests withdrawal of the 35 U.S.C. \u00a7 112, second paragraph rejection of each of the claims. Claim Rejections - 35 U.S.C. \u00a7 101 Claims 1-5, 7-15, and 17-20 are rejected under 35 U.S.C. \u00a7 101. In particular, the Office asserts that the claimed invention is directed to an abstract idea without significantly more."
+  },
+  {
+   "fact_id": "F_d42dd0f8b150",
+   "publication_number": "APP18401248-CLM-2025-08-04",
+   "passage_id": "APP18401248-CLM-2025-08-04:claim12",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 12 was amended by adding 'sensor'.",
+   "quote": "[Claim 12 as amended by this paper. Added: sensor]",
+   "passage_text": "12. (Currently Amended) The system of claim 11. wherein the method further comprises: recerving new sensor data from the set of sensors of tile particular sensor modality: and updating mean and variance of the set of contour ranges using the new sensor data. [Claim 12 as amended by this paper. Added: sensor]"
+  }
+ ]
+}

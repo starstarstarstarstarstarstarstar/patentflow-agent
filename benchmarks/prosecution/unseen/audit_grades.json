@@ -1,0 +1,502 @@
+[
+ {
+  "fact_id": "F_7e5039968829",
+  "grade": "correct",
+  "reason": "Quote present; applicant amended the specification is stated."
+ },
+ {
+  "fact_id": "F_d05160fe72b3",
+  "grade": "correct",
+  "reason": "Statement is the passage verbatim; claims, statute and references all stated."
+ },
+ {
+  "fact_id": "F_bb904081becd",
+  "grade": "correct",
+  "reason": "Claim 30 marked (New) and the note says it is a new claim added by this paper."
+ },
+ {
+  "fact_id": "F_3ae3f6443659",
+  "grade": "correct",
+  "reason": "Verbatim objection with the same claim numbers and allowability condition."
+ },
+ {
+  "fact_id": "F_806760b73738",
+  "grade": "correct",
+  "reason": "Verbatim claim 12 objection, wording matches."
+ },
+ {
+  "fact_id": "F_314875acbb40",
+  "grade": "correct",
+  "reason": "Passage says the Office Action rejected Claims 1-11 under 112(b) for indefiniteness."
+ },
+ {
+  "fact_id": "F_029465cc804e",
+  "grade": "correct",
+  "reason": "Applicant states it amended the claims to include Formula II details as originally filed."
+ },
+ {
+  "fact_id": "F_ba75812eaf09",
+  "grade": "correct",
+  "reason": "Quote present; it is the applicant's own assertion that new claim 10 is novel over Sunohara."
+ },
+ {
+  "fact_id": "F_62a8a063e8c2",
+  "grade": "correct",
+  "reason": "Quote present and the argument is the applicant's inherency argument as stated."
+ },
+ {
+  "fact_id": "F_34c26f943581",
+  "grade": "correct",
+  "reason": "Verbatim, same claim number and suggested terms."
+ },
+ {
+  "fact_id": "F_4897749af51a",
+  "grade": "correct",
+  "reason": "Note states claim 30 is a new claim added by this paper."
+ },
+ {
+  "fact_id": "F_96bc764ea0e9",
+  "grade": "correct",
+  "reason": "Quote present; applicants argue the new 103 grounds over Dagh in view of Canfield do not overcome their arguments."
+ },
+ {
+  "fact_id": "F_d2e2563ec70f",
+  "grade": "wrong",
+  "reason": "Passage says claims 9-11 are obvious over HA (Ha et al.) in view of KIM; the quote and statement say XIAO, which the passage does not say, so the quote is not present."
+ },
+ {
+  "fact_id": "F_cb1139c2e54f",
+  "grade": "correct",
+  "reason": "Passage 1-20. (Canceled) supports claims 1-20 canceled."
+ },
+ {
+  "fact_id": "F_e142cedfd605",
+  "grade": "correct",
+  "reason": "Quote present; the limitation is cited to Edge Fig. 2 and [0033], so Edge is said to teach it."
+ },
+ {
+  "fact_id": "F_fc8330a299aa",
+  "grade": "correct",
+  "reason": "Verbatim from the passage, claim numbers match."
+ },
+ {
+  "fact_id": "F_dc114abf3012",
+  "grade": "correct",
+  "reason": "Verbatim reasons for allowance statement."
+ },
+ {
+  "fact_id": "F_00b061c7dfc8",
+  "grade": "correct",
+  "reason": "Quote present; applicant argues claims 5 and 14 should be allowable as they are."
+ },
+ {
+  "fact_id": "F_8eb8bc6af997",
+  "grade": "correct",
+  "reason": "Verbatim statement of the difference, matches passage."
+ },
+ {
+  "fact_id": "F_da8f750a979d",
+  "grade": "correct",
+  "reason": "Verbatim, all reference numerals and figures match."
+ },
+ {
+  "fact_id": "F_9686f44d6f0d",
+  "grade": "correct",
+  "reason": "19. - 20. (Canceled) supports claims 19-20 canceled."
+ },
+ {
+  "fact_id": "F_917b4aa2b5e5",
+  "grade": "correct",
+  "reason": "19. (Canceled) supports claim 19 canceled."
+ },
+ {
+  "fact_id": "F_85cb7ce8706c",
+  "grade": "correct",
+  "reason": "Verbatim sentence in the passage, rejection and references match."
+ },
+ {
+  "fact_id": "F_b6504a8a51b7",
+  "grade": "correct",
+  "reason": "Verbatim, publication number and paragraph match."
+ },
+ {
+  "fact_id": "F_36354cc74b63",
+  "grade": "correct",
+  "reason": "Verbatim, claim combinations match."
+ },
+ {
+  "fact_id": "F_59928cf58662",
+  "grade": "correct",
+  "reason": "Verbatim, claim ranges match."
+ },
+ {
+  "fact_id": "F_e6eeb4cbee66",
+  "grade": "correct",
+  "reason": "Group I claims 1-12, 15-17 drawn to a sensor, class G01N15/075, as stated."
+ },
+ {
+  "fact_id": "F_51724ecff053",
+  "grade": "correct",
+  "reason": "Note states claim 23 is a new claim added by this paper."
+ },
+ {
+  "fact_id": "F_2f7b8b75d200",
+  "grade": "correct",
+  "reason": "Passage says restriction to one of the inventions is required under 35 USC 121."
+ },
+ {
+  "fact_id": "F_4de5a9f301a5",
+  "grade": "partly",
+  "reason": "Claim 1 text matches, but the passage has no amendment note, so 'was amended' is unsupported."
+ },
+ {
+  "fact_id": "F_d699cd1aab56",
+  "grade": "correct",
+  "reason": "Passage labels Claim 10 (Withdrawn)."
+ },
+ {
+  "fact_id": "F_7e64bebc7a27",
+  "grade": "correct",
+  "reason": "Verbatim, claim limitation text matches."
+ },
+ {
+  "fact_id": "F_eb7976a4ce09",
+  "grade": "correct",
+  "reason": "Quote present with the SSB limitation text and 'amended claims' reference."
+ },
+ {
+  "fact_id": "F_b5cb39628a76",
+  "grade": "correct",
+  "reason": "Verbatim correction instruction."
+ },
+ {
+  "fact_id": "F_a1da414d2726",
+  "grade": "correct",
+  "reason": "15. (Canceled) supports claim 15 canceled."
+ },
+ {
+  "fact_id": "F_c3612e13ae34",
+  "grade": "correct",
+  "reason": "2. (Cancelled) supports claim 2 cancelled."
+ },
+ {
+  "fact_id": "F_245f87189831",
+  "grade": "correct",
+  "reason": "Note says Added: a. Deleted: the, matching the statement for claim 15."
+ },
+ {
+  "fact_id": "F_7795f519304a",
+  "grade": "correct",
+  "reason": "Quote present; applicant requests reconsideration with claims in condition for allowance."
+ },
+ {
+  "fact_id": "F_c881ed299343",
+  "grade": "correct",
+  "reason": "Verbatim, date, claims and statute match."
+ },
+ {
+  "fact_id": "F_d0692713f418",
+  "grade": "correct",
+  "reason": "Passage lists display pixel and display area limitations; the quote is present, and the Notice of Allowance context fits."
+ },
+ {
+  "fact_id": "F_a4c7daf0217b",
+  "grade": "correct",
+  "reason": "Verbatim boilerplate sentence."
+ },
+ {
+  "fact_id": "F_5c42268a6f3c",
+  "grade": "correct",
+  "reason": "Verbatim sentence, claims and statute match."
+ },
+ {
+  "fact_id": "F_cd70066c9127",
+  "grade": "correct",
+  "reason": "Quote present; necessary comments must be submitted no later than issue fee payment."
+ },
+ {
+  "fact_id": "F_f0a2179ad91a",
+  "grade": "correct",
+  "reason": "Quote present; statement only drops a parenthetical that does not change meaning."
+ },
+ {
+  "fact_id": "F_f67f3ae32769",
+  "grade": "correct",
+  "reason": "Quote present, differing only in quotation-mark typography."
+ },
+ {
+  "fact_id": "F_74932baa9ec7",
+  "grade": "correct",
+  "reason": "Note states claim 21 is a new claim added by this paper."
+ },
+ {
+  "fact_id": "F_50f7c3a58955",
+  "grade": "correct",
+  "reason": "Verbatim, claim 6 and statute match."
+ },
+ {
+  "fact_id": "F_d6c4570c1cc3",
+  "grade": "correct",
+  "reason": "Quote present; limitation cited to Edge [0029] memory."
+ },
+ {
+  "fact_id": "F_257217967cad",
+  "grade": "correct",
+  "reason": "Verbatim statement from the passage."
+ },
+ {
+  "fact_id": "F_a46dd30a5725",
+  "grade": "correct",
+  "reason": "Quote present; entries #4 and #5 lined through for the stated reason."
+ },
+ {
+  "fact_id": "F_bc1a734c467f",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_481bfab31bd7",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_a844b0ba29e5",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_f583d6a126e4",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_b6dfdb0194f2",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_8e715228fbd1",
+  "grade": "partly",
+  "reason": "Amendment [[a]]the is shown, but the passage never states this is claim 13."
+ },
+ {
+  "fact_id": "F_1d1c56259ed4",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_f8df9902fe4c",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_bf3afed14024",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_8367826e0efa",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_2df8bd61876a",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_7aaa1b037680",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_e3c0fff980ee",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_7caf978e2178",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_9e0801191812",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_7e7b03fcb121",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_a86d096c8c0e",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_ec1f1e8d5889",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_329884329a33",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_65425bf676da",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_f86a44e0915f",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_9a89b04c3d8a",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_3655ba1904e5",
+  "grade": "wrong",
+  "reason": "Quote is not in the passage; the passage gives reasons for allowance and says nothing about claims 8-13 being non-elected."
+ },
+ {
+  "fact_id": "F_692c1db80af7",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_7da7a7e6865c",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_1e8ba6b58933",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_4e4a5cee72eb",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_a32dd111362d",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_f76dde532205",
+  "grade": "partly",
+  "reason": "Note shows only 'Gram positive' added (capitalization); passage does not show the amendment added the S. aureus limitation."
+ },
+ {
+  "fact_id": "F_0fa1f5f645c9",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_da5fcb9435de",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_d7a8ac6813ba",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_52b15f265510",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_9251fb6ae611",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_74e9dde7a609",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_6d94c9673795",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_4ddbd8698f15",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_9b43c3ded417",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_d63fce6bbad2",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_31df494a97ca",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_d42dd0f8b150",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_337bde599174",
+  "grade": "correct",
+  "reason": "Quote matches the later occurrence apart from first-letter capitalization; Example 3 / St 700 nm point is stated."
+ },
+ {
+  "fact_id": "F_d7645ae08ff4",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_64fe5c908cce",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_aeea9025ee06",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_5944fb828e1f",
+  "grade": "partly",
+  "reason": "Passage says incomplete 'for the reasons below' but never names drawing deficiencies."
+ },
+ {
+  "fact_id": "F_e7183f17e3c8",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_3c1d0d80db18",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_74cc8979bbcd",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ },
+ {
+  "fact_id": "F_015320291cd6",
+  "grade": "correct",
+  "reason": "Quote present and statement matches the passage."
+ }
+]

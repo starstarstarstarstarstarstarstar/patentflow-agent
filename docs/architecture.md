@@ -97,7 +97,7 @@ For each fact, against the passage it cites:
 | Check | Fails when |
 |---|---|
 | citation_exists | the passage id is not in that publication as retrieved in this run |
-| quote_in_passage | the quote is not a substring of the passage (after Unicode/whitespace normalization) |
+| quote_in_passage | the quote is not a substring of the passage (after Unicode and white-space normalization; curly and straight quotation marks and apostrophes count as the same character) |
 | numbers_supported | a number in the statement (sign kept, thousands separators removed) is not in the quote |
 | units_supported | a unit in the statement (°C, K, mAh/g, wt%, mol/L, nm, μm, h, min, m²/g, %) is not in the quote |
 | formulas_supported | a chemical formula in the statement (element symbols checked) is not in the quote |

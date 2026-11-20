@@ -1,0 +1,139 @@
+{
+ "application": "18400275",
+ "filed": "2023-12-29",
+ "title": "COMPOUND FOR ORGANIC ELECTRONIC ELEMENT, ORGANIC ELECTRONIC ELEMENT USING THE SAME, AND AN ELECTRONIC DEVICE THEREOF",
+ "art_unit": 1762,
+ "why": "rule: art unit 1762, qualifying application number 2 by filing date, newest first (1 newer ones did not qualify)",
+ "run_id": "run_af1666b68596",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 88.0,
+ "log_tail": "run run_af1666b68596: awaiting_review\n  file-wrapper documents: 5 (5 with text)  facts: 32  verification: {'supported': 24, 'partial': 1, 'unsupported': 7}\n  model calls: 15\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_af1666b68596.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_af1666b68596.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_af1666b68596.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_af1666b68596.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_af1666b68596_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_af1666b68596\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400275: COMPOUND FOR ORGANIC ELECTRONIC ELEMENT, ORGANIC ELECTRONIC ELEMENT USING THE SAME, AND AN ELECTRONIC DEVICE THEREOF",
+ "documents": [
+  {
+   "id": "APP18400275-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 1,
+   "chars": 3402,
+   "facts": 0
+  },
+  {
+   "id": "APP18400275-CTNF-2024-04-19",
+   "title": "Non-Final Rejection (2024-04-19), issued by the USPTO",
+   "passages": 47,
+   "chars": 11184,
+   "facts": 11
+  },
+  {
+   "id": "APP18400275-CLM-2024-07-19",
+   "title": "Claims (2024-07-19), filed by the applicant",
+   "passages": 3,
+   "chars": 4341,
+   "facts": 3
+  },
+  {
+   "id": "APP18400275-REM-2024-07-19",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-07-19), filed by the applicant",
+   "passages": 4,
+   "chars": 4898,
+   "facts": 14
+  },
+  {
+   "id": "APP18400275-NOA-2024-08-05",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-08-05), issued by the USPTO",
+   "passages": 8,
+   "chars": 2289,
+   "facts": 4
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 32,
+ "categories": {
+  "procedural": 2,
+  "rejection": 8,
+  "prior_art": 5,
+  "argument": 8,
+  "amendment": 8,
+  "allowance": 1
+ },
+ "amendment_accepted": 5,
+ "verification": {
+  "supported": 24,
+  "partial": 1,
+  "unsupported": 7
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 26,
+ "quote_accuracy": 0.812,
+ "report_facts": 24,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Allowable subject matter",
+  "Applicant's arguments",
+  "Rejections and their grounds",
+  "References the examiner relied on",
+  "Claim amendments",
+  "Obviousness (35 U.S.C. 103)",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Anticipation (35 U.S.C. 102)",
+  "Procedural steps",
+  "Allowance"
+ ],
+ "llm_calls": 15,
+ "warnings": [],
+ "audit_sample": [
+  {
+   "fact_id": "F_1d1c56259ed4",
+   "publication_number": "APP18400275-CTNF-2024-04-19",
+   "passage_id": "APP18400275-CTNF-2024-04-19:p11",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim 1 recites that Ra is the same as R\u2019, which is unreasonable because R\u2019 is a monovalent group whereas Ra is a divalent group. This inconsistency renders claim 1, and the claims depend therefrom, indefinite.",
+   "quote": "Claim 1 recites that Ra is the same as R\u2019, which is unreasonable because R\u2019 is a monovalent group whereas Ra is a divalent group. This inconsistency renders claim 1, and the claims depend therefrom, indefinite.",
+   "passage_text": "Claims 1-4 and 6-14 are rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention. Claim 1 recites that Ra is the same as R\u2019, which is unreasonable because R\u2019 is a monovalent group whereas Ra is a divalent group. This inconsistency renders claim 1, and the claims depend therefrom, indefinite. In addition, the phrase \u201cS in\u201d in claim 4 should be corrected to \u201cs is\u201d."
+  },
+  {
+   "fact_id": "F_9e0801191812",
+   "publication_number": "APP18400275-CTNF-2024-04-19",
+   "passage_id": "APP18400275-CTNF-2024-04-19:p39",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Claim 14 would be allowable if rewritten to overcome the rejection(s) under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), 2nd paragraph, set forth in this Office action and to include all of the limitations of the base claim and any intervening claims.",
+   "quote": "Claim 14 would be allowable if rewritten to overcome the rejection(s) under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), 2nd paragraph, set forth in this Office action and to include all of the limitations of the base claim and any intervening claims.",
+   "passage_text": "Claim 14 would be allowable if rewritten to overcome the rejection(s) under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), 2nd paragraph, set forth in this Office action and to include all of the limitations of the base claim and any intervening claims."
+  },
+  {
+   "fact_id": "F_8eb8bc6af997",
+   "publication_number": "APP18400275-NOA-2024-08-05",
+   "passage_id": "APP18400275-NOA-2024-08-05:p2",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "The only difference between these compounds and the claimed compound is that the group corresponding to Ar1 is a phenyl group substituted by a carbazolyl group whereas N-containing heterocyclic groups are excluded from the Ar1 moiety in claim 1.",
+   "quote": "The only difference between these compounds and the claimed compound is that the group corresponding to Ar1 is a phenyl group substituted by a carbazolyl group whereas N-containing heterocyclic groups are excluded from the Ar1 moiety in claim 1.",
+   "passage_text": "The only difference between these compounds and the claimed compound is that the group corresponding to Ar1 is a phenyl group substituted by a carbazolyl group whereas N-containing heterocyclic groups are excluded from the Ar1 moiety in claim 1."
+  },
+  {
+   "fact_id": "F_00b061c7dfc8",
+   "publication_number": "APP18400275-REM-2024-07-19",
+   "passage_id": "APP18400275-REM-2024-07-19:p3",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant argued that claims 5 and 14 should be allowable as they are.",
+   "quote": "As discussed above, the subject matter of claim 1 is patentable over the prior art of record, therefore claims 5 and 14 should be allowable as they are.",
+   "passage_text": "MAIL STOP AMENDMENT Claim 1, as amended, requires that \"a N-containing heterocyclic group is excluded from Ar'.\" Accordingly, the fluorenyl moiety of Formula (1) in the claims does not have a carbazole group on 3-position as Ar1. In contrast, Compound 334 of XIAO as cited, has a carbazole group on 3- position as Ar', therefore it fails to teach the compound of Formula (1) in the claims. Nome of the compounds disclosed by XIAO (Compounds 1 to 419) has the same group as Ar as recited in the claims. Accordingly, XIAO fails to teach claim 1. XIAO, Compound 334: Claims 3-14 are, directly or indirectly, dependent on claim 1, therefore require all of the limitations of claim 1. Therefore, none of the pending claims are anticipated or rendered obvious over XIAO. KIM has been cited for the additional limitation of claims 9-11. However, it does not remedy the deficiency of XIAO if added, and XIAO and KIM together fail to teach the claims. In view of the foregoing, Applicant submits that the pending claims are not anticipated under 35 USC \u00a7 102, nor obvious over the prior art of record under 35 USC \u00a7 103. Reconsideration and withdrawal of the rejections is respectfully requested. 5. Allowable Subject Matters - claims 5 to 14 As discussed above, the subject matter of claim 1 is patentable over the prior art of record, therefore claims 5 and 14 should be allowable as they are. Applicant respectfully requests the Examiner to allow all the pending claims together."
+  },
+  {
+   "fact_id": "F_d2e2563ec70f",
+   "publication_number": "APP18400275-REM-2024-07-19",
+   "passage_id": "APP18400275-REM-2024-07-19:p1",
+   "verifier": "unsupported",
+   "category": "rejection",
+   "statement": "Claims 9-11 were rejected as being obvious over XIAO, above, in view of WO 2021/101247 Al to Kim et al. (\"KIM\").",
+   "quote": "Claims 9-11 are rejected as being obvious over XIAO, above, in view of WO 2021/101247 Al to Kim et al. (\"KIM\")",
+   "passage_text": "MAIL STOP AMENDMENT Remarks: The Abstract as originally filed is amended to include the reference to Formula (1). No new matter has been introduced to the application by the amendment. Claims 1 and 3-14 are pending in the application. Claim 2 is cancelled. Claims 1 and 4 are amended. No new matter has been introduced to the claims by the amendments. In view of the following, further and favorable consideration is respectfully requested. 1. Objection to the Abstract The abstract has been amended to include the reference to Formula (1) as suggested in the Office Action. 2. Rejection under 35 USC & 112 (b) and (d) Ra in claim 1 has been amended to be defined as \"a divalent group of the definition of R\"'. The typo in claim 4 has been corrected. Claim 2 has been cancelled. Accordingly, withdrawal of this rejection is respectfully requested. 3. Rejection under 35 USC & 102 and 103 over Ha et al. (1) Claims 1-4, 6-8 and 12-13 are rejected as being anticipated by KR 10-2017- 0116843-A to Ha et al. (\"HA\"); and (2) Claims 9-11 are rejected as being obvious over HA, above, in view of WO 2021/101247 Al to Kim et al. (\"KIM\") In view of the following, Applicant respectfully traverses these rejections."
+  }
+ ]
+}

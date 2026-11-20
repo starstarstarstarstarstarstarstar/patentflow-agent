@@ -1,0 +1,192 @@
+{
+ "application": "18400543",
+ "filed": "2023-12-29",
+ "title": "METHOD FOR DETERMINING A MAGNITUDE OF A MASS TO BE PLACED ON A WHEEL ASSEMBLY USING ACCELERATION DATA",
+ "art_unit": 2863,
+ "why": "rule: art unit 2863, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_090470b6b562",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 153.2,
+ "log_tail": "\n  warning: APP18400543-CTNF-2024-03-01: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 12 (11 with text)  facts: 68  verification: {'supported': 64, 'partial': 3, 'unsupported': 1}\n  model calls: 21\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_090470b6b562.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_090470b6b562.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_090470b6b562.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_090470b6b562.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_090470b6b562_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_090470b6b562\n2026-11-20 15:41:38,683 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400543-CTNF-2024-03-01: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value=\"Dagh discloses a method ...ss (\u00b6\u00b6[0044]-[0045]).\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400543: METHOD FOR DETERMINING A MAGNITUDE OF A MASS TO BE PLACED ON A WHEEL ASSEMBLY USING ACCELERATION DATA",
+ "documents": [
+  {
+   "id": "APP18400543-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 1,
+   "chars": 679,
+   "facts": 0
+  },
+  {
+   "id": "APP18400543-REM-2024-02-27",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-02-27), filed by the applicant",
+   "passages": 2,
+   "chars": 514,
+   "facts": 1
+  },
+  {
+   "id": "APP18400543-CTNF-2024-03-01",
+   "title": "Non-Final Rejection (2024-03-01), issued by the USPTO",
+   "passages": 30,
+   "chars": 5804,
+   "facts": 10
+  },
+  {
+   "id": "APP18400543-CLM-2024-07-01",
+   "title": "Claims (2024-07-01), filed by the applicant",
+   "passages": 6,
+   "chars": 2832,
+   "facts": 6
+  },
+  {
+   "id": "APP18400543-REM-2024-07-01",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-07-01), filed by the applicant",
+   "passages": 10,
+   "chars": 13139,
+   "facts": 5
+  },
+  {
+   "id": "APP18400543-CTFR-2024-07-12",
+   "title": "Final Rejection (2024-07-12), issued by the USPTO",
+   "passages": 37,
+   "chars": 12510,
+   "facts": 6
+  },
+  {
+   "id": "APP18400543-CLM-2024-12-31",
+   "title": "Claims (2024-12-31), filed by the applicant",
+   "passages": 2,
+   "chars": 1039,
+   "facts": 2
+  },
+  {
+   "id": "APP18400543-REM-2024-12-31",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-12-31), filed by the applicant",
+   "passages": 7,
+   "chars": 7990,
+   "facts": 9
+  },
+  {
+   "id": "APP18400543-CTNF-2025-01-30",
+   "title": "Non-Final Rejection (2025-01-30), issued by the USPTO",
+   "passages": 32,
+   "chars": 10483,
+   "facts": 9
+  },
+  {
+   "id": "APP18400543-CLM-2025-04-01",
+   "title": "Claims (2025-04-01), filed by the applicant",
+   "passages": 2,
+   "chars": 845,
+   "facts": 1
+  },
+  {
+   "id": "APP18400543-REM-2025-04-01",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-04-01), filed by the applicant",
+   "passages": 13,
+   "chars": 13671,
+   "facts": 19
+  },
+  {
+   "id": "APP18400543-NOA-2025-04-21",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-04-21), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 12,
+ "documents_with_text": 11,
+ "facts": 68,
+ "categories": {
+  "amendment": 13,
+  "other": 1,
+  "rejection": 8,
+  "prior_art": 16,
+  "allowance": 3,
+  "argument": 24,
+  "procedural": 3
+ },
+ "amendment_accepted": 10,
+ "verification": {
+  "supported": 64,
+  "partial": 3,
+  "unsupported": 1
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 68,
+ "quote_accuracy": 1.0,
+ "report_facts": 64,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Applicant's arguments",
+  "References the examiner relied on",
+  "Obviousness (35 U.S.C. 103)",
+  "Claim amendments",
+  "Rejections and their grounds",
+  "Allowable subject matter",
+  "Anticipation (35 U.S.C. 102)",
+  "Allowance",
+  "Procedural steps",
+  "Other disclosures"
+ ],
+ "llm_calls": 21,
+ "warnings": [
+  "1 of 12 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18400543-CTNF-2024-03-01: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_f86a44e0915f",
+   "publication_number": "APP18400543-REM-2024-12-31",
+   "passage_id": "APP18400543-REM-2024-12-31:p7",
+   "verifier": "supported",
+   "category": "allowance",
+   "statement": "Insofar as the Examiner's rejections were fully addressed, the instant application is in condition for allowance.",
+   "quote": "Insofar as the Examiner's rejections were fully addressed, the instant application is in condition for allowance.",
+   "passage_text": "Conclusion Insofar as the Examiner's rejections were fully addressed, the instant application is in condition for allowance. Withdrawal of the outstanding rejections and issuance of a Notice of Allowability of all pending claims is therefore earnestly solicited. Dated: December 31, 2024 Respectfully submitted, Electronic signature: /Clark A. Jablon/ Clark A. Jablon Registration No.: 35,039PANITCH SCHWARZE BELISARIO & NADEL LLP Two Commerce Square 2001 Market Street, Suite 2800 Philadelphia, Pennsylvania 19103 (215) 965-1293 (215) 965-1331 (Fax) cjablon@panitchlaw.com (E-Mail)"
+  },
+  {
+   "fact_id": "F_ec1f1e8d5889",
+   "publication_number": "APP18400543-CLM-2024-07-01",
+   "passage_id": "APP18400543-CLM-2024-07-01:claim4",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 4 was added as a new claim.",
+   "quote": "[Claim 4 is a new claim added by this paper]",
+   "passage_text": "4. (New) The method of claim 1 wherein there are three IMU's, and step (a) further comprises collecting the set of acceleration data from the three IMU's, and step (b) further comprises applying the acceleration data from the three IMU's to the predictive model to determine the magnitude of the mass. [Claim 4 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_31df494a97ca",
+   "publication_number": "APP18400543-REM-2024-02-27",
+   "passage_id": "APP18400543-REM-2024-02-27:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "The specification was amended to update the cross-reference section.",
+   "quote": "The specification was amended to update the cross- reference section.",
+   "passage_text": "REMARKS Claims 1-3 are pending and are unamended. No new matter was added. The specification was amended to update the cross- reference section. Dated: February 27, 2024 Respectfully submitted, Electronic signature: /Clark A. Jablon/ Clark A. Jablon Registration No.: 35,039PANITCH SCHWARZE BELISARIO & NADEL LLP Two Commerce Square 2001 Market Street, Suite 2800 Philadelphia, Pennsylvania 19103 (215) 965-1293 (215) 965-1331 (Fax) cjablon@panitchlaw.com (E-Mail) 3"
+  },
+  {
+   "fact_id": "F_96bc764ea0e9",
+   "publication_number": "APP18400543-REM-2025-04-01",
+   "passage_id": "APP18400543-REM-2025-04-01:p4",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Applicants argue that the Examiner's Response to Arguments and new grounds of rejection under 35 U.S.C. \u00a7 103 over Dagh in view of Canfield do not refute or overcome Applicants' arguments above.",
+   "quote": "The Examiner's Response to Arguments and new grounds of rejection under 35 U.S.C. \u00a7 103 over Dagh in view of Canfield do not refute or overcome Applicants' arguments above.",
+   "passage_text": "Thus, not only does Dagh disclose the non-rotating nature of Dagh's wheel vibration sensor 10 but Dagh teaches away from an embodiment where wheel vibration sensor 10 might rotate by touting the benefits of its non-rotating nature. While paragraphs [0018] and [0028] of Dagh uses verbiage such as \"preferred embodiment,\" \"Preferably...\" and \"may be wheel hub mountable,\" nowhere does Dagh disclose or suggest any other embodiments which allow for the wheel vibration sensor 10 to rotate with respect to the wheel assembly. Accordingly, a skilled artisan reading Dagh, as a whole, would interpret Dagh as only disclosing the non-rotating embodiment. 2. The Examiner's Response to Arguments and new grounds of rejection under 35 U.S.C. \u00a7 103 over Dagh in view of Canfield do not refute or overcome Applicants' arguments above."
+  },
+  {
+   "fact_id": "F_a844b0ba29e5",
+   "publication_number": "APP18400543-REM-2025-04-01",
+   "passage_id": "APP18400543-REM-2025-04-01:p1",
+   "verifier": "unsupported",
+   "category": "argument",
+   "statement": "Applicants traverse the rejections for claims 1-4.",
+   "quote": "Applicants respectfully traverse these rejections for at least the reasons set forth below.",
+   "passage_text": "REMARKS Claims 1-4 are pending and are unamended. Prior art rejections Claims 1, 2, and 4 are rejected under 35 U.S.C. \u00a7 103 as being unpatentable over Dagh et al. (\"Dagh\") in view of Canfield '267 (\"Canfield\"). Claim 3 is rejected under 35 U.S.C. \u00a7 103 as being unpatentable over Dagh and Canfield in view of Chalofsky et al. (\"Chalofsky\"). Applicants respectfully traverse these rejections for at least the reasons set forth below. 1. Dagh does not disclose the claimed feature of one or more IMU's that rotate with the wheel assembly In the Office Action, the wheel vibration sensor 10 of Dagh is deemed to be equivalent to the claimed IMU. However, even if this is the case (which Applicants do not concede), the wheel vibration sensor 10 of Dagh is provided on a non-rotating part of the axle. Therefore, the data collected in Dagh when the vehicle in Dagh is in motion is not collected from anything equivalent to a rotating IMU (i.e., an IMU that rotates with the wheel assembly while the vehicle is in motion), as recited in claim 1. Dagh thus discloses a completely different method for determining wheel imbalances than the presently claimed method. The non-rotating nature of Dagh's wheel vibration sensor 10 is further confirmed by at least the following disclosures in Dagh: 1. Figure 21 of Dagh shows only a non-rotating wheel vibration sensor 10."
+  }
+ ]
+}

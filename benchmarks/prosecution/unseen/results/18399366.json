@@ -1,0 +1,155 @@
+{
+ "application": "18399366",
+ "filed": "2023-12-28",
+ "title": "SUBSCRIBER SERVICE VALIDATION USING SUCI CLEARTEXT",
+ "art_unit": 2462,
+ "why": "rule: art unit 2462, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_d000de92887e",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 112.1,
+ "log_tail": "0 15:31:55,140 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18399366-CLM-2026-02-19: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value=\"Claim 1 was amended by a...n approved UE | first'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:31:55,141 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18399366-CLM-2026-02-19: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value=\"Claim 8 was amended by a...E, register the first'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:31:55,141 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18399366-CLM-2026-02-19: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value=\"Claim 15 was amended by ... the wireless network'.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18399366: SUBSCRIBER SERVICE VALIDATION USING SUCI CLEARTEXT",
+ "documents": [
+  {
+   "id": "APP18399366-CLM-2023-12-28",
+   "title": "Claims (2023-12-28), filed by the applicant",
+   "passages": 3,
+   "chars": 1643,
+   "facts": 0
+  },
+  {
+   "id": "APP18399366-CTNF-2025-12-22",
+   "title": "Non-Final Rejection (2025-12-22), issued by the USPTO",
+   "passages": 47,
+   "chars": 18141,
+   "facts": 8
+  },
+  {
+   "id": "APP18399366-CLM-2026-02-19",
+   "title": "Claims (2026-02-19), filed by the applicant",
+   "passages": 22,
+   "chars": 8517,
+   "facts": 19
+  },
+  {
+   "id": "APP18399366-REM-2026-02-19",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-02-19), filed by the applicant",
+   "passages": 6,
+   "chars": 4917,
+   "facts": 12
+  },
+  {
+   "id": "APP18399366-NOA-2026-03-31",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-03-31), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  },
+  {
+   "id": "APP18399366-CLM-2026-04-10",
+   "title": "Claims (2026-04-10), filed by the applicant",
+   "passages": 10,
+   "chars": 2449,
+   "facts": 7
+  },
+  {
+   "id": "APP18399366-REM-2026-04-10",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-04-10), filed by the applicant",
+   "passages": 2,
+   "chars": 841,
+   "facts": 2
+  }
+ ],
+ "documents_total": 7,
+ "documents_with_text": 6,
+ "facts": 48,
+ "categories": {
+  "rejection": 13,
+  "prior_art": 1,
+  "amendment": 28,
+  "argument": 5,
+  "procedural": 1
+ },
+ "amendment_accepted": 15,
+ "verification": {
+  "supported": 33,
+  "unsupported": 1,
+  "partial": 14
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 48,
+ "quote_accuracy": 1.0,
+ "report_facts": 33,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Claim amendments",
+  "Rejections and their grounds",
+  "Obviousness (35 U.S.C. 103)",
+  "Applicant's arguments",
+  "Anticipation (35 U.S.C. 102)",
+  "Subject-matter eligibility (35 U.S.C. 101)",
+  "Allowable subject matter",
+  "Procedural steps"
+ ],
+ "llm_calls": 14,
+ "warnings": [
+  "1 of 7 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18399366-CLM-2026-02-19: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18399366-CLM-2026-02-19: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18399366-CLM-2026-02-19: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_74cc8979bbcd",
+   "publication_number": "APP18399366-CLM-2026-02-19",
+   "passage_id": "APP18399366-CLM-2026-02-19:claim22",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 22 was added as a new claim.",
+   "quote": "[Claim 22 is a new claim added by this paper]",
+   "passage_text": "22. (New) The method of claim 1, wherein the UE is registered with the wireless network without forwarding the encrypted SUPI to an authentication server function (AUSF) of the wireless network. [Claim 22 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_4897749af51a",
+   "publication_number": "APP18399366-CLM-2026-02-19",
+   "passage_id": "APP18399366-CLM-2026-02-19:claim30",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 30 was added as a new claim.",
+   "quote": "[Claim 30 is a new claim added by this paper]",
+   "passage_text": "30. (New) The method of claim 29, wherein the list of approved UE routing indicators further includes routing indicators assigned to roaming partner UEs of of the wireless network. [Claim 30 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_692c1db80af7",
+   "publication_number": "APP18399366-CTNF-2025-12-22",
+   "passage_id": "APP18399366-CTNF-2025-12-22:p34",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 6 and 13 are rejected under 35 U.S.C. 103 as being unpatentable over Khare in view of Kim et al. (US 2024/0292219).",
+   "quote": "Claims 6 and 13 are rejected under 35 U.S.C. 103 as being unpatentable over Khare in view of Kim et al. (US 2024/0292219).",
+   "passage_text": "Claims 6 and 13 are rejected under 35 U.S.C. 103 as being unpatentable over Khare in view of Kim et al. (US 2024/0292219)."
+  },
+  {
+   "fact_id": "F_74932baa9ec7",
+   "publication_number": "APP18399366-CLM-2026-02-19",
+   "passage_id": "APP18399366-CLM-2026-02-19:claim21",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 21 was added as a new claim.",
+   "quote": "[Claim 21 is a new claim added by this paper]",
+   "passage_text": "21. (New) The method of claim 1, wherein the UE is registered with the wireless network without forwarding the encrypted SUPI to a unified data management (UDM) of the wireless network. [Claim 21 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_9686f44d6f0d",
+   "publication_number": "APP18399366-CLM-2026-04-10",
+   "passage_id": "APP18399366-CLM-2026-04-10:claim19",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claims 19-20 were canceled.",
+   "quote": "19. - 20. (Canceled)",
+   "passage_text": "19. - 20. (Canceled)"
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "application": "18401062",
+ "filed": "2023-12-29",
+ "title": "METHOD AND SYSTEM FOR INCREMENTAL TOPOLOGICAL UPDATE WITHIN A DATA FLOW GRAPH IN GAMING",
+ "art_unit": 3715,
+ "why": "rule: art unit 3715, qualifying application number 1 by filing date, newest first (1 newer ones did not qualify)",
+ "run_id": "run_f52bfa50488c",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 100.8,
+ "log_tail": "15:49:08,149 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401062-CTNF-2024-09-16: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Baszucki et al. teaches ... user computer systems.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:49:08,149 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401062-CTNF-2024-09-16: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Baszucki et al., Roberts...he determined subgraph.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:49:28,039 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401062-NOA-2025-01-03: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Baszucki et al. teaches ... user computer systems.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18401062: METHOD AND SYSTEM FOR INCREMENTAL TOPOLOGICAL UPDATE WITHIN A DATA FLOW GRAPH IN GAMING",
+ "documents": [
+  {
+   "id": "APP18401062-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 3,
+   "chars": 3103,
+   "facts": 0
+  },
+  {
+   "id": "APP18401062-CLM-2024-06-03",
+   "title": "Claims (2024-06-03), filed by the applicant",
+   "passages": 19,
+   "chars": 7292,
+   "facts": 21
+  },
+  {
+   "id": "APP18401062-REM-2024-06-03",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-06-03), filed by the applicant",
+   "passages": 2,
+   "chars": 642,
+   "facts": 2
+  },
+  {
+   "id": "APP18401062-CTNF-2024-09-16",
+   "title": "Non-Final Rejection (2024-09-16), issued by the USPTO",
+   "passages": 18,
+   "chars": 8032,
+   "facts": 3
+  },
+  {
+   "id": "APP18401062-CLM-2024-12-16",
+   "title": "Claims (2024-12-16), filed by the applicant",
+   "passages": 4,
+   "chars": 2299,
+   "facts": 4
+  },
+  {
+   "id": "APP18401062-REM-2024-12-16",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-12-16), filed by the applicant",
+   "passages": 4,
+   "chars": 2748,
+   "facts": 5
+  },
+  {
+   "id": "APP18401062-NOA-2025-01-03",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-01-03), issued by the USPTO",
+   "passages": 14,
+   "chars": 4451,
+   "facts": 7
+  }
+ ],
+ "documents_total": 7,
+ "documents_with_text": 7,
+ "facts": 42,
+ "categories": {
+  "amendment": 28,
+  "allowance": 4,
+  "rejection": 1,
+  "prior_art": 5,
+  "argument": 1,
+  "procedural": 3
+ },
+ "amendment_accepted": 20,
+ "verification": {
+  "partial": 3,
+  "supported": 34,
+  "invalid_citation": 2,
+  "unsupported": 3
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 40,
+ "quote_accuracy": 0.952,
+ "report_facts": 34,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Claim amendments",
+  "Allowable subject matter",
+  "Double patenting",
+  "References the examiner relied on",
+  "Allowance",
+  "Obviousness (35 U.S.C. 103)",
+  "Procedural steps",
+  "Rejections and their grounds",
+  "Applicant's arguments"
+ ],
+ "llm_calls": 16,
+ "warnings": [
+  "APP18401062-CTNF-2024-09-16: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401062-CTNF-2024-09-16: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401062-CTNF-2024-09-16: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18401062-NOA-2025-01-03: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_a32dd111362d",
+   "publication_number": "APP18401062-CTNF-2024-09-16",
+   "passage_id": "APP18401062-CTNF-2024-09-16:p10",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Robertson discloses a system for automated generation of a virtual environment for software applications. Lowe et al. discloses defining an animation of a virtual object within a virtual world, wherein the topological data for the object is data that represents this hierarchy (or hierarchies) or structure of the object parts, i.e. data defining the parent-child relationships between the various object parts that make up the object.",
+   "quote": "Robertson discloses a system for automated generation of a virtual environment for software applications. Lowe et al. discloses defining an animation of a virtual object within a virtual world, wherein the topological data for the object is data that represents this hierarchy (or hierarchies) or structure of the object parts, i.e. data defining the parent-child relationships between the various object parts that make up the object.",
+   "passage_text": "Robertson discloses a system for automated generation of a virtual environment for software applications. Lowe et al. discloses defining an animation of a virtual object within a virtual world, wherein the topological data for the object is data that represents this hierarchy (or hierarchies) or structure of the object parts, i.e. data defining the parent-child relationships between the various object parts that make up the object."
+  },
+  {
+   "fact_id": "F_f583d6a126e4",
+   "publication_number": "APP18401062-REM-2024-12-16",
+   "passage_id": "APP18401062-REM-2024-12-16:p2",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "A Terminal Disclaimer in compliance with 37 C.F.R. \u00a7 1.321 is enclosed herewith to obviate these rejections.",
+   "quote": "Nevertheless, a Terminal Disclaimer in compliance with 37 C.F.R. \u00a7 1.321 is enclosed herewith to obviate these rejections.",
+   "passage_text": "Double Patenting Rejection Claims 21 - 40 were rejected on the ground of nonstatutory double patenting as allegedly being unpatentable over claims 1 - 20 of U.S. Patent No. 11,951,390. Applicant does not admit that the claims are obvious in view of 1 - 20 of U.S. Patent No. 11,951,390. Nevertheless, a Terminal Disclaimer in compliance with 37 C.F.R. \u00a7 1.321 is enclosed herewith to obviate these rejections. Reservation of Rights"
+  },
+  {
+   "fact_id": "F_aeea9025ee06",
+   "publication_number": "APP18401062-CLM-2024-06-03",
+   "passage_id": "APP18401062-CLM-2024-06-03:claim23",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 23 was added as a new claim.",
+   "quote": "[Claim 23 is a new claim added by this paper]",
+   "passage_text": "23. (New) The non-transitory computer-readable storage medium of claim 21, the operations further comprising identifying the change based on a modification to a topology of the first graph data. 24. (New) The non-transitory computer-readable storage medium of claim 21, wherein the partial reconstructing of the first graph data includes applying one or more heuristics to perform one or more of adding, removing, or rearranging one or more of nodes, connections or data to improve a speed of a rendering of a virtual environment. [Claim 23 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_d7a8ac6813ba",
+   "publication_number": "APP18401062-NOA-2025-01-03",
+   "passage_id": "APP18401062-NOA-2025-01-03:p4",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "The Terminal Disclaimer filed on 12/16/2024 have been reviewed and approved.",
+   "quote": "Further, the Terminal Disclaimer filed on 12/16/2024 have been reviewed and approved.",
+   "passage_text": "Applicant\u2019s submission of a response on 12/16/2024 has been received and considered. In the response, no amendments were made. Therefore, claims 21 \u2013 40 are pending. Further, the Terminal Disclaimer filed on 12/16/2024 have been reviewed and approved."
+  },
+  {
+   "fact_id": "F_cb1139c2e54f",
+   "publication_number": "APP18401062-CLM-2024-06-03",
+   "passage_id": "APP18401062-CLM-2024-06-03:claim1",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claims 1-20 were canceled.",
+   "quote": "1-20. (Canceled)",
+   "passage_text": "1-20. (Canceled)"
+  }
+ ]
+}

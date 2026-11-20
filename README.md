@@ -66,7 +66,34 @@ window, and one made the model run to its token limit mid-answer. Extraction now
 it cannot answer and retries the halves; both questions then completed. Their first-pass results
 are kept in `benchmarks/results/first_pass/`.
 
-### Prosecution-history test: 3 applications
+### Prosecution-history test on 20 unseen applications
+
+The fair test of the prosecution mode. Twenty applications across all eight USPTO technology
+centers were chosen by a rule written down before any of them was fetched, together with the
+marks; parser, prompt and verifier were frozen in a commit before the run and not changed after
+it. Rule and marks: [benchmarks/prosecution/SELECTION-UNSEEN.md](benchmarks/prosecution/SELECTION-UNSEEN.md).
+Full table: [benchmarks/prosecution/unseen/RESULTS.md](benchmarks/prosecution/unseen/RESULTS.md).
+
+| Measure | Result | Mark set in advance |
+|---|---|---|
+| Applications completed | 20 of 20 | all: pass |
+| File-wrapper documents read | 126 of 135 (9 are offered as PDF only) | |
+| Facts extracted | 879 | |
+| Quotes found in the passage they cite | 844 (96.0%) | at least 90%: pass |
+| Facts the verifier accepts | 649 (73.8%) | at least 70%: pass |
+| Accepted facts graded wrong in the blind audit | 0 of 80 (80 correct) | at most 5%: pass |
+| Time for all 20 | 40 min | |
+
+Of 20 sampled facts the verifier held back, the blind grader found 14 correct, 4 partly correct
+and 2 wrong. Acceptance by technology center ranges from 64.2% (2100, computing) to 82.2% (3700).
+
+Claim amendments are the weak kind of fact: 191 of 326 accepted, against 100 of 115 for
+rejections and 117 of 134 for prior-art references. Most held-back amendment facts are true
+statements that fail the word check on form: "adding" in the statement where the source note
+says "Added", or "Claims 5-7 were canceled" quoted from "5. - 7. (Canceled)". These were written
+up, not fixed and rerun.
+
+### Prosecution-history test: the 3 applications the parser was tuned on
 
 A smoke test of whether the same method works on examination records. The pass mark was set
 before the runs: at least 90% of quotes found in the cited passage.
@@ -77,9 +104,9 @@ Full table: [benchmarks/prosecution/RESULTS.md](benchmarks/prosecution/RESULTS.m
 | File-wrapper documents read | 19 of 22 | 19 of 22 (3 are offered by USPTO as PDF only) |
 | Facts extracted | 67 | 79 |
 | Quotes found in the passage they cite | 67 of 67 | 75 of 79 (94.9%), pass |
-| Facts the verifier accepts | 42 (62.7%) | 65 (82.3%) |
+| Facts the verifier accepts | 42 (62.7%) | 68 (86.1%) |
 | Claim-amendment facts accepted | 11 of 33 | 35 of 45 |
-| Facts the verifier holds back | 25 | 14 (6 partial, 8 unsupported) |
+| Facts the verifier holds back | 25 | 11 (6 partial, 5 unsupported) |
 | Time for all three | 4.7 min | 4.2 min |
 
 **What changed between the passes.** USPTO marks a claim amendment letter by letter in places
@@ -90,9 +117,13 @@ plenums having uniform dimensions throughout]`. The second pass took three runs,
 model miscopied two earlier wordings of that note; all three are in
 `benchmarks/prosecution/intermediate/` and the first pass is in `benchmarks/prosecution/first_pass/`.
 
-**Independent audit of the second pass.** Of 24 sampled facts the verifier accepts, 23 were
-graded correct, 1 partly correct and none wrong. Of 5 it holds back, 4 are in fact correct; the
-fifth has a quote the model miscopied (`#` where the document has `§`).
+**Independent audit of the second pass.** Of 25 sampled facts the verifier accepts, 24 were
+graded correct, 1 partly correct and none wrong. Of 4 it holds back, 3 are in fact correct; the
+fourth has a quote the model miscopied (`#` where the document has `§`).
+
+The verifier counts in the second-pass column are from verifier version 3, which ignores
+quotation-mark style when matching a quote ([benchmarks/VERIFIER-V3.md](benchmarks/VERIFIER-V3.md)).
+Version 2, which scored the run, accepted 65 (82.3%).
 
 ![Prosecution report: rejections, the applicant's argument and the allowance, each with a citation](docs/img/prosecution_report.png)
 
@@ -112,16 +143,16 @@ The whole report is in [examples/outputs/prosecution/](examples/outputs/prosecut
 - **Retrieval is the weak stage.** Two questions (polishing slurries 3/10, ceramics 4/10) got
   mostly off-class documents from a one-week corpus. More weeks of text is the likely fix; it has
   not been measured.
-- **Three applications are not a benchmark.** The prosecution test shows the method transfers.
-  It does not show how often it is right across art units or rejection types. The amendment
-  note was also adjusted on these same three applications, so the second pass shows a defect
-  fixed here, not a rate on unseen applications.
+- **Tuned numbers overstate.** The three applications the amendment note was adjusted on reach
+  86.1% accepted; the 20 unseen ones reach 73.8%. Quote the unseen figure.
+- **The unseen set is fast grants.** The rule takes the most recently filed 2023 applications
+  that are already patented, so their files are short. Long, contested files are not covered.
 - **Summary sentences are checked less than facts.** They must cite verified facts and may not
   contain numbers that are not in those quotes, but their wording is the model's. The prosecution
   example has a bad one: "The examiner rejected the application based on the grounds that Claim 1
   was amended by adding ...". The fact it cites is right; the sentence around it is not.
-- **Apostrophe style still costs facts.** 3 of the 14 held-back prosecution facts have a quote
-  that differs from the document only by a straight apostrophe where the document has a curly one.
+- **The word check is literal.** It does not treat "adding" and "Added" as the same word, which
+  holds back many true amendment facts (101 of the 135 held back in the unseen set failed it).
 - **Applicant replies are USPTO's OCR of scanned pages.** Quotes are checked against that OCR text.
 
 ## What it guarantees
@@ -245,6 +276,8 @@ passage and check results; accept, edit or exclude), and Report & export (approv
 ```bash
 python benchmarks/run_benchmark.py            # 16 landscape questions -> benchmarks/RESULTS.md
 python benchmarks/prosecution_test.py         # 3 applications -> benchmarks/prosecution/RESULTS.md
+python benchmarks/prosecution_select.py       # pick the unseen set by the written rule
+python benchmarks/prosecution_test.py --set unseen   # 20 applications -> benchmarks/prosecution/unseen/
 python benchmarks/audit_tools.py samples      # blind sample for an independent grader
 python benchmarks/audit_tools.py merge        # grades -> benchmarks/audit/grades.json
 python benchmarks/rescore.py --report         # re-score stored runs after a verifier change

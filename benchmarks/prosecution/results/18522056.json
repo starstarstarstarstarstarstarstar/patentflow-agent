@@ -57,13 +57,13 @@
   "allowance": 2
  },
  "verification": {
-  "supported": 13,
+  "supported": 16,
   "partial": 2,
-  "unsupported": 5
+  "unsupported": 2
  },
  "quote_in_cited_passage": 17,
  "quote_accuracy": 0.85,
- "report_facts": 13,
+ "report_facts": 16,
  "summary_sentences_dropped": 0,
  "themes": [
   "Allowable subject matter",
@@ -170,14 +170,19 @@
    "fact_id": "F_aa8719408a92",
    "publication_number": "APP18522056-NOA-2025-03-10",
    "passage_id": "APP18522056-NOA-2025-03-10:p3",
-   "verifier": "unsupported",
+   "verifier": "supported",
    "category": "procedural",
    "statement": "An examiner's amendment to the record appears below.",
    "quote": "An examiner's amendment to the record appears below.",
    "passage_text": "An examiner\u2019s amendment to the record appears below. Should the changes and/or additions be unacceptable to applicant, an amendment may be filed as provided by 37 CFR 1.312. To ensure consideration of such an amendment, it MUST be submitted no later than the payment of the issue fee."
   }
  ],
- "verifier_version": 2,
+ "verifier_version": 3,
  "partial_claims": 2,
- "unsupported_claims": 5
+ "unsupported_claims": 2,
+ "verification_v2": {
+  "supported": 13,
+  "partial": 2,
+  "unsupported": 5
+ }
 }

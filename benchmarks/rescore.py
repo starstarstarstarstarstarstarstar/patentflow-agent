@@ -10,6 +10,11 @@ Runs made after the change (the prosecution second pass) carry `verifier_version
 and get no version 1 label. `VERIFIER-V2.md` was written before that second pass: `--report`
 now reads the newer prosecution runs, so do not regenerate it expecting the same table.
 
+Version 3 (quotation-mark style ignored when matching a quote) was applied with this script too:
+3 more prosecution facts accepted, none lost, landscape unchanged. See `VERIFIER-V3.md`. The
+flip sample files are the record of the version 2 audit and are only rewritten with
+`--flip-sample`.
+
 Facts that change from held back to accepted ("flips") are the risk of a looser rule, so a
 fixed random sample of them goes to a blind grader (benchmarks/audit/flip_samples.json, same
 instructions as the first audit). Pass mark, set before grading: at most 1 sampled flip
@@ -74,6 +79,8 @@ def rescore() -> tuple[list[dict], dict]:
             had_v1 = "verification_v1" in r or r.get("verifier_version", 1) == 1
             if had_v1:
                 r.setdefault("verification_v1", r["verification"])
+            elif r.get("verifier_version") == 2 and r["verification"] != dict(counts):
+                r.setdefault("verification_v2", r["verification"])  # a run first scored by version 2
             r["verification"] = dict(counts)
             r["verifier_version"] = VERIFIER_VERSION
             r["report_facts"] = counts.get("supported", 0)
@@ -168,9 +175,11 @@ def report(flips: list[dict], totals: dict) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--flip-sample", action="store_true", help="rewrite benchmarks/audit/flip_samples.json")
     a = ap.parse_args()
     flips, totals = rescore()
-    sample = write_flip_sample(flips)
-    print(json.dumps(totals), "| flips", len(flips), "| sampled", len(sample))
+    print(json.dumps(totals), "| changed since the stored verdicts", len(flips))
+    if a.flip_sample:  # the files in benchmarks/audit/ are the record of the version 2 audit
+        print("sampled", len(write_flip_sample(flips)))
     if a.report:
         report(flips, totals)

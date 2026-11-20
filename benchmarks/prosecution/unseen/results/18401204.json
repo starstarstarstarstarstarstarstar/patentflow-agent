@@ -1,0 +1,144 @@
+{
+ "application": "18401204",
+ "filed": "2023-12-29",
+ "title": "LOW VACANCY Fe-SUBSTITUTED Mn-BASED PRUSSIAN BLUE ANALOGUE",
+ "art_unit": 1762,
+ "why": "rule: art unit 1762, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_3ff10e1cfcc4",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 78.9,
+ "log_tail": "w\n  warning: APP18401204-CLM-2023-12-29: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 6 (6 with text)  facts: 36  verification: {'supported': 15, 'unsupported': 4, 'partial': 17}\n  model calls: 12\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_3ff10e1cfcc4.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_3ff10e1cfcc4.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_3ff10e1cfcc4.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_3ff10e1cfcc4.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_3ff10e1cfcc4_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_3ff10e1cfcc4\n2026-11-20 15:18:39,082 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401204-CLM-2023-12-29: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The applicant amended cl...he Formula II material.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18401204: LOW VACANCY Fe-SUBSTITUTED Mn-BASED PRUSSIAN BLUE ANALOGUE",
+ "documents": [
+  {
+   "id": "APP18401204-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 1,
+   "chars": 796,
+   "facts": 0
+  },
+  {
+   "id": "APP18401204-CTNF-2025-02-07",
+   "title": "Non-Final Rejection (2025-02-07), issued by the USPTO",
+   "passages": 22,
+   "chars": 4590,
+   "facts": 3
+  },
+  {
+   "id": "APP18401204-CLM-2025-02-19",
+   "title": "Claims (2025-02-19), filed by the applicant",
+   "passages": 1,
+   "chars": 2882,
+   "facts": 1
+  },
+  {
+   "id": "APP18401204-REM-2025-02-19",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-02-19), filed by the applicant",
+   "passages": 2,
+   "chars": 1031,
+   "facts": 4
+  },
+  {
+   "id": "APP18401204-NOA-2025-03-06",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-03-06), issued by the USPTO",
+   "passages": 14,
+   "chars": 2730,
+   "facts": 4
+  },
+  {
+   "id": "APP18401204-REM-2025-07-17",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-07-17), filed by the applicant",
+   "passages": 14,
+   "chars": 5832,
+   "facts": 24
+  }
+ ],
+ "documents_total": 6,
+ "documents_with_text": 6,
+ "facts": 36,
+ "categories": {
+  "rejection": 3,
+  "prior_art": 2,
+  "amendment": 5,
+  "argument": 1,
+  "procedural": 24,
+  "allowance": 1
+ },
+ "amendment_accepted": 1,
+ "verification": {
+  "supported": 15,
+  "unsupported": 4,
+  "partial": 17
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 33,
+ "quote_accuracy": 0.917,
+ "report_facts": 15,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Procedural steps",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Rejections and their grounds",
+  "References the examiner relied on",
+  "Claim amendments",
+  "Applicant's arguments"
+ ],
+ "llm_calls": 12,
+ "warnings": [
+  "APP18401204-CLM-2023-12-29: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_314875acbb40",
+   "publication_number": "APP18401204-REM-2025-02-19",
+   "passage_id": "APP18401204-REM-2025-02-19:p2",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "The examiner rejected Claims 1-11 under 35 U.S.C. 112(b) for indefiniteness.",
+   "quote": "rejecting Claims 1-11 under 35 U.S.C. 112(b) for indefiniteness",
+   "passage_text": "REMARKS A non-final Office Action was issued for the application on 7 February 2025, rejecting Claims 1-11 under 35 U.S.C. 112(b) for indefiniteness, specifically citing the terms \"a TMCCC Formula II material\" and \"...including the Formula II material\" in claim 1. The Office Action referenced paragraph [0016] for specifics on Formula II. In response, Applicant has amended the claims to include the specific details of Formula II as originally filed (see, for example, paragraph [0016]). This amendment does not introduce any new matter. Given these amendments, Applicant believes the application is now in condition for allowance. Dated: February 19, 2025 Respectfully submitted, Electronic signature: /Michael E. WOODS, Reg. #33466/ Michael E. Woods Registration No.: 33,466PATENT LAW OFFICES MICHAEL E. WOODS 977 ST Andrews DR El Sobrante, California 94803 (415) 599-9861 (415) 223-3473 (Fax) Attorney For Applicant"
+  },
+  {
+   "fact_id": "F_f0a2179ad91a",
+   "publication_number": "APP18401204-REM-2025-07-17",
+   "passage_id": "APP18401204-REM-2025-07-17:p14",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "A petition under 37 CFR 1.84(a)(2) to accept color drawings has been granted, but the brief description of the drawings in the specification does not contain the paragraph required by 37 CFR 1.84(a)(2)(iii).",
+   "quote": "A petition under 37 CFR 1.84(a)(2) to accept color drawings has been granted, but the brief description of the drawings in the specification does not contain (or has not been amended to contain) the paragraph required by 37 CFR 1.84(a)(2)(iii).",
+   "passage_text": "FIG(s) A petition under 37 CFR 1.84(a)(2) to accept color drawings has been granted, but the brief description of the drawings in the specification does not contain (or has not been amended to contain) the paragraph required by 37 CFR 1.84(a)(2)(iii). This reissue application contains added and/or amended drawings that are not labeled as \"New\" or \"Amended\" or \"Canceled\" as required by 37 CFR 1.173(b)(3). FIG(s) This Design reissue application contains a drawing that is labeled as \"Canceled\" but is not surrounded by brackets, or a drawing that is surrounded by brackets but is not labeled as \"Canceled.\" See 37 CFR 1.173(b)(3). FIG(s)"
+  },
+  {
+   "fact_id": "F_029465cc804e",
+   "publication_number": "APP18401204-REM-2025-02-19",
+   "passage_id": "APP18401204-REM-2025-02-19:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Applicant amended the claims to include the specific details of Formula II as originally filed.",
+   "quote": "Applicant has amended the claims to include the specific details of Formula II as originally filed",
+   "passage_text": "REMARKS A non-final Office Action was issued for the application on 7 February 2025, rejecting Claims 1-11 under 35 U.S.C. 112(b) for indefiniteness, specifically citing the terms \"a TMCCC Formula II material\" and \"...including the Formula II material\" in claim 1. The Office Action referenced paragraph [0016] for specifics on Formula II. In response, Applicant has amended the claims to include the specific details of Formula II as originally filed (see, for example, paragraph [0016]). This amendment does not introduce any new matter. Given these amendments, Applicant believes the application is now in condition for allowance. Dated: February 19, 2025 Respectfully submitted, Electronic signature: /Michael E. WOODS, Reg. #33466/ Michael E. Woods Registration No.: 33,466PATENT LAW OFFICES MICHAEL E. WOODS 977 ST Andrews DR El Sobrante, California 94803 (415) 599-9861 (415) 223-3473 (Fax) Attorney For Applicant"
+  },
+  {
+   "fact_id": "F_015320291cd6",
+   "publication_number": "APP18401204-REM-2025-07-17",
+   "passage_id": "APP18401204-REM-2025-07-17:p11",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "The time period for reply is extendable under 37 CFR 1.136(a) for only TWO additional MONTHS.",
+   "quote": "This time period for reply is extendable under 37 CFR 1.136(a) for only TWO additional MONTHS.",
+   "passage_text": "NOTICE TO FILE CORRECTED APPLICATION PAPERS Notice of Allowance Mailed This application has been accorded an Allowance Date and is being prepared for issuance. The application, however, is incomplete for the reasons below. Applicant is given two (2) months from the mail date of this Notice within which to respond. This time period for reply is extendable under 37 CFR 1.136(a) for only TWO additional MONTHS. The informalities requiring correction are indicated in the attachment(s). If the informality pertains to the abstract, specification (including claims) or drawings, the informality must be corrected with an amendment in compliance with 37 CFR 1.121 (or, if the application is a reissue application, 37 CFR 1.173). Such an amendment may be filed after payment of the issue fee if limited to correction of informalities noted herein. See Waiver of 37 CFR 1.312 for Documents Required by the Office of Patent Publication, 1280 Off. Gaz. Patent Office 918 (March 23, 2004). In addition, if the informality is not corrected until after payment of the issue fee, for purposes of 35 U.S.C. 154(b)(1)(iv), \"all outstanding requirements\" will be considered to have been satisfied when the informality has been corrected. A failure to respond within the above-identified time period will result in the application being"
+  },
+  {
+   "fact_id": "F_5944fb828e1f",
+   "publication_number": "APP18401204-REM-2025-07-17",
+   "passage_id": "APP18401204-REM-2025-07-17:p11",
+   "verifier": "partial",
+   "category": "procedural",
+   "statement": "The application has been accorded an Allowance Date and is being prepared for issuance, but is incomplete for drawing deficiencies.",
+   "quote": "This application has been accorded an Allowance Date and is being prepared for issuance. The application, however, is incomplete for the reasons below.",
+   "passage_text": "NOTICE TO FILE CORRECTED APPLICATION PAPERS Notice of Allowance Mailed This application has been accorded an Allowance Date and is being prepared for issuance. The application, however, is incomplete for the reasons below. Applicant is given two (2) months from the mail date of this Notice within which to respond. This time period for reply is extendable under 37 CFR 1.136(a) for only TWO additional MONTHS. The informalities requiring correction are indicated in the attachment(s). If the informality pertains to the abstract, specification (including claims) or drawings, the informality must be corrected with an amendment in compliance with 37 CFR 1.121 (or, if the application is a reissue application, 37 CFR 1.173). Such an amendment may be filed after payment of the issue fee if limited to correction of informalities noted herein. See Waiver of 37 CFR 1.312 for Documents Required by the Office of Patent Publication, 1280 Off. Gaz. Patent Office 918 (March 23, 2004). In addition, if the informality is not corrected until after payment of the issue fee, for purposes of 35 U.S.C. 154(b)(1)(iv), \"all outstanding requirements\" will be considered to have been satisfied when the informality has been corrected. A failure to respond within the above-identified time period will result in the application being"
+  }
+ ]
+}

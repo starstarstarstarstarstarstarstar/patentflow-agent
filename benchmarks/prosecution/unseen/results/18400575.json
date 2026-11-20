@@ -1,0 +1,175 @@
+{
+ "application": "18400575",
+ "filed": "2023-12-29",
+ "title": "IMAGE DISPLAY METHOD AND APPARATUS, AND ELECTRONIC DEVICE",
+ "art_unit": 2612,
+ "why": "rule: art unit 2612, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_3fa3d44e2718",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 205.1,
+ "log_tail": "15:35:31,140 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400575-REM-2024-06-13-2: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Nigam relates to method ...he features of claim 1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:35:48,076 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400575-NOA-2024-07-15: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Regarding Claims 1-4, 7-...n the third image data.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:35:48,077 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400575-NOA-2024-07-15: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The most relevant arts s...data\" (emphasis added).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400575: IMAGE DISPLAY METHOD AND APPARATUS, AND ELECTRONIC DEVICE",
+ "documents": [
+  {
+   "id": "APP18400575-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 3,
+   "chars": 2529,
+   "facts": 0
+  },
+  {
+   "id": "APP18400575-CTNF-2024-03-13",
+   "title": "Non-Final Rejection (2024-03-13), issued by the USPTO",
+   "passages": 62,
+   "chars": 51100,
+   "facts": 28
+  },
+  {
+   "id": "APP18400575-CLM-2024-06-13",
+   "title": "Claims (2024-06-13), filed by the applicant",
+   "passages": 5,
+   "chars": 7083,
+   "facts": 5
+  },
+  {
+   "id": "APP18400575-REM-2024-06-13",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-06-13), filed by the applicant",
+   "passages": 6,
+   "chars": 6251,
+   "facts": 5
+  },
+  {
+   "id": "APP18400575-CLM-2024-06-13-2",
+   "title": "Claims (2024-06-13), filed by the applicant",
+   "passages": 5,
+   "chars": 7072,
+   "facts": 5
+  },
+  {
+   "id": "APP18400575-REM-2024-06-13-2",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-06-13), filed by the applicant",
+   "passages": 6,
+   "chars": 6251,
+   "facts": 11
+  },
+  {
+   "id": "APP18400575-NOA-2024-07-15",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-07-15), issued by the USPTO",
+   "passages": 13,
+   "chars": 6023,
+   "facts": 4
+  },
+  {
+   "id": "APP18400575-NOA-2024-09-05",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-09-05), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 8,
+ "documents_with_text": 7,
+ "facts": 58,
+ "categories": {
+  "rejection": 3,
+  "prior_art": 28,
+  "amendment": 14,
+  "argument": 7,
+  "procedural": 2,
+  "allowance": 4
+ },
+ "amendment_accepted": 4,
+ "verification": {
+  "supported": 42,
+  "partial": 12,
+  "unsupported": 4
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 55,
+ "quote_accuracy": 0.948,
+ "report_facts": 42,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "References the examiner relied on",
+  "Obviousness (35 U.S.C. 103)",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Allowable subject matter",
+  "Claim amendments",
+  "Applicant's arguments",
+  "Allowance",
+  "Rejections and their grounds",
+  "Subject-matter eligibility (35 U.S.C. 101)",
+  "Procedural steps"
+ ],
+ "llm_calls": 18,
+ "warnings": [
+  "1 of 8 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18400575-CTNF-2024-03-13: dropped one extracted fact that failed validation (String should have at most 2000 characters)",
+  "APP18400575-CTNF-2024-03-13: dropped one extracted fact that failed validation (String should have at most 2000 characters)",
+  "APP18400575-CTNF-2024-03-13: dropped one extracted fact that failed validation (String should have at most 2000 characters)",
+  "APP18400575-REM-2024-06-13: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13-2: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13-2: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-REM-2024-06-13-2: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-NOA-2024-07-15: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400575-NOA-2024-07-15: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_fc8330a299aa",
+   "publication_number": "APP18400575-CTNF-2024-03-13",
+   "passage_id": "APP18400575-CTNF-2024-03-13:p53",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Edge teaches that the electronic device according to claim 15, wherein said rendering all objects contained in the first image data to the corresponding positions in the second image data to obtain the third image data comprises:",
+   "quote": "Regarding claim 16, Edge, Nigam, and ABE teach all the features with respect to claim 15 as outlined above. Further, Edge teaches that the electronic device according to claim 15, wherein said rendering all objects contained in the first image data to the corresponding positions in the second image data to obtain the third image data comprises:",
+   "passage_text": "Regarding claim 16, Edge, Nigam, and ABE teach all the features with respect to claim 15 as outlined above. Further, Edge teaches that the electronic device according to claim 15, wherein said rendering all objects contained in the first image data to the corresponding positions in the second image data to obtain the third image data comprises:"
+  },
+  {
+   "fact_id": "F_3c1d0d80db18",
+   "publication_number": "APP18400575-CTNF-2024-03-13",
+   "passage_id": "APP18400575-CTNF-2024-03-13:p12",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Nigam teaches that performing superposition and merging processing on the first image data and the second image data to generate third image data.",
+   "quote": "However, Nigam teaches that performing superposition (See Nigam: Figs. 3A-C, and [0165], \u201cAccordingly, the rendering unit 118 presents a real time video 308 of the real world environment 305, i.e., the stairs in PIP mode. The event detection unit 117 then sets a timer to 45 seconds. Upon expiry of the 45 seconds, the event detection unit 117 detects the view-time event. Consequently, the rendering unit 118 removes the real time video 307 from the VR enabled display unit 106 and only the VR content 304 is displayed as illustrated in FIG. 3A. Further, the rendering unit 118 removes the real time video 308 upon expiry of 45 seconds as described earlier\u201d. PIP mode may be superimposed the real world image 308 on to the virtual content 304) and merging processing on the first image data and the second image data to generate third image data.",
+   "passage_text": "However, Nigam teaches that performing superposition (See Nigam: Figs. 3A-C, and [0165], \u201cAccordingly, the rendering unit 118 presents a real time video 308 of the real world environment 305, i.e., the stairs in PIP mode. The event detection unit 117 then sets a timer to 45 seconds. Upon expiry of the 45 seconds, the event detection unit 117 detects the view-time event. Consequently, the rendering unit 118 removes the real time video 307 from the VR enabled display unit 106 and only the VR content 304 is displayed as illustrated in FIG. 3A. Further, the rendering unit 118 removes the real time video 308 upon expiry of 45 seconds as described earlier\u201d. PIP mode may be superimposed the real world image 308 on to the virtual content 304) and merging processing on the first image data and the second image data to generate third image data."
+  },
+  {
+   "fact_id": "F_d6c4570c1cc3",
+   "publication_number": "APP18400575-CTNF-2024-03-13",
+   "passage_id": "APP18400575-CTNF-2024-03-13:p43",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Edge teaches a memory having executable instructions stored thereon.",
+   "quote": "a memory having executable instructions stored thereon (See Edge: Fig. 1, and [0029], \u201cThe computer 120 includes a mapping module stored in memory 124\u201d);",
+   "passage_text": "a memory having executable instructions stored thereon (See Edge: Fig. 1, and [0029], \u201cThe computer 120 includes a mapping module stored in memory 124\u201d); and"
+  },
+  {
+   "fact_id": "F_9b43c3ded417",
+   "publication_number": "APP18400575-REM-2024-06-13-2",
+   "passage_id": "APP18400575-REM-2024-06-13-2:p5",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Applicant therefore respectfully request the rejections under 35 U.S.C. \u00a7 103 be withdrawn.",
+   "quote": "Applicant therefore respectfully request the rejections under 35 U.S.C. \u00a7 103 be withdrawn.",
+   "passage_text": "(a) of amended claim 1, and consequently any modification of Edge based on Nigam and/or Abe also fails to disclose or suggest the features of claim 1. Therefore, none of Edge, Nigam and Abe, either alone or in combination with one another, disclose or suggest the above features of amended independent claim 1. Applicant therefore respectfully asserts claim 1 is patentable over the cited references. Independent claims 9 and 11 contain similar amendments to independent claim 1 and are also patentable for at least the same reasons. Dependent claims of claims 2-4, 7, 8, 10, 12-14 and 17-18 each depend directly or indirectly from claims 1, 9 and 11 and are therefore patentable for at least the same reasons as well as for the additional subject matter recited therein. Applicant therefore respectfully request the rejections under 35 U.S.C. \u00a7 103 be withdrawn."
+  },
+  {
+   "fact_id": "F_e142cedfd605",
+   "publication_number": "APP18400575-CTNF-2024-03-13",
+   "passage_id": "APP18400575-CTNF-2024-03-13:p48",
+   "verifier": "partial",
+   "category": "prior_art",
+   "statement": "Edge teaches displaying the third image data, to enable the user to view environment data in the real environment when the user is in the virtual environment.",
+   "quote": "display the third image data, to enable the user to view environment data in the real environment when the user is in the virtual environment (See Edge: Fig. 2, and [0033], \u201cIn another example, is shown in FIG. 2, with reference to various items in FIG. 1. In the example of FIG. 2, a user wears goggles 185 that include a video camera 186 and one or more displays 188. The goggles 185 may be self-contained in as head-wearable unit or may have an auxiliary component 187 for electronics and control (e.g., processing unit 182 and memory 184). The component 187 may be configured to receive geometrically located data 130 from another device (e.g., computing device 140) via a network 105. The component 187 may also be configured to geometrically locate data, as described further below. In general, the arrangement of FIG. 2, can operate similar to the device 170 of FIG. 1, except that the device would not be \"handheld\" but rather worn by the user\u201d. The real world image data captured by camera 112 may be the first image data, the virtual objects 132/134 may be the second image data, and then rendered and displayed mixed environment view may be the third image comprised the first and second image data ).",
+   "passage_text": "display the third image data, to enable the user to view environment data in the real environment when the user is in the virtual environment (See Edge: Fig. 2, and [0033], \u201cIn another example, is shown in FIG. 2, with reference to various items in FIG. 1. In the example of FIG. 2, a user wears goggles 185 that include a video camera 186 and one or more displays 188. The goggles 185 may be self-contained in as head-wearable unit or may have an auxiliary component 187 for electronics and control (e.g., processing unit 182 and memory 184). The component 187 may be configured to receive geometrically located data 130 from another device (e.g., computing device 140) via a network 105. The component 187 may also be configured to geometrically locate data, as described further below. In general, the arrangement of FIG. 2, can operate similar to the device 170 of FIG. 1, except that the device would not be \"handheld\" but rather worn by the user\u201d. The real world image data captured by camera 112 may be the first image data, the virtual objects 132/134 may be the second image data, and then rendered and displayed mixed environment view may be the third image comprised the first and second image data )."
+  }
+ ]
+}

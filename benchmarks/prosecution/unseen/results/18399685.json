@@ -1,0 +1,138 @@
+{
+ "application": "18399685",
+ "filed": "2023-12-29",
+ "title": "Vehicle Front Structure",
+ "art_unit": 3612,
+ "why": "rule: art unit 3612, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_5f3dc5e5d621",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 88.9,
+ "log_tail": "\n  warning: APP18399685-CTNF-2026-02-09: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 5 (4 with text)  facts: 36  verification: {'supported': 30, 'partial': 4, 'unsupported': 2}\n  model calls: 12\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5f3dc5e5d621.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5f3dc5e5d621.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5f3dc5e5d621.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5f3dc5e5d621.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5f3dc5e5d621_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5f3dc5e5d621\n2026-11-20 15:45:27,599 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18399685-CTNF-2026-02-09: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Sunohara et al. disclose..., as shown in Figure 1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18399685: Vehicle Front Structure",
+ "documents": [
+  {
+   "id": "APP18399685-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 1,
+   "chars": 896,
+   "facts": 0
+  },
+  {
+   "id": "APP18399685-CTNF-2026-02-09",
+   "title": "Non-Final Rejection (2026-02-09), issued by the USPTO",
+   "passages": 36,
+   "chars": 7458,
+   "facts": 11
+  },
+  {
+   "id": "APP18399685-CLM-2026-05-04",
+   "title": "Claims (2026-05-04), filed by the applicant",
+   "passages": 5,
+   "chars": 4463,
+   "facts": 5
+  },
+  {
+   "id": "APP18399685-REM-2026-05-04",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-05-04), filed by the applicant",
+   "passages": 7,
+   "chars": 6663,
+   "facts": 20
+  },
+  {
+   "id": "APP18399685-NOA-2026-05-19",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-05-19), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 4,
+ "facts": 36,
+ "categories": {
+  "rejection": 7,
+  "prior_art": 7,
+  "argument": 12,
+  "amendment": 10
+ },
+ "amendment_accepted": 6,
+ "verification": {
+  "supported": 30,
+  "partial": 4,
+  "unsupported": 2
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 36,
+ "quote_accuracy": 1.0,
+ "report_facts": 30,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Applicant's arguments",
+  "Allowable subject matter",
+  "Rejections and their grounds",
+  "Claim amendments",
+  "Obviousness (35 U.S.C. 103)",
+  "Clarity and written description (35 U.S.C. 112)",
+  "References the examiner relied on",
+  "Anticipation (35 U.S.C. 102)"
+ ],
+ "llm_calls": 12,
+ "warnings": [
+  "1 of 5 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18399685-CTNF-2026-02-09: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_481bfab31bd7",
+   "publication_number": "APP18399685-REM-2026-05-04",
+   "passage_id": "APP18399685-REM-2026-05-04:p1",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Claims 2 and 4-6 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims.",
+   "quote": "Claims 2 and 4-6 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims.",
+   "passage_text": "REMARKS Present Status of the Application Claim 3 is rejected under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), second paragraph, as being indefinite for failing to particularly point out and distinctly claim the subject matter which the inventor or a joint inventor (or for applications subject to pre-AIA 35 U.S.C. 112, the applicant), regards as the invention. Claims 1, 7, and 8 are rejected under 35 U.S.C. 102(a)(1) as being anticipated by Sunohara et al. (US 2017/0203792). Claim 9 is rejected under 35 U.S.C. 103 as being unpatentable over Sunohara et al. (US 2017/0203792) in view of Wanke et al. (US 2011/0133518). Claims 2 and 4-6 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims. Claim 3 would be allowable if rewritten to overcome the rejection(s) under 35 U.S.C. 112(b) or 35 U.S.C. 112 (pre-AIA), 2nd paragraph, set forth in this Office action and to include all of the limitations of the base claim and any intervening claims. Description of Amendments Claim 3 is amended at least based on paragraph [0023] of as-filed specification, in which, \"the side pillar\" is amended to \"the side sill\", so as to address the Claim Rejection under 35 U.S.C. 112(b). Claim 1 is incorporated with allowable Claim 2, so as to better clarify the present application over Sunohara and Wanke."
+  },
+  {
+   "fact_id": "F_da8f750a979d",
+   "publication_number": "APP18399685-CTNF-2026-02-09",
+   "passage_id": "APP18399685-CTNF-2026-02-09:p28",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Wanke et al. teaches providing a side frame (16,18) disposed in front of a dash panel and a front frame (20) to sandwich the dash panel (22) in the front-rear direction, as shown in Figures 1 and 4. The front frame and the upper flange of the side frame are at least partially overlapped, as shown in Figure 4.",
+   "quote": "Wanke et al. teaches providing a side frame (16,18) disposed in front of a dash panel and a front frame (20) to sandwich the dash panel (22) in the front-rear direction, as shown in Figures 1 and 4. The front frame and the upper flange of the side frame are at least partially overlapped, as shown in Figure 4.",
+   "passage_text": "Wanke et al. teaches providing a side frame (16,18) disposed in front of a dash panel and a front frame (20) to sandwich the dash panel (22) in the front-rear direction, as shown in Figures 1 and 4. The front frame and the upper flange of the side frame are at least partially overlapped, as shown in Figure 4."
+  },
+  {
+   "fact_id": "F_ba75812eaf09",
+   "publication_number": "APP18399685-REM-2026-05-04",
+   "passage_id": "APP18399685-REM-2026-05-04:p6",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "To sum up, new Claim 10 is novel over Sunohara.",
+   "quote": "To sum up, new Claim 10 is novel over Sunohara.",
+   "passage_text": "Accordingly, the bonding range between the bevel part (144) and the inclined surface (S1) can be increased, making it easier to reliably transfer the load transmitted to the dash panel (140) to the triangular gusset (150). Furthermore, this allows the load to be more effectively distributed and transmitted to the side sill (120) and the pillar (130), thereby contributing to an improved rigidity at the corner of the dash panel (140) and suppression of deformation on the lateral part (see paragraphs [0023]-[0024] of as-filed specification). [FIG. 1 of Sunohara] However, in Sunohara, the gusset (34) is provided with a gusset-front flange (34b), a gusset-rear flange (34c) and a gusset-lower flange (34d), which are bonded to front-pillar inner panel (21) and the side-sill inner panel (31). Furthermore, in Sunohara, the front flange (21 i) at the front end of the lower pillar inner panel (21 c) is bonded to the dash lower panel (4). Sunohara does not describe the configuration of the present application, in which \"the bevel part is configured to exhibit a structure having a flange, and is bonded to the inclined surface of the triangular gusset\". Therefore, Sunohara cannot achieve above unique technical effects of the present application (i.e., load transmission and rigidity improvement). To sum up, new Claim 10 is novel over Sunohara. Moreover, Wanke cannot cure the deficiency of Sunohara. Thus, new claim 10 is non-obvious over Sunohara, Wanke and their combination. CONCLUSION"
+  },
+  {
+   "fact_id": "F_34c26f943581",
+   "publication_number": "APP18399685-CTNF-2026-02-09",
+   "passage_id": "APP18399685-CTNF-2026-02-09:p9",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claim 3 is not clearly understood because \u201cthe side pillar\u201d lacks a clear antecedent basis and is likely either the \u2013side sill-- or \u2013pillar--. The examiner believes the term should be \u2013side sill--.",
+   "quote": "Claim 3 is not clearly understood because \u201cthe side pillar\u201d lacks a clear antecedent basis and is likely either the \u2013side sill-- or \u2013pillar--. The examiner believes the term should be \u2013side sill--.",
+   "passage_text": "Claim 3 is not clearly understood because \u201cthe side pillar\u201d lacks a clear antecedent basis and is likely either the \u2013side sill-- or \u2013pillar--. The examiner believes the term should be \u2013side sill--."
+  },
+  {
+   "fact_id": "F_c3612e13ae34",
+   "publication_number": "APP18399685-CLM-2026-05-04",
+   "passage_id": "APP18399685-CLM-2026-05-04:claim2",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 2 was cancelled.",
+   "quote": "2. (Cancelled)",
+   "passage_text": "2. (Cancelled)"
+  }
+ ]
+}

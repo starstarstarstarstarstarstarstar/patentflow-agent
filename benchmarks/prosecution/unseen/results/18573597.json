@@ -1,0 +1,150 @@
+{
+ "application": "18573597",
+ "filed": "2023-12-22",
+ "title": "LAMINATE, PACKAGING MATERIAL, AND PACKAGING BODY",
+ "art_unit": 1712,
+ "why": "rule: art unit 1712, qualifying application number 2 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_079a166b48ed",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 101.7,
+ "log_tail": "d.\n  warning: APP18573597-REM-2025-12-09: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 7 (6 with text)  facts: 40  verification: {'supported': 34, 'partial': 2, 'unsupported': 4}\n  model calls: 12\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_079a166b48ed.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_079a166b48ed.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_079a166b48ed.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_079a166b48ed.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_079a166b48ed_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_079a166b48ed\n2026-11-20 15:17:52,821 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18573597-REM-2025-12-09: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The applicant argues tha...ntion can be improved.\"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18573597: LAMINATE, PACKAGING MATERIAL, AND PACKAGING BODY",
+ "documents": [
+  {
+   "id": "APP18573597-CLM-2023-12-22",
+   "title": "Claims (2023-12-22), filed by the applicant",
+   "passages": 8,
+   "chars": 1429,
+   "facts": 0
+  },
+  {
+   "id": "APP18573597-CLM-2023-12-22-2",
+   "title": "Claims (2023-12-22), filed by the applicant",
+   "passages": 15,
+   "chars": 3932,
+   "facts": 15
+  },
+  {
+   "id": "APP18573597-REM-2023-12-22",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2023-12-22), filed by the applicant",
+   "passages": 1,
+   "chars": 792,
+   "facts": 2
+  },
+  {
+   "id": "APP18573597-CTNF-2025-10-01",
+   "title": "Non-Final Rejection (2025-10-01), issued by the USPTO",
+   "passages": 27,
+   "chars": 6024,
+   "facts": 4
+  },
+  {
+   "id": "APP18573597-CLM-2025-12-09",
+   "title": "Claims (2025-12-09), filed by the applicant",
+   "passages": 1,
+   "chars": 518,
+   "facts": 1
+  },
+  {
+   "id": "APP18573597-REM-2025-12-09",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-12-09), filed by the applicant",
+   "passages": 8,
+   "chars": 10243,
+   "facts": 18
+  },
+  {
+   "id": "APP18573597-NOA-2026-01-22",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-01-22), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 7,
+ "documents_with_text": 6,
+ "facts": 40,
+ "categories": {
+  "amendment": 18,
+  "rejection": 1,
+  "prior_art": 3,
+  "argument": 18
+ },
+ "amendment_accepted": 16,
+ "verification": {
+  "supported": 34,
+  "partial": 2,
+  "unsupported": 4
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 39,
+ "quote_accuracy": 0.975,
+ "report_facts": 34,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Claim amendments",
+  "Applicant's arguments",
+  "Obviousness (35 U.S.C. 103)",
+  "Anticipation (35 U.S.C. 102)",
+  "References the examiner relied on",
+  "Rejections and their grounds"
+ ],
+ "llm_calls": 12,
+ "warnings": [
+  "1 of 7 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18573597-REM-2025-12-09: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_337bde599174",
+   "publication_number": "APP18573597-REM-2025-12-09",
+   "passage_id": "APP18573597-REM-2025-12-09:p6",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant argues that even if Yamada taught a laminate having the identical composition and made according to the process disclosed in the instant application (which is not admitted), Yamada would still not necessarily satisfy the limitation \"wherein a surface of the inorganic oxide layer has an St value of 700 nm or less\", as evidenced by at least inventive Example 3 of the instant application.",
+   "quote": "Even if arquendo Yamada taught a laminate having the identical composition and made according to the process disclosed in the instant application (which is not admitted), Yamada would still not necessarily satisfy the limitation \"wherein a surface of the inorganic oxide layer has an St value of 700 nm or less\", as evidenced by at least inventive Example 3 of the instant application.",
+   "passage_text": "Even if arquendo Yamada taught a laminate having the identical composition and made according to the process disclosed in the instant application (which is not admitted), evidence of record establishes that Yamada would still not necessarily achieve the SF14s-c - SF121-c < 1.80 MPa limitation, as evidenced by at least inventive Examples 6 and 8 of the instant application. Specifically, in Examples 6 and 8 of the instant application, SF14s-c - SF121-c are 2.20 and 2.33, respectively, neither of which satisfies the limitation SF14s-c - SF121-c < 1.80. See paragraph [0138], Table 1-1, of the as-filed specification. 3. St Value of 700 nm or Less\" Again, even if arquendo Yamada taught a laminate having the identical composition and made according to the process disclosed in the instant application (which is not admitted), Yamada would still not necessarily satisfy the limitation \"wherein a surface of the inorganic oxide layer has an St value of 700 nm or less\", as evidenced by at least inventive Example 3 of the instant application. Specifically, in Example 3 of the instant application, the St value of the inorganic oxide layer is 720 nm, which does not satisfy the limitation \"wherein a surface of the inorganic oxide layer has an St value of 700 nm or less.\" See paragraph [0138], Table 1-1, of the as-filed specification."
+  },
+  {
+   "fact_id": "F_b6dfdb0194f2",
+   "publication_number": "APP18573597-CLM-2023-12-22-2",
+   "passage_id": "APP18573597-CLM-2023-12-22-2:claim5",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 5 is currently amended to require the inorganic oxide layer has a thickness of 2 nm or more and 30 nm or less, adding claim 1 and deleting any one of claims 1 to 4.",
+   "quote": "5. (Currently Amended) The laminate according to claim 1,wherein the inorganic oxide layer has a thickness of 2 nm or more and 30 nm or less. [Claim 5 as amended by this paper. Added: claim 1. Deleted: any one of claims 1 to 4]",
+   "passage_text": "5. (Currently Amended) The laminate according to claim 1,wherein the inorganic oxide layer has a thickness of 2 nm or more and 30 nm or less. [Claim 5 as amended by this paper. Added: claim 1. Deleted: any one of claims 1 to 4]"
+  },
+  {
+   "fact_id": "F_62a8a063e8c2",
+   "publication_number": "APP18573597-REM-2025-12-09",
+   "passage_id": "APP18573597-REM-2025-12-09:p7",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant argues that a prima facie case of anticipation or obviousness based on inherency cannot be properly established, as neither the composition nor the process of the cited art is substantially identical to Applicant's disclosed composition and process.",
+   "quote": "Accordingly, a prima facie case of anticipation or obviousness based on inherency cannot be properly established, as neither the composition nor the process of the cited art is substantially identical to Applicant's disclosed composition and process.",
+   "passage_text": "Accordingly, evidence of record in this application, including Applicant's Examples, rebuts any alleged inherency, and there is no reasonable expectation that the limitations recited in instant Claims 1-10 would necessarily be present in the laminate of Yamada. For at least the reasons set forth above, the Office has failed to establish prima facie evidence of inherency, and the burden has not yet shifted from the Office to Applicant to establish novelty or non-obviousness. Specifically, the Office has not identified a prior art composition and process that is substantially identical to Applicant's such that the claimed properties would necessarily be present in the cited art. Accordingly, a prima facie case of anticipation or obviousness based on inherency cannot be properly established, as neither the composition nor the process of the cited art is substantially identical to Applicant's disclosed composition and process. In view of the foregoing, Applicant submits that Claim 1-17 are not anticipated by, or obvious over, Yamada and respectfully requests that the prior art rejections under 35 U.S.C. \u00a7 102 or 35 U.S.C. \u00a7 103 be reconsidered and withdrawn based on the evidence of record cited above. III. Conclusion"
+  },
+  {
+   "fact_id": "F_2df8bd61876a",
+   "publication_number": "APP18573597-REM-2025-12-09",
+   "passage_id": "APP18573597-REM-2025-12-09:p3",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant argues that the ground of rejection set forth by the Office based on alleged inherency does not meet the MPEP's standard for establishing inherency.",
+   "quote": "The ground of rejection set forth by the Office based on alleged inherency does not meet the MPEP's standard for establishing inherency.",
+   "passage_text": "MPEP \u00a7 2112, Section IV, further states that \"[i]n relying upon the theory of inherency, the examiner must provide a basis in fact and/or technical reasoning to reasonably support the determination that the allegedly inherent characteristic necessarily flows from the teachings of the applied prior art\". Ex parte Levy, 17 USPQ2d 1461, 1464 (Bd. Pat. App. & Inter. 1990). (Emphasis in original) MPEP \u00a7 2112.01, Section I, further states that \"[w]here the claimed and prior art products are identical or substantially identical in structure or composition, or are produced by identical or substantially identical processes, a prima facie case of either anticipation or obviousness has been established.\" Citing In re Best, 562 F.2d 1252, 1255, 195 USPQ 430, 433 (CCPA 1977). The Office Action Fails to Establish Prima Facie Inherency The ground of rejection set forth by the Office based on alleged inherency does not meet the MPEP's standard for establishing inherency. Specifically, the Office does not cite to evidence that the products and processes of Yamada are substantially identical to Applicant's; instead, evidence of record establishes that the products and processes of Yamada are not substantially identical to Applicant's. Specifically, as set forth below, Applicant's products and processes differ from the disclosure of Yamada in various aspects, and the properties or functions recited in instant Claims 1-17 clearly are not necessarily present in the laminate of Yamada."
+  },
+  {
+   "fact_id": "F_7e7b03fcb121",
+   "publication_number": "APP18573597-REM-2025-12-09",
+   "passage_id": "APP18573597-REM-2025-12-09:p1",
+   "verifier": "unsupported",
+   "category": "argument",
+   "statement": "The applicant argues that the Office Action does not contend that Yamada discloses the limitation \"wherein the laminate satisfies SF145-c - SF121-c s 1.80 MPa\" recited in instant Claim 2.",
+   "quote": "2. \"wherein the laminate satisfies SF145-c - SF121-c s 1.80 MPa (instant Claim 2);",
+   "passage_text": "REMARKS/ARGUMENTS 1. Status of the Claims Following entry of the amendments, Claims 1-17 are pending and stand rejected. Claim 1 is the sole independent claim. No new matter is introduced. Reconsideration, entry, and allowance of the claims are respectfully requested. II. Rejections under 35 U.S.C. @ 102/35 U.S.C. @ 103 Claims 1-17 stand rejected under 35 U.S.C. \u00a7 102(a)(1) and/or (a)(2) as allegedly being anticipated by or, in the alternative, under 35 U.S.C. \u00a7 103 as allegedly being obvious over WO 2020/045629 to Yamada et al. (hereinafter \"Yamada\"). For a claim to be anticipated by a reference under 35 U.S.C. \u00a7 102, or to be obvious over a reference or combination of references under 35 U.S.C. \u00a7 103, the reference or combination of references must disclose, teach, or suggest all limitations of the claims. However, the Office Action does not contend that Yamada discloses any of the following limitations (among others) recited in instant Claims 1-17: 1. \"wherein the laminate satisfies SF145-c - SF121-c s 2.50 MPa, where stress at 1210C in a main orientation axis direction and stress at 1450C in the main orientation axis direction, measured by thermomechanical analysis (TMA), are denoted respectively by SF145-c and SF145-c\" (instant Claim 1); 2. \"wherein the laminate satisfies SF145-c - SF121-c s 1.80 MPa (instant Claim 2); and 3. \"wherein a surface of the inorganic oxide layer has an St value of 700 nm or less\" (instant Claim 9)."
+  }
+ ]
+}

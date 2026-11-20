@@ -1,0 +1,165 @@
+{
+ "application": "18530622",
+ "filed": "2023-12-06",
+ "title": "MOTOR LEAKAGE CURRENT DETECTOR, DEVICES USING SAME AND RELATED METHODS",
+ "art_unit": 2863,
+ "why": "rule: art unit 2863, qualifying application number 2 by filing date, newest first (3 newer ones did not qualify)",
+ "run_id": "run_bc3f2ba9cbc7",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 99.3,
+ "log_tail": "run run_bc3f2ba9cbc7: awaiting_review\n  file-wrapper documents: 9 (9 with text)  facts: 41  verification: {'partial': 5, 'supported': 29, 'unsupported': 7}\n  model calls: 17\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_bc3f2ba9cbc7.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_bc3f2ba9cbc7.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_bc3f2ba9cbc7.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_bc3f2ba9cbc7.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_bc3f2ba9cbc7_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_bc3f2ba9cbc7\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18530622: MOTOR LEAKAGE CURRENT DETECTOR, DEVICES USING SAME AND RELATED METHODS",
+ "documents": [
+  {
+   "id": "APP18530622-CLM-2023-12-06",
+   "title": "Claims (2023-12-06), filed by the applicant",
+   "passages": 3,
+   "chars": 895,
+   "facts": 1
+  },
+  {
+   "id": "APP18530622-REM-2023-12-06",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2023-12-06), filed by the applicant",
+   "passages": 2,
+   "chars": 546,
+   "facts": 1
+  },
+  {
+   "id": "APP18530622-CLM-2023-12-06-2",
+   "title": "Claims (2023-12-06), filed by the applicant",
+   "passages": 3,
+   "chars": 1466,
+   "facts": 0
+  },
+  {
+   "id": "APP18530622-CLM-2024-02-12",
+   "title": "Claims (2024-02-12), filed by the applicant",
+   "passages": 20,
+   "chars": 5918,
+   "facts": 20
+  },
+  {
+   "id": "APP18530622-REM-2024-02-12",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-02-12), filed by the applicant",
+   "passages": 2,
+   "chars": 581,
+   "facts": 3
+  },
+  {
+   "id": "APP18530622-CTNF-2024-09-24",
+   "title": "Non-Final Rejection (2024-09-24), issued by the USPTO",
+   "passages": 29,
+   "chars": 13705,
+   "facts": 5
+  },
+  {
+   "id": "APP18530622-CLM-2025-02-24",
+   "title": "Claims (2025-02-24), filed by the applicant",
+   "passages": 3,
+   "chars": 1104,
+   "facts": 3
+  },
+  {
+   "id": "APP18530622-REM-2025-02-24",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-02-24), filed by the applicant",
+   "passages": 4,
+   "chars": 2345,
+   "facts": 4
+  },
+  {
+   "id": "APP18530622-NOA-2025-04-08",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-04-08), issued by the USPTO",
+   "passages": 14,
+   "chars": 3085,
+   "facts": 4
+  }
+ ],
+ "documents_total": 9,
+ "documents_with_text": 9,
+ "facts": 41,
+ "categories": {
+  "amendment": 28,
+  "argument": 3,
+  "rejection": 2,
+  "prior_art": 1,
+  "allowance": 6,
+  "procedural": 1
+ },
+ "amendment_accepted": 20,
+ "verification": {
+  "partial": 5,
+  "supported": 29,
+  "unsupported": 7
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 40,
+ "quote_accuracy": 0.976,
+ "report_facts": 29,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Claim amendments",
+  "Allowable subject matter",
+  "Allowance",
+  "Double patenting",
+  "Obviousness (35 U.S.C. 103)",
+  "Applicant's arguments",
+  "Rejections and their grounds",
+  "Procedural steps"
+ ],
+ "llm_calls": 17,
+ "warnings": [],
+ "audit_sample": [
+  {
+   "fact_id": "F_51724ecff053",
+   "publication_number": "APP18530622-CLM-2024-02-12",
+   "passage_id": "APP18530622-CLM-2024-02-12:claim23",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 23 was added as a new claim.",
+   "quote": "23. (New) The pump of claim 22 wherein the current transformer includes at least one primary winding connected to a Line conductor and/or a Neutral conductor of the one or more power conductors and a secondary winding coupled to the at least one primary winding to detect leakage current through the Line conductor and/or Neutral conductor. [Claim 23 is a new claim added by this paper]",
+   "passage_text": "23. (New) The pump of claim 22 wherein the current transformer includes at least one primary winding connected to a Line conductor and/or a Neutral conductor of the one or more power conductors and a secondary winding coupled to the at least one primary winding to detect leakage current through the Line conductor and/or Neutral conductor. [Claim 23 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_a86d096c8c0e",
+   "publication_number": "APP18530622-REM-2024-02-12",
+   "passage_id": "APP18530622-REM-2024-02-12:p2",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant stated that no new matter is added in making these amendments.",
+   "quote": "No new matter is added in making these amendments",
+   "passage_text": "REMARKS By this Preliminary Amendment, claim 1 is canceled and new claims 22-40 are added herein. Claims 2-21 were previously canceled. No new matter is added in making these amendments. Respectfully submitted, FITCH, EVEN, TABIN & FLANNERY LLPDated: February 12, 2024 /Zachary T. Va / Zachary T. Van Registration No FITCH, EVEN, TABIN & FLANNERY LLP 120 South LaSalle Street, Suite 2100 Chicago, Illinois 60603 Telephone: 312-577-7000 Facsimile: 312-577-7007 Page 6 of 6"
+  },
+  {
+   "fact_id": "F_4ddbd8698f15",
+   "publication_number": "APP18530622-CLM-2024-02-12",
+   "passage_id": "APP18530622-CLM-2024-02-12:claim29",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 29 was added as a new claim.",
+   "quote": "29. (New) The pump of claim 28 wherein the alert signal is output when the detected leakage current is between about 0.05mA and 6mA and wherein the alarm signal is output when the detected leakage current is above 6mA. [Claim 29 is a new claim added by this paper]",
+   "passage_text": "29. (New) The pump of claim 28 wherein the alert signal is output when the detected leakage current is between about 0.05mA and 6mA and wherein the alarm signal is output when the detected leakage current is above 6mA. [Claim 29 is a new claim added by this paper]"
+  },
+  {
+   "fact_id": "F_c881ed299343",
+   "publication_number": "APP18530622-NOA-2025-04-08",
+   "passage_id": "APP18530622-NOA-2025-04-08:p3",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Applicant's arguments, filed 02/24/2024, with respect to the rejection(s) of claims 22-40 under 35 U.S.C. 171 Double Patenting rejection have been fully considered and are persuasive. Therefore, the rejection has been withdrawn.",
+   "quote": "Applicant's arguments, filed 02/24/2024, with respect to the rejection(s) of claims 22-40 under 35 U.S.C. 171 Double Patenting rejection have been fully considered and are persuasive. Therefore, the rejection has been withdrawn.",
+   "passage_text": "Applicant's arguments, filed 02/24/2024, with respect to the rejection(s) of claims 22-40 under 35 U.S.C. 171 Double Patenting rejection have been fully considered and are persuasive. Therefore, the rejection has been withdrawn."
+  },
+  {
+   "fact_id": "F_bb904081becd",
+   "publication_number": "APP18530622-CLM-2024-02-12",
+   "passage_id": "APP18530622-CLM-2024-02-12:claim30",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 30 was added as a new claim.",
+   "quote": "30. (New) The pump of claim 22 wherein the leakage current detector further includes: a first switch operable to permit current to flow through a Line conductor of the one or more power conductors relative to the electric motor; and a second switch operable to permit current to flow through a Neutral conductor of the one or more power conductors relative to the electric motor, wherein to operate the electric motor both the first switch and the second switch are closed and to detect leakage current without operating the electric motor includes the leakage current detection circuit causing one of the first switch and the second switch to be open and the other of the first switch and the second switch to be closed. Attorney Docket 8298-158987-US [Claim 30 is a new claim added by this paper]",
+   "passage_text": "30. (New) The pump of claim 22 wherein the leakage current detector further includes: a first switch operable to permit current to flow through a Line conductor of the one or more power conductors relative to the electric motor; and a second switch operable to permit current to flow through a Neutral conductor of the one or more power conductors relative to the electric motor, wherein to operate the electric motor both the first switch and the second switch are closed and to detect leakage current without operating the electric motor includes the leakage current detection circuit causing one of the first switch and the second switch to be open and the other of the first switch and the second switch to be closed. Attorney Docket 8298-158987-US [Claim 30 is a new claim added by this paper]"
+  }
+ ]
+}

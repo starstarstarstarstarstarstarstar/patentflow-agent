@@ -1,0 +1,136 @@
+{
+ "application": "18396920",
+ "filed": "2023-12-27",
+ "title": "DEVICES, SYSTEMS, AND METHODS FOR MEASURING SPIN OF A GOLF BALL",
+ "art_unit": 2662,
+ "why": "rule: art unit 2662, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_8fb25eaf37d3",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 73.0,
+ "log_tail": ": awaiting_review\n  warning: APP18396920-CTNF-2025-12-01: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 5 (5 with text)  facts: 29  verification: {'supported': 17, 'partial': 12}\n  model calls: 12\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8fb25eaf37d3.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8fb25eaf37d3.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8fb25eaf37d3.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8fb25eaf37d3.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8fb25eaf37d3_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_8fb25eaf37d3\n2026-11-20 15:36:40,703 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18396920-CTNF-2025-12-01: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Lock (U.S. Pat. App. Pub...ory (see para. [0009]).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18396920: DEVICES, SYSTEMS, AND METHODS FOR MEASURING SPIN OF A GOLF BALL",
+ "documents": [
+  {
+   "id": "APP18396920-CLM-2023-12-27",
+   "title": "Claims (2023-12-27), filed by the applicant",
+   "passages": 3,
+   "chars": 2523,
+   "facts": 0
+  },
+  {
+   "id": "APP18396920-CTNF-2025-12-01",
+   "title": "Non-Final Rejection (2025-12-01), issued by the USPTO",
+   "passages": 44,
+   "chars": 12753,
+   "facts": 5
+  },
+  {
+   "id": "APP18396920-CLM-2026-03-02",
+   "title": "Claims (2026-03-02), filed by the applicant",
+   "passages": 12,
+   "chars": 6162,
+   "facts": 12
+  },
+  {
+   "id": "APP18396920-REM-2026-03-02",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-03-02), filed by the applicant",
+   "passages": 3,
+   "chars": 2590,
+   "facts": 8
+  },
+  {
+   "id": "APP18396920-NOA-2026-04-13",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-04-13), issued by the USPTO",
+   "passages": 13,
+   "chars": 2446,
+   "facts": 4
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 29,
+ "categories": {
+  "rejection": 1,
+  "allowance": 4,
+  "prior_art": 2,
+  "amendment": 15,
+  "argument": 7
+ },
+ "amendment_accepted": 6,
+ "verification": {
+  "supported": 17,
+  "partial": 12
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 29,
+ "quote_accuracy": 1.0,
+ "report_facts": 17,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Allowable subject matter",
+  "Claim amendments",
+  "Allowance",
+  "Applicant's arguments",
+  "Subject-matter eligibility (35 U.S.C. 101)",
+  "References the examiner relied on",
+  "Rejections and their grounds"
+ ],
+ "llm_calls": 12,
+ "warnings": [
+  "APP18396920-CTNF-2025-12-01: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_b6504a8a51b7",
+   "publication_number": "APP18396920-CTNF-2025-12-01",
+   "passage_id": "APP18396920-CTNF-2025-12-01:p38",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Durham (U.S. Pat. App. Pub. No. 2022/0047923 A1) teaches outlining the golf ball and align the mark of the golf ball (see para. [0053]).",
+   "quote": "Durham (U.S. Pat. App. Pub. No. 2022/0047923 A1) teaches outlining the golf ball and align the mark of the golf ball (see para. [0053]).",
+   "passage_text": "Durham (U.S. Pat. App. Pub. No. 2022/0047923 A1) teaches outlining the golf ball and align the mark of the golf ball (see para. [0053])."
+  },
+  {
+   "fact_id": "F_7aaa1b037680",
+   "publication_number": "APP18396920-REM-2026-03-02",
+   "passage_id": "APP18396920-REM-2026-03-02:p1",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claims 1, 7, 11-12, 17, and 20 are amended as set forth above.",
+   "quote": "Claims 1, 7, 11-12, 17, and 20 are amended as set forth above.",
+   "passage_text": "REMARKS Claims 1-20 are pending in the application. Claims 1-5, 7-15 and 17-20 are rejected. Claims 6 and 16 are objected to. By this paper, Applicant has canceled claims 4-6 and 14-16, without prejudice to or disclaimer of the content therein. No new claims are added. Claims 1, 7, 11-12, 17, and 20 are amended as set forth above. No new matter is added by the amendments as support for all of the recited features is found in the original disclosure. Reconsideration of this application, in view of the foregoing amendments and the following remarks, is respectfully requested. I. Allowable Subject Matter Claims 6 and 16 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims. By this paper, Applicant has amended independent claim 1 to include all the limitations of canceled dependent claims 4-6, which is believed to place claim 1 in condition for allowance. Similarly, Applicant has amended independent claim 12 to include all the limitations of canceled dependent claims 14-16, which is believed to place claim 12 in condition for allowance. Independent claim 20 has been similarly amended, which is believed to place claim 20 in condition for allowance. II. Claim Rejections - 35 U.S.C. \u00a7 101"
+  },
+  {
+   "fact_id": "F_59928cf58662",
+   "publication_number": "APP18396920-NOA-2026-04-13",
+   "passage_id": "APP18396920-NOA-2026-04-13:p5",
+   "verifier": "supported",
+   "category": "allowance",
+   "statement": "Claims 1-3, 7-13 and 17-20 are allowed.",
+   "quote": "Claims 1-3, 7-13 and 17-20 are allowed.",
+   "passage_text": "Claims 1-3, 7-13 and 17-20 are allowed."
+  },
+  {
+   "fact_id": "F_7e64bebc7a27",
+   "publication_number": "APP18396920-CTNF-2025-12-01",
+   "passage_id": "APP18396920-CTNF-2025-12-01:p35",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "The cited prior art does not teach or suggest claim limitations wherein the camera further comprises at least two strobe flashes, wherein the at least two strobe flashes create a double exposure effect with the at least two images of the golf ball superimposed in one overall image taken by the camera.",
+   "quote": "Regarding claim 6, the cited prior art does not teach or suggest claim limitations \u201cwherein the camera further comprises at least two strobe flashes, wherein the at least two strobe flashes create a double exposure effect with the at least two images of the golf ball superimposed in one overall image taken by the camera\u201d.",
+   "passage_text": "Regarding claim 6, the cited prior art does not teach or suggest claim limitations \u201cwherein the camera further comprises at least two strobe flashes, wherein the at least two strobe flashes create a double exposure effect with the at least two images of the golf ball superimposed in one overall image taken by the camera\u201d."
+  },
+  {
+   "fact_id": "F_a1da414d2726",
+   "publication_number": "APP18396920-CLM-2026-03-02",
+   "passage_id": "APP18396920-CLM-2026-03-02:claim15",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 15 was canceled",
+   "quote": "15. (Canceled)",
+   "passage_text": "15. (Canceled)"
+  }
+ ]
+}

@@ -214,7 +214,9 @@ def summarize() -> None:
                   f"accepted {v1.get('supported', 0)} facts ({pct(v1.get('supported', 0), tot['facts'])}), with "
                   f"{v1.get('partial', 0)} partial and "
                   f"{v1.get('unsupported', 0) + v1.get('invalid_citation', 0)} unsupported. What changed, and a blind "
-                  "audit of the newly accepted facts: [VERIFIER-V2.md](VERIFIER-V2.md)."]
+                  "audit of the newly accepted facts: [VERIFIER-V2.md](VERIFIER-V2.md). Version 3 only ignores "
+                  "quotation-mark style when matching a quote and changed no verdict in these runs: "
+                  "[VERIFIER-V3.md](VERIFIER-V3.md)."]
     lines += ["", "## Method", "",
               "- Corpus: USPTO pre-grant publication full text, weekly file ipa241226 (2024-12-26), all 8,116 applications indexed.",
               "- Model: qwen/qwen3.5-9b (Q4_K_M) in LM Studio on one RTX 4090, 16k context, temperature 0.",

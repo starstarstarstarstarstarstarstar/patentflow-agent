@@ -1,0 +1,146 @@
+{
+ "application": "18400782",
+ "filed": "2023-12-29",
+ "title": "FAULT-TOLERANT MEMORY APPLIANCE",
+ "art_unit": 2112,
+ "why": "rule: art unit 2112, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_4a9f607c2e3b",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 335.3,
+ "log_tail": "5:24:57,381 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400782-CTNF-2025-02-18: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Regarding claim 3, the c...ulti-casted using CXL).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:24:57,381 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400782-CTNF-2025-02-18: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Regarding claim 5, the c...nitiate communication).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:24:57,381 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400782-CTNF-2025-02-18: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='an address decoder and t...r and tracker circuit).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400782: FAULT-TOLERANT MEMORY APPLIANCE",
+ "documents": [
+  {
+   "id": "APP18400782-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 3,
+   "chars": 2582,
+   "facts": 0
+  },
+  {
+   "id": "APP18400782-CTNF-2025-02-18",
+   "title": "Non-Final Rejection (2025-02-18), issued by the USPTO",
+   "passages": 100,
+   "chars": 30694,
+   "facts": 42
+  },
+  {
+   "id": "APP18400782-CLM-2025-03-26",
+   "title": "Claims (2025-03-26), filed by the applicant",
+   "passages": 12,
+   "chars": 6479,
+   "facts": 12
+  },
+  {
+   "id": "APP18400782-REM-2025-03-26",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-03-26), filed by the applicant",
+   "passages": 4,
+   "chars": 4223,
+   "facts": 21
+  },
+  {
+   "id": "APP18400782-NOA-2025-05-15",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-05-15), issued by the USPTO",
+   "passages": 25,
+   "chars": 6127,
+   "facts": 15
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 90,
+ "categories": {
+  "other": 5,
+  "rejection": 24,
+  "prior_art": 29,
+  "procedural": 5,
+  "amendment": 15,
+  "argument": 8,
+  "allowance": 4
+ },
+ "amendment_accepted": 8,
+ "verification": {
+  "unsupported": 19,
+  "supported": 64,
+  "partial": 7
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 88,
+ "quote_accuracy": 0.978,
+ "report_facts": 64,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "References the examiner relied on",
+  "Allowable subject matter",
+  "Obviousness (35 U.S.C. 103)",
+  "Rejections and their grounds",
+  "Claim amendments",
+  "Applicant's arguments",
+  "Procedural steps",
+  "Allowance",
+  "Anticipation (35 U.S.C. 102)",
+  "Clarity and written description (35 U.S.C. 112)"
+ ],
+ "llm_calls": 21,
+ "warnings": [
+  "APP18400782-CTNF-2025-02-18: dropped one extracted fact that failed validation (String should have at most 2000 characters)",
+  "APP18400782-CTNF-2025-02-18: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400782-CTNF-2025-02-18: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400782-CTNF-2025-02-18: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400782-CTNF-2025-02-18: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_7da7a7e6865c",
+   "publication_number": "APP18400782-CLM-2025-03-26",
+   "passage_id": "APP18400782-CLM-2025-03-26:claim16",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 16 was amended by adding switch and a plurality of arbiters configured to select the payloads from a plurality of caches and couple them to one of a plurality of DDR subchannels.",
+   "quote": "[Claim 16 as amended by this paper. Added: switch | and a plurality of arbiters configured to select the payloads from a plurality of caches and couple them to one of a plurality of DDR subchannels]",
+   "passage_text": "16. (Currently Amended) A memory appliance[[.]], Comprising: a first fabric switch configured to receive a stream of data from one of a plurality of clients, the first fabric switch configured to store the stream of data at one of a first set of dual-ported memory modules; a second fabric switch configured to receive the stream of data from the one of the plurality of clients, the second fabric switch configured to store the stream of data at one of a second set of dual-ported memory modules, wherein the first set of dual-ported memory modules are different from the second set of dual-ported memory modules, wherein each of the first fabric switch and the second fabric switch is configured to dual-cast the stream of data to a paired set of memory modules, the paired set of memory modules including a first memory module from the first set of dual-ported memory modules and a second memory module from the second set of dual-ported memory modules; [[and]] an aggregator crossbar configured to provide bandwidth aggregation between the first and the second fabric switch and the first and the second sets of dual-ported memory modules; and a plurality of arbiters configured to select the payloads from a plurality of caches and couple them to one of a plurality of DDR subchannels. [Claim 16 as amended by this paper. Added: switch | and a plurality of arbiters configured to select the payloads from a plurality of caches and couple them to one of a plurality of DDR subchannels]"
+  },
+  {
+   "fact_id": "F_3ae3f6443659",
+   "publication_number": "APP18400782-CTNF-2025-02-18",
+   "passage_id": "APP18400782-CTNF-2025-02-18:p90",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Claims 11-12, 15, and 19-20 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims.",
+   "quote": "Claims 11-12, 15, and 19-20 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims.",
+   "passage_text": "Claims 11-12, 15, and 19-20 are objected to as being dependent upon a rejected base claim, but would be allowable if rewritten in independent form including all of the limitations of the base claim and any intervening claims."
+  },
+  {
+   "fact_id": "F_d05160fe72b3",
+   "publication_number": "APP18400782-CTNF-2025-02-18",
+   "passage_id": "APP18400782-CTNF-2025-02-18:p44",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Claims 1-3, and 5 are rejected under 35 U.S.C. 103 as being unpatentable over Kannan et al. (US 2020/0045111), hereinafter Kannan, in view of Woo et al. (US 2022/0237113), hereinafter Woo.",
+   "quote": "Claims 1-3, and 5 are rejected under 35 U.S.C. 103 as being unpatentable over Kannan et al. (US 2020/0045111), hereinafter Kannan, in view of Woo et al. (US 2022/0237113), hereinafter Woo.",
+   "passage_text": "Claims 1-3, and 5 are rejected under 35 U.S.C. 103 as being unpatentable over Kannan et al. (US 2020/0045111), hereinafter Kannan, in view of Woo et al. (US 2022/0237113), hereinafter Woo."
+  },
+  {
+   "fact_id": "F_d7645ae08ff4",
+   "publication_number": "APP18400782-CTNF-2025-02-18",
+   "passage_id": "APP18400782-CTNF-2025-02-18:p53",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "The suggestion/motivation for doing so would be to route requests and other forms of data, from one server/node, to another server/node (Woo, paragraph [0016], lines 30-32, \u201cFor example, when a server needs a memory page, it forwards a request to the switch it is connected to, and the switch forwards the request to a server/node\u201d).",
+   "quote": "The suggestion/motivation for doing so would be to route requests and other forms of data, from one server/node, to another server/node (Woo, paragraph [0016], lines 30-32, \u201cFor example, when a server needs a memory page, it forwards a request to the switch it is connected to, and the switch forwards the request to a server/node\u201d).",
+   "passage_text": "The suggestion/motivation for doing so would be to route requests and other forms of data, from one server/node, to another server/node (Woo, paragraph [0016], lines 30-32, \u201cFor example, when a server needs a memory page, it forwards a request to the switch it is connected to, and the switch forwards the request to a server/node\u201d)."
+  },
+  {
+   "fact_id": "F_917b4aa2b5e5",
+   "publication_number": "APP18400782-CLM-2025-03-26",
+   "passage_id": "APP18400782-CLM-2025-03-26:claim19",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 19 was canceled.",
+   "quote": "19. (Canceled)",
+   "passage_text": "19. (Canceled)"
+  }
+ ]
+}

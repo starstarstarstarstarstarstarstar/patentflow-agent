@@ -50,7 +50,7 @@ Every other row is from the first pass and was not rerun.
 
 ## Verifier version
 
-The table and totals use verifier version 2, applied to the stored facts without calling the model again. Version 1, which the runs were first scored with, accepted 2112 facts (82.0%), with 140 partial and 324 unsupported. What changed, and a blind audit of the newly accepted facts: [VERIFIER-V2.md](VERIFIER-V2.md).
+The table and totals use verifier version 3, applied to the stored facts without calling the model again. Version 1, which the runs were first scored with, accepted 2112 facts (82.0%), with 140 partial and 324 unsupported. What changed, and a blind audit of the newly accepted facts: [VERIFIER-V2.md](VERIFIER-V2.md). Version 3 only ignores quotation-mark style when matching a quote and changed no verdict in these runs: [VERIFIER-V3.md](VERIFIER-V3.md).
 
 ## Method
 

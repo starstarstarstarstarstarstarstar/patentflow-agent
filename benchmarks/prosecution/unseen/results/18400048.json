@@ -1,0 +1,181 @@
+{
+ "application": "18400048",
+ "filed": "2023-12-29",
+ "title": "COMMUNICATION APPARATUS, IMAGE CAPTURE APPARATUS AND CONTROL METHOD",
+ "art_unit": 2162,
+ "why": "rule: art unit 2162, qualifying application number 1 by filing date, newest first (1 newer ones did not qualify)",
+ "run_id": "run_2fa06cb67cb4",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 157.3,
+ "log_tail": "1-20 15:27:42,458 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400048-CLM-2025-01-24: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 13 was amended by ...by the management unit.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:27:42,458 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400048-CLM-2025-01-24: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 15 was amended by ...by the management unit.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:28:49,545 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400048-NOA-2025-06-24: 1 validation error for ExtractedFact\nquote\n  String should have at most 2000 characters [type=string_too_long, input_value=\"However, none of the pri... claims 1-16 allowable.\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400048: COMMUNICATION APPARATUS, IMAGE CAPTURE APPARATUS AND CONTROL METHOD",
+ "documents": [
+  {
+   "id": "APP18400048-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 6,
+   "chars": 4788,
+   "facts": 0
+  },
+  {
+   "id": "APP18400048-CTNF-2024-10-24",
+   "title": "Non-Final Rejection (2024-10-24), issued by the USPTO",
+   "passages": 110,
+   "chars": 26099,
+   "facts": 5
+  },
+  {
+   "id": "APP18400048-CLM-2025-01-24",
+   "title": "Claims (2025-01-24), filed by the applicant",
+   "passages": 8,
+   "chars": 14437,
+   "facts": 4
+  },
+  {
+   "id": "APP18400048-REM-2025-01-24",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-01-24), filed by the applicant",
+   "passages": 7,
+   "chars": 8326,
+   "facts": 10
+  },
+  {
+   "id": "APP18400048-NOA-2025-03-04",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-03-04), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  },
+  {
+   "id": "APP18400048-CLM-2025-05-16",
+   "title": "Claims (2025-05-16), filed by the applicant",
+   "passages": 6,
+   "chars": 8382,
+   "facts": 3
+  },
+  {
+   "id": "APP18400048-REM-2025-05-16",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-05-16), filed by the applicant",
+   "passages": 1,
+   "chars": 918,
+   "facts": 4
+  },
+  {
+   "id": "APP18400048-CLM-2025-06-04",
+   "title": "Claims (2025-06-04), filed by the applicant",
+   "passages": 6,
+   "chars": 8382,
+   "facts": 3
+  },
+  {
+   "id": "APP18400048-REM-2025-06-04",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2025-06-04), filed by the applicant",
+   "passages": 2,
+   "chars": 1076,
+   "facts": 2
+  },
+  {
+   "id": "APP18400048-NOA-2025-06-24",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2025-06-24), issued by the USPTO",
+   "passages": 56,
+   "chars": 20480,
+   "facts": 27
+  }
+ ],
+ "documents_total": 10,
+ "documents_with_text": 9,
+ "facts": 58,
+ "categories": {
+  "rejection": 3,
+  "prior_art": 4,
+  "amendment": 36,
+  "argument": 12,
+  "procedural": 2,
+  "allowance": 1
+ },
+ "amendment_accepted": 17,
+ "verification": {
+  "supported": 31,
+  "partial": 3,
+  "unsupported": 24
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 49,
+ "quote_accuracy": 0.845,
+ "report_facts": 31,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Claim amendments",
+  "Allowable subject matter",
+  "Applicant's arguments",
+  "Subject-matter eligibility (35 U.S.C. 101)",
+  "References the examiner relied on",
+  "Obviousness (35 U.S.C. 103)",
+  "Anticipation (35 U.S.C. 102)",
+  "Clarity and written description (35 U.S.C. 112)",
+  "Procedural steps",
+  "Rejections and their grounds"
+ ],
+ "llm_calls": 19,
+ "warnings": [
+  "1 of 10 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18400048-CLM-2025-01-24: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400048-CLM-2025-01-24: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400048-CLM-2025-01-24: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400048-CLM-2025-01-24: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400048-NOA-2025-06-24: dropped one extracted fact that failed validation (String should have at most 2000 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_85cb7ce8706c",
+   "publication_number": "APP18400048-REM-2025-01-24",
+   "passage_id": "APP18400048-REM-2025-01-24:p2",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "Claim 8 is rejected under 35 U.S.C. \u00a7103 as allegedly being obvious over Ohno in view of Matsushima '928.",
+   "quote": "Claim 8 is rejected under 35 U.S.C. \u00a7103 as allegedly being obvious over Ohno in view of Matsushima '928.",
+   "passage_text": "Claims 1-11 are rejected under 35 U.S.C. \u00a7@101 because the claimed invention is allegedly directed to non-statutory subject matter. In response to this rejection, Claims 1 and 9 have been amended to include at least one processor and a memory coupled to the at least one processor and having instructions that are executed by the processor to perform operations. Accordingly, it is submitted the amended claims are now more clearly directed to statutory subject matter. Reconsideration and withdrawal of the rejection under 35 U.S.C. \u00a7101 is thus respectfully requested. Claims 1-7 and 9-15 are rejected under 35 U.S.C. \u00a7 102 as being anticipated by Ohno '291. In addition, Claim 8 is rejected under 35 U.S.C. \u00a7103 as allegedly being obvious over Ohno in view of Matsushima '928. These rejections are respectfully traversed. Claim 1 of Applicant's invention relates to a communication apparatus that communicates with an external apparatus having at least one processor, and a memory coupled to the at least one processor."
+  },
+  {
+   "fact_id": "F_329884329a33",
+   "publication_number": "APP18400048-REM-2025-06-04",
+   "passage_id": "APP18400048-REM-2025-06-04:p1",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claims 1-16 were previously allowed.",
+   "quote": "Initially, Applicant notes with appreciation that Claims 1-16 were previously allowed.",
+   "passage_text": "REMARKS Claims 1-16 are presented for consideration, with Claims 1, 9 and 12-15 being independent. Initially, Applicant notes with appreciation that Claims 1-16 were previously allowed. Changes have been made to Claims 1, 12 and 14 to better set forth the invention. Support for the claim changes can be found, for example, in paragraph [0081] (page 18) et seq. of the specification. It is submitted the changes do not alter the allowability of the claims. Due consideration and prompt passage to issue are respectfully requested. The Commissioner is hereby authorized to charge any fee which may be deemed necessary in connection with this paper to Deposit Account No. 60-6616. Applicant's undersigned attorney may be reached in our Washington, D.C. office by telephone at (202) 344-4000. All correspondence should continue to be directed to our address given below. Respectfully submitted, /Scott D. Malpede/ Scott D. Malpede Attorney for Applicant Registration No. 32,533"
+  },
+  {
+   "fact_id": "F_8367826e0efa",
+   "publication_number": "APP18400048-NOA-2025-06-24",
+   "passage_id": "APP18400048-NOA-2025-06-24:p42",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The examiner argued that claim 13 qualifies as eligible subject matter under 35 U.S.C. 101.",
+   "quote": "As per claim 13, the claim recites a method for an image capture apparatus that communicates with an external apparatus to implement the non-abstract idea as same as claim 9. Thus, the claim 13 qualifies as eligible subject matters under 35 U.S.C. 101.",
+   "passage_text": "As per claim 13, the claim recites a method for an image capture apparatus that communicates with an external apparatus to implement the non-abstract idea as same as claim 9. Thus, the claim 13 qualifies as eligible subject matters under 35 U.S.C. 101."
+  },
+  {
+   "fact_id": "F_5c42268a6f3c",
+   "publication_number": "APP18400048-REM-2025-01-24",
+   "passage_id": "APP18400048-REM-2025-01-24:p1",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Claims 1-8, 12 and 14 are rejected under 35 U.S.C. \u00a7112(b) for allegedly omitting essential elements.",
+   "quote": "Claims 1-8, 12 and 14 are rejected under 35 U.S.C. \u00a7112(b) for allegedly omitting essential elements.",
+   "passage_text": "REMARKS Claims 1-16 are presented for consideration, with Claims 1, 9 and 12-15 being independent. The specification has been reviewed and amended to correct minor informalities and improve its idiomatic English form. In addition, the abstract has been replaced to better set forth technical features of the claimed invention. Claims 1 and 12-15 have been amended to further distinguish Applicant's invention from the cited art. In addition, editorial changes have been made to selected claims, and Claim 16 has been added to provide an additional scope of protection. No new matter has been added. Claims 1-8, 12 and 14 are rejected under 35 U.S.C. \u00a7112(b) for allegedly omitting essential elements. Without conceding to the propriety of this rejection, Claim 1 has been amended to include operating as a determination unit that, based on a format of the file obtained from the first external apparatus, determines whether the file obtained from the first external apparatus is a first file to which the first information can be attached or a second file to which the first information cannot be attached. Support for these changes can be found, for example, in paragraphs [0135]-[0144] of the specification. Claims 12 and 14 have been amended in the same manner. Accordingly, it is submitted all of the claims are in full compliance with the particularity and distinctness requirements of 35 U.S.C. @ 112(b). Reconsideration and withdrawal of the rejection is therefore respectfully requested."
+  },
+  {
+   "fact_id": "F_8e715228fbd1",
+   "publication_number": "APP18400048-NOA-2025-06-24",
+   "passage_id": "APP18400048-NOA-2025-06-24:p32",
+   "verifier": "unsupported",
+   "category": "amendment",
+   "statement": "Claim 13 was amended to replace 'a' with 'the' in the phrase 'the file including the image data'.",
+   "quote": "in a case where [[a]]the file including the image data is generated, generating a metadata file that includes a recording date and time of the image data, and storing the metadata file in the storage unit,",
+   "passage_text": "in a case where [[a]]the file including the image data is generated, generating a metadata file that includes a recording date and time of the image data, and storing the metadata file in the storage unit,"
+  }
+ ]
+}

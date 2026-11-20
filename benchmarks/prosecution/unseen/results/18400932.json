@@ -1,0 +1,174 @@
+{
+ "application": "18400932",
+ "filed": "2023-12-29",
+ "title": "PARTICLE EXHAUST SENSOR FOR A SOLID FUEL-BURNING APPLIANCE AND SOLID FUEL-BURNING APPLIANCE INCLUDING SAME",
+ "art_unit": 3762,
+ "why": "rule: art unit 3762, qualifying application number 1 by filing date, newest first (1 newer ones did not qualify)",
+ "run_id": "run_6b1777196df4",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 184.2,
+ "log_tail": "0 15:52:18,259 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400932-CLM-2026-09-03: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 20 was withdrawn a...range is being emitted.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:52:18,259 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400932-CLM-2026-09-03: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 21 was previously ...the first light source.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-20 15:52:18,259 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18400932-CLM-2026-09-03: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 22 was amended to ...ed by the light source.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18400932: PARTICLE EXHAUST SENSOR FOR A SOLID FUEL-BURNING APPLIANCE AND SOLID FUEL-BURNING APPLIANCE INCLUDING SAME",
+ "documents": [
+  {
+   "id": "APP18400932-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 4,
+   "chars": 4223,
+   "facts": 0
+  },
+  {
+   "id": "APP18400932-REM-2026-02-16",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-02-16), filed by the applicant",
+   "passages": 2,
+   "chars": 641,
+   "facts": 1
+  },
+  {
+   "id": "APP18400932-CTRS-2026-04-23",
+   "title": "Requirement for Restriction/Election (2026-04-23), issued by the USPTO",
+   "passages": 31,
+   "chars": 10291,
+   "facts": 8
+  },
+  {
+   "id": "APP18400932-CLM-2026-05-20",
+   "title": "Claims (2026-05-20), filed by the applicant",
+   "passages": 22,
+   "chars": 19271,
+   "facts": 0
+  },
+  {
+   "id": "APP18400932-REM-2026-05-20",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-05-20), filed by the applicant",
+   "passages": 3,
+   "chars": 3217,
+   "facts": 9
+  },
+  {
+   "id": "APP18400932-CTNF-2026-06-09",
+   "title": "Non-Final Rejection (2026-06-09), issued by the USPTO",
+   "passages": 44,
+   "chars": 9327,
+   "facts": 13
+  },
+  {
+   "id": "APP18400932-CLM-2026-09-03",
+   "title": "Claims (2026-09-03), filed by the applicant",
+   "passages": 13,
+   "chars": 10180,
+   "facts": 7
+  },
+  {
+   "id": "APP18400932-REM-2026-09-03",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-09-03), filed by the applicant",
+   "passages": 8,
+   "chars": 9521,
+   "facts": 10
+  },
+  {
+   "id": "APP18400932-NOA-2026-09-21",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-09-21), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 9,
+ "documents_with_text": 8,
+ "facts": 48,
+ "categories": {
+  "amendment": 19,
+  "procedural": 14,
+  "argument": 5,
+  "rejection": 5,
+  "allowance": 1,
+  "prior_art": 4
+ },
+ "amendment_accepted": 16,
+ "verification": {
+  "supported": 40,
+  "partial": 7,
+  "unsupported": 1
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 47,
+ "quote_accuracy": 0.979,
+ "report_facts": 40,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Claim amendments",
+  "Procedural steps",
+  "Rejections and their grounds",
+  "Anticipation (35 U.S.C. 102)",
+  "Applicant's arguments",
+  "References the examiner relied on",
+  "Obviousness (35 U.S.C. 103)",
+  "Allowable subject matter",
+  "Allowance"
+ ],
+ "llm_calls": 18,
+ "warnings": [
+  "1 of 9 prosecution documents are offered by USPTO as PDF only and were not read.",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)",
+  "APP18400932-CLM-2026-09-03: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_36354cc74b63",
+   "publication_number": "APP18400932-REM-2026-05-20",
+   "passage_id": "APP18400932-REM-2026-05-20:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claim 21 corresponds to a combination of former claims 16 and 18 and claim 22 corresponds to a combination of former claims 13 and 16.",
+   "quote": "Claim 21 corresponds to a combination of former claims 16 and 18 and claim 22 corresponds to a combination of former claims 13 and 16.",
+   "passage_text": "appliance. Claim 21 corresponds to a combination of former claims 16 and 18 and claim 22 corresponds to a combination of former claims 13 and 16. Claim 23 depends on claim 22 and is based on claim 3. Regarding the election of species requirement, Applicant respectfully submits the following: Species I - Figs. 1-8 (two light sources) - It is respectfully submitted that all pending claims (as amended) read on Species I. The solid fuel burning appliance shown in FIG. 11 is merely illustrative and may incorporate either the Species I or Species II sensor. The preamble of all pending claims currently refers to the solid fuel burning appliance. A sensor apparatus within the scope of Applicant's claims may include either a single light source or two light sources. Applicant respectfully submits that to the extent the embodiment of Figs. 1-8 differs from the embodiment of Figs. 9 and 10, one or more pending claims of the present application do not require two light sources, and Applicant does not intend by this election to limit the scope of such claims to two light sources, or for any claims of the present application to be construed as being limited to two and only two light sources."
+  },
+  {
+   "fact_id": "F_b5cb39628a76",
+   "publication_number": "APP18400932-CTNF-2026-06-09",
+   "passage_id": "APP18400932-CTNF-2026-06-09:p8",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "In claim 19 (2nd occurrence), 1st line, the term \u201c0\u201d should be changed to --19--.",
+   "quote": "In claim 19 (2nd occurrence), 1st line, the term \u201c0\u201d should be changed to --19--.",
+   "passage_text": "In claim 19 (2nd occurrence), 1st line, the term \u201c0\u201d should be changed to --19--."
+  },
+  {
+   "fact_id": "F_2f7b8b75d200",
+   "publication_number": "APP18400932-CTRS-2026-04-23",
+   "passage_id": "APP18400932-CTRS-2026-04-23:p3",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "The examiner required restriction to one of the following inventions under 35 U.S.C. 121.",
+   "quote": "Restriction to one of the following inventions is required under 35 U.S.C. 121:",
+   "passage_text": "Restriction to one of the following inventions is required under 35 U.S.C. 121:"
+  },
+  {
+   "fact_id": "F_9251fb6ae611",
+   "publication_number": "APP18400932-CTNF-2026-06-09",
+   "passage_id": "APP18400932-CTNF-2026-06-09:p15",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Misnumbered claim 22 has been renumbered 23.",
+   "quote": "Misnumbered claim 22 has been renumbered 23.",
+   "passage_text": "Misnumbered claim 22 has been renumbered 23."
+  },
+  {
+   "fact_id": "F_e6eeb4cbee66",
+   "publication_number": "APP18400932-CTRS-2026-04-23",
+   "passage_id": "APP18400932-CTRS-2026-04-23:p4",
+   "verifier": "partial",
+   "category": "procedural",
+   "statement": "The first invention group includes Claims 1-12, 15-17, drawn to a sensor, classified in G01N15/075.",
+   "quote": "I. Claims 1-12, 15-17, drawn to a sensor, classified in G01N15/075.",
+   "passage_text": "I. Claims 1-12, 15-17, drawn to a sensor, classified in G01N15/075."
+  }
+ ]
+}

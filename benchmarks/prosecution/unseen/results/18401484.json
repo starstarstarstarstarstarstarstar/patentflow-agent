@@ -1,0 +1,141 @@
+{
+ "application": "18401484",
+ "filed": "2023-12-30",
+ "title": "DISPLAY DEVICE",
+ "art_unit": 2812,
+ "why": "rule: art unit 2812, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_ce9d13bcdc0d",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 69.3,
+ "log_tail": "ew\n  warning: APP18401484-CLM-2024-10-17: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 5 (5 with text)  facts: 24  verification: {'supported': 14, 'unsupported': 2, 'partial': 8}\n  model calls: 14\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ce9d13bcdc0d.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ce9d13bcdc0d.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ce9d13bcdc0d.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ce9d13bcdc0d.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ce9d13bcdc0d_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_ce9d13bcdc0d\n2026-11-20 15:37:59,218 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18401484-CLM-2024-10-17: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Claim 1 was amended by a...pixel driving circuits.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18401484: DISPLAY DEVICE",
+ "documents": [
+  {
+   "id": "APP18401484-CLM-2023-12-30",
+   "title": "Claims (2023-12-30), filed by the applicant",
+   "passages": 1,
+   "chars": 641,
+   "facts": 0
+  },
+  {
+   "id": "APP18401484-CTNF-2024-07-17",
+   "title": "Non-Final Rejection (2024-07-17), issued by the USPTO",
+   "passages": 23,
+   "chars": 7007,
+   "facts": 3
+  },
+  {
+   "id": "APP18401484-CLM-2024-10-17",
+   "title": "Claims (2024-10-17), filed by the applicant",
+   "passages": 7,
+   "chars": 5456,
+   "facts": 6
+  },
+  {
+   "id": "APP18401484-REM-2024-10-17",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2024-10-17), filed by the applicant",
+   "passages": 5,
+   "chars": 3011,
+   "facts": 7
+  },
+  {
+   "id": "APP18401484-NOA-2024-11-18",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2024-11-18), issued by the USPTO",
+   "passages": 15,
+   "chars": 3510,
+   "facts": 8
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 5,
+ "facts": 24,
+ "categories": {
+  "rejection": 1,
+  "prior_art": 1,
+  "other": 1,
+  "amendment": 7,
+  "allowance": 10,
+  "argument": 3,
+  "procedural": 1
+ },
+ "amendment_accepted": 3,
+ "verification": {
+  "supported": 14,
+  "unsupported": 2,
+  "partial": 8
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 24,
+ "quote_accuracy": 1.0,
+ "report_facts": 14,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Allowable subject matter",
+  "Allowance",
+  "Double patenting",
+  "Claim amendments",
+  "Applicant's arguments",
+  "Obviousness (35 U.S.C. 103)",
+  "Rejections and their grounds",
+  "Other disclosures",
+  "Procedural steps"
+ ],
+ "llm_calls": 14,
+ "warnings": [
+  "APP18401484-CLM-2024-10-17: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_d63fce6bbad2",
+   "publication_number": "APP18401484-REM-2024-10-17",
+   "passage_id": "APP18401484-REM-2024-10-17:p4",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "Applicant argues that amended independent claim 21 is allowable because it recites allowable subject matter claim 17.",
+   "quote": "New independent claim 21 includes the features recited in independent claim 1, intervening claim 16, and allowable claim 17. Hence, Applicant respectfully submits that amended independent claim 21 is allowable because amended independent claim 21 recites allowable subject matter claim 17.",
+   "passage_text": "New independent claim 21 includes the features recited in independent claim 1, intervening claim 16, and allowable claim 17. Hence, Applicant respectfully submits that amended independent claim 21 is allowable because amended independent claim 21 recites allowable subject matter claim 17. As such, claim 22 is also allowable due to their dependency from allowable independent claim 21."
+  },
+  {
+   "fact_id": "F_7795f519304a",
+   "publication_number": "APP18401484-REM-2024-10-17",
+   "passage_id": "APP18401484-REM-2024-10-17:p5",
+   "verifier": "supported",
+   "category": "allowance",
+   "statement": "Applicant requests reconsideration and allowance of all pending claims as currently presented.",
+   "quote": "In light of the above amendments and remarks, Applicant respectfully submits that all pending claims as currently presented are in condition of allowance and hereby respectfully requests reconsideration.",
+   "passage_text": "CONCLUSION In light of the above amendments and remarks, Applicant respectfully submits that all pending claims as currently presented are in condition of allowance and hereby respectfully requests reconsideration. Respectfully submitted, Xue LI By /Wei Te Chung/ Wei Te Chung Reg. No.: 43325Attorney for Applicant Email: wetchung(ahotmail.com Tel No.: (408) 253-9926 Date: October 17, 2024"
+  },
+  {
+   "fact_id": "F_cd70066c9127",
+   "publication_number": "APP18401484-NOA-2024-11-18",
+   "passage_id": "APP18401484-NOA-2024-11-18:p10",
+   "verifier": "supported",
+   "category": "procedural",
+   "statement": "Applicant must submit comments no later than the payment of the issue fee.",
+   "quote": "Any comments considered necessary by applicant must be submitted no later than the payment of the issue fee and, to avoid processing delays, should preferably accompany the issue fee.",
+   "passage_text": "Any comments considered necessary by applicant must be submitted no later than the payment of the issue fee and, to avoid processing delays, should preferably accompany the issue fee. Such submissions should be clearly labeled \u201cComments on Statement of Reasons for Allowance.\u201d"
+  },
+  {
+   "fact_id": "F_257217967cad",
+   "publication_number": "APP18401484-NOA-2024-11-18",
+   "passage_id": "APP18401484-NOA-2024-11-18:p4",
+   "verifier": "supported",
+   "category": "allowance",
+   "statement": "The examiner stated that the prior art fails to teach or provide an obvious combination of the claimed limitations.",
+   "quote": "The prior art fails to teach or provide an obvious combination of the following limitations when taken with the claim as a whole:",
+   "passage_text": "The prior art fails to teach or provide an obvious combination of the following limitations when taken with the claim as a whole:"
+  },
+  {
+   "fact_id": "F_d0692713f418",
+   "publication_number": "APP18401484-NOA-2024-11-18",
+   "passage_id": "APP18401484-NOA-2024-11-18:p5",
+   "verifier": "unsupported",
+   "category": "allowance",
+   "statement": "The examiner identified specific limitations regarding display pixels and areas as part of the allowable claim.",
+   "quote": "display pixels disposed in the first display area, wherein the first display area comprises a transition display area and a display light transmission area, the second display area is a main display area, the transition display area is arranged between the main display area and the display light transmission area, a light transmittance of the display light transmission area is greater than a light transmittance of the main display area and the transition display area, and an area of the main display area is greater than an area of the transition display area and an area of the display light transmission area.",
+   "passage_text": "display pixels disposed in the first display area, wherein the first display area comprises a transition display area and a display light transmission area, the second display area is a main display area, the transition display area is arranged between the main display area and the display light transmission area, a light transmittance of the display light transmission area is greater than a light transmittance of the main display area and the transition display area, and an area of the main display area is greater than an area of the transition display area and an area of the display light transmission area."
+  }
+ ]
+}

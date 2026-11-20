@@ -1,0 +1,146 @@
+{
+ "application": "18575692",
+ "filed": "2023-12-29",
+ "title": "METHOD AND APPARATUS OF TRANSMITTING RANDOM ACCESS PREAMBLE FOR COVERAGE ENHANCEMENT PERFORMING BY USER EQUIPMENT IN WIRELESS COMMUNICATION SYSTEM",
+ "art_unit": 2412,
+ "why": "rule: art unit 2412, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_c17d0ebe5ac1",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 102.1,
+ "log_tail": "iew\n  warning: APP18575692-NOA-2026-04-14: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  file-wrapper documents: 6 (6 with text)  facts: 45  verification: {'supported': 32, 'unsupported': 10, 'partial': 3}\n  model calls: 14\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c17d0ebe5ac1.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c17d0ebe5ac1.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c17d0ebe5ac1.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c17d0ebe5ac1.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c17d0ebe5ac1_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_c17d0ebe5ac1\n2026-11-20 15:30:33,382 WARNING patentflow.pipeline.orchestrator: dropped extracted item from APP18575692-NOA-2026-04-14: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='\u201creceiving information...ay 2, 2018Response Date', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18575692: METHOD AND APPARATUS OF TRANSMITTING RANDOM ACCESS PREAMBLE FOR COVERAGE ENHANCEMENT PERFORMING BY USER EQUIPMENT IN WIRELESS COMMUNICATION SYSTEM",
+ "documents": [
+  {
+   "id": "APP18575692-REM-2023-12-29",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2023-12-29), filed by the applicant",
+   "passages": 2,
+   "chars": 572,
+   "facts": 1
+  },
+  {
+   "id": "APP18575692-CLM-2023-12-29",
+   "title": "Claims (2023-12-29), filed by the applicant",
+   "passages": 4,
+   "chars": 3613,
+   "facts": 0
+  },
+  {
+   "id": "APP18575692-CTNF-2025-12-17",
+   "title": "Non-Final Rejection (2025-12-17), issued by the USPTO",
+   "passages": 51,
+   "chars": 11996,
+   "facts": 6
+  },
+  {
+   "id": "APP18575692-CLM-2026-03-17",
+   "title": "Claims (2026-03-17), filed by the applicant",
+   "passages": 12,
+   "chars": 10052,
+   "facts": 12
+  },
+  {
+   "id": "APP18575692-REM-2026-03-17",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-03-17), filed by the applicant",
+   "passages": 9,
+   "chars": 10394,
+   "facts": 15
+  },
+  {
+   "id": "APP18575692-NOA-2026-04-14",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-04-14), issued by the USPTO",
+   "passages": 24,
+   "chars": 5040,
+   "facts": 11
+  }
+ ],
+ "documents_total": 6,
+ "documents_with_text": 6,
+ "facts": 45,
+ "categories": {
+  "amendment": 23,
+  "procedural": 4,
+  "rejection": 5,
+  "prior_art": 3,
+  "argument": 5,
+  "allowance": 5
+ },
+ "amendment_accepted": 12,
+ "verification": {
+  "supported": 32,
+  "unsupported": 10,
+  "partial": 3
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 43,
+ "quote_accuracy": 0.956,
+ "report_facts": 32,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Allowable subject matter",
+  "Claim amendments",
+  "Applicant's arguments",
+  "Allowance",
+  "Procedural steps",
+  "Rejections and their grounds",
+  "Obviousness (35 U.S.C. 103)",
+  "References the examiner relied on"
+ ],
+ "llm_calls": 14,
+ "warnings": [
+  "APP18575692-NOA-2026-04-14: dropped one extracted fact that failed validation (String should have at most 600 characters)"
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_7e5039968829",
+   "publication_number": "APP18575692-REM-2023-12-29",
+   "passage_id": "APP18575692-REM-2023-12-29:p2",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "The applicant amended the specification.",
+   "quote": "Applicant has amended the specification.",
+   "passage_text": "REMARKS Applicant has amended the specification. No new subject matter has been added. Please apply any necessary charges or credits to Deposit Account 06-1050, referencing the above attorney docket number. Respectfully submitted, Date: December 29, 2023 /Sohee Kim Yoon/ Sohee Kim Yoon, Ph.D, Reg. No. 77,277Customer Number 26171Fish & Richardson P.C. Telephone: +1 (202) 626-7703 Facsimile: (877) 769-7945 101005788.doc"
+  },
+  {
+   "fact_id": "F_f67f3ae32769",
+   "publication_number": "APP18575692-CTNF-2025-12-17",
+   "passage_id": "APP18575692-CTNF-2025-12-17:p16",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Independent claims 1, 5, 9, and 10 recites the limitation \"based on reception power of all of SSBs\". There is insufficient antecedent basis for this limitation in the claim without mentioned of any reception power of SSBs previously.",
+   "quote": "Furthermore, Independent claims 1, 5, 9, and 10 recites the limitation \"based on reception power of all of SSBs\". There is insufficient antecedent basis for this limitation in the claim without mentioned of any reception power of SSBs previously.",
+   "passage_text": "Furthermore, Independent claims 1, 5, 9, and 10 recites the limitation \"based on reception power of all of SSBs\u201d. There is insufficient antecedent basis for this limitation in the claim without mentioned of any reception power of SSBs previously. Claims 2-4, 6-8 are depend on their parent claims and thus inherit the rejection and rejected for the same reasoning."
+  },
+  {
+   "fact_id": "F_eb7976a4ce09",
+   "publication_number": "APP18575692-REM-2026-03-17",
+   "passage_id": "APP18575692-REM-2026-03-17:p8",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The cited references do not disclose or suggest at least the features of \"wherein the multiple SSBs comprise: i)first SSBs for which random access resources for Msg3 physical uplink shared channel (PUSCH) repetition are provided, and ii) second SSBs for which random access resources for Msg3 PUSCH repetition are not provided\" as recited in the amended claims.",
+   "quote": "the cited references do not disclose or suggest at least the features of \"wherein the multiple SSBs comprise: i)first SSBs for which random access resources for Msg3 physical uplink shared channel (PUSCH) repetition are provided, and ii) second SSBs for which random access resources for Msg3 PUSCH repetition are not provided\" as recited in the amended claims.",
+   "passage_text": "For at least these reasons, the cited references do not disclose or suggest at least the features of \"wherein the multiple SSBs comprise: i)first SSBs for which random access resources for Msg3 physical uplink shared channel (PUSCH) repetition are provided, and ii) second SSBs for which random access resources for Msg3 PUSCH repetition are not provided\" as recited in the amended claims. Accordingly, Applicant requests reconsideration and withdrawal of the rejections and submits that all claims are in condition for allowance. New Claims Claims 11 and 12 are added herein, and depend from claim 10. At least because of these dependencies and the reasons discussed in regard to claim 10, above, Applicant submits that new claims 11 and 12 are also in condition for allowance."
+  },
+  {
+   "fact_id": "F_f8df9902fe4c",
+   "publication_number": "APP18575692-REM-2026-03-17",
+   "passage_id": "APP18575692-REM-2026-03-17:p1",
+   "verifier": "supported",
+   "category": "amendment",
+   "statement": "Claims 11 and 12 have been added.",
+   "quote": "Claims 11 and 12 have been added.",
+   "passage_text": "REMARKS In response to the non-final Office Action of December 17, 2025, Applicant asks that all claims be allowed in view of the following remarks. Claims 1, 3-5, 7, 8, and 10-12 are pending, with claims 1, 5, and 10 being independent. Claims 2, 6, and 9 have been cancelled. Claims 1, 3-5, 7, 8, and 10 have been amended. Claims 11 and 12 have been added. Support for these amendments is found, for example, in paragraphs [230], [233], [238] to [240], [246] to [249] of the instant specification. No new subject matter has been added."
+  },
+  {
+   "fact_id": "F_bc1a734c467f",
+   "publication_number": "APP18575692-CLM-2026-03-17",
+   "passage_id": "APP18575692-CLM-2026-03-17:claim8",
+   "verifier": "unsupported",
+   "category": "amendment",
+   "statement": "Claim 8 was amended by adding specific wording and deleting other wording.",
+   "quote": "[Claim 8 as amended by this paper. Added: first. Deleted: wherein the operations further comprise: based on reception power of at least one of the multiple SSBs being greater than a second threshold, selecting one SSB among the at least one SSB for a contention-based Random Access preamble selection | second]",
+   "passage_text": "8. (Currently Amended) The UE of claim 5, wherein the firstthreshold is greater than the [[first]]secondthreshold. [Claim 8 as amended by this paper. Added: first. Deleted: wherein the operations further comprise: based on reception power of at least one of the multiple SSBs being greater than a second threshold, selecting one SSB among the at least one SSB for a contention-based Random Access preamble selection | second]"
+  }
+ ]
+}

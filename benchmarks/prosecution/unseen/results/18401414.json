@@ -1,0 +1,135 @@
+{
+ "application": "18401414",
+ "filed": "2023-12-30",
+ "title": "WHEAT CULTIVAR 01102442",
+ "art_unit": 1662,
+ "why": "rule: art unit 1662, qualifying application number 1 by filing date, newest first (0 newer ones did not qualify)",
+ "run_id": "run_c68735c57fae",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 51.0,
+ "log_tail": "run run_c68735c57fae: awaiting_review\n  warning: 1 of 5 prosecution documents are offered by USPTO as PDF only and were not read.\n  file-wrapper documents: 5 (4 with text)  facts: 18  verification: {'partial': 2, 'supported': 13, 'unsupported': 3}\n  model calls: 9\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c68735c57fae.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c68735c57fae.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c68735c57fae.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c68735c57fae.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_c68735c57fae_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_c68735c57fae\n",
+ "error": null,
+ "objective": "Prosecution history of US application 18401414: WHEAT CULTIVAR 01102442",
+ "documents": [
+  {
+   "id": "APP18401414-CLM-2023-12-30",
+   "title": "Claims (2023-12-30), filed by the applicant",
+   "passages": 2,
+   "chars": 327,
+   "facts": 2
+  },
+  {
+   "id": "APP18401414-CTNF-2025-10-20",
+   "title": "Non-Final Rejection (2025-10-20), issued by the USPTO",
+   "passages": 31,
+   "chars": 6773,
+   "facts": 8
+  },
+  {
+   "id": "APP18401414-CLM-2026-01-16",
+   "title": "Claims (2026-01-16), filed by the applicant",
+   "passages": 5,
+   "chars": 2993,
+   "facts": 3
+  },
+  {
+   "id": "APP18401414-REM-2026-01-16",
+   "title": "Applicant Arguments/Remarks Made in an Amendment (2026-01-16), filed by the applicant",
+   "passages": 2,
+   "chars": 2424,
+   "facts": 5
+  },
+  {
+   "id": "APP18401414-NOA-2026-02-17",
+   "title": "Notice of Allowance and Fees Due (PTOL-85) (2026-02-17), issued by the USPTO",
+   "passages": 0,
+   "chars": 0,
+   "facts": 0
+  }
+ ],
+ "documents_total": 5,
+ "documents_with_text": 4,
+ "facts": 18,
+ "categories": {
+  "amendment": 6,
+  "procedural": 2,
+  "rejection": 2,
+  "prior_art": 4,
+  "argument": 4
+ },
+ "amendment_accepted": 2,
+ "verification": {
+  "partial": 2,
+  "supported": 13,
+  "unsupported": 3
+ },
+ "verifier_version": 3,
+ "quote_in_cited_passage": 17,
+ "quote_accuracy": 0.944,
+ "report_facts": 13,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "References the examiner relied on",
+  "Applicant's arguments",
+  "Procedural steps",
+  "Rejections and their grounds",
+  "Claim amendments"
+ ],
+ "llm_calls": 9,
+ "warnings": [
+  "1 of 5 prosecution documents are offered by USPTO as PDF only and were not read."
+ ],
+ "audit_sample": [
+  {
+   "fact_id": "F_da5fcb9435de",
+   "publication_number": "APP18401414-CTNF-2025-10-20",
+   "passage_id": "APP18401414-CTNF-2025-10-20:p26",
+   "verifier": "supported",
+   "category": "prior_art",
+   "statement": "However, wheat cultivar 01071584 does not have all of the same traits as wheat cultivar 01102442, and the breeding history for wheat cultivar 01071584 differs from that of instantly claimed wheat cultivar 01102442.",
+   "quote": "However, wheat cultivar 01071584 does not have all of the same traits as wheat cultivar 01102442, and the breeding history for wheat cultivar 01071584 differs from that of instantly claimed wheat cultivar 01102442.",
+   "passage_text": "The closest prior art is Newell (Patent No. US 10,638,700 B1) which teaches wheat cultivar 01071584 having many of the same characteristics as instantly claimed wheat cultivar 01102442 (e.g., see Table 1 beginning at col. 5). However, wheat cultivar 01071584 does not have all of the same traits as wheat cultivar 01102442, and the breeding history for wheat cultivar 01071584 differs from that of instantly claimed wheat cultivar 01102442."
+  },
+  {
+   "fact_id": "F_e3c0fff980ee",
+   "publication_number": "APP18401414-REM-2026-01-16",
+   "passage_id": "APP18401414-REM-2026-01-16:p1",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant requested withdrawal of the objection to claim 3 because the claim was amended as suggested by the Examiner.",
+   "quote": "In response, Applicant has amended the claim as suggested by the Examiner. The objection to claim 3 is thus believed to be rendered moot, and withdrawal thereof is respectfully requested.",
+   "passage_text": "REMARKS I. Introduction Claim 3 is amended herein. Claims 1-20 are pending. Paragraph [0018] has been amended to remove the reference of Table 2. Paragraph [0227] has been amended to make minor revisions to the deposit statement. No new matter has been introduced with this amendment. II. Claim Objection The Action objects to claim 3 for reciting that the plant part is \"further defined as head... and callus\". In response, Applicant has amended the claim as suggested by the Examiner. The objection to claim 3 is thus believed to be rendered moot, and withdrawal thereof is respectfully requested. II. Rejection of Claims Under 35 U.S.C. \u00a7112(a) - Enablement The Action rejects claims 1-20 as failing to comply with the enablement requirement. In response, Applicant hereby affirms that a deposit of at least 625 seeds of the claimed wheat cultivar 01102442 was made with the Provasoli-Guillard National Center for Marine Algae and Microbiota (NCMA) at Bigelow Laboratory for Ocean Sciences, 60 Bigelow Drive, East Boothbay, ME 04544 USA and accepted under the terms and requirements of the Budapest Treaty, 37 C.F.R. \u00a7\u00a71.801-1.809, and MPEP \u00a7\u00a72402- 2411.05, and all restrictions upon availability of the deposit to the public will be irrevocably removed upon granting of the patent.As requested by the Examiner, Applicant submits herewith the following deposit documents: 1. Receipt in the Case of an Original Deposit for wheat cultivar 01102442,"
+  },
+  {
+   "fact_id": "F_0fa1f5f645c9",
+   "publication_number": "APP18401414-REM-2026-01-16",
+   "passage_id": "APP18401414-REM-2026-01-16:p2",
+   "verifier": "supported",
+   "category": "argument",
+   "statement": "The applicant stated that a full and complete response has been made to the outstanding Action and that the present application is in condition for allowance.",
+   "quote": "It is believed that a full and complete response has been made to the outstanding Action, and that the present application is in condition for allowance.",
+   "passage_text": "assigned NCMA Accession No. 202312016, and deposited December 5, 2023; and 2. Viability Statement for wheat cultivar 01102442, assigned NCMA Accession No. 202312016, and deposited December 5, 2023. The rejection of claims 1-20 under 35 U.S.C. \u00a7112(a) is thus believed to be rendered moot, and withdrawal thereof is respectfully requested. IV. Conclusion It is believed that a full and complete response has been made to the outstanding Action, and that the present application is in condition for allowance. The Examiner is invited to contact the undersigned at (530) 312-4436 with any questions, comments, or suggestions relating to the referenced patent application. Applicant hereby authorizes the Commissioner to charge any additional fees and/or refund any overpayment to Deposit Account No. 13-4125. Respectfully submitted, /Alexandria Quezada/ Alexandria Quezada U.S. Reg. No. 79,066800 North Lindbergh Boulevard Mail Zone BB5B St. Louis, Missouri 63167 (530) 312-4436"
+  },
+  {
+   "fact_id": "F_1e8ba6b58933",
+   "publication_number": "APP18401414-CTNF-2025-10-20",
+   "passage_id": "APP18401414-CTNF-2025-10-20:p23",
+   "verifier": "supported",
+   "category": "rejection",
+   "statement": "Applicant has NOT by way of affidavit or declaration by the Applicant, or a statement by an attorney of record over his or her signature and registration number, stated that the seed will be irrevocably, and without restriction or condition, released to the public upon the issuance of a patent.",
+   "quote": "Applicant has NOT by way of affidavit or declaration by the Applicant, or a statement by an attorney of record over his or her signature and registration number, stated that the seed will be irrevocably, and without restriction or condition, released to the public upon the issuance of a patent.",
+   "passage_text": "Applicant has NOT by way of affidavit or declaration by the Applicant, or a statement by an attorney of record over his or her signature and registration number, stated that the seed will be irrevocably, and without restriction or condition, released to the public upon the issuance of a patent."
+  },
+  {
+   "fact_id": "F_4de5a9f301a5",
+   "publication_number": "APP18401414-CLM-2023-12-30",
+   "passage_id": "APP18401414-CLM-2023-12-30:claim1",
+   "verifier": "partial",
+   "category": "amendment",
+   "statement": "Claim 1 was amended to specify a plant of wheat cultivar 01102442 with a deposited seed sample under NCMA Accession No. 202312016.",
+   "quote": "1. A plant of wheat cultivar 01102442, wherein a sample of seed of said cultivar has been deposited under NCMA Accession No. 202312016.",
+   "passage_text": "1. A plant of wheat cultivar 01102442, wherein a sample of seed of said cultivar has been deposited under NCMA Accession No. 202312016."
+  }
+ ]
+}

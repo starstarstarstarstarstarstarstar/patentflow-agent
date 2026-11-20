@@ -597,8 +597,8 @@
   "fact_id": "F_aa8719408a92",
   "kind": "prosecution",
   "source": "18522056",
-  "verifier": "unsupported",
-  "verifier_v1": "unsupported",
+  "verifier": "supported",
+  "verifier_v1": "supported",
   "grade": "correct",
   "reason": "Quote present in passage and every element of the statement is stated."
  },
