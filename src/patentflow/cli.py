@@ -11,6 +11,9 @@ patentflow pgpub-list --from 2026-10-01 --to 2026-10-31
 patentflow pgpub-download --from 2026-10-01 --to 2026-10-31 --max-files 1
 patentflow ingest-bulk var/bulk/ipa261029.zip --keep "sodium|Na-ion"
 patentflow inspect-bulk var/bulk/ipa261029.zip --limit 3
+patentflow art-harvest --from 2020-01-01 --to 2025-12-31     # build the art-search index
+patentflow art-search "MXene membrane vacuum filtered" --cpc C02F --before 2023-08-29 -k 20
+patentflow cites "US 2019/0344222" [--forward]             # citation trail (patent or DOI)
 """
 
 from __future__ import annotations
@@ -298,6 +301,149 @@ def cmd_inspect_bulk(a: argparse.Namespace) -> int:
     return 0
 
 
+def _odp_key() -> str:
+    s = get_settings()
+    return s.uspto_odp_api_key.get_secret_value() if s.uspto_odp_api_key else ""
+
+
+def cmd_art_harvest(a: argparse.Namespace) -> int:
+    from patentflow.artsearch.harvest import default_work_dir, harvest
+
+    key = _odp_key()
+    if not key:
+        raise SystemExit("set USPTO_ODP_API_KEY")
+    work = Path(a.work) if a.work else default_work_dir()
+    harvest(
+        index=Path(a.index) if a.index else work / "art.sqlite3",
+        work=work,
+        products=[x.strip().upper() for x in a.products.split(",") if x.strip()],
+        date_from=a.date_from,
+        date_to=a.date_to,
+        base_url=get_settings().uspto_odp_base_url,
+        api_key=key,
+        workers=a.workers,
+        max_weeks=a.max_weeks,
+        min_free_gb=a.min_free_gb,
+    )
+    return 0
+
+
+def _art_paths(a: argparse.Namespace) -> tuple[Path, Path]:
+    from patentflow.artsearch.harvest import default_work_dir
+
+    work = Path(getattr(a, "work", None) or default_work_dir())
+    index = Path(a.index) if getattr(a, "index", None) else work / "art.sqlite3"
+    return index, work / "vec"
+
+
+def cmd_art_search(a: argparse.Namespace) -> int:
+    from patentflow.artsearch.search import art_search, format_results
+    from patentflow.artsearch.store import ArtStore
+
+    index, vec = _art_paths(a)
+    if not index.exists():
+        raise SystemExit(f"no art index at {index}: run `patentflow art-harvest` first")
+    store = ArtStore(index, readonly=True)
+    cpc = [c for x in (a.cpc or []) for c in x.split(",") if c.strip()]
+    mode = a.mode
+    if mode == "hybrid_if_built":
+        from patentflow.artsearch.vectors import VectorIndex
+
+        mode = "hybrid" if VectorIndex.available(vec) else "fts"
+    try:
+        res = art_search(
+            store,
+            a.query,
+            mode=mode,
+            cpc=cpc or None,
+            before=a.before.isoformat() if a.before else None,
+            after=a.after.isoformat() if a.after else None,
+            k=a.k,
+            vec_dir=vec,
+        )
+    except RuntimeError as e:
+        raise SystemExit(str(e)) from e
+    if a.json:
+        print(
+            json.dumps(
+                [
+                    {
+                        "rank": r.rank,
+                        "pub_no": r.pub_no,
+                        "type": r.doc_type,
+                        "date": r.pub_date,
+                        "title": r.title,
+                        "ranks": r.ranks,
+                        "paragraphs": [
+                            {"pinpoint": p.pinpoint, "text": p.text, "via": p.via} for p in r.paras
+                        ],
+                    }
+                    for r in res
+                ],
+                indent=1,
+            )
+        )
+    else:
+        print(format_results(res, a.query, full=a.full) if res else "no hits")
+    return 0
+
+
+def cmd_cites(a: argparse.Namespace) -> int:
+    from patentflow.artsearch.openalex import OpenAlex, looks_like_doi
+
+    target = a.target.strip()
+    if looks_like_doi(target) or a.title:
+        oa = OpenAlex()
+        try:
+            got = oa.work(target)
+            if not got:
+                raise SystemExit(f"OpenAlex has no work for {target!r}")
+            w, raw = got
+            print(f"{w.line()}\nOpenAlex {w.openalex_id}, cited by {w.cited_by_count}")
+            if a.forward:
+                n, works = oa.cited_by(w.openalex_id, limit=a.limit)
+                print(f"\nCITED BY: {n} work(s); top {len(works)} by citation count")
+                for x in works:
+                    print("  " + x.line())
+            else:
+                refs = oa.references(raw)
+                print(f"\nREFERENCES: {len(refs)} work(s) with OpenAlex records")
+                for x in refs:
+                    print("  " + x.line())
+        finally:
+            oa.close()
+        return 0
+
+    from patentflow.artsearch.cites import format_trail, trail
+    from patentflow.artsearch.store import ArtStore
+
+    index, _ = _art_paths(a)
+    if not index.exists():
+        raise SystemExit(f"no art index at {index}: run `patentflow art-harvest` first")
+    print(format_trail(trail(ArtStore(index, readonly=True), target), forward=a.forward))
+    return 0
+
+
+def cmd_art_vectors(a: argparse.Namespace) -> int:
+    from patentflow.artsearch.vectors import build_index
+
+    _, vec = _art_paths(a)
+    meta = build_index(vec)
+    print(f"built {vec / 'ivfpq.faiss'}: {meta['total']} vectors, nlist {meta['nlist']}")
+    return 0
+
+
+def cmd_art_stats(a: argparse.Namespace) -> int:
+    from patentflow.artsearch.store import ArtStore
+
+    index, vec = _art_paths(a)
+    st = ArtStore(index, readonly=True).stats()
+    st["index_bytes"] = sum(f.stat().st_size for f in index.parent.glob(index.name + "*"))
+    st["vector_bytes"] = sum(f.stat().st_size for f in vec.glob("*")) if vec.exists() else 0
+    print(json.dumps(st, indent=1))
+    return 0
+
+
 def _date(s: str) -> date:
     return date.fromisoformat(s)
 
@@ -413,6 +559,57 @@ def build_parser() -> argparse.ArgumentParser:
     ins.add_argument("path")
     ins.add_argument("--limit", type=int, default=5)
     ins.set_defaults(fn=cmd_inspect_bulk)
+
+    ah = sub.add_parser(
+        "art-harvest",
+        help="download weekly USPTO full text, keep the art unit's CPC classes, index, delete",
+    )
+    ah.add_argument("--products", default="APPXML,PTGRXML")
+    ah.add_argument("--from", dest="date_from", type=_date, default=date(2020, 1, 1))
+    ah.add_argument("--to", dest="date_to", type=_date, default=date(2025, 12, 31))
+    ah.add_argument("--workers", type=int, default=3)
+    ah.add_argument("--max-weeks", type=int)
+    ah.add_argument("--min-free-gb", type=float, default=40.0)
+    ah.add_argument("--work", help="work dir (default var/artsearch)")
+    ah.add_argument("--index", help="index path (default <work>/art.sqlite3)")
+    ah.set_defaults(fn=cmd_art_harvest)
+
+    asr = sub.add_parser("art-search", help="search the art index by claim phrase (pinpoint hits)")
+    asr.add_argument("query")
+    asr.add_argument(
+        "--cpc", action="append", help="CPC prefix filter, e.g. C02F or B01D69 (repeatable)"
+    )
+    asr.add_argument("--before", type=_date, help="publication date strictly before (YYYY-MM-DD)")
+    asr.add_argument("--after", type=_date, help="publication date on or after")
+    asr.add_argument("-k", type=int, default=20)
+    asr.add_argument("--mode", choices=["fts", "hybrid", "vector"], default="hybrid_if_built")
+    asr.add_argument("--full", action="store_true", help="print whole paragraphs")
+    asr.add_argument("--json", action="store_true")
+    asr.add_argument("--index")
+    asr.add_argument("--work")
+    asr.set_defaults(fn=cmd_art_search)
+
+    ci = sub.add_parser(
+        "cites", help="citation trail of a patent (index) or a DOI/title (OpenAlex)"
+    )
+    ci.add_argument(
+        "target", help="US 2019/0344222, US10183879B2, 10.1016/..., or a title with --title"
+    )
+    ci.add_argument("--forward", action="store_true", help="who cites it, instead of what it cites")
+    ci.add_argument("--title", action="store_true", help="treat target as an article title")
+    ci.add_argument("--limit", type=int, default=50)
+    ci.add_argument("--index")
+    ci.add_argument("--work")
+    ci.set_defaults(fn=cmd_cites)
+
+    av = sub.add_parser("art-vectors", help="build the vector index over the embedded paragraphs")
+    av.add_argument("--work")
+    av.set_defaults(fn=cmd_art_vectors)
+
+    ast = sub.add_parser("art-stats", help="what the art index holds")
+    ast.add_argument("--index")
+    ast.add_argument("--work")
+    ast.set_defaults(fn=cmd_art_stats)
     return p
 
 

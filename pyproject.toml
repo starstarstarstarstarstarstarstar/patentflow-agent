@@ -22,6 +22,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "respx>=0.21", "ruff>=0.4"]
+# Optional vector layer for `patentflow art-search --mode hybrid` (query side only).
+artsearch = ["faiss-cpu>=1.8", "onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=1.26"]
 
 [project.scripts]
 patentflow = "patentflow.cli:main"
