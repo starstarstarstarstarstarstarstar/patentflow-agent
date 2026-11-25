@@ -77,8 +77,9 @@ A full pool comes from three retrievers. Two of them need things that exist only
 
 - `keyword_planned_terms` asks the local model once per question for search terms and records
   them in `../pools/plans/<question id>.json` (about 6 seconds a question). Later runs read the file.
-- `vector_search` embeds every passage of the corpus the first time (measured here: about 15 to
-  20 minutes on the processor) and keeps the vectors under `var/evalbench/dense/`.
+- `vector_search` embeds every passage of the corpus the first time (measured once: 24 minutes
+  on the processor while the machine was busy with other jobs) and keeps the vectors under
+  `var/evalbench/dense/`. Later runs read them in a few seconds.
 - If either cannot run, the pool is still built, the command prints `SKIPPED` with the reason,
   and `validate` reports a `partial pool (N of 3 retrievers)`. A pool that is built is never
   rebuilt, so read the output BEFORE committing: delete `../pools/` and build again if you
