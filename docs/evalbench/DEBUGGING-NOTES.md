@@ -314,3 +314,46 @@ showed that the warning was still four lines up. Run the test after the fix, not
 Line 11 of its made-up text holds the warning. Work out on paper which lines the window around
 line 9 covers when `NEAR` is 3, then when it is 1. With `NEAR = 1`, which line numbers would
 the function return? Change the constant, run the test, and check your answer. Put it back.
+
+---
+
+## 12. A test that passed only on the machine that had the optional packages (2026-11-25)
+
+**What went wrong, in plain words.** Vector search needs two optional packages and a model
+file. The adapter checks for the packages first; if one is missing it stops and says so, and
+never looks for the model. One test has two cases: "a package is missing" and "the model is
+missing". The second case replaced only the model lookup with one that fails. On the machine
+where it was written both packages are installed, so the adapter got past the first check,
+met the fake failure, and the test passed. On a fresh install neither package is there: the
+adapter stopped at the first check, reported the packages, and the test, which expected the
+model message, failed. The test was not testing the code alone. It was testing the code plus
+whatever happened to be installed.
+
+**Where.** `tests/test_evalbench_retrievers.py`,
+`test_vector_search_without_its_pieces_is_skipped_and_says_why`, the `else:` branch (case
+`model`). The code it exercises is `vector_search_problem` in
+`src/evalbench/adapters/patentflow.py` (line 92), which was right all along.
+
+**How it was reproduced.** Clone the repository into an empty folder, make a new virtual
+environment, `pip install -e ".[dev]"` (which does not install the optional packages), then
+`pytest -q`. One failure:
+
+```
+assert 'is not in the Hugging Face cache' in
+  "skipped: optional package(s) not installed: onnxruntime, tokenizers (pip install -e '.[artsearch]')"
+```
+
+In the working copy all 368 tests passed, before and after. Only the clean clone showed it.
+CI would have shown it too, on the first push.
+
+**The failing test.** The `[model]` case of the test named above.
+
+**The fix.** The `model` case now also sets `EMBEDDING_PACKAGES` to `("json",)`, a module every
+Python has, so the package check passes on any machine and the case reaches the model check
+it exists to test. The adapter was not changed.
+
+**Exercise.** `importlib.util.find_spec("json")` returns something;
+`importlib.util.find_spec("a_package_nobody_installed")` returns `None`. Try both in a Python
+prompt. Then answer without running anything: if `onnxruntime` were installed but `tokenizers`
+were not, which message would `vector_search_problem()` return, and would it mention the model?
+Read the function to check.

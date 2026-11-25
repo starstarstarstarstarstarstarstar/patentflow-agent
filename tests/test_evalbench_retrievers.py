@@ -207,6 +207,11 @@ def test_vector_search_without_its_pieces_is_skipped_and_says_why(
         def no_model():
             raise RuntimeError("BAAI/bge-small-en-v1.5 is not in the Hugging Face cache")
 
+        # The adapter looks for the optional packages FIRST and stops there if one is missing.
+        # On a machine without them (a clean clone, CI) this case would then report the
+        # packages and never reach the model check it is here to test. So pretend the packages
+        # are present, by naming one that every Python has.
+        monkeypatch.setattr(pf, "EMBEDDING_PACKAGES", ("json",))
         monkeypatch.setattr(pf.vectors, "model_dir", no_model)
         reason = "is not in the Hugging Face cache"
     a = PatentFlowAdapter(MOCK, dense_cache=tmp_path / "cache", allow_mock_plans=True)

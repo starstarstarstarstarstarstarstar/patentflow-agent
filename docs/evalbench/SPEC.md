@@ -226,6 +226,8 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - 2026-11-25: Stage A was checked line by line against a fresh clone; the table is in
   `docs/evalbench/README.md` ("Stage A check"). Five lines MET. One NOT MET as written: the CI
   steps pass locally but the branch has never been pushed, so CI itself has not run them.
+  The first clean clone found one test that passed only where the optional vector-search
+  packages were installed; the test was fixed (DEBUGGING-NOTES 12) and the clone repeated.
 
 ## Stage A build order
 

@@ -214,13 +214,19 @@ on the day of release. The repository is private and this branch has not been pu
 ## Stage A check (SPEC decision 9, line by line)
 
 Checked on 2026-11-25 against a fresh clone of this branch in an empty folder, with a new
-virtual environment and no key in the environment.
+virtual environment (`pip install -e ".[dev]"`, no optional packages) and an environment
+holding nothing but `PATH`, `LANG` and an empty home folder: no key, no model files, no
+private list.
+
+The first clean clone was not clean: one test failed there that passed in the working copy,
+because it depended on optional packages being installed (DEBUGGING-NOTES 12). The test was
+fixed and the clone was made again; the table describes the second clone.
 
 | Stage A line | Verdict | Evidence |
 |---|---|---|
 | A clean clone runs `evalbench run` with no credentials and no GPU | MET | In the clone: `evalbench validate` exit 0, `evalbench run` exit 0. No model was loaded and no key was set. |
 | ...and writes valid JSON and HTML reports | MET | The JSON parses and names schema `evalbench.result/1`; `evalbench report` wrote one HTML file. The page itself was rendered in a browser and looked at (the two pictures above). |
-| CI passes schema, checksum, metric and integration tests | NOT MET as written | The steps are in `.github/workflows/tests.yml` and every one of them passed in the clean clone on Python 3.13. But the branch has never been pushed, so **CI itself has not run it**, and Python 3.11 and 3.12 were not tried locally. |
+| CI passes schema, checksum, metric and integration tests | NOT MET as written | The steps are in `.github/workflows/tests.yml` and every one of them passed in the second clean clone on Python 3.13. But the branch has never been pushed, so **CI itself has not run it**, and Python 3.11 and 3.12 were not tried locally. |
 | The labelling page works and saves progress | MET | 24 tests, plus a browser script that presses the real keys, closes the page and reopens it (`label-resumed.png`). |
 | No unverified number appears as a headline result | MET | Result and report keep AI-label scores in a separate, flagged section; README, PROGRESS.md, TRANSFER-CHECK.md and VERIFIER-V3.md now call the old figure provisional; the CI step is named a change detector. |
 | PatentFlow's behaviour is unchanged | MET | `git diff 83b46c3 HEAD -- src/patentflow` is empty; the eight PatentFlow test files are unchanged and pass. |
@@ -233,7 +239,7 @@ Python versions.
 | Path | What |
 |---|---|
 | `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
-| `docs/evalbench/DEBUGGING-NOTES.md` | ten real bugs from the build, each with a short exercise |
+| `docs/evalbench/DEBUGGING-NOTES.md` | twelve real bugs from the build, each with a short exercise |
 | `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
 | `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list |
 | `src/evalbench/adapters/` | the adapter contract and the one PatentFlow adapter |
