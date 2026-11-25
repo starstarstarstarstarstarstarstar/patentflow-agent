@@ -3,7 +3,7 @@
   "files": {
     "GUIDE.md": {
       "records": null,
-      "sha256": "caa1ab01e52ee3d9e8a3d4d768ec7f9de9ed807423e03eb03e9e073008d47b59"
+      "sha256": "ef7d26c506d47a3f1f125b577ca968e58d86aaffebadb613a9eeceaaeb99face"
     },
     "REDISTRIBUTION.md": {
       "records": null,
@@ -42,7 +42,7 @@
       "sha256": "8dc3c560ba592d2aa86766d77efda4cae2b7d1fbb88bc224cdc6f5808beb8820"
     }
   },
-  "guide_version": "0.1-draft",
+  "guide_version": "1.0",
   "name": "patent-chem-v1",
   "schema_version": 1,
   "version": "0.1.0"

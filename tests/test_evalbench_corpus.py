@@ -234,7 +234,7 @@ def test_manifest_verifies():
     assert (manifest.name, manifest.version, manifest.guide_version) == (
         "patent-chem-v1",
         "0.1.0",
-        "0.1-draft",
+        "1.0",
     )
     for name in ("corpus.jsonl.gz", "SELECTION.md", "REDISTRIBUTION.md", "included_doc_ids.tsv"):
         assert name in manifest.files

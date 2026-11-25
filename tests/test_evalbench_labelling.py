@@ -484,6 +484,10 @@ def test_page_refuses_a_draft_guide_and_shows_no_item(monkeypatch, tmp_path):
     (folder / "sampling").mkdir(parents=True)
     for rel in ("dataset.json", "support_items.jsonl", "sampling/support_draw.json"):
         (folder / rel).write_bytes((DATASET / rel).read_bytes())
+    # The real guide is final, so put this COPY back to a draft version to test the refusal.
+    manifest = json.loads((folder / "dataset.json").read_text(encoding="utf-8"))
+    manifest["guide_version"] = "9.9-draft"
+    (folder / "dataset.json").write_text(json.dumps(manifest), encoding="utf-8")
     at = run_page(monkeypatch, folder)
     assert not at.exception
     assert "still a draft" in at.error[0].value

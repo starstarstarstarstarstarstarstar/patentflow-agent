@@ -105,7 +105,7 @@ so every labelling time is a guess to plan an evening by, not a fact.
 | # | Step | Command or file | Time |
 |---|---|---|---|
 | 1 | Send the ethics question to the agency's ethics office. The draft is outside the repository, in the owner's documents folder, with placeholders to fill in. The answer is a gate for a public release, not for labelling, so send it first and carry on. | (outside the repository) | Estimate: 30 minutes to edit and send. The wait for an answer is unknown. |
-| 2 | Settle the five lines marked **OWNER DECISION** in the labelling guide, then set the version to `1.0` in `GUIDE.md` and `guide_version` in `dataset.json`. | `datasets/patent-chem-v1/GUIDE.md`, `dataset.json` | Estimate: 1 hour. |
+| 2 | **DONE 2026-11-25.** The owner settled the guide's five open questions; they are recorded in it as "Owner ruling" lines and the guide is version `1.0`. It stays fixed while labels are collected. | `datasets/patent-chem-v1/GUIDE.md`, `dataset.json` | Estimate: 1 hour. |
 | 3 | Re-pin the changed files, check, commit. | `.venv/bin/python benchmarks/evalbench/build_corpus.py manifest` then `.venv/bin/evalbench validate` | Seconds. |
 | 4 | Label batch 1 of the support items: 60 items (the 40 constructed items and the first block of 20 drawn from stored runs). Task "Support", pass "First pass". | the labelling page, above | Estimate: 1 to 2 hours (1 to 2 minutes an item). |
 | 5 | Commit `labels/support.jsonl`. Run and read the first expert numbers. | `.venv/bin/evalbench run` then `.venv/bin/evalbench report ...` | Run measured: about 0.15 s. |

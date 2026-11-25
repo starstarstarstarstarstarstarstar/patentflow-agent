@@ -233,12 +233,16 @@ def test_drafts_are_marked_and_not_part_of_the_release(drafts, tool):
 EXAMPLE = re.compile(r'^- Passage: `([^`]+)`\n- Quote( \(altered on purpose\))?: "(.+)"$', re.M)
 
 
-def test_guide_is_a_marked_draft_and_is_pinned():
+def test_guide_is_in_force_with_the_owners_rulings_and_is_pinned():
+    # The guide left draft on 2026-11-25, when the owner settled its five open questions.
+    # From here on it is fixed: labels are stamped with this version.
     text = GUIDE.read_text(encoding="utf-8")
-    assert "Version: 0.1-draft" in text
-    assert "DRAFT, awaiting the owner's edits" in text
+    assert "Version: 1.0" in text
+    assert "In force from 2026-11-25" in text
+    assert text.count("**Owner ruling (2026-11-25):**") == 5
+    assert "OWNER DECISION" not in text  # no open question may remain in a guide in force
     manifest = load_manifest(DATASET)
-    assert manifest.guide_version == "0.1-draft"
+    assert manifest.guide_version == "1.0"
     assert "GUIDE.md" in manifest.files
     assert verify_manifest(DATASET) == []
 
