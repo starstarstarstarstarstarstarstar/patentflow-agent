@@ -52,6 +52,14 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - A system that surfaces unjudged documents is not scored against others until the expert has
   judged them.
 - Questions and required facts are frozen before any retriever runs on the corpus.
+- 2026-11-25: 12 AI-drafted questions wait in `datasets/patent-chem-v1/drafts/` (not pinned, not
+  frozen). Freezing is `benchmarks/evalbench/question_drafts.py freeze --confirm`. It refuses
+  while a question still carries the word DRAFT in its notes, so each question needs the owner's
+  own sign-off; while a quote is not in its passage; and if frozen questions already exist.
+  Reason: a question nobody reviewed must not become part of the benchmark by accident.
+- 2026-11-25: a required fact's key terms and key values must appear in its own evidence quote
+  (`evalbench.questions.check_questions`). Reason: the matcher must never look for something
+  the evidence does not say. No schema change.
 
 **5. Labelling.**
 

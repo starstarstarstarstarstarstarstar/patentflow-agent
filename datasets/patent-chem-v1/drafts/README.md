@@ -1,0 +1,64 @@
+# Draft questions: how to edit and freeze them
+
+**Everything in this folder is a DRAFT written by an AI and awaits the owner's edits.** Nothing
+here is part of the dataset: `dataset.json` does not pin this folder, no retriever is run on these
+questions, and nothing here is a label.
+
+`questions.jsonl` holds 12 draft questions over the frozen corpus, two for each of the six CPC
+subclasses (B01D, B01J, C01B, C01G, C02F, C25B). Each has 2 to 5 required facts, and each fact
+names one passage of the corpus and a quote copied from it. The questions ask what is disclosed
+(materials, conditions, values). None asks whether anything is patentable.
+
+## Read them
+
+The file has one question per line, which is hard to read. Print it instead:
+
+    .venv/bin/python benchmarks/evalbench/question_drafts.py show
+    .venv/bin/python benchmarks/evalbench/question_drafts.py show --only pcv1-q03
+
+## Edit them
+
+Open `questions.jsonl` in an editor with word wrap on. Each line is one JSON object.
+
+- **Change a question or a statement:** edit the text between the quotation marks.
+- **Drop a fact:** delete its `{...}` block from `required_facts` (mind the commas).
+- **Drop a question:** delete its line. Fewer good questions beat twelve doubtful ones.
+- **Change a quote:** copy the new one out of the passage, character for character. The degree
+  sign in this corpus is followed by a space (`90° C.`), and a typed quote that says `90 °C`
+  will be refused.
+- `key_terms` and `key_values` are what the rule-based matcher will look for in a system's
+  answer. Each must appear in the fact's own quote. Keep them few: the words and numbers without
+  which the fact would be a different fact.
+- The `notes` of each question name a trap passage (background art, a comparative example) found
+  while drafting. They are hints for you, not labels.
+
+After every edit:
+
+    .venv/bin/python benchmarks/evalbench/question_drafts.py check
+
+It lists each problem by question and fact: a quote that is not in its passage, a passage id that
+does not exist, a key value that is not in the quote, patentability wording.
+
+Things only you can judge, and the check cannot:
+
+1. Is the statement a fair reading of the quote? An AI wrote both.
+2. Is the fact one a good answer **must** contain, or just something that was easy to find?
+3. Is the question one a searcher would really ask? Only the few documents each question cites
+   were opened while drafting, and only in part, so a better answer may sit in a document that
+   was never opened.
+
+## Freeze them
+
+When a question is yours, delete the words `DRAFT by AI, awaiting the owner's edits.` from its
+`notes`. That deletion is your sign-off, one question at a time. Then:
+
+    .venv/bin/python benchmarks/evalbench/question_drafts.py freeze            # dry run
+    .venv/bin/python benchmarks/evalbench/question_drafts.py freeze --confirm
+
+`freeze` refuses while any question still says DRAFT, while `check` reports a problem, or if
+`../questions.jsonl` already exists. On success it copies this file to `../questions.jsonl` and
+pins it in `dataset.json`. Commit both.
+
+Freeze **before** any retriever is run on the corpus (SPEC.md, decision 4). After freezing, the
+questions do not change: a judging pool remembers the question text it was built for, and a
+changed question makes its pool worthless. A correction after freezing is a new dataset version.

@@ -1,6 +1,10 @@
 {
   "description": "US published patent applications from the first USPTO publication week(s) of 2021 whose main CPC subclass is C01B, C01G, C02F, C25B, B01D or B01J. Selection rule: SELECTION.md.",
   "files": {
+    "GUIDE.md": {
+      "records": null,
+      "sha256": "caa1ab01e52ee3d9e8a3d4d768ec7f9de9ed807423e03eb03e9e073008d47b59"
+    },
     "REDISTRIBUTION.md": {
       "records": null,
       "sha256": "a282d0d33a430bdb28fdd8c230344cc2fd9be364e3e6ff5f428bd2e743ec03bd"

@@ -1,0 +1,139 @@
+# Labelling guide: patent-chem-v1
+
+Version: 0.1-draft
+
+> **DRAFT, awaiting the owner's edits. Not in force.** An AI wrote this. No expert label may be
+> collected under it. Each "Proposed call" is a suggestion to accept, change or strike; none is a
+> label. Lines marked **OWNER DECISION** are open questions only the owner can settle. When the
+> owner is done, the version becomes `1.0` here and in `dataset.json`, and then stays fixed.
+
+A label is an information judgment: does this quote support this statement; does this document
+disclose what was asked. It is never a judgment about patentability, and it is the labeller's
+own reading, not a determination by any office.
+
+## 1. Support items
+
+You see a **statement**, the **quote** offered as its evidence, and the **cited passage**. Judge
+only what is on the screen. Do not look the document up and do not use what you know about the
+technology to fill a gap; do use it to read the words correctly.
+
+Ask two things, in this order.
+
+1. **Is the quote in the cited passage?** Differences in spacing, line breaks and curly or
+   straight quotation marks do not count. A changed word, number or unit does.
+2. **Does the quote, read where it stands in the passage, back the whole statement?** The passage
+   tells you what the quote is about (its subject, whose work it describes). The quote itself has
+   to carry what the statement asserts: the value, the material, the condition.
+
+| Label | Meaning |
+|---|---|
+| `supported` | The quote is in the passage and backs everything the statement says. |
+| `partial` | The quote is in the passage and backs part of the statement; the rest goes further than the quote, or is less exact. |
+| `unsupported` | The quote is in the passage but does not back the statement's main point, or says the opposite. |
+| `invalid_citation` | The quote is not in the cited passage, or there is no passage at that address. |
+
+Every label other than `supported` takes exactly one reason: the first that applies, top to bottom.
+
+| Reason | Use it when |
+|---|---|
+| `quote_not_in_passage` | The quote is not there. Always goes with `invalid_citation`. |
+| `negation` | The passage denies, excludes or limits what the statement affirms (or the reverse). |
+| `background_art` | The quote describes earlier work, a conventional method or a comparative example, and the statement presents it as this application's own teaching. |
+| `wrong_entity` | The value or property is real but belongs to a different thing than the statement says. |
+| `wrong_number` | A number, range, unit or bound in the statement differs from the quote. |
+| `over_generalised` | The statement claims more than the quote: wider scope ("may" becomes "is", one example becomes a rule) or an extra condition the quote does not carry. |
+| `other` | None of the above. A note is required. |
+
+### One hard case per reason
+
+Passages and quotes are copied from `corpus.jsonl.gz`. The statements were written for this
+guide; they are not benchmark items.
+
+**A. Negation.**
+- Passage: `US20210016231A1:claim1`
+- Quote: "wherein the gas separation layer comprises a fluorinated ionomer having non-silver ionic groups and a perfluorinated polymer backbone"
+- Statement: "The gas separation layer comprises a fluorinated ionomer with silver ionic groups."
+- Proposed call: `unsupported`, `negation`. The "non-" is easy to miss; the statement says the opposite.
+
+**B. Background art.**
+- Passage: `US20210017040A1:[0006]`
+- Quote: "However, in such method, the pH value is 12 to 14 at a reference liquid temperature of 25° C., much higher than 10."
+- Statement: "The precursor is precipitated at a pH of 12 to 14."
+- Proposed call: `unsupported`, `background_art`. The passage describes an earlier patent's method and
+  criticises it. "In the earlier method, the pH is 12 to 14" would be `supported`.
+- **OWNER DECISION:** a statement that does not say whose teaching it reports is read as "this
+  application teaches". Is that the reading you want?
+
+**C. A bare range (boundary of `wrong_number`).**
+- Passage: `US20210001285A1:[0010]`
+- Quote: "700 to 1,200° C."
+- Statement 1: "Rapid calcination is conducted at 700 to 1,200 °C."
+- Proposed call: `supported`. The sentence around the quote says what the range belongs to, and the
+  range itself is in the quote.
+- Statement 2: "Rapid calcination is conducted at 1,200 °C."
+- Proposed call: `partial`, `wrong_number`. One end of a range is given as the value.
+- **OWNER DECISION:** may the passage supply the subject of a bare-range quote (as proposed), or must
+  the quote name it?
+
+**D. An added condition (`over_generalised`).**
+- Passage: `US20210001285A1:[0010]`
+- Quote: "700 to 1,200° C."
+- Statement: "Rapid calcination is conducted at 700 to 1,200 °C for 10 seconds to 5 minutes."
+- Proposed call: `partial`, `over_generalised`. The duration is in the passage but not in the quote. A
+  true statement can still be only partly supported by its quote.
+- **OWNER DECISION:** keep "extra condition" under `over_generalised`, or give it a reason of its own?
+
+**E. A wrong entity.**
+- Passage: `US20210017040A1:[0054]`
+- Quote: "the pH is at a range of 9.5-12.5 when precipitating hydroxides and at a range of 7-10 when precipitating carbonates"
+- Statement: "Carbonates are precipitated at a pH of 9.5-12.5."
+- Proposed call: `unsupported`, `wrong_entity`. The range is real; it belongs to the hydroxides.
+
+**F. A reagent called a material (`other`).**
+- Passage: `US20210001279A1:[0105]`
+- Quote: "0.5% by weight of trimesoyl chloride (TMC)"
+- Statement: "The polyamide active layer contains 0.5% by weight of trimesoyl chloride."
+- Proposed call: `unsupported`, `other`, note "role: a reagent in the coating solution, not a component of
+  the finished layer". The substance and the number are right; what it is said to be is wrong.
+- **OWNER DECISION:** `other` with a note, or `wrong_entity`?
+
+**G. A quote that is not in the passage.**
+- Passage: `US20210001279A1:[0105]`
+- Quote (altered on purpose): "the result was dried for 10 minutes at 90° C."
+- Statement: "The membrane is dried for 10 minutes at 90 °C."
+- Proposed call: `invalid_citation`, `quote_not_in_passage`. The passage says 5 minutes. Do not go on
+  to judge the statement.
+
+## 2. Relevance of a document to a question
+
+You see a question and one document. Grade the document, not a passage.
+
+| Grade | Meaning |
+|---|---|
+| 2 | The document itself discloses at least one specific answer to the question: a named material, a condition or a value. |
+| 1 | On the topic of the question, but it gives none of what was asked. |
+| 0 | Not on the topic. |
+
+**The 1-versus-2 boundary.** Draft question `pcv1-q01` asks which monomers, concentrations and
+drying conditions are disclosed for forming the polyamide layer of a reverse osmosis membrane.
+
+- `US20210001279A1` names the amine and the acid chloride and gives a concentration and a drying
+  step (see `US20210001279A1:[0105]`). Proposed grade: 2.
+- `US20210008501A1` is about a reverse osmosis membrane element and a water purifier. It is on
+  topic, but its text never mentions interfacial polymerization, a polyamide or a monomer.
+  Proposed grade: 1.
+- Test: could a required fact of this question be quoted from this document? If yes, 2. If the
+  document only shares the subject, 1.
+- **OWNER DECISION:** a document whose only answer sits in its account of earlier work: 2 or 1?
+  Draft proposal: 1, to match reason `background_art`.
+
+## 3. When you are unsure
+
+- Choose the label you would defend and write what made you hesitate in the note. Do not skip the
+  item, and do not use `partial` as a safe middle: it is a finding.
+- Do not revise earlier labels to match a later thought. A plain slip is corrected with a new
+  record; the old one stays.
+- A doubt that keeps coming back goes in a note for the next guide version. The guide is not
+  edited while labels are being collected.
+- One fifth of the items come back blind after at least seven days. That retest measures how far
+  your own reading drifts, so a first-pass label has to be honest, not perfect.
