@@ -122,6 +122,32 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - 2026-11-25: the recorded tier is not built. The adapter can run the full pipeline for one
   question (`run_question`), tested with the mock model only; the three repeats, the run
   manifest and the stale warning are still to do.
+- 2026-11-25 (later the same day): the recorded tier and the HTML report were built
+  (`evalbench.recorded`, `evalbench.report`; commands `evalbench run --tier recorded --repeats 3`
+  and `evalbench report RESULT.json [--recorded FILE]`). Tested with the mock model and a
+  scripted stand-in only: no real model has run and no recorded result exists. Choices that fix
+  what the data will mean:
+  - A recorded run is refused unless the questions are frozen, and a real model is refused
+    until its quantisation is stated (`--quantisation`), before the first model call. Reason: no
+    API reports the quantisation, and a manifest with a gap is not a manifest.
+  - Result schema `evalbench.recorded/1`: one manifest per repeat; the summary gives every
+    repeat's value, the mean and the range. If any repeat lacks a value, the mean and range are
+    null. Reason: an average over the repeats that happened to work reads as an average of all.
+  - STALE means: the dataset name, its version, the corpus checksum or the frozen-questions
+    checksum differs. A manifest that changed for another reason (a pool was added) is a note.
+    `evalbench validate` prints STALE lines and counts them; it does not change the exit code.
+    Reason: a stale result is a fault of that result file, not of the dataset.
+  - Cost: the built-in price table holds no model. A local model is $0 in API charges and
+    "not measured" in computing cost; an API model with no price in the table has an unknown
+    charge (null), never $0.
+  - Required-fact recall in a recorded run counts only the claims the system put in its final
+    report. Pooled recall of the documents a full run read is not computed yet.
+  - Result schema `evalbench.result/1` gained two fields, both additive:
+    `citation_verification.expert.error_reasons` and `.consistency_retest` (kappa, raw
+    agreement, disagreements, `too_small_to_interpret` under 30 pairs). The adapter contract
+    gained one optional method, `model_facts()`. No change to `schema.py`.
+  - The report prints a missing value in words, shows no score of a mock run, and keeps the
+    provisional and recorded sections in their own boxes after the expert sections.
 
 **7. Judge.** No LLM judge in any MVP score.
 

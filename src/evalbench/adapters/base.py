@@ -110,6 +110,16 @@ class Adapter(ABC):
     def run_question(self, question: QuestionItem) -> QuestionRun:
         raise AdapterError(f"adapter '{self.name}' cannot run a full question")
 
+    def model_facts(self) -> dict[str, str | int | float | bool | None]:
+        """What a recorded run must write down about the model BEFORE it runs anything.
+
+        Keys the recorded tier reads: `model` (its name), `temperature`, `is_result` (False for
+        a mock or any stand-in whose output must never be shown as a result), `runs_locally`
+        (True = no API is called, None = unknown), `verifier_version`, `prompt_hash`, `backend`.
+        An empty answer means "this adapter has no model", and a recorded run is refused.
+        """
+        return {}
+
 
 def check_ranking(ranked: RankedDocs, known_doc_ids: set[str], k: int) -> list[str]:
     """Problems in one ranking. The harness refuses a ranking it cannot score honestly.

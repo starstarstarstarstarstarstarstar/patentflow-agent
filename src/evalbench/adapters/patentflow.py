@@ -23,6 +23,7 @@ import inspect
 import re
 import time
 from collections.abc import Sequence
+from urllib.parse import urlparse
 
 from evalbench.adapters.base import (
     Adapter,
@@ -281,6 +282,24 @@ class PatentFlowAdapter(Adapter):
             label=SupportLabel(verification.status.value),
             detail=("failed: " + ", ".join(failed)) if failed else "all checks passed",
         )
+
+    # ------------------------------------------------------------------ the model, for a manifest
+    def model_facts(self) -> dict[str, str | int | float | bool | None]:
+        settings = self._settings or get_settings()
+        mock = settings.llm_backend == "mock"
+        # "Local" is decided from the address the model is served at. A model on this machine
+        # costs no API charge; it still costs electricity and hardware, which nobody measured.
+        host = urlparse(settings.llm_base_url).hostname or ""
+        return {
+            "model": "mock (no language model)" if mock else settings.llm_model,
+            "backend": settings.llm_backend,
+            "temperature": settings.llm_temperature,
+            "verifier_version": VERIFIER_VERSION,
+            "prompt_hash": hashlib.sha256(inspect.getsource(prompts).encode()).hexdigest(),
+            "runs_locally": mock or host in {"localhost", "127.0.0.1", "::1"},
+            # The mock tests the plumbing. Its output is never a result.
+            "is_result": not mock,
+        }
 
     # ------------------------------------------------------------------ (c) full question
     def run_question(self, question: QuestionItem) -> QuestionRun:

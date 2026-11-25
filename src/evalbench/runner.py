@@ -42,9 +42,10 @@ from evalbench.labelling import (
     SUPPORT_DRAW_FILE,
     SUPPORT_LABELS_FILE,
 )
-from evalbench.labels import LabelFileError, LabelStatus, expert_only, resolve
+from evalbench.labels import LabelFileError, LabelStatus, expert_only, resolve, retest_pairs
 from evalbench.metrics import (
     accuracy,
+    cohen_kappa,
     confusion_matrix,
     gate_scores,
     per_label_scores,
@@ -64,6 +65,7 @@ from evalbench.questions import check_questions
 from evalbench.schema import (
     CorpusDocument,
     DatasetManifest,
+    ErrorReason,
     LabelerKind,
     QuestionItem,
     RelevanceLabelRecord,
@@ -381,6 +383,59 @@ def _support_gold(records: Sequence[SupportLabelRecord], expert: bool) -> dict[s
     return {target[1]: str(r.value) for target, r in resolved.items() if r.value is not None}
 
 
+def error_reasons(records: Sequence[SupportLabelRecord]) -> dict:
+    """Why the expert said "not supported", counted over the labels a headline score may use.
+
+    Every non-supported expert label carries exactly one reason (the schema enforces it), so
+    the counts add up to the number of usable labels that are not "supported".
+    """
+    counts = dict.fromkeys((reason.value for reason in ErrorReason), 0)
+    by_label: dict[str, dict[str, int]] = {}
+    for r in expert_only(resolve(records)).values():
+        record = r.deciding
+        if not isinstance(record, SupportLabelRecord) or record.reason is None:
+            continue
+        counts[record.reason.value] += 1
+        row = by_label.setdefault(record.label.value, dict.fromkeys(counts, 0))
+        row[record.reason.value] += 1
+    return {"n_not_supported": sum(counts.values()), "counts": counts, "by_label": by_label}
+
+
+# Under this many pairs a kappa swings too much from one disagreement to be read as a level.
+RETEST_MIN_PAIRS = 30
+
+
+def retest_agreement(records: Sequence[SupportLabelRecord]) -> dict:
+    """Does the expert give the same label twice? First pass against the blind retest.
+
+    A pair that was later adjudicated still counts here: the question is how often the two
+    blind answers agreed, not what the final label became.
+    """
+    pairs = retest_pairs(resolve(records))
+    agreement = cohen_kappa([first for first, _ in pairs], [second for _, second in pairs])
+    if agreement.n == 0:
+        why = "no item has been labelled twice yet"
+    elif agreement.kappa is None:
+        why = "kappa is undefined: both passes used one single label, so chance agreement is total"
+    else:
+        why = None
+    return {
+        "status": "scored" if agreement.n else "no retest pair yet",
+        "pairs": agreement.n,
+        "minimum_pairs_to_interpret": RETEST_MIN_PAIRS,
+        "too_small_to_interpret": agreement.n < RETEST_MIN_PAIRS,
+        "raw_agreement": agreement.raw_agreement,
+        "expected_agreement": agreement.expected_agreement,
+        "kappa": agreement.kappa,
+        "kappa_reason": why,
+        # JSON has no tuple keys, so each kind of disagreement becomes one small record.
+        "disagreements": [
+            {"first": first, "retest": second, "count": n}
+            for (first, second), n in sorted(agreement.disagreements.items())
+        ],
+    }
+
+
 def _item_counts(loaded: Loaded) -> dict:
     """How many items there are, by where they came from and by how far their labelling got."""
     # Both files together: `resolve` lets an expert label win over an AI label for one item.
@@ -576,7 +631,12 @@ def run(folder: Path | str, adapter: Adapter, *, k: int = DEFAULT_K) -> dict:
             "verdict_counts_all_items": (
                 dict(Counter(predicted.values())) if judge_error is None else None
             ),
-            "expert": {**expert, "disputed_items_left_out": disputed},
+            "expert": {
+                **expert,
+                "disputed_items_left_out": disputed,
+                "error_reasons": error_reasons(loaded.expert_support),
+                "consistency_retest": retest_agreement(loaded.expert_support),
+            },
             "provisional_ai": {
                 "provisional": True,
                 "warning": (

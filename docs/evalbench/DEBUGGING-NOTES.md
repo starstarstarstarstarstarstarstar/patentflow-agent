@@ -196,3 +196,37 @@ the real dataset folder before and after.
 
 **Exercise.** Find the two `assert not ... .exists()` lines at the top of that test. Why must
 they come before the `cli.main(["build-pools", ...])` call and not after it?
+
+
+## 8. A table that looked complete and was cut off at the edge (2026-11-25)
+
+**What went wrong, in plain words.** The first HTML report passed every test and was still
+wrong to look at. The per-label table had nine columns; the last three (recall, its interval,
+F1) were pushed past the right edge of the page and simply not visible. In the recorded-run
+table the "Range" column was cut off the same way, and on a phone-width screen the whole page
+scrolled sideways. The cause was one style rule: the words that stand in for a missing value
+("undefined: nothing to measure") were forbidden to wrap onto a second line, so each such cell
+demanded its full width and the table grew wider than the page. A reader would have seen
+precision and never known a recall column existed.
+
+**Where.** `src/evalbench/report.py`, the `CSS` text, rule `.none` (it said
+`white-space: nowrap`), and function `_per_label` (nine columns).
+
+**How it was reproduced.** `.venv/bin/python benchmarks/evalbench/report_shots.py build WORK`
+then `<python with playwright> benchmarks/evalbench/report_shots.py shoot WORK docs/evalbench/img`.
+The script printed `phone width: sideways scroll of the whole page: True`, and the picture of
+the expert section showed the table ending in the middle of a word.
+
+**The failing test.** There is none in `pytest`, and that is the lesson: the tests read the
+HTML as text, and as text all nine columns were there. Only a browser lays the page out. The
+check is the line the `shoot` command prints (`sideways scroll: False` for every page) plus
+looking at the pictures.
+
+**The fix.** The stand-in words may wrap (`display:inline-block`, no `nowrap`); a score and
+its interval share one cell (`with_interval`), so the per-label table has seven columns; the
+fact lists use `minmax(0, 1fr)` so a long checksum breaks instead of widening the page; under
+640 pixels the fact lists become one column.
+
+**Exercise.** In `report.py`, put `white-space: nowrap;` back into the `.none` rule, run the two
+commands above, and open `WORK/report-demo-made-up-labels--recorded.png`. Which column is gone?
+Then run `.venv/bin/pytest tests/test_evalbench_report.py`. Does any test notice?

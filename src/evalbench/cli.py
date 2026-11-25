@@ -2,6 +2,8 @@
 
     evalbench validate                         check a dataset: schema, checksums, labels, pools
     evalbench run                              the reproducible tier: writes one JSON result
+    evalbench run --tier recorded --repeats 3  full runs with a model: manifest per repeat
+    evalbench report RESULT.json               one self-contained HTML page from result files
     evalbench freeze-questions [--confirm]     turn the reviewed drafts into frozen questions
     evalbench build-pools                      build the judging pool of every frozen question
 
@@ -20,10 +22,21 @@ from pathlib import Path
 from evalbench.adapters import AdapterError, load_adapter
 from evalbench.io import DatasetError
 from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions
+from evalbench.recorded import (
+    DEFAULT_REPEATS,
+    load_prices,
+    load_result,
+    run_recorded,
+    stale_reasons,
+)
+from evalbench.report import render
 from evalbench.runner import AWAITING, RunError, run, validate, write_result
 
 DEFAULT_DATASET = Path("datasets/patent-chem-v1")
 DEFAULT_ADAPTER = "patentflow"
+# Recorded results live under var/, which git ignores: a recorded run is evidence kept on the
+# machine that made it, and is committed only by a deliberate decision.
+RECORDED_DIR = Path("var/evalbench/recorded")
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
@@ -35,10 +48,74 @@ def cmd_validate(args: argparse.Namespace) -> int:
     for problem in report.problems:
         print(f"PROBLEM  {problem}")
     print(f"problems: {len(report.problems)}")
+
+    # Recorded results are checked against THIS dataset. A stale one is a warning about that
+    # result file, not a fault in the dataset, so it does not change the exit code.
+    files = list(args.recorded or [])
+    if args.recorded_dir.is_dir():
+        files += sorted(args.recorded_dir.glob("*.recorded.json"))
+    stale = 0
+    for path in files:
+        result = load_result(path)
+        if result["tier"] != "recorded":
+            print(f"NOTE     {path}: a reproducible result, not checked for staleness")
+            continue
+        reasons = stale_reasons(result, args.dataset)
+        stale += bool(reasons)
+        for reason in reasons:
+            print(f"STALE    {path}: {reason}")
+    if files:
+        print(f"recorded results checked: {len(files)}, stale: {stale}")
     return 0 if report.ok else 1
 
 
+def cmd_run_recorded(args: argparse.Namespace) -> int:
+    result = run_recorded(
+        args.dataset,
+        load_adapter(args.adapter),
+        repeats=args.repeats,
+        quantisation=args.quantisation,
+        prices=load_prices(args.prices),
+    )
+    ds = result["dataset"]
+    stamp = result["created_at"].replace(":", "").replace("-", "")[:15]
+    out = args.out or RECORDED_DIR / f"{ds['name']}-{ds['version']}-{stamp}.recorded.json"
+    path = write_result(result, out)
+    summary = result["summary"]
+    print(f"dataset   {ds['name']} {ds['version']}")
+    print(f"repeats   {len(result['repeats'])} (kept apart; mean and range in the file)")
+    if not result["is_result"]:
+        print(f"WARNING   {result['warning']}")
+    else:
+        print(f"recall    required facts, per repeat: {summary['required_fact_recall']['values']}")
+    print(f"latency   seconds per repeat: {summary['latency_s']['values']}")
+    print(f"cost      API charges per repeat (USD): {summary['api_charges_usd']['values']}")
+    print(f"          computing cost: {summary['computing_cost']}")
+    print(f"written   {path}")
+    return 0
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    main_result = load_result(args.result)
+    recorded = [(Path(p).name, load_result(p)) for p in args.recorded or []]
+    for name, extra in recorded:
+        if extra["tier"] != "recorded":
+            raise RunError(f"{name}: --recorded takes recorded results; this one is reproducible")
+    if main_result["tier"] == "recorded":
+        # A recorded file on its own still gets a page: the validated sections say that no
+        # reproducible result was given, and the run appears in the recorded section only.
+        recorded.insert(0, (Path(args.result).name, main_result))
+        main_result = None
+    out = args.out or Path(args.result).with_suffix(".html")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(main_result, recorded), encoding="utf-8")
+    print(f"written   {out}")
+    return 0
+
+
 def cmd_run(args: argparse.Namespace) -> int:
+    if args.tier == "recorded":
+        return cmd_run_recorded(args)
     result = run(args.dataset, load_adapter(args.adapter), k=args.k)
     ds = result["dataset"]
     out = args.out or Path("var/evalbench") / f"{ds['name']}-{ds['version']}.reproducible.json"
@@ -100,9 +177,20 @@ def build_parser() -> argparse.ArgumentParser:
         p.set_defaults(run=run_it)
         return p
 
-    add("validate", cmd_validate, "check schema, checksums, label files and pools")
+    v = add("validate", cmd_validate, "check schema, checksums, label files and pools")
+    v.add_argument("--recorded", action="append", type=Path, help="a recorded result to check")
+    v.add_argument(
+        "--recorded-dir",
+        type=Path,
+        default=RECORDED_DIR,
+        help="folder of *.recorded.json results to check for staleness",
+    )
 
-    r = add("run", cmd_run, "reproducible tier: no model, no key, no GPU")
+    r = add("run", cmd_run, "reproducible tier by default; --tier recorded needs a model")
+    r.add_argument("--tier", choices=("reproducible", "recorded"), default="reproducible")
+    r.add_argument("--repeats", type=int, default=DEFAULT_REPEATS, help="recorded tier only")
+    r.add_argument("--quantisation", help="recorded tier: the model's quantisation, e.g. Q4_K_M")
+    r.add_argument("--prices", type=Path, help="recorded tier: JSON price table for an API model")
     r.add_argument("--adapter", default=DEFAULT_ADAPTER)
     r.add_argument("--k", type=int, default=DEFAULT_K, help="K of pooled Recall@K")
     r.add_argument("--out", type=Path, help="where to write the JSON result")
@@ -111,6 +199,12 @@ def build_parser() -> argparse.ArgumentParser:
         "freeze-questions", cmd_freeze, "copy the reviewed drafts to questions.jsonl and pin them"
     )
     f.add_argument("--confirm", action="store_true", help="really write the frozen file")
+
+    h = sub.add_parser("report", help="write one self-contained HTML page from result files")
+    h.add_argument("result", type=Path, help="a result JSON written by `evalbench run`")
+    h.add_argument("--recorded", action="append", type=Path, help="a recorded result to include")
+    h.add_argument("--out", type=Path, help="where to write the HTML (default: next to RESULT)")
+    h.set_defaults(run=cmd_report)
 
     b = add(
         "build-pools", cmd_build_pools, "top K per retriever per frozen question, merged, shuffled"
