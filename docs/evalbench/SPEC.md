@@ -72,6 +72,20 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   agreement, disagreements by category.
 - A non-supported label carries one reason: wrong number, wrong entity, negation, background
   art, over-generalised, quote not in passage, or other (with a note).
+- 2026-11-25: the page was built (`ui/evalbench_label.py`, rules in `evalbench.labelling`).
+  Choices made while building it, recorded here because they fix what the data will mean:
+  - A support item is shown without any id (the item id and the passage address give the
+    origin away). A pooled document is shown with its public number and title.
+  - A non-supported label is written only once its reason is chosen, as one record. "Undo last"
+    shows the item again; the new answer is a record whose `supersedes` names the old one.
+  - The retest sample is one item out of every five consecutive items of the labelling order,
+    the one with the smallest hash, fixed in advance. Reason: any whole number of fives labelled
+    so far holds exactly 20% retest items, and membership never changes as labelling goes on.
+    The seven days run from the live first-pass record.
+  - Relevance order: questions in their frozen order, the documents of one question shuffled by
+    hash. Reason: the shuffle hides retriever rank; one question at a time keeps it in mind.
+  - Expert labels are refused while the guide version ends in "-draft", unless
+    `EVALBENCH_ALLOW_DRAFT_GUIDE=1` is set for a demo on a temp copy. No schema change.
 
 **6. Two tiers of result, never blurred.**
 

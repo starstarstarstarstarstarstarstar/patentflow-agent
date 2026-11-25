@@ -79,3 +79,52 @@ rebuilt.
 **Exercise.** `gzip.compress(data, mtime=0)` is used instead of `gzip.compress(data)`. Compress
 the same bytes twice, a couple of seconds apart, without `mtime=0`, and compare the results
 byte by byte. Which bytes differ, and what do they store?
+
+## 3. The answer keys did nothing right after choosing a mode (2026-11-25)
+
+**What went wrong, in plain words.** On the labelling page, pressing `U` straight after clicking
+"Retest" in the side bar did nothing at all. The mode switch was a pair of radio buttons. A radio
+button is an `<input>` element, and a click leaves the keyboard focus on it. A browser sends a
+letter typed while an input has the focus to that input, as typing, so the page's keyboard
+shortcuts never fired. One click anywhere else on the page and the keys worked again, which is
+exactly the kind of fault a labeller would call "it sometimes ignores me".
+
+**Where.** `ui/evalbench_label.py`, function `main`, the two side-bar controls for Task and Pass
+(the two `st.sidebar.segmented_control(...)` lines; they used to be `st.sidebar.radio(...)`).
+
+**How it was reproduced.** `benchmarks/evalbench/label_page_shots.py` drives the real page in a
+real browser. Its step "click Retest, press U, wait for the reason step" timed out. Asking the
+browser what had the focus (`document.activeElement`) printed `<input ... type="radio" ...>`.
+
+**The failing test.** That browser script is the test: there is no pytest for it. Streamlit's
+headless test tool (`AppTest`, used in `tests/test_evalbench_labelling.py`) clicks buttons
+directly and has no idea of keyboard focus, so it passed the whole time. This is why the page
+has to be driven in a browser before it is called working.
+
+**The fix.** The two radios became `st.segmented_control`, which draws ordinary buttons. A
+button can hold the focus without swallowing letters. The same reasoning is behind the note box
+help text: after typing a note, press Enter and then Tab (or click outside) before using a key.
+The script checks that too: it types `s` inside the note box and confirms no label was saved.
+
+**Exercise.** Open the page on a temp copy, click inside the note box and press `S`. Then press
+Tab and press `S` again. Which press saved a line in `labels/support.jsonl`, and why?
+
+## 4. A "hand-worked" expected value that was itself wrong (2026-11-25)
+
+**What went wrong, in plain words.** A new test said the passage "Heat at 80 C. Then heat at 80 C
+again." contains the quote "heat at 80 C" twice. It contains it once: the first one starts with a
+capital H. The code was right and the test was wrong.
+
+**Where.** `tests/test_evalbench_labelling.py::test_null_passage_gives_the_nothing_at_this_address_view`;
+the code it checks is `src/evalbench/labelling.py`, function `highlight`.
+
+**How it was reproduced.** The test failed on its first run: `[False, True, False]` (one match)
+against the expected `[False, True, False, True, False]` (two).
+
+**The fix.** The expectation was corrected and now spells out the three pieces, with a comment
+that matching is case-sensitive. Nothing in the code changed. Before "fixing" code to satisfy a
+red test, check the expected value by hand a second time.
+
+**Exercise.** In a Python prompt, run `"Heat at 80 C".find("heat")` and
+`"Heat at 80 C".lower().find("heat")`. What does -1 mean, and which of the two does the labelling
+page use when it decides what to highlight?
