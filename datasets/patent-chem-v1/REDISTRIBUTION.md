@@ -60,6 +60,17 @@ Paragraph (e) gives that language; it contains the words "copyright or mask work
   copyright issue exists for a particular patent".
 - The exclusion test is a text search, not a legal review of each document.
 
+## Passage text outside the corpus (added 2026-11-25)
+
+`support_items.jsonl` also carries passage text. Its 160 drawn items quote passages of
+published applications from the weekly file `ipa241226.zip` (the stored benchmark runs read
+that week), which is not part of the frozen corpus. The same notice test was applied to those
+documents before the draw (counts: `sampling/support_draw.json`, `frame.documents_excluded`),
+and everything above, including both UNVERIFIED points, applies to that text as well. The 40
+constructed items quote short snippets of the fixture corpus
+(`data/fixtures/sodium_ion_anode_snippets.json`); the source and terms of those snippets were
+NOT checked here.
+
 ## Before a public release
 
 Resolve the two UNVERIFIED points (ask the Office's data team or counsel), and re-fetch both

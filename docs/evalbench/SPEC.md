@@ -113,6 +113,11 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   runs); relevance judgments added a few questions at a time; expert-only scores with intervals,
   sample sizes and limitations; the delayed re-test completed.
 - 200 support items is a target, not a requirement. No example is invented to reach it.
+- 2026-11-25: the draw was made (`benchmarks/evalbench/draw_support_items.py`, recipe and counts
+  in `datasets/patent-chem-v1/sampling/support_draw.json`). 160 items from the 16 landscape runs,
+  by hash order under a fixed seed, in four strata defined by the verifier's own output; the
+  labelling order is in blocks of 20 with the same mix of strata, so "the first 20" is one whole
+  block. Reason for blocks: labelling can stop after any block and still be a stratified sample.
 - A performance gate is switched on only when the 95% interval on the gated metric is within
   plus or minus 5 points (provisional). Until then CI reports the number and does not fail on it.
 - The earlier precision gate, which runs on AI-written labels, stays only as a change detector

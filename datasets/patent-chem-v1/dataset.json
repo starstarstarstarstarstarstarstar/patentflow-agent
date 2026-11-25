@@ -3,7 +3,7 @@
   "files": {
     "REDISTRIBUTION.md": {
       "records": null,
-      "sha256": "af6263c9155785f587029c441a37d8780f160bc5f85cf02de2f688e3b933ee05"
+      "sha256": "a282d0d33a430bdb28fdd8c230344cc2fd9be364e3e6ff5f428bd2e743ec03bd"
     },
     "SELECTION.md": {
       "records": null,
@@ -20,6 +20,22 @@
     "included_doc_ids.tsv": {
       "records": null,
       "sha256": "ff17b752263ec2c4a9fb3f009d5089c054ab67a3fcc58a82d1fff825e39eaf86"
+    },
+    "provisional/support_ai_labels.jsonl": {
+      "records": 40,
+      "sha256": "6c6170f7437986ab148d3e5db8a05a281dfc580b444b59cf060588f288f7ba3a"
+    },
+    "sampling/support_draw.json": {
+      "records": null,
+      "sha256": "f9f535f62b5c7fda4ac56ed769808d4f2c290fb0437da451d78a1bf3bb64c784"
+    },
+    "sampling/support_draw_strata.json": {
+      "records": null,
+      "sha256": "2362884461475c98214429674139477be7929de60a2dfea4fe6749e48dff7912"
+    },
+    "support_items.jsonl": {
+      "records": 200,
+      "sha256": "8dc3c560ba592d2aa86766d77efda4cae2b7d1fbb88bc224cdc6f5808beb8820"
     }
   },
   "guide_version": "0.1-draft",
