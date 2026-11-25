@@ -1,0 +1,395 @@
+"""Freezing questions and building the judging pools.
+
+Two steps, in this order, and the order is the point (docs/evalbench/SPEC.md, decision 4):
+
+1. `freeze_questions` copies the reviewed drafts to `questions.jsonl` and pins that file in
+   the manifest. From then on the questions cannot drift towards what a system happened to find.
+2. `build_pools` asks each retriever for its top documents per frozen question, merges them
+   into one pool per question and shuffles it. The expert grades the pool blind.
+
+A pool remembers a hash of the question text it was built for. If the question is edited
+afterwards, the hash no longer fits and the pool is *stale*: the labelling page stops showing
+it and `evalbench validate` reports it. A stale pool is never silently used.
+
+Files written, all inside the dataset folder (the labelling page reads exactly these):
+
+    questions.jsonl            frozen QuestionItems
+    pools/<question id>.jsonl  one PoolEntry per pooled document, in shuffled order
+    pools/index.json           per pool: the question hash, k, the seed, the retrievers used
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from evalbench.adapters.base import Adapter, check_ranking
+from evalbench.io import (
+    file_entry,
+    load_manifest,
+    read_jsonl,
+    save_manifest,
+    sha256_file,
+)
+from evalbench.labelling import (
+    POOLS_DIR,
+    POOLS_INDEX,
+    QUESTIONS_FILE,
+    RELEVANCE_LABELS_FILE,
+    question_hash,
+)
+from evalbench.questions import check_questions
+from evalbench.sampling import hash_order
+from evalbench.schema import (
+    CorpusDocument,
+    DatasetManifest,
+    Nomination,
+    PoolEntry,
+    QuestionItem,
+    RelevanceLabelRecord,
+)
+
+CORPUS_FILE = "corpus.jsonl.gz"
+DRAFT_QUESTIONS = "drafts/questions.jsonl"
+# The word every AI-drafted question carries in `notes`. Deleting it from a question is how
+# the owner says "I have read this one and it is mine now".
+DRAFT_MARKER = "DRAFT"
+DEFAULT_K = 10
+# The pool file order is a hash order under this seed (see evalbench.sampling): the same
+# documents always come out in the same order, on any machine.
+POOL_SEED = "pools/shuffle/1"
+POOLS_SCHEMA = "evalbench.pools/1"
+
+
+class PoolError(ValueError):
+    """Pools cannot be built or read as asked. The message says why."""
+
+
+# ---------------------------------------------------------------------------------------
+# Manifest helper
+# ---------------------------------------------------------------------------------------
+
+
+def pin_files(dataset: Path, relative_paths: Sequence[str]) -> None:
+    """Add (or refresh) the checksum of the named files in dataset.json. Others are untouched."""
+    old = load_manifest(dataset)
+    files = dict(old.files)
+    for rel in relative_paths:
+        files[rel] = file_entry(dataset / rel)
+    # The manifest model is frozen (it cannot be edited in place), so build a new one.
+    save_manifest(dataset, DatasetManifest(**{**old.model_dump(), "files": files}))
+
+
+# ---------------------------------------------------------------------------------------
+# Freezing
+# ---------------------------------------------------------------------------------------
+
+
+def still_marked(questions: Sequence[QuestionItem]) -> list[str]:
+    """Ids of the questions whose notes still say DRAFT."""
+    return [q.item_id for q in questions if DRAFT_MARKER in q.notes]
+
+
+def freeze_questions(dataset: Path | str, *, confirm: bool) -> tuple[int, list[str]]:
+    """Validate the drafts, copy them to questions.jsonl and pin that file.
+
+    Returns (exit code, lines to print). Exit code 0 only when the file was written.
+    Refuses when: frozen questions already exist (they are never replaced); a draft has a
+    problem (a quote not in its passage, patentability wording, ...); a question still says
+    DRAFT in its notes (nobody has signed it off); or `confirm` is False (a dry run).
+    """
+    dataset = Path(dataset)
+    target = dataset / QUESTIONS_FILE
+    if target.exists():
+        return 1, [
+            f"REFUSED: {target} already exists. Frozen questions are never replaced;",
+            "a change after freezing is a new dataset version (see drafts/README.md).",
+        ]
+    questions = read_jsonl(dataset / DRAFT_QUESTIONS, QuestionItem)
+    corpus = read_jsonl(dataset / CORPUS_FILE, CorpusDocument)
+    problems = check_questions(questions, corpus, corpus_id=load_manifest(dataset).name)
+    if problems:
+        return 1, [
+            *(f"PROBLEM  {p}" for p in problems),
+            "REFUSED: fix the problems above, then freeze again.",
+        ]
+    marked = still_marked(questions)
+    if marked:
+        return 1, [
+            f"REFUSED: {len(marked)} questions still say {DRAFT_MARKER} in their notes:",
+            "  " + " ".join(marked),
+            "Review each one, delete the marker from its notes, then freeze again.",
+        ]
+    if not confirm:
+        return 1, [
+            f"{len(questions)} questions are ready. Nothing written: add --confirm to freeze."
+        ]
+
+    # Copy the bytes unchanged, so the frozen file is exactly what was checked a moment ago.
+    target.write_bytes((dataset / DRAFT_QUESTIONS).read_bytes())
+    pin_files(dataset, [QUESTIONS_FILE])
+    return 0, [
+        f"FROZEN: {target} ({len(questions)} questions), pinned in dataset.json.",
+        "Commit both files before any retriever is run on the corpus.",
+    ]
+
+
+def questions_state(dataset: Path | str) -> tuple[str, str]:
+    """("none" | "frozen" | "broken", a sentence saying why).
+
+    Frozen means more than "the file exists": the manifest must pin it and the checksum must
+    fit. A questions.jsonl that somebody edited by hand after freezing is "broken".
+    """
+    dataset = Path(dataset)
+    path = dataset / QUESTIONS_FILE
+    if not path.is_file():
+        return "none", "no frozen questions (questions.jsonl does not exist)"
+    entry = load_manifest(dataset).files.get(QUESTIONS_FILE)
+    if entry is None:
+        return (
+            "broken",
+            "questions.jsonl exists but the manifest does not pin it: it was not frozen",
+        )
+    if entry.sha256 != sha256_file(path):
+        return "broken", "questions.jsonl differs from the checksum it was frozen with"
+    return "frozen", "questions.jsonl is pinned and unchanged"
+
+
+def frozen_questions(dataset: Path | str) -> list[QuestionItem]:
+    """The frozen questions, or a PoolError when there are none or the file was tampered with."""
+    state, why = questions_state(dataset)
+    if state != "frozen":
+        raise PoolError(f"the questions are not frozen: {why}")
+    return read_jsonl(Path(dataset) / QUESTIONS_FILE, QuestionItem)
+
+
+# ---------------------------------------------------------------------------------------
+# Reading pools and finding stale ones
+# ---------------------------------------------------------------------------------------
+
+
+def read_index(dataset: Path | str) -> dict:
+    path = Path(dataset) / POOLS_INDEX
+    if not path.is_file():
+        return {"schema": POOLS_SCHEMA, "pools": {}}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def pool_path(dataset: Path | str, question_id: str) -> Path:
+    return Path(dataset) / POOLS_DIR / f"{question_id}.jsonl"
+
+
+def pool_state(dataset: Path | str, question: QuestionItem, index: dict) -> str:
+    """ "missing", "stale" or "current" for one question."""
+    tag = index.get("pools", {}).get(question.item_id)
+    if tag is None or not pool_path(dataset, question.item_id).is_file():
+        return "missing"
+    if tag.get("question_sha256") != question_hash(question.question):
+        return "stale"
+    return "current"
+
+
+@dataclass(frozen=True)
+class PoolCheck:
+    problems: tuple[str, ...]  # something is wrong and must be fixed
+    notes: tuple[str, ...]  # a state worth knowing that is not an error (no pool built yet)
+    current: tuple[str, ...]  # question ids whose pool can be used
+
+
+def check_pools(
+    dataset: Path | str, questions: Sequence[QuestionItem], corpus_doc_ids: set[str]
+) -> PoolCheck:
+    """Hold every pool against the frozen questions and the corpus."""
+    dataset = Path(dataset)
+    index = read_index(dataset)
+    tagged = index.get("pools", {})
+    problems: list[str] = []
+    notes: list[str] = []
+    current: list[str] = []
+    known = {q.item_id for q in questions}
+
+    for q in questions:
+        qid = q.item_id
+        state = pool_state(dataset, q, index)
+        if state == "missing":
+            notes.append(f"{qid}: no pool has been built for this question")
+            continue
+        if state == "stale":
+            problems.append(
+                f"{qid}: its pool is stale (the question text changed after the pool was built)"
+            )
+            continue
+        entries = read_jsonl(pool_path(dataset, qid), PoolEntry)
+        doc_ids = [e.doc_id for e in entries]
+        bad: list[str] = []
+        if any(e.question_id != qid for e in entries):
+            bad.append("holds entries of another question")
+        if len(doc_ids) != len(set(doc_ids)):
+            bad.append("lists a document more than once")
+        outside = sorted(set(doc_ids) - corpus_doc_ids)
+        if outside:
+            bad.append(f"names documents that are not in the corpus ({', '.join(outside[:3])})")
+        if not entries:
+            bad.append("is empty")
+        if bad:
+            problems.extend(f"{qid}: its pool {b}" for b in bad)
+        else:
+            current.append(qid)
+
+    pools_dir = dataset / POOLS_DIR
+    on_disk = {p.stem for p in pools_dir.glob("*.jsonl")} if pools_dir.is_dir() else set()
+    for extra in sorted((on_disk | set(tagged)) - known):
+        problems.append(f"{extra}: a pool exists for a question that is not in questions.jsonl")
+    return PoolCheck(tuple(problems), tuple(notes), tuple(current))
+
+
+def load_pool(dataset: Path | str, question_id: str) -> list[PoolEntry]:
+    return read_jsonl(pool_path(dataset, question_id), PoolEntry)
+
+
+# ---------------------------------------------------------------------------------------
+# Building
+# ---------------------------------------------------------------------------------------
+
+
+def merge_rankings(
+    question_id: str, rankings: dict[str, Sequence[str]], seed: str = POOL_SEED
+) -> list[PoolEntry]:
+    """The union of several rankings as pool entries, one per document, in shuffled order.
+
+    `rankings` maps a retriever name to its documents, best first. A document proposed by two
+    retrievers appears ONCE, carrying both nominations with the rank each gave it.
+    The order is a hash order, so it says nothing about any retriever's rank.
+    """
+    nominations: dict[str, list[Nomination]] = {}
+    for retriever in sorted(rankings):
+        for rank, doc_id in enumerate(rankings[retriever], start=1):
+            nominations.setdefault(doc_id, []).append(Nomination(retriever=retriever, rank=rank))
+    return [
+        PoolEntry(question_id=question_id, doc_id=doc_id, nominations=tuple(nominations[doc_id]))
+        for doc_id in hash_order(nominations, seed, question_id)
+    ]
+
+
+@dataclass
+class PoolBuild:
+    built: dict[str, int] = field(default_factory=dict)  # question id -> documents in its pool
+    kept: list[str] = field(default_factory=list)  # question ids whose current pool was left alone
+    retrievers: list[str] = field(default_factory=list)
+    not_built: dict[str, str] = field(default_factory=dict)
+
+
+def build_pools(
+    dataset: Path | str,
+    adapter: Adapter,
+    *,
+    retrievers: Sequence[str] | None = None,
+    k: int = DEFAULT_K,
+    rebuild_stale: bool = False,
+) -> PoolBuild:
+    """Build the pool of every frozen question that has none (or a stale one, if allowed).
+
+    A pool that is current is never rebuilt: judgments may already hang on it. Nothing is
+    written unless every check passes first.
+    """
+    dataset = Path(dataset)
+    if k < 1:
+        raise PoolError("k must be at least 1")
+    questions = frozen_questions(dataset)
+
+    not_built = adapter.retrievers_not_built()
+    names = list(retrievers) if retrievers else list(adapter.retrievers())
+    for name in names:
+        if name in not_built:
+            raise PoolError(f"retriever '{name}' is {not_built[name]}")
+        if name not in adapter.retrievers():
+            raise PoolError(f"adapter '{adapter.name}' has no retriever '{name}'")
+    if not names:
+        raise PoolError(f"adapter '{adapter.name}' offers no retriever")
+
+    index = read_index(dataset)
+    states = {q.item_id: pool_state(dataset, q, index) for q in questions}
+    stale = [qid for qid, s in states.items() if s == "stale"]
+    if stale and not rebuild_stale:
+        raise PoolError(
+            f"stale pools: {' '.join(stale)}. The question text changed after these pools were "
+            "built. Rebuild them on purpose with --rebuild-stale."
+        )
+    if stale:
+        # A judgment is about one question AND one document. If the question changed, the old
+        # judgments answer a question that no longer exists; refuse rather than mix them.
+        labels = dataset / RELEVANCE_LABELS_FILE
+        judged = (
+            {r.question_id for r in read_jsonl(labels, RelevanceLabelRecord)}
+            if labels.is_file()
+            else set()
+        )
+        blocked = sorted(set(stale) & judged)
+        if blocked:
+            raise PoolError(
+                f"{' '.join(blocked)}: already has relevance judgments, so its pool cannot be "
+                "rebuilt. Give the edited question a new id instead."
+            )
+
+    corpus = read_jsonl(dataset / CORPUS_FILE, CorpusDocument)
+    known = {d.doc_id for d in corpus}
+    adapter.prepare(corpus)
+
+    result = PoolBuild(retrievers=names, not_built=dict(not_built))
+    new_pools: dict[str, list[PoolEntry]] = {}
+    for q in questions:
+        if states[q.item_id] == "current":
+            result.kept.append(q.item_id)
+            continue
+        rankings: dict[str, Sequence[str]] = {}
+        for name in names:
+            ranked = adapter.retrieve(q, name, k)
+            problems = check_ranking(ranked, known, k)
+            if problems:
+                raise PoolError("; ".join(problems))
+            rankings[name] = ranked.doc_ids
+        entries = merge_rankings(q.item_id, rankings)
+        if not entries:
+            raise PoolError(f"{q.item_id}: no retriever returned any document")
+        new_pools[q.item_id] = entries
+
+    # Every check has passed: only now write.
+    tagged = dict(index.get("pools", {}))
+    written: list[str] = []
+    for q in questions:
+        entries = new_pools.get(q.item_id)
+        if entries is None:
+            continue
+        path = pool_path(dataset, q.item_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        lines = [json.dumps(e.model_dump(mode="json"), sort_keys=True) for e in entries]
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        tagged[q.item_id] = {
+            "question_sha256": question_hash(q.question),
+            "entries": len(entries),
+            "k": k,
+            "seed": POOL_SEED,
+            "adapter": adapter.name,
+            "retrievers": {name: adapter.retriever_config(name) for name in names},
+        }
+        result.built[q.item_id] = len(entries)
+        written.append(f"{POOLS_DIR}/{q.item_id}.jsonl")
+
+    if written:
+        index_out = {
+            "schema": POOLS_SCHEMA,
+            "note": (
+                "A pool is the union of the top k documents of each retriever, shuffled by hash. "
+                "A document outside a pool is unjudged, which means unknown, not irrelevant."
+            ),
+            "not_built": dict(not_built),
+            "pools": tagged,
+        }
+        (dataset / POOLS_INDEX).write_text(
+            json.dumps(index_out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        # Pools are part of the frozen release, so the manifest pins them (labels are not).
+        pin_files(dataset, [*written, POOLS_INDEX])
+    return result

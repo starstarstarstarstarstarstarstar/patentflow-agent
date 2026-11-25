@@ -55,6 +55,9 @@ When a question is yours, delete the words `DRAFT by AI, awaiting the owner's ed
     .venv/bin/python benchmarks/evalbench/question_drafts.py freeze            # dry run
     .venv/bin/python benchmarks/evalbench/question_drafts.py freeze --confirm
 
+The console command `evalbench freeze-questions [--confirm]` does exactly the same (one piece of
+code behind both). After freezing, `evalbench build-pools` builds the judging pools.
+
 `freeze` refuses while any question still says DRAFT, while `check` reports a problem, or if
 `../questions.jsonl` already exists. On success it copies this file to `../questions.jsonl` and
 pins it in `dataset.json`. Commit both.

@@ -22,13 +22,13 @@ import sys
 import textwrap
 from pathlib import Path
 
-from evalbench.io import DatasetError, file_entry, load_manifest, read_jsonl, save_manifest
+from evalbench.io import DatasetError, load_manifest, read_jsonl
+from evalbench.pools import freeze_questions
 from evalbench.questions import check_questions
-from evalbench.schema import CorpusDocument, DatasetManifest, QuestionItem
+from evalbench.schema import CorpusDocument, QuestionItem
 
 CORPUS_NAME = "corpus.jsonl.gz"
 DRAFT_NAME = "drafts/questions.jsonl"
-FROZEN_NAME = "questions.jsonl"
 # The words every AI-drafted question carries in `notes`. Deleting them from a question is how
 # the owner says "I have read this one and it is mine now".
 DRAFT_MARKER = "DRAFT"
@@ -77,38 +77,11 @@ def cmd_show(args: argparse.Namespace) -> int:
 
 
 def cmd_freeze(args: argparse.Namespace) -> int:
-    dataset: Path = args.dataset
-    target = dataset / FROZEN_NAME
-    if target.exists():
-        print(f"REFUSED: {target} already exists. Frozen questions are never replaced;")
-        print("a change after freezing is a new dataset version (see drafts/README.md).")
-        return 1
-    questions, problems = load(dataset)
-    if problems:
-        for problem in problems:
-            print(f"PROBLEM  {problem}")
-        print("REFUSED: fix the problems above, then freeze again.")
-        return 1
-    marked = still_marked(questions)
-    if marked:
-        print(f"REFUSED: {len(marked)} questions still say {DRAFT_MARKER} in their notes:")
-        print("  " + " ".join(marked))
-        print("Review each one, delete the marker from its notes, then freeze again.")
-        return 1
-    if not args.confirm:
-        print(f"{len(questions)} questions are ready. Nothing written: add --confirm to freeze.")
-        return 1
-
-    # Copy the bytes unchanged, so the frozen file is exactly what was checked a moment ago.
-    target.write_bytes((dataset / DRAFT_NAME).read_bytes())
-    old = load_manifest(dataset)
-    files = dict(old.files)
-    files[FROZEN_NAME] = file_entry(target)
-    # The manifest model is frozen (it cannot be edited in place), so build a new one.
-    save_manifest(dataset, DatasetManifest(**{**old.model_dump(), "files": files}))
-    print(f"FROZEN: {target} ({len(questions)} questions), pinned in dataset.json.")
-    print("Commit both files before any retriever is run on the corpus.")
-    return 0
+    # The rules live in one place, `evalbench.pools.freeze_questions`, which the console
+    # command `evalbench freeze-questions` also calls. This script only prints what it says.
+    code, lines = freeze_questions(args.dataset, confirm=args.confirm)
+    print("\n".join(lines))
+    return code
 
 
 def main(argv: list[str] | None = None) -> int:

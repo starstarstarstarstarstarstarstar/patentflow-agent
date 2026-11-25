@@ -1,0 +1,129 @@
+"""The contract between the harness and a system under test.
+
+The harness never calls a system directly. It calls an *adapter*: a small class that knows how
+to ask one particular system three things, and answers in the plain shapes defined here.
+
+    (a) retrieve         "which documents do you rank highest for this question?"
+    (b) judge_support    "does this quote support this statement?"
+    (c) run_question     "answer the whole question: your cited claims, and what it cost"
+
+(c) is optional, because it usually needs a language model, and the reproducible tier of the
+benchmark runs with no model at all.
+
+Nothing in this file knows what a patent is: documents and passages are ids and text.
+"""
+
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from collections.abc import Sequence
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from evalbench.schema import CorpusDocument, QuestionItem, SupportItem, SupportLabel
+
+
+class AdapterError(RuntimeError):
+    """The adapter was asked for something it cannot do. The message says what and why."""
+
+
+class _Shape(BaseModel):
+    # Same two rules as the dataset schema: a misspelt field is an error, values do not change.
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class RankedDocs(_Shape):
+    """One retriever's answer to one question: document ids, best first."""
+
+    question_id: str
+    retriever: str
+    doc_ids: tuple[str, ...]
+
+
+class SupportVerdict(_Shape):
+    """The system's own verdict on one support item, in the benchmark's four labels."""
+
+    item_id: str
+    label: SupportLabel
+    detail: str = ""  # the system's reason, for a person reading an error list
+
+
+class CitedClaim(_Shape):
+    """One claim a system emitted while answering a question, with the citation it gave."""
+
+    statement: str
+    quote: str
+    doc_id: str
+    passage_id: str
+    # The system's own verdict on its claim, if it has one. None = the system did not say.
+    verdict: SupportLabel | None = None
+    # True when the system would put this claim in its final report.
+    reported: bool = True
+
+
+class QuestionRun(_Shape):
+    """Everything one full run of one question produced."""
+
+    question_id: str
+    claims: tuple[CitedClaim, ...]
+    retrieved_doc_ids: tuple[str, ...]  # the documents the system read, in its own order
+    latency_s: float = Field(ge=0)
+    # None means "not measured", which is not the same as zero tokens.
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    model: str = ""
+    # Free-form facts needed to repeat the run (temperature, versions, a prompt hash).
+    details: dict[str, str | int | float | bool | None] = Field(default_factory=dict)
+
+
+class Adapter(ABC):
+    """Base class for adapters. A subclass overrides what its system can do."""
+
+    name: str = "unnamed"
+
+    def describe(self) -> dict[str, str | int | float | bool | None]:
+        """Facts that identify the system and its settings. Written into every result file."""
+        return {"name": self.name}
+
+    @abstractmethod
+    def prepare(self, corpus: Sequence[CorpusDocument]) -> None:
+        """Hand the adapter the frozen corpus. Called once, before any retrieval."""
+
+    def retrievers(self) -> tuple[str, ...]:
+        """Names of the retrievers this adapter can run right now."""
+        return ()
+
+    def retrievers_not_built(self) -> dict[str, str]:
+        """Retrievers the plan names but this adapter cannot run, each with the reason."""
+        return {}
+
+    def retriever_config(self, retriever: str) -> dict[str, str | int | float | bool | None]:
+        """The settings of one retriever, so a pool records exactly what nominated its documents."""
+        return {}
+
+    def retrieve(self, question: QuestionItem, retriever: str, k: int) -> RankedDocs:
+        raise AdapterError(f"adapter '{self.name}' has no retriever '{retriever}'")
+
+    def judge_support(self, item: SupportItem) -> SupportVerdict:
+        raise AdapterError(f"adapter '{self.name}' has no support judge")
+
+    def run_question(self, question: QuestionItem) -> QuestionRun:
+        raise AdapterError(f"adapter '{self.name}' cannot run a full question")
+
+
+def check_ranking(ranked: RankedDocs, known_doc_ids: set[str], k: int) -> list[str]:
+    """Problems in one ranking. The harness refuses a ranking it cannot score honestly.
+
+    A repeated document would be counted twice by Recall@K; a document outside the corpus
+    cannot be judged by anybody; more than k documents means the adapter ignored the limit.
+    """
+    problems: list[str] = []
+    where = f"{ranked.retriever} on {ranked.question_id}"
+    if len(ranked.doc_ids) != len(set(ranked.doc_ids)):
+        problems.append(f"{where}: the ranking repeats a document")
+    if len(ranked.doc_ids) > k:
+        problems.append(f"{where}: returned {len(ranked.doc_ids)} documents, asked for {k}")
+    unknown = [d for d in ranked.doc_ids if d not in known_doc_ids]
+    if unknown:
+        problems.append(f"{where}: not in the corpus: {', '.join(unknown[:5])}")
+    return problems

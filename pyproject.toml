@@ -27,6 +27,7 @@ artsearch = ["faiss-cpu>=1.8", "onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=
 
 [project.scripts]
 patentflow = "patentflow.cli:main"
+evalbench = "evalbench.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

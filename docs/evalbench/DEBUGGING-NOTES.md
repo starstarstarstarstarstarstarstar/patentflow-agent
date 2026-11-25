@@ -128,3 +128,71 @@ red test, check the expected value by hand a second time.
 **Exercise.** In a Python prompt, run `"Heat at 80 C".find("heat")` and
 `"Heat at 80 C".lower().find("heat")`. What does -1 mean, and which of the two does the labelling
 page use when it decides what to highlight?
+
+## 5. A word that came straight after a number stopped being a word (2026-11-25)
+
+**What went wrong, in plain words.** The fact matcher first rewrites text so that "5 minutes" and
+"5 min" become the same characters, `5min`. To do that it deletes the space between a number and
+the letters after it. It also refuses to find a word in the middle of a longer word, so that
+"amine" is not found inside "diamine": the character before the word must not be a letter or a
+digit. Put the two rules together and "In example 1 the membrane" becomes `in example 1the
+membrane`, where "the membrane" now has a digit in front of it and is refused. Two rules that
+were each right made a wrong answer together.
+
+**Where.** `src/evalbench/matching.py`, function `_left_ok`, the line `return not
+before.isalpha()` (line 104 when this was written).
+
+**How it was reproduced.** Change that line back to `return not before.isalnum()` and run
+`.venv/bin/pytest tests/test_evalbench_matching.py`. One test goes red.
+
+**The failing test.** `tests/test_evalbench_matching.py::test_a_word_straight_after_a_number_still_starts_a_word`.
+
+**The fix.** A word may start after a digit; it may not start after a letter. `isalpha()` is true
+for letters only, `isalnum()` for letters and digits. Numbers keep the stricter rule, so "90" is
+still not found inside "190".
+
+**Exercise.** In a Python prompt try `"1".isalpha()`, `"1".isalnum()`, `"μ".isalpha()` and
+`"°".isalnum()`. Then explain why "m" is not found inside "μm".
+
+## 6. The result in memory was not the result in the file (2026-11-25)
+
+**What went wrong, in plain words.** `run()` builds a dictionary and a second function writes it
+as JSON. A test read the dictionary and expected `["D4"]`, a list. It got `("D4",)`, a tuple.
+JSON has no tuples: on the way to the file every tuple becomes a list. So the same result had
+two shapes, one in memory and one on disk, and a test of one said nothing certain about the other.
+
+**Where.** `src/evalbench/runner.py`, function `run`, its last line (line 605 when this was
+written). The tuples come from `dataclasses.asdict` on `PooledRecall` in `evalbench/metrics.py`.
+
+**How it was reproduced.** `.venv/bin/pytest tests/test_evalbench_runner.py -k pooled_recall`
+failed with `('D4',) != ['D4']`.
+
+**The failing test.** `tests/test_evalbench_runner.py::test_pooled_recall_by_hand`.
+
+**The fix.** `run()` now ends with `json.loads(json.dumps(result, allow_nan=False))`: the result
+goes through JSON and back before anybody sees it. What a test checks is exactly what the file
+will hold, and a NaN (a "not a number" value that JSON does not allow) stops the run at once.
+
+**Exercise.** Run `import json; json.loads(json.dumps({"a": (1, 2)}))`. What type is the value
+now? Then try `json.dumps(float("nan"), allow_nan=False)` and read the error.
+
+## 7. A test that would have frozen the real questions one day (2026-11-25)
+
+**What went wrong, in plain words.** A test proved that the freeze command refuses the real
+drafts by calling it with `--confirm` on the real dataset. Today it refuses, because every draft
+still says DRAFT. On the day the owner finishes reviewing and deletes the last marker, running
+the test suite would have frozen the questions and pinned them, with nobody having asked. The
+test was green and still dangerous: it only worked because of today's data.
+
+**Where.** `tests/test_evalbench_pools.py`, function
+`test_real_drafts_are_not_frozen_and_no_real_pool_exists`.
+
+**How it was reproduced.** By reading it, before it ever ran against changed data: ask of every
+test that touches real files, "what does this do when the data is in its next state?"
+
+**The fix.** The test never passes `--confirm` (without it the command cannot write), it checks
+"no frozen questions, no pools" BEFORE it calls anything, and it compares the list of files in
+the real dataset folder before and after.
+
+**Exercise.** Find the two `assert not ... .exists()` lines at the top of that test. Why must
+they come before the `cli.main(["build-pools", ...])` call and not after it?

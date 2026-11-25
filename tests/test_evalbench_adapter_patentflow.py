@@ -1,0 +1,161 @@
+"""The PatentFlow adapter: the one place where the harness meets the application.
+
+Expected values are worked out from PatentFlow's own rules (read `check_fact` in
+`src/patentflow/pipeline/verification.py`) and, for the real dataset, from numbers that
+earlier steps measured independently (`sampling/support_draw.json`).
+"""
+
+import json
+from pathlib import Path
+
+import pytest
+from evalbench_dummy import tiny_corpus, tiny_items, tiny_questions
+
+from evalbench.adapters import load_adapter
+from evalbench.adapters.base import Adapter, AdapterError, RankedDocs, check_ranking
+from evalbench.adapters.patentflow import (
+    KEYWORD_QUESTION,
+    NOT_BUILT,
+    PatentFlowAdapter,
+    question_terms,
+)
+from evalbench.io import read_jsonl
+from evalbench.schema import SupportItem
+
+REAL = Path(__file__).resolve().parents[1] / "datasets" / "patent-chem-v1"
+
+
+@pytest.fixture(scope="module")
+def adapter():
+    a = load_adapter("patentflow")
+    a.prepare(tiny_corpus())
+    return a
+
+
+def test_it_is_an_adapter_and_says_what_is_not_built(adapter):
+    assert isinstance(adapter, Adapter) and adapter.name == "patentflow"
+    assert adapter.retrievers() == (KEYWORD_QUESTION,)
+    assert set(adapter.retrievers_not_built()) == {"keyword_planned_terms", "vector_search"}
+    assert all(reason.startswith("not built") for reason in NOT_BUILT.values())
+    for name in NOT_BUILT:
+        with pytest.raises(AdapterError, match="not built"):
+            adapter.retrieve(tiny_questions()[0], name, 10)
+    assert adapter.describe()["verifier_version"] == 3
+
+
+def test_question_terms_by_hand():
+    # Dropped: which, are, for, the (stop words). Kept in order, lower case, no repeats.
+    assert question_terms("Which monomers are disclosed for the polyamide layer? Layer!") == [
+        "monomers",
+        "polyamide",
+        "layer",
+    ]
+    # A hyphen splits a word, and the single letter left over ("m") is dropped.
+    assert question_terms("Is m-phenylenediamine used at 90 C?") == ["phenylenediamine", "90"]
+    assert question_terms("What is it?") == []
+
+
+def test_keyword_retrieval_on_the_tiny_corpus(adapter):
+    q1, q2 = tiny_questions()
+    # q1 words: zeolite, membrane, calcination, conditions, given.
+    #   D1 has zeolite + membrane (both in its title too) + calcined (same stem as calcination)
+    #   D2 has membrane; D3 has zeolite + calcined; D4 has none of them.
+    ranked = adapter.retrieve(q1, KEYWORD_QUESTION, 10)
+    assert isinstance(ranked, RankedDocs) and ranked.retriever == KEYWORD_QUESTION
+    assert set(ranked.doc_ids) == {"D1", "D2", "D3"}
+    assert ranked.doc_ids[0] == "D1"
+    assert check_ranking(ranked, {"D1", "D2", "D3", "D4"}, 10) == []
+    # k is respected.
+    assert adapter.retrieve(q1, KEYWORD_QUESTION, 1).doc_ids == ("D1",)
+    # q2 words: electrode, catalyst, temperature. Only D3 (catalyst) and D4 (electrode) match.
+    assert set(adapter.retrieve(q2, KEYWORD_QUESTION, 10).doc_ids) == {"D3", "D4"}
+
+
+def test_the_same_question_always_gets_the_same_ranking():
+    q1 = tiny_questions()[0]
+    rankings = []
+    for _ in range(2):
+        fresh = PatentFlowAdapter()
+        fresh.prepare(tiny_corpus())
+        rankings.append(fresh.retrieve(q1, KEYWORD_QUESTION, 10).doc_ids)
+    assert rankings[0] == rankings[1]
+
+
+def test_check_ranking_names_what_is_wrong():
+    bad = RankedDocs(question_id="q1", retriever="r", doc_ids=("D1", "D1", "D9"))
+    assert check_ranking(bad, {"D1"}, 2) == [
+        "r on q1: the ranking repeats a document",
+        "r on q1: returned 3 documents, asked for 2",
+        "r on q1: not in the corpus: D9",
+    ]
+
+
+def test_support_judge_cases_that_follow_from_the_verifier_rules(adapter):
+    items = {i.item_id: i for i in tiny_items()}
+    # s5 has no passage text: nothing exists at the cited address.
+    assert adapter.judge_support(items["s5"]).label.value == "invalid_citation"
+    # s4 quotes "35° C." but the passage says "25° C.": the quote is not in the passage.
+    verdict = adapter.judge_support(items["s4"])
+    assert verdict.label.value == "unsupported" and "quote_in_passage" in verdict.detail
+    # A statement that IS its quote, with the quote in the passage, passes every check.
+    same = items["s7"].model_copy(update={"statement": "for 5 minutes"})
+    verdict = adapter.judge_support(same)
+    assert (verdict.label.value, verdict.detail) == ("supported", "all checks passed")
+
+
+def test_a_very_long_item_is_judged_not_rejected(adapter):
+    # PatentFlow caps a model's statement at 600 characters. A benchmark item is not a model
+    # output: it must get a verdict whatever its length.
+    long_quote = "for 5 minutes"
+    item = tiny_items()[6].model_copy(update={"statement": "Dried " * 150, "quote": long_quote})
+    assert adapter.judge_support(item).label.value in {"supported", "partial", "unsupported"}
+
+
+def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made():
+    """An independent check. Step 4 of the build drew 160 system outputs in four strata defined
+    by the verifier: 80 accepted, 24 held as partial, 32 + 24 held as unsupported or invalid.
+    The adapter, judging each item from its own passage text, must find the same split."""
+    draw = json.loads((REAL / "sampling" / "support_draw.json").read_text("utf-8"))
+    drawn = {s["name"]: s["drawn"] for s in draw["strata"]}
+    assert drawn == {
+        "accepted": 80,
+        "held_partial": 24,
+        "held_quote_found": 32,
+        "held_quote_missing": 24,
+    }
+    judge = load_adapter("patentflow")
+    judge.prepare([])
+    counts: dict[str, int] = {}
+    for item in read_jsonl(REAL / "support_items.jsonl", SupportItem):
+        if item.origin.kind == "system_output":
+            label = judge.judge_support(item).label.value
+            counts[label] = counts.get(label, 0) + 1
+    assert counts.get("supported") == 80
+    assert counts.get("partial") == 24
+    assert counts.get("unsupported", 0) + counts.get("invalid_citation", 0) == 56
+
+
+def test_searching_with_no_corpus_is_an_error_not_an_empty_answer():
+    empty = PatentFlowAdapter()
+    empty.prepare([])
+    with pytest.raises(AdapterError, match="no corpus"):
+        empty.retrieve(tiny_questions()[0], KEYWORD_QUESTION, 10)
+
+
+def test_full_pipeline_plumbing_with_the_mock_model():
+    """The mock model tests the wiring only: its output is never a result, and the adapter
+    says so itself (`is_result` False, token counts None)."""
+    from patentflow.config import Settings
+
+    a = PatentFlowAdapter(settings=Settings(llm_backend="mock", _env_file=None))
+    a.prepare(tiny_corpus())
+    run = a.run_question(tiny_questions()[0])
+    assert run.question_id == "q1"
+    assert run.details["llm_backend"] == "mock" and run.details["is_result"] is False
+    assert (run.prompt_tokens, run.completion_tokens) == (None, None)
+    assert run.latency_s >= 0
+    assert len(run.details["prompts_sha256"]) == 64
+    # Whatever the mock found, every document and every citation is from the dataset corpus.
+    assert set(run.retrieved_doc_ids) <= {"D1", "D2", "D3", "D4"}
+    assert all(c.doc_id in run.retrieved_doc_ids for c in run.claims)
+    assert all(c.passage_id.startswith(c.doc_id + ":") for c in run.claims)

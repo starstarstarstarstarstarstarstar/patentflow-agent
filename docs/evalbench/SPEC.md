@@ -17,6 +17,11 @@ adapter file only (`evalbench/adapters/patentflow.py`); `tests/test_evalbench_bo
 fails the build otherwise. A dummy adapter in the tests proves the harness runs with no patent
 code.
 
+- 2026-11-25: built. The contract is `evalbench/adapters/base.py` (rank documents for a question,
+  judge one support item, optionally run a whole question). `tests/evalbench_dummy.py` is the
+  dummy; one test runs `evalbench validate` and `evalbench run` with it in a fresh Python process
+  and checks that no `patentflow` module was loaded.
+
 **2. Test items.** Two types under one versioned schema (`evalbench/schema.py`).
 
 - Support item: statement + quote + cited passage, graded supported / partial / unsupported /
@@ -60,6 +65,16 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - 2026-11-25: a required fact's key terms and key values must appear in its own evidence quote
   (`evalbench.questions.check_questions`). Reason: the matcher must never look for something
   the evidence does not say. No schema change.
+- 2026-11-25: pooling was built (`evalbench.pools`, commands `evalbench freeze-questions` and
+  `evalbench build-pools`). Of the three retrievers only keyword search on the question's words is
+  built. Keyword search on the model's planned terms and vector search are NOT BUILT: both need a
+  model, so neither can run in the reproducible tier; the pool index records them as not built.
+  Until they exist a pool holds one retriever's top 10, and "pooled" recall of that retriever
+  against its own pool says little: do not compare systems on it.
+- 2026-11-25: a pool that is current is never rebuilt, and a stale pool of a question that
+  already has relevance judgments cannot be rebuilt at all (the edited question needs a new id).
+  Reason: a judgment is about one question text and one document. Adding nominations from a
+  later retriever to an existing pool is not built yet.
 
 **5. Labelling.**
 
@@ -98,11 +113,26 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - Local inference is reported as $0 in API charges, not $0 in computing cost.
 - The mock model tests infrastructure only; its scores are never shown as results.
 - One real arm for the MVP: stock Qwen 9B.
+- 2026-11-25: the reproducible tier was built (`evalbench validate`, `evalbench run`, result
+  schema `evalbench.result/1`). `run` refuses a dataset that does not validate. A score with
+  nothing to measure is null with a reason; the provisional-AI section is separate and flagged;
+  every support score is also broken down by origin kind. Intervals are Wilson intervals on the
+  labelled items as they are: not weighted back to the strata of the draw, not adjusted for
+  several items from one document. Both corrections are owed before a headline number.
+- 2026-11-25: the recorded tier is not built. The adapter can run the full pipeline for one
+  question (`run_question`), tested with the mock model only; the three repeats, the run
+  manifest and the stale warning are still to do.
 
 **7. Judge.** No LLM judge in any MVP score.
 
 - Required-fact matching is rule-based (same passage, same key numbers and terms). The expert
   audits it for false positives and false negatives before it is described as a lower bound.
+- 2026-11-25: built (`evalbench.matching`). A claim matches when it cites an evidence passage of
+  the fact and its STATEMENT holds every key value and key term; a key found only in the claim's
+  quote does not count (the statement is what the system asserts). Reason: the strict reading
+  gives fewer false positives. Values keep their case ("5 M" is not "5 m"), terms do not, a
+  plain plural of a term counts. A fact with no key is left unscored, not guessed. Every refusal
+  that came close is returned as a near miss for the audit. Not audited yet: not a lower bound.
 - The later judge test: development and held-out sets split by source document or family;
   confidence intervals, confusion matrices and per-label results reported; the judge is not the
   model being graded.
