@@ -1,0 +1,135 @@
+# EvalBench MVP: agreed specification
+
+Agreed with the owner on 2026-11-25, before any code was written. This file is the plan of
+record. A change to it is a decision, not a tidy-up: note the date and the reason.
+
+## What this is
+
+An expert-labelled patent benchmark, a thin reusable evaluation harness, and measured findings.
+It is not a general RAG evaluation framework and does not compete with Ragas, DeepEval, Inspect
+or promptfoo. The scarce part is a patent examiner's judgment of whether a quote supports a
+statement; the harness exists to carry that judgment reproducibly.
+
+## Decisions
+
+**1. Shape.** A package `src/evalbench/` in this repository. It may import PatentFlow in one
+adapter file only (`evalbench/adapters/patentflow.py`); `tests/test_evalbench_boundary.py`
+fails the build otherwise. A dummy adapter in the tests proves the harness runs with no patent
+code.
+
+**2. Test items.** Two types under one versioned schema (`evalbench/schema.py`).
+
+- Support item: statement + quote + cited passage, graded supported / partial / unsupported /
+  invalid citation. Scores citation verification.
+- Question item: a question over the frozen corpus, with graded relevant documents and a list
+  of required facts, each tied to the passage and quote that prove it. Scores pooled Recall@K
+  and required-fact recall.
+- PatentFlow gets no question-answering mode just to fit standard metrics.
+
+**3. Corpus.** Public published US applications whose main CPC class is C01B, C01G, C02F,
+C25B, B01D or B01J.
+
+- Provisional rule: the first publication week of 2021; floor of 300 documents; below the
+  floor, add the following weeks in order; if too large to commit, cut by hash order, never by
+  hand. The rule and the week are frozen in `SELECTION.md` before any system is evaluated.
+- The repository carries the corpus, a manifest with checksums, and a rebuild script.
+- Redistribution terms are verified and any restricted document is excluded before publication.
+- The 16 earlier landscape runs stay as separate historical results.
+
+**4. Relevance.** Per question, the top 10 documents from three retrievers (keyword search on
+the question's words, keyword search on the model's planned terms, vector search) are pooled,
+shuffled and graded blind at document level: 2 = discloses what was asked, 1 = on topic only,
+0 = not relevant.
+
+- An unjudged document is unknown. It is never a verified negative.
+- Pooled Recall@K = grade-2 documents retrieved / grade-2 documents known in the judged pool.
+  It is always labelled as not exhaustive corpus recall.
+- Every score reports the share of its top K that has been judged.
+- A system that surfaces unjudged documents is not scored against others until the expert has
+  judged them.
+- Questions and required facts are frozen before any retriever runs on the corpus.
+
+**5. Labelling.**
+
+- The guide is versioned and final before any expert judgment is collected.
+- The labelling page is blind: no AI label, no verifier verdict, no retriever identity. One key
+  per label; progress is saved with every keypress.
+- Label records are append-only. A correction is a new record that names the one it replaces.
+- Expert labels and provisional AI labels are never mixed in a score.
+- 20% of items are re-labelled blind after at least seven days. Reported: Cohen's kappa, raw
+  agreement, disagreements by category.
+- A non-supported label carries one reason: wrong number, wrong entity, negation, background
+  art, over-generalised, quote not in passage, or other (with a note).
+
+**6. Two tiers of result, never blurred.**
+
+- Reproducible (CI, no model, no key, no GPU): schema and checksum checks, metric tests,
+  citation evaluation on expert labels, keyword retrieval.
+- Recorded (the owner's machine, Qwen 9B): full PatentFlow runs. Each carries a manifest (git
+  commit, dataset version, corpus checksum, model and quantisation, temperature, verifier
+  version, prompt hash, hardware), three repeats, and a stale warning when the dataset has moved
+  on.
+- Local inference is reported as $0 in API charges, not $0 in computing cost.
+- The mock model tests infrastructure only; its scores are never shown as results.
+- One real arm for the MVP: stock Qwen 9B.
+
+**7. Judge.** No LLM judge in any MVP score.
+
+- Required-fact matching is rule-based (same passage, same key numbers and terms). The expert
+  audits it for false positives and false negatives before it is described as a lower bound.
+- The later judge test: development and held-out sets split by source document or family;
+  confidence intervals, confusion matrices and per-label results reported; the judge is not the
+  model being graded.
+- Provisional pass marks, frozen before testing: kappa against the expert of at least 0.70 and
+  no more than 0.10 below the expert's own re-test kappa. The re-test figure is a reference, not
+  a ceiling. Passing is necessary, not sufficient, if the sample is small or unstable.
+
+**8. Boundary with examining work.**
+
+- A deny-list (`evalbench/denylist.py`) keeps the session card, the docket folder, the
+  office-action material and docket application numbers out of the repository. Generic rules run
+  in CI; the list of private terms lives outside the repository and is checked locally.
+- The corpus uses an old week and excludes applications where the labeller is or was the
+  examiner of record.
+- Labels are information judgments (does a quote support a statement, does a document disclose
+  a topic), never patentability.
+- Labelling is done in a personal capacity on public data. The README says the labels are the
+  author's own judgments and not USPTO determinations.
+- Three gates before the repository is public: a deny-list scan of the full git history, the
+  redistribution check, and the owner's answer from their agency's ethics office.
+
+**9. Finish lines.**
+
+- Stage A, harness complete: a clean clone runs `evalbench run` with no credentials and no GPU
+  and writes valid JSON and HTML reports; CI passes schema, checksum, metric and integration
+  tests; the labelling page works and saves progress; no unverified number appears as a headline
+  result; PatentFlow's behaviour is unchanged.
+- Stage B, first expert-verified benchmark: 40 to 60 expert-verified support items to start
+  (the 40 existing items plus the first 20 of one seeded draw of about 160 from the stored
+  runs); relevance judgments added a few questions at a time; expert-only scores with intervals,
+  sample sizes and limitations; the delayed re-test completed.
+- 200 support items is a target, not a requirement. No example is invented to reach it.
+- A performance gate is switched on only when the 95% interval on the gated metric is within
+  plus or minus 5 points (provisional). Until then CI reports the number and does not fail on it.
+- The earlier precision gate, which runs on AI-written labels, stays only as a change detector
+  and is never presented as validated performance.
+
+## Stage A build order
+
+1. Git-ignore the session card; deny-list scanner and test.
+2. Schema, label resolution, file handling, metric definitions, with hand-worked tests.
+   **Owner reviews the schema here.**
+3. Corpus: measure the count, freeze the rule, build, write manifest and checksums.
+4. Import the 40 provisional items; make the seeded draw.
+5. Labelling guide draft and question drafts, for the owner to edit.
+6. Labelling page, verified by rendering it.
+7. PatentFlow adapter, dummy adapter, runner, JSON and HTML reports.
+8. CI wiring; written audit of PatentFlow; three-project roadmap; run instructions.
+
+Work is on the branch `evalbench-mvp`, committed locally per step, not pushed.
+
+## Not in the MVP
+
+The LLM judge, a second model, MLflow, PDF or OCR ingestion, new retrieval methods, paper or
+financial adapters, ProofLayer, the cloud application, any change to PatentFlow's behaviour,
+and any public release.

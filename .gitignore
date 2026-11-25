@@ -24,3 +24,7 @@ data/raw/
 *.pfx
 id_rsa*
 id_ed25519*
+
+# session card: holds examining notes, must never be committed (EvalBench deny-list)
+CLAUDE.md
+CLAUDE.archive.md
