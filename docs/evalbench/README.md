@@ -1,0 +1,242 @@
+# EvalBench
+
+EvalBench is three things in one folder of this repository:
+
+1. **A frozen dataset** (`datasets/patent-chem-v1/`): 325 published US patent applications,
+   200 "does this quote support this statement?" items, and 12 draft questions.
+2. **A small harness** (`src/evalbench/`): it checks the dataset, runs a system against it, and
+   writes one JSON result and one HTML page.
+3. **A labelling page** (`ui/evalbench_label.py`): where a patent expert gives the judgments
+   that turn the dataset into a benchmark.
+
+The scarce part is the expert's judgment. The harness exists to carry that judgment
+reproducibly. It is not a general evaluation framework and does not compete with Ragas,
+DeepEval, Inspect or promptfoo.
+
+> **Status on 2026-11-25: Stage A (the harness) is complete. No expert label exists yet.**
+> There is therefore **no EvalBench performance number**. Every performance cell in every
+> result and report reads "awaiting expert labels". The 40 AI-written labels in
+> `provisional/` are a change detector for the code, not a measurement.
+
+The plan of record, with every decision and its reason, is [SPEC.md](SPEC.md).
+
+## Run it locally
+
+No model, no API key and no graphics card are needed for any command in this section.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+
+.venv/bin/evalbench validate            # is the dataset intact? schema, checksums, labels, pools
+.venv/bin/evalbench run                 # reproducible run -> var/evalbench/patent-chem-v1-0.1.0.reproducible.json
+.venv/bin/evalbench report var/evalbench/patent-chem-v1-0.1.0.reproducible.json
+                                        # -> one self-contained HTML page next to the JSON
+.venv/bin/pytest                        # every test, about 20 seconds
+```
+
+Exit codes are the same for every command: 0 = done, 1 = refused or problems found, 2 = could
+not start. `evalbench --help` lists the commands; every command takes `--dataset FOLDER`
+(default `datasets/patent-chem-v1`).
+
+What the two files hold today, on the real dataset:
+
+- The **expert** section has status "awaiting expert labels" and every score is empty (JSON
+  `null`, never 0).
+- The **provisional** section scores PatentFlow's verifier against the 40 AI-written labels.
+  It is drawn in its own dashed box titled "NOT A RESULT".
+- **Retrieval** is not scored: no question is frozen.
+- The **recorded** section is empty: no run with a language model has been recorded.
+
+![The report on the real dataset today: every expert cell awaits labels](img/report-real-empty.png)
+
+The page below shows what the report looks like once numbers exist. It was built from a
+4-document TEST dataset with MADE-UP labels and carries a banner saying so. Nothing in it is a
+measurement; never quote it.
+
+![Demonstration page built from made-up labels on a test dataset](img/report-demo-made-up-labels.png)
+
+### The labelling page
+
+```bash
+EVALBENCH_LABELER_ID=<a pseudonym> .venv/bin/streamlit run ui/evalbench_label.py \
+    --server.address 127.0.0.1 -- --dataset datasets/patent-chem-v1
+```
+
+Keep `--server.address 127.0.0.1`: without it the page listens on every network interface.
+The pseudonym is written into every label record, so do not use a real name.
+
+| Key | Does |
+|---|---|
+| S / P / U / I | supported / partial / unsupported / invalid citation |
+| 1 to 7 | the reason for a label that is not "supported" (7 = other, needs a note) |
+| 0 / 1 / 2 | relevance of a document to a question |
+| B | back, to choose a different label before the reason is given |
+| Z | undo the last answer (the old record stays; the new one names it as replaced) |
+
+The side bar chooses the task (support or relevance) and the pass (first pass, retest,
+adjudication). The page is blind: it shows no AI label, no verifier verdict, no retriever name
+and, for a support item, no id at all. Every key press is saved at once to
+`labels/support.jsonl` or `labels/relevance.jsonl`; closing the browser loses nothing.
+
+The page **refuses to show an item while the guide version ends in `-draft`**. That is on
+purpose: a judgment given under a guide that later changes cannot be compared with the next one.
+
+| | |
+|---|---|
+| ![A support item](img/label-support.png) | ![Choosing the reason](img/label-support-reason.png) |
+| ![Coming back after closing the page](img/label-resumed.png) | ![Undo](img/label-undo.png) |
+
+Screenshots whose file name contains `demo` (`label-retest-demo.png`,
+`label-adjudication-demo.png`, `label-relevance-demo-draft-question.png`) show made-up state on
+a temporary copy of the dataset, because the real dataset has no label, no frozen question and
+no pool to show. `label-relevance-empty.png` is what the relevance task shows on the real
+dataset today.
+
+## Stage B: what the owner does, in order
+
+Stage B is the first expert-verified benchmark. None of it can be done by an AI: every step
+below is either the expert's judgment or the expert's sign-off.
+
+"Measured" means somebody ran it and the time is in a step report or a README of this
+repository. "Estimate" means **nobody has timed it**: no expert has labelled a single item yet,
+so every labelling time is a guess to plan an evening by, not a fact.
+
+| # | Step | Command or file | Time |
+|---|---|---|---|
+| 1 | Send the ethics question to the agency's ethics office. The draft is outside the repository, in the owner's documents folder, with placeholders to fill in. The answer is a gate for a public release, not for labelling, so send it first and carry on. | (outside the repository) | Estimate: 30 minutes to edit and send. The wait for an answer is unknown. |
+| 2 | Settle the five lines marked **OWNER DECISION** in the labelling guide, then set the version to `1.0` in `GUIDE.md` and `guide_version` in `dataset.json`. | `datasets/patent-chem-v1/GUIDE.md`, `dataset.json` | Estimate: 1 hour. |
+| 3 | Re-pin the changed files, check, commit. | `.venv/bin/python benchmarks/evalbench/build_corpus.py manifest` then `.venv/bin/evalbench validate` | Seconds. |
+| 4 | Label batch 1 of the support items: 60 items (the 40 constructed items and the first block of 20 drawn from stored runs). Task "Support", pass "First pass". | the labelling page, above | Estimate: 1 to 2 hours (1 to 2 minutes an item). |
+| 5 | Commit `labels/support.jsonl`. Run and read the first expert numbers. | `.venv/bin/evalbench run` then `.venv/bin/evalbench report ...` | Run measured: about 0.15 s. |
+| 6 | Review the 12 draft questions: edit, drop, and delete the DRAFT marker from each one that is now the owner's own. Freeze. **Freeze before step 7, never after.** | [drafts/README.md](../../datasets/patent-chem-v1/drafts/README.md); `.venv/bin/evalbench freeze-questions --confirm` | Estimate: 2 to 3 hours (10 to 15 minutes a question; each has 2 to 5 facts to check against the passage). |
+| 7 | Build the judging pools with all three retrievers. Read the output for the word `SKIPPED` **before** committing: a built pool is never rebuilt. | "Build the pools" in [drafts/README.md](../../datasets/patent-chem-v1/drafts/README.md) | Measured: about 6 s a question for the model's search terms. The passage vectors are already cached on the owner's machine; the first build took 24 minutes on a busy machine. |
+| 8 | Judge relevance, a few questions at a time. A full pool holds between 10 and 30 documents a question. Task "Relevance". | the labelling page | Estimate: 30 to 60 minutes a question. For scale: the 12 unedited drafts pooled 224 documents in a trial on a temporary copy. |
+| 9 | **At least seven days after step 4:** the blind retest. 12 of the 60 batch-1 items come back (one in five, fixed in advance). Pass "Retest". | the labelling page | Estimate: 15 to 25 minutes. |
+| 10 | Adjudicate the items where the first pass and the retest disagree. Pass "Adjudication". | the labelling page | Depends on how many disagree: unknown. |
+| 11 | Run and report again. The report now shows the retest agreement (Cohen's kappa is marked "too small to interpret" under 30 pairs, and 12 is under 30). | `.venv/bin/evalbench run`, `.venv/bin/evalbench report ...` | Seconds. |
+| 12 | Optional, once questions are frozen: one recorded run with the local model, three repeats. | `evalbench run --tier recorded --repeats 3 --quantisation <as loaded>` with the model loaded | Unknown: the recorded tier has never met a real model. |
+
+More support items after batch 1 come in blocks of 20, each a stratified sample on its own, so
+labelling can stop after any block. 200 items is a target, not a requirement.
+
+Stage B is reached when: 40 to 60 support items carry expert labels, some questions carry
+relevance judgments, expert-only scores are reported with intervals, sample sizes and
+limitations, and the delayed retest is complete (SPEC decision 9).
+
+## Add another document type
+
+The harness knows nothing about patents. `tests/test_evalbench_boundary.py` fails the build if
+any file in `src/evalbench/` other than `adapters/patentflow.py` imports PatentFlow, and one
+test runs `validate` and `run` with a dummy adapter in a fresh process and checks that no
+PatentFlow module was loaded.
+
+A new document type (papers, contracts, filings) needs two things and no change to the harness:
+
+1. **A dataset folder** in the same format: `corpus.jsonl.gz` (documents made of passages),
+   `support_items.jsonl`, `dataset.json` (the manifest of checksums). The record shapes are in
+   `src/evalbench/schema.py`. Nothing in them is patent-specific.
+2. **One adapter class**, a subclass of `Adapter` in `src/evalbench/adapters/base.py`:
+
+   | Method | Needed for | What it does |
+   |---|---|---|
+   | `prepare(corpus)` | always | receives the frozen documents once |
+   | `judge_support(item)` | citation scores | returns the system's verdict on one statement, quote and passage |
+   | `retrievers()` and `retrieve(question, retriever, k)` | pools and retrieval scores | returns the top K documents, ranked |
+   | `run_question(question)` and `model_facts()` | the recorded tier only | runs the whole system on one question and says which model it used |
+
+   Run it with `--adapter your.module:YourClass`.
+
+`tests/evalbench_dummy.py` is a complete adapter in about a page, with a 4-document dataset
+and the hand-worked numbers its tests expect. Copy it to start.
+
+Not built: no second adapter exists, so "one adapter is enough" is shown for the dummy only.
+
+## Limitations
+
+Read these before quoting anything.
+
+**About the numbers**
+
+- No expert label exists. There is no performance number.
+- The 40 provisional labels were written by an AI, and two of the verifier's checks were added
+  after looking at those same 40 items. Scores against them (precision 0.909, recall 1.000,
+  accuracy 0.925) are provisional, pending expert verification, and optimistic by construction.
+- There will be one labeller. The retest measures that person against themselves, not against
+  a second expert.
+- Intervals treat every item as independent. They are not weighted back to the strata the
+  items were drawn from and are not adjusted for several items coming from one document. Both
+  corrections are owed before a headline number.
+- Pooled recall counts relevant documents among those some retriever nominated. A relevant
+  document nobody nominated is invisible to it. It is not recall over the whole corpus.
+- The required-fact matcher is rule-based and has not been audited by the expert. It is neither
+  a lower nor an upper bound. No tool for that audit exists yet.
+- The 40 constructed items were written to probe chosen failure modes and are easier than real
+  system output. Read results by origin, not only in total.
+
+**About the dataset**
+
+- The corpus is 325 applications from three publication weeks of January 2021 in six chemistry
+  classes. Nothing here says how a system behaves on other fields or document types.
+- The 160 drawn support items come from runs on a 2024 publication week. Their documents are
+  not in the 2021 corpus; each item carries its own passage text.
+- The 12 questions, their required facts and the guide's proposed calls were drafted by an AI.
+  While drafting, only the documents each question cites were opened, and only in part.
+- The three retrievers have already been run once over the 12 unedited drafts, on a temporary
+  copy, to count how much their results overlap. The draft file has not been changed since it
+  was first committed. The owner should edit the drafts without consulting that output.
+- Redistribution: two points in `REDISTRIBUTION.md` are marked UNVERIFIED, and the snippets
+  behind the 40 constructed items were never checked against USPTO text.
+- The corpus rule excludes applications the labeller examined. That exclusion is only as
+  complete as a private list kept on the owner's machine.
+
+**About the code**
+
+- The recorded tier (full runs with a model) was tested with a mock and a scripted stand-in
+  only. Its token totals, timings and quantisation flag have never met a real model.
+- Vector search and planned-terms search need files that exist only on the owner's machine. In
+  CI they are skipped by design and tested with stand-ins; a pool built without them is called
+  a "partial pool" everywhere it appears.
+- Adding a later retriever's nominations to an existing pool is not built.
+- Pooled recall of the documents a full run read is not computed.
+- The check that no table runs off the page lives in `benchmarks/evalbench/report_shots.py`,
+  not in the tests: CI will not catch it.
+- Real key presses on the labelling page are checked by a browser script
+  (`benchmarks/evalbench/label_page_shots.py`), not by the tests.
+- The deny-list scan of git history cannot see inside old versions of a compressed file.
+- No LLM judge, no second model, no experiment tracker, no PDF or OCR input: out of scope
+  (SPEC, "Not in the MVP").
+
+**Before any public release, three gates are still closed** (SPEC decision 8): the
+redistribution check, the ethics office's answer, and a deny-list scan of the full git history
+on the day of release. The repository is private and this branch has not been pushed.
+
+## Stage A check (SPEC decision 9, line by line)
+
+Checked on 2026-11-25 against a fresh clone of this branch in an empty folder, with a new
+virtual environment and no key in the environment.
+
+| Stage A line | Verdict | Evidence |
+|---|---|---|
+| A clean clone runs `evalbench run` with no credentials and no GPU | MET | In the clone: `evalbench validate` exit 0, `evalbench run` exit 0. No model was loaded and no key was set. |
+| ...and writes valid JSON and HTML reports | MET | The JSON parses and names schema `evalbench.result/1`; `evalbench report` wrote one HTML file. The page itself was rendered in a browser and looked at (the two pictures above). |
+| CI passes schema, checksum, metric and integration tests | NOT MET as written | The steps are in `.github/workflows/tests.yml` and every one of them passed in the clean clone on Python 3.13. But the branch has never been pushed, so **CI itself has not run it**, and Python 3.11 and 3.12 were not tried locally. |
+| The labelling page works and saves progress | MET | 24 tests, plus a browser script that presses the real keys, closes the page and reopens it (`label-resumed.png`). |
+| No unverified number appears as a headline result | MET | Result and report keep AI-label scores in a separate, flagged section; README, PROGRESS.md, TRANSFER-CHECK.md and VERIFIER-V3.md now call the old figure provisional; the CI step is named a change detector. |
+| PatentFlow's behaviour is unchanged | MET | `git diff 83b46c3 HEAD -- src/patentflow` is empty; the eight PatentFlow test files are unchanged and pass. |
+
+The one NOT MET line closes when the owner pushes the branch and CI goes green on all three
+Python versions.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
+| `docs/evalbench/DEBUGGING-NOTES.md` | ten real bugs from the build, each with a short exercise |
+| `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
+| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list |
+| `src/evalbench/adapters/` | the adapter contract and the one PatentFlow adapter |
+| `ui/evalbench_label.py` | the labelling page |
+| `benchmarks/evalbench/` | scripts run by hand: corpus build, the draw, question drafts, pool overlap, screenshots |
+| `tests/test_evalbench_*.py` | the tests; `tests/evalbench_dummy.py` is the dummy adapter and tiny dataset |

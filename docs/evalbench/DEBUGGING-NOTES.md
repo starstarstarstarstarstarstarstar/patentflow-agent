@@ -275,3 +275,42 @@ pools were made, not a count of what the dataset holds, so it reads better there
 
 **Exercise.** `{"a": 1} == {"a": 1, "b": 2}` is False. Write the comparison that asks only
 "does the second dictionary contain everything in the first?" (hint: `.items()` and `<=`).
+
+---
+
+## 11. The warning was in the file, four lines from the number it was about (2026-11-25)
+
+**What went wrong, in plain words.** An old figure (precision 0.909) was measured on AI-written
+labels. Every document that shows it must say so. In `TRANSFER-CHECK.md` the warning was
+added as a three-line note above a block of pasted program output. The key words landed on the
+note's second line; then came the note's last line, the code fence and one line of output, and
+only then the figure. A reader who jumps to the number sees no warning beside it. The words
+were "in the file", which is what a person checks, but not "next to the number", which is what
+a reader needs.
+
+**Where.** `TRANSFER-CHECK.md`, section 4, line 31. The check is
+`tests/test_evalbench_docs.py`, function `lines_missing_the_warning`, which looks three lines
+either side of the figure (`NEAR = 3`).
+
+**How it was reproduced.** `.venv/bin/pytest tests/test_evalbench_docs.py` on the first run of
+the new test. Nothing had to be broken on purpose: the test found a real case.
+
+**The failing test.**
+`tests/test_evalbench_docs.py::test_the_old_figure_never_appears_without_its_warning`, with the
+message `say so within 3 lines: ['TRANSFER-CHECK.md:31']`.
+
+**The fix.** The note was reworded so that its last line, the one touching the output block,
+carries the warning words. The pasted output itself was not edited: it is a record of what the
+program printed.
+
+**The first fix did not work, and that is the useful part.** The first rewording moved the
+warning from the note's second line to its second line again: the sentence was rearranged, the
+line breaks fell in the same places, and the test failed with the same message. It also failed
+on a second file: this note, which quoted the figure while describing the bug. Reading the
+rewritten paragraph, it looked fixed. Only counting lines (`sed -n 24,31p TRANSFER-CHECK.md`)
+showed that the warning was still four lines up. Run the test after the fix, not only before it.
+
+**Exercise.** In `tests/test_evalbench_docs.py`, read `test_lines_missing_the_warning_by_hand`.
+Line 11 of its made-up text holds the warning. Work out on paper which lines the window around
+line 9 covers when `NEAR` is 3, then when it is 1. With `NEAR = 1`, which line numbers would
+the function return? Change the constant, run the test, and check your answer. Put it back.

@@ -23,6 +23,9 @@ Run: 2026-11-17 (local time). All results below are from commands run in this se
 - **ruff check src tests ui: `All checks passed!`** (exit 0).
 
 ## 4. `patentflow eval` (exit 0)
+The block is the program's output as printed. The "gold" labels of these 40 items were written
+by an AI, so its figures are pending expert verification.
+They are provisional: a change detector, not validated performance.
 ```
 Verification set: 40 items {'supported': 20, 'partial': 4, 'unsupported': 13, 'invalid_citation': 3}
   citation precision (report gate): 0.909  recall: 1.000  F1: 0.952  (tp=20 fp=2 fn=0)

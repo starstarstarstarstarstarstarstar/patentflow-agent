@@ -217,6 +217,15 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   plus or minus 5 points (provisional). Until then CI reports the number and does not fail on it.
 - The earlier precision gate, which runs on AI-written labels, stays only as a change detector
   and is never presented as validated performance.
+- 2026-11-25: CI wiring done (`.github/workflows/tests.yml`): `evalbench validate`, `evalbench run`
+  and `evalbench report` run on every push with no gate on any score; the old precision step is
+  now named "Change detector on AI-written labels (provisional, not validated performance)".
+  The places that presented its figure as a result were reworded (README, PROGRESS.md,
+  TRANSFER-CHECK.md, benchmarks/VERIFIER-V3.md). Reason: no expert label exists, so no gate is
+  defensible, and a figure on AI-written labels must not read as a result.
+- 2026-11-25: Stage A was checked line by line against a fresh clone; the table is in
+  `docs/evalbench/README.md` ("Stage A check"). Five lines MET. One NOT MET as written: the CI
+  steps pass locally but the branch has never been pushed, so CI itself has not run them.
 
 ## Stage A build order
 

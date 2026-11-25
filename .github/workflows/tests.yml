@@ -18,8 +18,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e ".[dev]"
-      - run: ruff check src tests ui
-      - run: ruff format --check src tests ui
-      - run: pytest
-      - run: python -m patentflow.evaluation.metrics --min-precision 0.85
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests ui
+      - name: Format check
+        run: ruff format --check src tests ui
+      - name: Tests
+        run: pytest
+
+      # EvalBench, reproducible tier: no model, no key, no GPU.
+      # These steps check that the dataset is intact and that a run completes and writes its
+      # two files. They do NOT gate on any score: no expert label exists yet, so there is no
+      # number a gate could defend (docs/evalbench/SPEC.md, decision 9).
+      - name: EvalBench - dataset checks (schema, checksums, labels)
+        run: evalbench validate --dataset datasets/patent-chem-v1
+      - name: EvalBench - reproducible run (writes JSON, no performance gate)
+        run: evalbench run --dataset datasets/patent-chem-v1 --out var/evalbench/ci.reproducible.json
+      - name: EvalBench - HTML report from that run
+        run: evalbench report var/evalbench/ci.reproducible.json --out var/evalbench/ci.report.html
+
+      # The 40 labels this step reads were written by an AI, not by an expert. A drop below the
+      # mark means the verifier's behaviour changed and someone should look. It is not a
+      # measurement of how good the verifier is.
+      - name: Change detector on AI-written labels (provisional, not validated performance)
+        run: python -m patentflow.evaluation.metrics --min-precision 0.85

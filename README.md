@@ -155,6 +155,30 @@ The whole report is in [examples/outputs/prosecution/](examples/outputs/prosecut
   holds back many true amendment facts (101 of the 135 held back in the unseen set failed it).
 - **Applicant replies are USPTO's OCR of scanned pages.** Quotes are checked against that OCR text.
 
+## EvalBench: an expert-labelled benchmark (harness built, labels pending)
+
+None of the audit grades above comes from a human expert: the samples were graded by a second
+model. [EvalBench](docs/evalbench/README.md) is the part of this repository built to change
+that: a frozen corpus of 325 published applications, 200 "does this quote support this
+statement?" items, a blind labelling page for a patent expert, and a harness that writes a JSON
+result and an HTML report.
+
+**No expert label exists yet, so EvalBench reports no performance number.** Every performance
+cell reads "awaiting expert labels".
+
+```bash
+evalbench validate      # dataset checks: schema, checksums, labels
+evalbench run           # no model, no key, no GPU -> var/evalbench/*.reproducible.json
+evalbench report var/evalbench/patent-chem-v1-0.1.0.reproducible.json
+```
+
+The labels will be the author's own judgments of public documents, made in a personal capacity.
+They are not USPTO determinations and say nothing about patentability.
+
+More: [what it is and how to run it](docs/evalbench/README.md) ·
+[decisions](docs/evalbench/SPEC.md) · [audit of PatentFlow](docs/AUDIT.md) ·
+[roadmap](docs/ROADMAP.md).
+
 ## What it guarantees
 
 - **No invented references.** Publication numbers, titles, assignees, inventors and text come
@@ -281,8 +305,12 @@ python benchmarks/prosecution_test.py --set unseen   # 20 applications -> benchm
 python benchmarks/audit_tools.py samples      # blind sample for an independent grader
 python benchmarks/audit_tools.py merge        # grades -> benchmarks/audit/grades.json
 python benchmarks/rescore.py --report         # re-score stored runs after a verifier change
-patentflow eval                               # verifier on 40 labelled items (offline)
+patentflow eval                               # change detector: verifier on 40 AI-labelled items (offline)
 ```
+
+`patentflow eval` scores the verifier against 40 items whose labels were written by an AI.
+Its figures (precision 0.909, recall 1.000) are provisional, pending expert verification. They
+show whether a code change altered the verifier's behaviour, not how good the verifier is.
 
 The audit sample hides the verifier's verdict from the grader; the grader's instructions and
 every grade with its reason are in [benchmarks/audit/](benchmarks/audit/).
@@ -314,7 +342,11 @@ ui/streamlit_app.py
 benchmarks/            query set, harnesses, results, blind audit
 eval/verification_set.jsonl
 data/fixtures/sodium_ion_anode_snippets.json
-docs/                  architecture, data sources, Fedora setup, local models
+docs/                  architecture, data sources, Fedora setup, local models, AUDIT, ROADMAP
+src/evalbench/         benchmark harness (imports patentflow in one adapter file only)
+ui/evalbench_label.py  blind labelling page
+datasets/patent-chem-v1/  frozen corpus, support items, labelling guide, draft questions
+docs/evalbench/        EvalBench README, SPEC, debugging notes
 examples/outputs/      offline demo, a real landscape report, a real prosecution report
 ```
 

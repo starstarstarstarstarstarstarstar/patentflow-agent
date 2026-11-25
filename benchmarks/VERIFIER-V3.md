@@ -14,8 +14,8 @@ Nothing else changed.
 | landscape (16 questions) | 2,576 | 2,232 | 2,232 |
 | prosecution (3 applications) | 79 | 65 | 68 |
 
-No fact lost its accepted status. The labelled evaluation set is unchanged (precision 0.909,
-recall 1.000).
+No fact lost its accepted status. The 40-item evaluation set is unchanged (precision 0.909,
+recall 1.000; measured on AI-written labels, provisional, pending expert verification).
 
 **The 3 newly accepted facts** are all in application 18522056, Notice of Allowance of
 2025-03-10, and each statement is the quoted sentence itself:

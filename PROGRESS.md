@@ -31,8 +31,9 @@ record. The main chat reads it.
 ### Test results (exact)
 - `pytest`: 48 passed, 0 failed (Python 3.13, Linux, cloud build machine).
 - `ruff check` and `ruff format --check`: clean.
-- `patentflow eval` on 40 labelled items (20 supported, 4 partial, 13 unsupported,
-  3 invalid citation):
+- `patentflow eval` on 40 items whose labels were written by an AI (20 supported, 4 partial,
+  13 unsupported, 3 invalid citation). These figures are provisional, pending expert
+  verification; they serve as a change detector, not as validated performance:
   - citation precision (report gate) 0.909, recall 1.000, F1 0.952 (tp 20, fp 2, fn 0)
   - invalid-citation detection precision 1.000, recall 1.000
   - 4-class accuracy 0.925
