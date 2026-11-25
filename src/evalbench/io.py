@@ -15,7 +15,7 @@ from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from evalbench.schema import DatasetManifest
+from evalbench.schema import DatasetManifest, FileEntry
 
 M = TypeVar("M", bound=BaseModel)
 
@@ -75,6 +75,24 @@ def load_manifest(folder: Path | str) -> DatasetManifest:
         return DatasetManifest.model_validate_json(path.read_text(encoding="utf-8"))
     except ValidationError as e:
         raise DatasetError(f"{path}: {e.errors()[0]['msg']}") from e
+
+
+def file_entry(path: Path | str) -> FileEntry:
+    """Checksum one file for the manifest. Record files (.jsonl, .jsonl.gz) also get a line count."""
+    path = Path(path)
+    records = None
+    if path.name.endswith((".jsonl", ".jsonl.gz")):
+        with _open_text(path) as fh:
+            records = sum(1 for line in fh if line.strip())
+    return FileEntry(sha256=sha256_file(path), records=records)
+
+
+def save_manifest(folder: Path | str, manifest: DatasetManifest) -> Path:
+    """Write `dataset.json`. Keys are sorted so the same manifest always gives the same file."""
+    path = Path(folder) / MANIFEST_NAME
+    text = json.dumps(manifest.model_dump(mode="json"), indent=2, sort_keys=True)
+    path.write_text(text + "\n", encoding="utf-8")
+    return path
 
 
 def verify_manifest(folder: Path | str) -> list[str]:

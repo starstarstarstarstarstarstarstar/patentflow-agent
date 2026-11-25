@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000011A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000011</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000011</doc-number><date>20980615</date></document-id></application-reference>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>C</section><class>01</class><subclass>B</subclass><main-group>32</main-group><subgroup>05</subgroup></classification-cpc></main-cpc><further-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>H</section><class>01</class><subclass>M</subclass><main-group>4</main-group><subgroup>587</subgroup></classification-cpc></further-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC porous carbon from sawdust</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. A porous carbon is made by heating sawdust at 700 degrees C.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. Sawdust is washed and dried.</p>
+<p id="p-2" num="0002">The dried sawdust is heated at 700 degrees C for 2 hours under nitrogen.</p>
+<p id="p-3" num="0000">Table 1: surface area 1200 square metres per gram.</p>
+<p id="p-4" num="0000">Table 2: yield 31 percent.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. A method comprising heating sawdust at 700 degrees C.</claim-text></claim>
+<claim id="CLM-00002" num="00002"><claim-text>2. The method of claim 1, wherein the heating lasts 2 hours.</claim-text></claim>
+</claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000012A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000012</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000012</doc-number><date>20980615</date></document-id></application-reference>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>B</section><class>01</class><subclass>D</subclass><main-group>61</main-group><subgroup>02</subgroup></classification-cpc></main-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC membrane module</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. A membrane module.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. &#169; 2098 TEST Synthetic Co. A portion of this disclosure is subject to copyright protection.</p>
+<p id="p-2" num="0002">The module holds a flat membrane.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. A module comprising a flat membrane.</claim-text></claim>
+</claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000013A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000013</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000013</doc-number><date>20980615</date></document-id></application-reference>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>H</section><class>01</class><subclass>M</subclass><main-group>4</main-group><subgroup>587</subgroup></classification-cpc></main-cpc><further-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>C</section><class>01</class><subclass>B</subclass><main-group>32</main-group><subgroup>05</subgroup></classification-cpc></further-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC battery anode</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. An anode.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. The anode contains hard carbon.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. An anode comprising hard carbon.</claim-text></claim>
+</claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sequence-cwu SYSTEM "us-sequence-listing.dtd" [ ]>
+<sequence-cwu id="SEQLST-0"><number>TEST ONLY</number></sequence-cwu>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000014A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000014</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000014</doc-number><date>20980615</date></document-id></application-reference>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>C</section><class>02</class><subclass>F</subclass><main-group>1</main-group><subgroup>44</subgroup></classification-cpc></main-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC water filter</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. A water filter.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. Water passes a filter at 2 bar.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. A filter operated at 2 bar.</claim-text></claim>
+</claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000015A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000015</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000015</doc-number><date>20980615</date></document-id></application-reference>
+
+<invention-title id="d2e1">TEST ONLY SYNTHETIC unclassified thing</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. A thing.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. A thing is described.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. A thing.</claim-text></claim>
+</claims>
+</us-patent-application>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us-patent-application SYSTEM "us-patent-application-v44-2014-04-03.dtd" [ ]>
+<us-patent-application lang="EN" dtd-version="v4.4 2014-04-03" file="TEST20990000017A1-20990107.XML" status="TEST">
+<us-bibliographic-data-application lang="EN" country="US">
+<publication-reference><document-id><country>US</country><doc-number>20990000017</doc-number><kind>A1</kind><date>20990107</date></document-id></publication-reference>
+<application-reference appl-type="utility"><document-id><country>US</country><doc-number>99000017</doc-number><date>20980615</date></document-id></application-reference>
+<classifications-cpc><main-cpc><classification-cpc><cpc-version-indicator><date>20130101</date></cpc-version-indicator><section>B</section><class>01</class><subclass>J</subclass><main-group>20</main-group><subgroup>02</subgroup></classification-cpc></main-cpc></classifications-cpc>
+<invention-title id="d2e1">TEST ONLY SYNTHETIC sorbent</invention-title>
+<us-parties><us-applicants><us-applicant sequence="00" app-type="applicant" designation="us-only"><addressbook><orgname>TEST Synthetic Co.</orgname></addressbook></us-applicant></us-applicants></us-parties>
+</us-bibliographic-data-application>
+<abstract id="abstract"><p id="p-0000" num="0000">TEST ONLY. A sorbent.</p></abstract>
+<description id="description">
+<p id="p-1" num="0001">TEST ONLY. This application continues application Ser. No. 99/000,099.</p>
+<p id="p-2" num="0002">The sorbent is a clay.</p>
+</description>
+<claims id="claims">
+<claim id="CLM-00001" num="00001"><claim-text>1. A sorbent comprising a clay.</claim-text></claim>
+</claims>
+</us-patent-application>

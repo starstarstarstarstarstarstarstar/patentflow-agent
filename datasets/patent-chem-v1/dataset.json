@@ -1,0 +1,29 @@
+{
+  "description": "US published patent applications from the first USPTO publication week(s) of 2021 whose main CPC subclass is C01B, C01G, C02F, C25B, B01D or B01J. Selection rule: SELECTION.md.",
+  "files": {
+    "REDISTRIBUTION.md": {
+      "records": null,
+      "sha256": "af6263c9155785f587029c441a37d8780f160bc5f85cf02de2f688e3b933ee05"
+    },
+    "SELECTION.md": {
+      "records": null,
+      "sha256": "82fc061c7ef4508f20b31c9a8b2989c842e37f8c64eaa94c0f9bcbdec917ba88"
+    },
+    "build_info.json": {
+      "records": null,
+      "sha256": "5a438915b13d6cf79e9b5670144421f73380a563d54b379e055a40634ee7d59d"
+    },
+    "corpus.jsonl.gz": {
+      "records": 325,
+      "sha256": "1c96faf6de655a9d8e8eb64fdb7f980f898e1f14156af8afdd23a8f34a08fa16"
+    },
+    "included_doc_ids.tsv": {
+      "records": null,
+      "sha256": "ff17b752263ec2c4a9fb3f009d5089c054ab67a3fcc58a82d1fff825e39eaf86"
+    }
+  },
+  "guide_version": "0.1-draft",
+  "name": "patent-chem-v1",
+  "schema_version": 1,
+  "version": "0.1.0"
+}

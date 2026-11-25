@@ -1,0 +1,95 @@
+{
+  "candidates": 327,
+  "compressed_bytes": 4718256,
+  "documents": 325,
+  "documents_per_class": {
+    "B01D": 123,
+    "B01J": 79,
+    "C01B": 46,
+    "C01G": 9,
+    "C02F": 55,
+    "C25B": 13
+  },
+  "documents_per_week": {
+    "ipa210107.zip": 103,
+    "ipa210114.zip": 116,
+    "ipa210121.zip": 106
+  },
+  "excluded_by_reason": {
+    "a_copyright_or_mask_work_notice": 2,
+    "b_labeller_is_or_was_examiner": 0,
+    "privacy_screen": 0
+  },
+  "excluded_documents": 2,
+  "floor": 300,
+  "kept_after_exclusions": 325,
+  "max_bytes": 25000000,
+  "passages": 44833,
+  "removed_by_size_cut": 0,
+  "rule": "SELECTION.md",
+  "sha256": "1c96faf6de655a9d8e8eb64fdb7f980f898e1f14156af8afdd23a8f34a08fa16",
+  "uncompressed_bytes": 24427855,
+  "uncompressed_sha256": "6957887938835a7860bbffa5501402f7adc6ff8d62d3326701b5c48545ea8365",
+  "weeks": [
+    {
+      "applications": 7260,
+      "candidates_in_six_subclasses": 103,
+      "candidates_per_class": {
+        "B01D": 43,
+        "B01J": 30,
+        "C01B": 8,
+        "C01G": 2,
+        "C02F": 16,
+        "C25B": 4
+      },
+      "kept_after_exclusions": 103,
+      "main_not_first_listed": 0,
+      "no_main_cpc": 6,
+      "records": 7498,
+      "unparseable": 0,
+      "weekly_file": "ipa210107.zip"
+    },
+    {
+      "applications": 7756,
+      "candidates_in_six_subclasses": 116,
+      "candidates_per_class": {
+        "B01D": 45,
+        "B01J": 23,
+        "C01B": 25,
+        "C01G": 3,
+        "C02F": 17,
+        "C25B": 3
+      },
+      "kept_after_exclusions": 116,
+      "main_not_first_listed": 0,
+      "no_main_cpc": 6,
+      "records": 8051,
+      "unparseable": 0,
+      "weekly_file": "ipa210114.zip"
+    },
+    {
+      "applications": 7262,
+      "candidates_in_six_subclasses": 108,
+      "candidates_per_class": {
+        "B01D": 35,
+        "B01J": 28,
+        "C01B": 13,
+        "C01G": 4,
+        "C02F": 22,
+        "C25B": 6
+      },
+      "kept_after_exclusions": 106,
+      "main_not_first_listed": 0,
+      "no_main_cpc": 2,
+      "records": 7493,
+      "unparseable": 0,
+      "weekly_file": "ipa210121.zip"
+    }
+  ],
+  "weeks_used": [
+    "ipa210107.zip",
+    "ipa210114.zip",
+    "ipa210121.zip"
+  ],
+  "zlib_version": "1.3.1.zlib-ng"
+}

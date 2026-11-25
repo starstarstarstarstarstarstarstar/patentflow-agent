@@ -20,10 +20,12 @@ Usage:  python -m evalbench.denylist            scan the files git tracks
 from __future__ import annotations
 
 import argparse
+import gzip
 import os
 import re
 import subprocess
 import sys
+import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -120,6 +122,22 @@ def tracked_files(root: Path) -> list[str] | None:
     return [p for p in done.stdout.decode("utf-8", "replace").split("\0") if p]
 
 
+def _readable_bytes(target: Path) -> bytes:
+    """The file's bytes, unpacked first when it is a gzip file.
+
+    A compressed file read as it is on disk is noise: a private term inside it would never
+    match and the scan would say "findings: 0" without having looked. The committed corpus
+    is such a file, so it is unpacked here before the rules are applied.
+    """
+    data = target.read_bytes()
+    if target.suffix == ".gz":
+        try:
+            return gzip.decompress(data)
+        except (OSError, EOFError, zlib.error):
+            pass  # named .gz but not gzip: fall through and scan it as it is
+    return data
+
+
 def scan_tree(
     root: Path, files: list[str], private: list[PrivateTerm] | None, generic: bool = True
 ) -> list[Finding]:
@@ -131,7 +149,7 @@ def scan_tree(
         target = root / rel
         if not target.is_file():
             continue
-        text = target.read_bytes().decode("utf-8", "replace")
+        text = _readable_bytes(target).decode("utf-8", "replace")
         found = check_text(rel, text, private)
         if rel in SELF or not generic:
             found = [f for f in found if f.rule.startswith("private term")]

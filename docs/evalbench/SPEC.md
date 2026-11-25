@@ -32,6 +32,10 @@ C25B, B01D or B01J.
 - Provisional rule: the first publication week of 2021; floor of 300 documents; below the
   floor, add the following weeks in order; if too large to commit, cut by hash order, never by
   hand. The rule and the week are frozen in `SELECTION.md` before any system is evaluated.
+- 2026-11-25: the rule is no longer provisional. It was committed in
+  `datasets/patent-chem-v1/SELECTION.md` before any document was fetched, then applied: the
+  first week gave 103 documents, so two more weeks were added; 325 documents after exclusions,
+  no size cut. Measured numbers are in that file and in `build_info.json`.
 - The repository carries the corpus, a manifest with checksums, and a rebuild script.
 - Redistribution terms are verified and any restricted document is excluded before publication.
 - The 16 earlier landscape runs stay as separate historical results.
