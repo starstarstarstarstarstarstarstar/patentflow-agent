@@ -27,7 +27,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from evalbench import __version__
-from evalbench.adapters.base import Adapter, AdapterError, check_ranking
+from evalbench.adapters.base import Adapter, AdapterError, RetrieverSkipped, check_ranking
 from evalbench.io import (
     MANIFEST_NAME,
     DatasetError,
@@ -58,8 +58,11 @@ from evalbench.pools import (
     DEFAULT_K,
     DRAFT_QUESTIONS,
     check_pools,
+    coverage_text,
+    is_partial,
     load_pool,
     questions_state,
+    read_index,
 )
 from evalbench.questions import check_questions
 from evalbench.schema import (
@@ -104,6 +107,7 @@ class Loaded:
     questions: list[QuestionItem] = field(default_factory=list)
     questions_state: str = "none"
     current_pools: tuple[str, ...] = ()
+    partial_pools: int = 0  # current pools built from fewer retrievers than planned
     drafts: int = 0
     expert_support: list[SupportLabelRecord] = field(default_factory=list)
     provisional_support: list[SupportLabelRecord] = field(default_factory=list)
@@ -227,6 +231,8 @@ def load_dataset(folder: Path | str) -> Loaded:
         loaded.problems.extend(f"pools: {p}" for p in pools.problems)
         loaded.notes.extend(f"pools: {n}" for n in pools.notes)
         loaded.current_pools = pools.current
+        tagged = read_index(folder).get("pools", {})
+        loaded.partial_pools = sum(1 for qid in pools.current if is_partial(tagged.get(qid, {})))
         for qid in pools.current:
             pool_targets |= {("relevance", qid, e.doc_id) for e in load_pool(folder, qid)}
     if loaded.questions_state == "none":
@@ -270,6 +276,9 @@ class Validation:
     problems: tuple[str, ...]
     notes: tuple[str, ...]
     counts: dict[str, int]
+    # Current pools built from fewer retrievers than planned. Kept beside `counts`, not in it:
+    # it is a warning about how the pools were made, not a count of what the dataset holds.
+    partial_pools: int = 0
 
     @property
     def ok(self) -> bool:
@@ -292,7 +301,9 @@ def _counts(loaded: Loaded) -> dict[str, int]:
 def validate(folder: Path | str) -> Validation:
     """Schema, checksums, label-file consistency and stale pools, as one list of problems."""
     loaded = load_dataset(folder)
-    return Validation(tuple(loaded.problems), tuple(loaded.notes), _counts(loaded))
+    return Validation(
+        tuple(loaded.problems), tuple(loaded.notes), _counts(loaded), loaded.partial_pools
+    )
 
 
 # ---------------------------------------------------------------------------------------
@@ -495,7 +506,19 @@ def score_retrieval(loaded: Loaded, adapter: Adapter, k: int) -> dict:
                     {"question_id": q.item_id, "status": "no current pool", "recall": None}
                 )
                 continue
-            ranked = adapter.retrieve(q, name, k)
+            try:
+                ranked = adapter.retrieve(q, name, k)
+            except RetrieverSkipped as e:
+                # Not scored for this question, and not counted as a zero either.
+                per_question.append(
+                    {
+                        "question_id": q.item_id,
+                        "status": "retriever skipped",
+                        "reason": str(e),
+                        "recall": None,
+                    }
+                )
+                continue
             problems = check_ranking(ranked, known, k)
             if problems:
                 raise RunError("; ".join(problems))
@@ -522,7 +545,36 @@ def score_retrieval(loaded: Loaded, adapter: Adapter, k: int) -> dict:
         "status": "scored" if any_grade else AWAITING,
         "reason": None if any_grade else "no expert relevance judgment exists yet",
         "questions": len(loaded.questions),
+        "pools": pool_completeness(loaded),
         "retrievers": retrievers,
+    }
+
+
+PARTIAL_POOL_WARNING = (
+    "A partial pool was built from fewer retrievers than planned. It holds fewer of the "
+    "relevant documents, so pooled recall measured against it favours the retrievers that "
+    "did contribute."
+)
+
+
+def pool_completeness(loaded: Loaded) -> dict:
+    """Which current pools came from every planned retriever, and which are partial."""
+    tagged = read_index(loaded.folder).get("pools", {})
+    per_question = {}
+    for qid in loaded.current_pools:
+        tag = tagged.get(qid, {})
+        per_question[qid] = {
+            "status": coverage_text(tag),
+            "partial": is_partial(tag),
+            "contributed": tag.get("contributed"),
+            "skipped": tag.get("skipped", {}),
+        }
+    partial = sum(1 for p in per_question.values() if p["partial"])
+    return {
+        "current": len(per_question),
+        "partial": partial,
+        "warning": PARTIAL_POOL_WARNING if partial else None,
+        "per_question": per_question,
     }
 
 
@@ -567,6 +619,9 @@ def run(folder: Path | str, adapter: Adapter, *, k: int = DEFAULT_K) -> dict:
     assert loaded.manifest is not None
     t_loaded = clock()
 
+    # may_write=False: a scoring run reads what was recorded (for example a question's planned
+    # search terms); it never writes into the dataset and never asks a model to fill a gap.
+    adapter.use_dataset(loaded.folder, may_write=False)
     adapter.prepare(loaded.corpus)
     try:
         predicted = {i.item_id: adapter.judge_support(i).label.value for i in loaded.items}

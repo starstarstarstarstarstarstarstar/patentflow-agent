@@ -47,6 +47,12 @@ def cmd_validate(args: argparse.Namespace) -> int:
         print(f"NOTE     {note}")
     for problem in report.problems:
         print(f"PROBLEM  {problem}")
+    if report.partial_pools:
+        # Said once more on its own line, so it cannot be lost among the notes.
+        print(
+            f"PARTIAL  {report.partial_pools} of {report.counts['pools_current']} current pools "
+            "are partial pools (built from fewer retrievers than planned; see the notes above)"
+        )
     print(f"problems: {len(report.problems)}")
 
     # Recorded results are checked against THIS dataset. A stale one is a warning about that
@@ -153,11 +159,13 @@ def cmd_build_pools(args: argparse.Namespace) -> int:
         k=args.k,
         rebuild_stale=args.rebuild_stale,
     )
-    print(f"retrievers used: {', '.join(built.retrievers)} (top {args.k} each)")
+    print(f"retrievers tried: {', '.join(built.retrievers)} (top {args.k} each)")
     for name, why in built.not_built.items():
-        print(f"NOT BUILT  {name}: {why}")
+        print(f"UNAVAILABLE  {name}: {why}")
     for qid, n in built.built.items():
-        print(f"built  {qid}: {n} documents")
+        print(f"built  {qid}: {n} documents, {built.coverage[qid]}")
+        for name, why in built.skipped[qid].items():
+            print(f"       SKIPPED {name}: {why}")
     for qid in built.kept:
         print(f"kept   {qid}: its pool is current and was left alone")
     if built.built:

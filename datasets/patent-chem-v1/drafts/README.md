@@ -65,3 +65,23 @@ pins it in `dataset.json`. Commit both.
 Freeze **before** any retriever is run on the corpus (SPEC.md, decision 4). After freezing, the
 questions do not change: a judging pool remembers the question text it was built for, and a
 changed question makes its pool worthless. A correction after freezing is a new dataset version.
+
+## Build the pools (after freezing)
+
+A full pool comes from three retrievers. Two of them need things that exist only on your machine:
+
+    ~/.lmstudio/bin/lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
+    PATENTFLOW_LLM_BACKEND=openai_compatible PATENTFLOW_LLM_MAX_TOKENS=6000 .venv/bin/evalbench build-pools
+    ~/.lmstudio/bin/lms unload qwen/qwen3.5-9b
+    .venv/bin/evalbench validate
+
+- `keyword_planned_terms` asks the local model once per question for search terms and records
+  them in `../pools/plans/<question id>.json` (about 6 seconds a question). Later runs read the file.
+- `vector_search` embeds every passage of the corpus the first time (measured here: about 15 to
+  20 minutes on the processor) and keeps the vectors under `var/evalbench/dense/`.
+- If either cannot run, the pool is still built, the command prints `SKIPPED` with the reason,
+  and `validate` reports a `partial pool (N of 3 retrievers)`. A pool that is built is never
+  rebuilt, so read the output BEFORE committing: delete `../pools/` and build again if you
+  wanted all three.
+- To see what each retriever would add without touching this folder:
+  `.venv/bin/python benchmarks/evalbench/pool_overlap.py /tmp/some-empty-folder`.

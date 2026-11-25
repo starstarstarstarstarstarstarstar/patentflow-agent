@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -25,6 +26,14 @@ from evalbench.schema import CorpusDocument, QuestionItem, SupportItem, SupportL
 
 class AdapterError(RuntimeError):
     """The adapter was asked for something it cannot do. The message says what and why."""
+
+
+class RetrieverSkipped(AdapterError):
+    """One retriever cannot answer one question right now. The message is the reason.
+
+    This is not a crash: the harness catches it, leaves the retriever out for that question
+    and writes the reason down. It must never be answered by quietly using another retriever.
+    """
 
 
 class _Shape(BaseModel):
@@ -89,12 +98,42 @@ class Adapter(ABC):
     def prepare(self, corpus: Sequence[CorpusDocument]) -> None:
         """Hand the adapter the frozen corpus. Called once, before any retrieval."""
 
+    def use_dataset(self, folder: Path, *, may_write: bool) -> None:  # noqa: B027
+        """Tell the adapter which dataset folder it is working on. Called before `prepare`.
+
+        An adapter that keeps recorded side files in the dataset (for example the search terms
+        a language model once planned for each question) reads them from here. `may_write` is
+        True only while pools are being built; a scoring run never lets an adapter write into
+        the dataset or call a model on its behalf. The default does nothing.
+        """
+
+    def files_written(self) -> tuple[str, ...]:
+        """Dataset files (paths relative to the folder) this adapter wrote since `use_dataset`.
+
+        The pool builder pins them in the manifest, so a recorded side file cannot change
+        unnoticed afterwards.
+        """
+        return ()
+
     def retrievers(self) -> tuple[str, ...]:
         """Names of the retrievers this adapter can run right now."""
         return ()
 
+    def retrievers_planned(self) -> tuple[str, ...]:
+        """Every retriever the pooling plan names, whether or not it can run right now.
+
+        A pool is "partial" when fewer than all of these contributed to it. The default is the
+        runnable ones followed by the ones reported as unavailable.
+        """
+        can_run = self.retrievers()
+        return can_run + tuple(n for n in self.retrievers_not_built() if n not in can_run)
+
     def retrievers_not_built(self) -> dict[str, str]:
-        """Retrievers the plan names but this adapter cannot run, each with the reason."""
+        """Retrievers the plan names but this adapter cannot run at all right now, with the reason.
+
+        (A retriever that can run for some questions and not for others is listed by
+        `retrievers` and raises `RetrieverSkipped` where it cannot.)
+        """
         return {}
 
     def retriever_config(self, retriever: str) -> dict[str, str | int | float | bool | None]:

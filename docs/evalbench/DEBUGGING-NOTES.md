@@ -230,3 +230,48 @@ fact lists use `minmax(0, 1fr)` so a long checksum breaks instead of widening th
 **Exercise.** In `report.py`, put `white-space: nowrap;` back into the `.none` rule, run the two
 commands above, and open `WORK/report-demo-made-up-labels--recorded.png`. Which column is gone?
 Then run `.venv/bin/pytest tests/test_evalbench_report.py`. Does any test notice?
+
+## 9. An expected list that I sorted in my head instead of by the alphabet (2026-11-25)
+
+**What went wrong, in plain words.** A new test built a pool from two retrievers and checked
+their names with `sorted(names) == ["keyword_question", "keyword_planned_terms"]`. The code was
+right and the test failed. `sorted` puts text in alphabetical order, letter by letter: both
+names start with `keyword_`, and then `p` (planned) comes before `q` (question). I had written
+the expected list in the order I think of the retrievers, not in the order `sorted` returns.
+
+**Where.** `tests/test_evalbench_retrievers.py`, function
+`test_vector_search_without_its_pieces_is_skipped_and_says_why`, the line that checks
+`tag["retrievers"]`.
+
+**How it was reproduced.** `.venv/bin/pytest tests/test_evalbench_retrievers.py`: two failures
+(the test runs twice, once per missing piece), each saying
+`At index 0 diff: 'keyword_planned_terms' != 'keyword_question'`.
+
+**The failing test.** The test itself. The message showed both lists held the same two names.
+
+**The fix.** The order does not matter for what the test checks (which retrievers ran), so it
+now compares sets: `set(tag["retrievers"]) == {KEYWORD_QUESTION, PLANNED_TERMS}`. A set has no
+order, so the question "which order?" cannot be answered wrongly.
+
+**Exercise.** In a Python prompt type `sorted(["b_question", "b_planned", "a"])` and predict the
+answer first. Then say when you would compare two lists and when two sets.
+
+## 10. One more key in a dictionary broke a test that compared the whole dictionary (2026-11-25)
+
+**What went wrong, in plain words.** To report partial pools I added a count `pools_partial` to
+the dictionary `evalbench validate` prints. An existing test compared that whole dictionary
+with `==` against a hand-written one, so one extra key made it fail, although every old number
+was unchanged. The test was right to be strict: it is the written list of what the validator
+counts, and existing tests are not edited to make new code pass.
+
+**Where.** `src/evalbench/runner.py`, function `_counts`; the test is
+`tests/test_evalbench_runner.py::test_tiny_dataset_validates`.
+
+**How it was reproduced.** `.venv/bin/pytest`: `Left contains 1 more item: {'pools_partial': 2}`.
+
+**The fix.** The count moved out of `counts` into its own field, `Validation.partial_pools`
+(with a default of 0, so every existing caller still works). It is a warning about how the
+pools were made, not a count of what the dataset holds, so it reads better there anyway.
+
+**Exercise.** `{"a": 1} == {"a": 1, "b": 2}` is False. Write the comparison that asks only
+"does the second dictionary contain everything in the first?" (hint: `.items()` and `<=`).

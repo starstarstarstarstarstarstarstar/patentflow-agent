@@ -466,6 +466,23 @@ def section_retrieval(result: Mapping | None) -> str:
         why = r.get("reason") or r["status"]
         out.append(f'<p class="note">{escape(why[:1].upper() + why[1:])}. Nothing is scored.</p>')
         out.append(table(head, [[words(AWAITING)] * len(head)]))
+    pools = r.get("pools") or {}
+    if pools.get("partial"):
+        # Said before any number: a recall measured against a partial pool reads too high for
+        # the retrievers that built it.
+        out.append(
+            f'<p class="note"><span class="flag">PARTIAL POOLS</span> {pools["partial"]} of '
+            f"{pools['current']} current pools are partial. "
+            f"{escape(pools['warning'])}</p><ul>"
+        )
+        for qid, pool in pools["per_question"].items():
+            if pool["partial"]:
+                missing = "; ".join(f"{n}: {why}" for n, why in pool["skipped"].items())
+                out.append(
+                    f"<li><code>{escape(qid)}</code>: {escape(pool['status'])}. "
+                    f"Missing: {escape(missing)}</li>"
+                )
+        out.append("</ul>")
     for name, data in (r.get("retrievers") or {}).items():
         s = data["summary"]
         out.append(f"<h3>Retriever: <code>{escape(name)}</code></h3>")
@@ -516,11 +533,11 @@ def section_retrieval(result: Mapping | None) -> str:
         out.append(table(head, rows, numeric=(1, 2, 3, 4)))
     not_built = r.get("retrievers_not_built") or {}
     if not_built:
-        out.append("<h3>Retrievers the plan names that are not built</h3><ul>")
+        out.append("<h3>Planned retrievers that cannot run here</h3><ul>")
         out += [f"<li><code>{escape(n)}</code>: {escape(why)}</li>" for n, why in not_built.items()]
         out.append(
-            '</ul><p class="muted">Until they exist a pool holds one retriever\'s nominations, and '
-            "that retriever's recall against its own pool says little.</p>"
+            '</ul><p class="muted">A pool built without them is a partial pool: it holds fewer '
+            "nominations, and a retriever's recall against a pool it helped build says little.</p>"
         )
     out.append("</section>")
     return "".join(out)

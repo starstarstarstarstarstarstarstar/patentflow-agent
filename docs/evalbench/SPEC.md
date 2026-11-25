@@ -71,6 +71,23 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   model, so neither can run in the reproducible tier; the pool index records them as not built.
   Until they exist a pool holds one retriever's top 10, and "pooled" recall of that retriever
   against its own pool says little: do not compare systems on it.
+- 2026-11-25 (later): the two missing retrievers were built, so a pool can now come from all
+  three. `vector_search` = meaning-based search with the embedding model the art search already
+  uses (bge-small, on the processor), exact comparison with every passage, a document scoring
+  as its best passage; the passage vectors are cached under `var/evalbench/dense/` in a folder
+  named after a hash of the corpus content and the model settings. `keyword_planned_terms` =
+  keyword search on the terms PatentFlow's plan stage writes; each plan is recorded once in
+  `pools/plans/<question id>.json` (model name, question hash, terms), pinned in the manifest
+  and read back afterwards. Both are local-only: when the model files, the optional packages
+  or a plan are missing, the retriever is skipped, the reason is written into
+  `pools/index.json` (`skipped`), and `evalbench validate`, the result file and the HTML report
+  call the pool a "partial pool (N of 3 retrievers)". A skipped retriever is never replaced by
+  another one. Only `evalbench build-pools` may write a plan; a scoring run only reads them.
+  Reason: with one retriever a pool is just that retriever's own top 10, and recall against it
+  says little. No change to `schema.py`. The adapter contract (`adapters/base.py`) gained
+  optional methods only: `use_dataset`, `files_written`, `retrievers_planned`, and the
+  exception `RetrieverSkipped`. Pool index entries gained `planned`, `contributed`, `skipped`.
+  The real drafts are still not frozen and no real pool exists: the owner does both.
 - 2026-11-25: a pool that is current is never rebuilt, and a stale pool of a question that
   already has relevance judgments cannot be rebuilt at all (the edited question needs a new id).
   Reason: a judgment is about one question text and one document. Adding nominations from a

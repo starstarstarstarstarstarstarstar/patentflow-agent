@@ -15,7 +15,7 @@ from evalbench.adapters import load_adapter
 from evalbench.adapters.base import Adapter, AdapterError, RankedDocs, check_ranking
 from evalbench.adapters.patentflow import (
     KEYWORD_QUESTION,
-    NOT_BUILT,
+    PLANNED,
     PatentFlowAdapter,
     question_terms,
 )
@@ -32,14 +32,18 @@ def adapter():
     return a
 
 
-def test_it_is_an_adapter_and_says_what_is_not_built(adapter):
+def test_it_is_an_adapter_and_names_the_three_planned_retrievers(adapter):
     assert isinstance(adapter, Adapter) and adapter.name == "patentflow"
-    assert adapter.retrievers() == (KEYWORD_QUESTION,)
-    assert set(adapter.retrievers_not_built()) == {"keyword_planned_terms", "vector_search"}
-    assert all(reason.startswith("not built") for reason in NOT_BUILT.values())
-    for name in NOT_BUILT:
-        with pytest.raises(AdapterError, match="not built"):
-            adapter.retrieve(tiny_questions()[0], name, 10)
+    assert adapter.retrievers_planned() == PLANNED
+    assert PLANNED == ("keyword_question", "keyword_planned_terms", "vector_search")
+    # Every planned retriever is either runnable or listed as unavailable WITH a reason; none
+    # is silently missing. (Whether vector search can run depends on the machine: see
+    # tests/test_evalbench_retrievers.py for both cases.)
+    assert set(adapter.retrievers()) | set(adapter.retrievers_not_built()) == set(PLANNED)
+    assert KEYWORD_QUESTION in adapter.retrievers()
+    assert all(why.startswith("skipped: ") for why in adapter.retrievers_not_built().values())
+    with pytest.raises(AdapterError, match="no retriever 'nonsense'"):
+        adapter.retrieve(tiny_questions()[0], "nonsense", 10)
     assert adapter.describe()["verifier_version"] == 3
 
 

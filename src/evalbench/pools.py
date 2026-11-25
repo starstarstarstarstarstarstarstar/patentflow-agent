@@ -15,7 +15,13 @@ Files written, all inside the dataset folder (the labelling page reads exactly t
 
     questions.jsonl            frozen QuestionItems
     pools/<question id>.jsonl  one PoolEntry per pooled document, in shuffled order
-    pools/index.json           per pool: the question hash, k, the seed, the retrievers used
+    pools/index.json           per pool: the question hash, k, the seed, the retrievers that
+                               contributed, and the ones that were skipped with the reason
+
+A pool is meant to come from every retriever the adapter plans (three for PatentFlow). When
+one could not run, the pool is still built, but it is a *partial pool* and every place that
+shows it says so: a pool from fewer retrievers finds fewer of the relevant documents, so a
+score measured against it flatters the retrievers that did run.
 """
 
 from __future__ import annotations
@@ -25,7 +31,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from evalbench.adapters.base import Adapter, check_ranking
+from evalbench.adapters.base import Adapter, RetrieverSkipped, check_ranking
 from evalbench.io import (
     file_entry,
     load_manifest,
@@ -191,6 +197,49 @@ def pool_state(dataset: Path | str, question: QuestionItem, index: dict) -> str:
     return "current"
 
 
+def pool_coverage(tag: dict) -> tuple[int, int] | None:
+    """(retrievers that ran, retrievers planned) for one pool's index entry.
+
+    None for a pool written before the plan was recorded: how complete it is, is unknown.
+    """
+    planned = tag.get("planned")
+    if not planned:
+        return None
+    ran = tag.get("retrievers", {})
+    return sum(1 for name in planned if name in ran), len(planned)
+
+
+def coverage_text(tag: dict) -> str:
+    """The words every report uses for a pool: "partial pool (2 of 3 retrievers)"."""
+    coverage = pool_coverage(tag)
+    if coverage is None:
+        return "pool of unknown completeness (built before the planned retrievers were recorded)"
+    ran, planned = coverage
+    kind = "full" if ran == planned else "partial"
+    return f"{kind} pool ({ran} of {planned} retrievers)"
+
+
+def is_partial(tag: dict) -> bool:
+    coverage = pool_coverage(tag)
+    return coverage is not None and coverage[0] < coverage[1]
+
+
+def overlap(entries: Sequence[PoolEntry]) -> dict[str, dict[str, int]]:
+    """Per retriever: how many documents of one pool it nominated, and how many ONLY it did.
+
+    `alone` is the number the pool would lose without that retriever. This describes the pool;
+    it says nothing about which retriever is better, because no document has been judged.
+    """
+    table: dict[str, dict[str, int]] = {}
+    for entry in entries:
+        names = {n.retriever for n in entry.nominations}
+        for name in names:
+            row = table.setdefault(name, {"nominated": 0, "alone": 0})
+            row["nominated"] += 1
+            row["alone"] += len(names) == 1
+    return dict(sorted(table.items()))
+
+
 @dataclass(frozen=True)
 class PoolCheck:
     problems: tuple[str, ...]  # something is wrong and must be fixed
@@ -237,6 +286,12 @@ def check_pools(
             problems.extend(f"{qid}: its pool {b}" for b in bad)
         else:
             current.append(qid)
+            if is_partial(tagged[qid]):
+                # Not an error (the pool can be judged), but it must never go unsaid.
+                skipped = "; ".join(
+                    f"{name}: {why}" for name, why in tagged[qid].get("skipped", {}).items()
+                )
+                notes.append(f"{qid}: {coverage_text(tagged[qid])}. Missing: {skipped}")
 
     pools_dir = dataset / POOLS_DIR
     on_disk = {p.stem for p in pools_dir.glob("*.jsonl")} if pools_dir.is_dir() else set()
@@ -279,6 +334,11 @@ class PoolBuild:
     kept: list[str] = field(default_factory=list)  # question ids whose current pool was left alone
     retrievers: list[str] = field(default_factory=list)
     not_built: dict[str, str] = field(default_factory=dict)
+    planned: list[str] = field(default_factory=list)
+    # question id -> {retriever: why it did not contribute to that question's pool}
+    skipped: dict[str, dict[str, str]] = field(default_factory=dict)
+    # question id -> "partial pool (2 of 3 retrievers)" / "full pool (3 of 3 retrievers)"
+    coverage: dict[str, str] = field(default_factory=dict)
 
 
 def build_pools(
@@ -291,8 +351,10 @@ def build_pools(
 ) -> PoolBuild:
     """Build the pool of every frozen question that has none (or a stale one, if allowed).
 
-    A pool that is current is never rebuilt: judgments may already hang on it. Nothing is
-    written unless every check passes first.
+    Every retriever the adapter can run is used (or only the ones named in `retrievers`). A
+    retriever that cannot run, for all questions or for one, is left out of that pool and the
+    reason is written next to it in the index. A pool that is current is never rebuilt:
+    judgments may already hang on it. No pool is written unless every check passes first.
     """
     dataset = Path(dataset)
     if k < 1:
@@ -335,25 +397,51 @@ def build_pools(
 
     corpus = read_jsonl(dataset / CORPUS_FILE, CorpusDocument)
     known = {d.doc_id for d in corpus}
+    # may_write=True: this is the one command during which an adapter may record a side file
+    # in the dataset (PatentFlow: the search terms its model planned for a question).
+    adapter.use_dataset(dataset, may_write=True)
     adapter.prepare(corpus)
 
-    result = PoolBuild(retrievers=names, not_built=dict(not_built))
+    planned = list(adapter.retrievers_planned())
+    result = PoolBuild(retrievers=names, not_built=dict(not_built), planned=planned)
     new_pools: dict[str, list[PoolEntry]] = {}
-    for q in questions:
-        if states[q.item_id] == "current":
-            result.kept.append(q.item_id)
-            continue
-        rankings: dict[str, Sequence[str]] = {}
-        for name in names:
-            ranked = adapter.retrieve(q, name, k)
-            problems = check_ranking(ranked, known, k)
-            if problems:
-                raise PoolError("; ".join(problems))
-            rankings[name] = ranked.doc_ids
-        entries = merge_rankings(q.item_id, rankings)
-        if not entries:
-            raise PoolError(f"{q.item_id}: no retriever returned any document")
-        new_pools[q.item_id] = entries
+    ran: dict[str, dict[str, int]] = {}
+    try:
+        for q in questions:
+            if states[q.item_id] == "current":
+                result.kept.append(q.item_id)
+                continue
+            rankings: dict[str, Sequence[str]] = {}
+            # Start from the retrievers that cannot run at all, or were not asked for.
+            skipped = {
+                name: not_built.get(name, "not asked for (--retriever named others)")
+                for name in planned
+                if name not in names
+            }
+            for name in names:
+                try:
+                    ranked = adapter.retrieve(q, name, k)
+                except RetrieverSkipped as e:
+                    # This retriever cannot answer THIS question. Write down why and go on;
+                    # the pool is then partial and is reported as partial.
+                    skipped[name] = str(e)
+                    continue
+                problems = check_ranking(ranked, known, k)
+                if problems:
+                    raise PoolError("; ".join(problems))
+                rankings[name] = ranked.doc_ids
+            entries = merge_rankings(q.item_id, rankings)
+            if not entries:
+                raise PoolError(f"{q.item_id}: no retriever returned any document")
+            new_pools[q.item_id] = entries
+            ran[q.item_id] = {name: len(docs) for name, docs in rankings.items()}
+            result.skipped[q.item_id] = skipped
+    finally:
+        # A side file the adapter recorded (a plan that cost a model call) is kept and pinned
+        # even if a later question fails: the next build reads it instead of asking again.
+        side_files = list(adapter.files_written())
+        if side_files:
+            pin_files(dataset, side_files)
 
     # Every check has passed: only now write.
     tagged = dict(index.get("pools", {}))
@@ -372,8 +460,14 @@ def build_pools(
             "k": k,
             "seed": POOL_SEED,
             "adapter": adapter.name,
-            "retrievers": {name: adapter.retriever_config(name) for name in names},
+            # Only the retrievers that really ran for this question, with their settings.
+            "retrievers": {name: adapter.retriever_config(name) for name in ran[q.item_id]},
+            "planned": planned,
+            # How many documents each one proposed (0 = it ran and found nothing).
+            "contributed": ran[q.item_id],
+            "skipped": result.skipped[q.item_id],
         }
+        result.coverage[q.item_id] = coverage_text(tagged[q.item_id])
         result.built[q.item_id] = len(entries)
         written.append(f"{POOLS_DIR}/{q.item_id}.jsonl")
 
@@ -382,7 +476,8 @@ def build_pools(
             "schema": POOLS_SCHEMA,
             "note": (
                 "A pool is the union of the top k documents of each retriever, shuffled by hash. "
-                "A document outside a pool is unjudged, which means unknown, not irrelevant."
+                "A document outside a pool is unjudged, which means unknown, not irrelevant. "
+                "A pool with an entry under 'skipped' is a partial pool."
             ),
             "not_built": dict(not_built),
             "pools": tagged,
