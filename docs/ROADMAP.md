@@ -138,6 +138,16 @@ built yet." Without it, a new system's unjudged documents can never be added for
 
 ### E7. The LLM-judge test. PROPOSAL (agreed in outline, SPEC decision 7)
 
+**Status 2026-11-26: BUILT AND MEASURED, THE JUDGE FAILED.** `src/evalbench/judge.py` judges a
+support item with local Qwen 3.5 9B; its 200 labels are in
+`datasets/patent-chem-v1/provisional/support_judge_labels.jsonl` as provisional AI labels. Against
+the 72 expert labels kappa is 0.562 (0.411 to 0.705), and 0.426 on the 56 labels that were not
+AI-led; 0.70 was needed, the rule was committed before the run. By construction: 18 of 20 clean
+items accepted, 19 of 20 planted faults rejected. Not as first written below: no development
+and held-out split was made, because the prompt is the guide and was tuned on no item, so all
+72 labels were test items; the judge is the same model that wrote the system-output statements.
+No score uses the judge's labels. Read `docs/evalbench/JUDGE.md`.
+
 The pass marks are already frozen in the SPEC: kappa against the expert of at least 0.70 and no
 more than 0.10 below the expert's own retest kappa. It needs enough expert labels to split by
 document into a development set and a held-out set. With 60 labels it would be too small to

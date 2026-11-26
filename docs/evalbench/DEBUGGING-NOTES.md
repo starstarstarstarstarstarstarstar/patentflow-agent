@@ -521,3 +521,37 @@ which is what the new rule forbids. They now run with a facts file for the test 
 **Exercise.** `docs/evalbench/label-log-facts.json` holds lists of item ids and no counts.
 The counts ("0 of 6", "16 of 72") are worked out on every run. What could go wrong if the
 file held the counts instead, and somebody later corrected a label?
+
+## 17. A check that searched the text of a schema found a word in a comment (2026-11-26)
+
+**Cause, in plain English.** Local Qwen silently ignores a JSON schema that uses `maxLength` or
+`pattern`, so the model client refuses such a schema before sending it. The first version of
+that check turned the schema into text and looked for the word. But a Pydantic class's
+docstring becomes the schema's `description`, and the judge's answer class had a docstring
+that said "No `maxLength` and no `pattern` anywhere". The schema USED neither word as a rule;
+it only MENTIONED them. A text search cannot tell using from mentioning.
+
+**Where.** `src/evalbench/llm.py`, function `answer_schema` (the check), and
+`tests/test_evalbench_judge.py`, which made the same mistake with `str(schema)`.
+
+**How it was reproduced.** `.venv/bin/pytest tests/test_evalbench_judge.py`: the test
+`test_the_answer_schema_has_nothing_that_switches_structured_output_off` failed with
+"'maxLength' is contained here: ... No `maxLength` and no `pattern` anywhere".
+
+**The failing test.** That one, seen to fail. Added after the fix:
+`test_a_description_that_mentions_a_banned_word_is_not_a_banned_key`.
+
+**The fix.** `schema_keys` in `src/evalbench/llm.py` walks the schema and collects every KEY
+(the names on the left of each colon), going into nested dictionaries and lists. The check
+asks whether a banned word is one of those keys. A word inside a description is a value, not
+a key, so it no longer counts.
+
+**Why it mattered more than it looks.** The check in `answer_schema` searched for the word in
+double quotes, the test searched without them. So the client let the schema through and the
+test refused it: two checks of one rule that disagreed. The key walk is now the only way
+either of them asks the question.
+
+**Exercise.** A field declared as `text: str = Field(max_length=10)` puts `"maxLength": 10`
+into the schema. Write down what `schema_keys` returns for
+`{"properties": {"text": {"type": "string", "maxLength": 10}}}`, then check it in a Python
+shell.

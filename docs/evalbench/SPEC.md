@@ -224,6 +224,16 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - Provisional pass marks, frozen before testing: kappa against the expert of at least 0.70 and
   no more than 0.10 below the expert's own re-test kappa. The re-test figure is a reference, not
   a ceiling. Passing is necessary, not sufficient, if the sample is small or unstable.
+- 2026-11-26: built on the owner's order to build without stopping (`evalbench.judge`,
+  `docs/evalbench/JUDGE.md`), earlier than this decision planned. The pass marks were applied
+  as written and fixed in commit a33e4f7 before any item was judged, with three things settled
+  beforehand: kappa must reach 0.70 on all expert labels and on the labels that were not
+  AI-led; no retest exists, so the second mark is "not measurable", neither met nor failed;
+  an unanswered item counts as a disagreement. No development set was split off: the prompt is
+  the guide and was tuned on no benchmark item, so all 72 labels were test items. Result: FAIL
+  (kappa 0.562 on 72, 0.426 on 56). The judge is the same model that wrote the system-output
+  statements, which this decision said it should not be; that is a stated limit. Its labels are
+  provisional AI and enter no score.
 
 **8. Boundary with examining work.**
 

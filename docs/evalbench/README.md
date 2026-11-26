@@ -62,7 +62,10 @@ What the two files hold today, on the real dataset:
   `null`, never 0.
 - The **provisional** section scores PatentFlow's verifier against the 40 AI-written labels.
   It is drawn in its own dashed box titled "NOT A RESULT".
-- **Retrieval** is not scored: no question is frozen.
+- The **LLM judge** section says whether the judge passed its calibration against the expert
+  labels. Today it says FAILED, and that its labels score nothing (`JUDGE.md`).
+- **Retrieval** is not scored: the 12 questions are frozen and pooled, but no document has a
+  relevance judgment.
 - The **recorded** section is empty: no run with a language model has been recorded.
 
 ![The expert section of the real report on 2026-11-26: the controls stand above the scores](img/report-real-expert-with-controls.png)
@@ -254,8 +257,11 @@ Read these before quoting anything.
 - Real key presses on the labelling page are checked by a browser script
   (`benchmarks/evalbench/label_page_shots.py`), not by the tests.
 - The deny-list scan of git history cannot see inside old versions of a compressed file.
-- No LLM judge, no second model, no experiment tracker, no PDF or OCR input: out of scope
-  (SPEC, "Not in the MVP").
+- An LLM judge for support items exists and FAILED its calibration on 2026-11-26 (kappa 0.562
+  against the 72 expert labels, 0.70 needed; `JUDGE.md`). Its labels are provisional AI and no
+  score uses them.
+- No second model, no experiment tracker, no PDF or OCR input: out of scope (SPEC, "Not in
+  the MVP").
 
 **Before any public release, two gates are still closed** (SPEC decision 8): the
 redistribution check and a deny-list scan of the full git history on the day of release. A
@@ -290,9 +296,10 @@ All six lines are met since the push of 2026-11-25.
 | Path | What |
 |---|---|
 | `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
-| `docs/evalbench/DEBUGGING-NOTES.md` | twelve real bugs from the build, each with a short exercise |
+| `docs/evalbench/DEBUGGING-NOTES.md` | seventeen real bugs from the build, each with a short exercise |
+| `docs/evalbench/JUDGE.md` | the LLM judge for support items: its rule, the measurement, the verdict (FAIL), the limits |
 | `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
-| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list |
+| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list, LLM judge (`judge.py`) and its model client (`llm.py`) |
 | `src/evalbench/adapters/` | the adapter contract and the one PatentFlow adapter |
 | `ui/evalbench_label.py` | the labelling page |
 | `benchmarks/evalbench/` | scripts run by hand: corpus build, the draw, question drafts, pool overlap, screenshots |

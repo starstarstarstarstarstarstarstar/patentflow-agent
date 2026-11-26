@@ -691,6 +691,153 @@ def section_provisional(result: Mapping | None) -> str:
     return "".join(out)
 
 
+def _num(value: float | None, pair: Sequence[float] | None = None) -> str:
+    """A kappa (not a percentage): three decimals, with its interval when there is one."""
+    if value is None:
+        return words(NOT_MEASURED)
+    if not pair:
+        return f"{value:.3f}"
+    return f'{value:.3f} <span class="muted">({pair[0]:.3f} to {pair[1]:.3f})</span>'
+
+
+def _in_brackets(pair: Sequence[float] | None) -> str:
+    """'(95% interval 83.9% to 100.0%)', greyed, after a count. Nothing when there is none."""
+    if not pair:
+        return ""
+    return f'<span class="muted">(95% interval {interval(pair, "")})</span>'
+
+
+JUDGE_GROUPS = (
+    ("all_expert_labels", "All expert labels"),
+    ("not_ai_led", "Labels that were not AI-led"),
+    ("system_outputs_only", "System outputs only"),
+)
+
+
+def section_judge(result: Mapping | None) -> str:
+    """The LLM judge: did it pass its calibration, and what the measurement was.
+
+    A judge that failed is shown as failed. Nothing in this page is scored with its labels,
+    pass or fail: this section is about the judge, not about the system.
+    """
+    block = ((result or {}).get("citation_verification") or {}).get("llm_judge")
+    out = [
+        '<section id="llm-judge" class="provisional"><span class="tag">Provisional AI</span>',
+        "<h2>LLM judge for support items: calibration against the expert labels</h2>",
+    ]
+    if not block or block.get("verdict") is None:
+        why = (block or {}).get("reason") or "this result file has no judge section"
+        out.append(f"<p>{words('Not measured: ' + why)}.</p></section>")
+        return "".join(out)
+
+    passed = block["verdict"] == "PASS"
+    gap = block["c2_gap_to_retest"]
+    if passed:
+        headline = (
+            '<p class="note"><strong>JUDGE: PASSED its calibration.</strong> It is still a '
+            "provisional AI labeller: its labels are never an expert label and are not mixed "
+            "into any score on this page.</p>"
+        )
+    else:
+        headline = (
+            '<p class="note"><span class="flag">JUDGE: FAILED</span> <strong>The judge did not '
+            "pass its calibration. Its labels score nothing: no figure on this page uses them."
+            "</strong></p>"
+        )
+    out.append(headline)
+    out.append(
+        "<p>The rule was fixed before the judge saw any item: Cohen's kappa against the expert of "
+        f"at least {block['kappa_min']:.2f}, on all expert labels and on the labels that were not "
+        f"AI-led, and at most {block['gap_max']:.2f} below the expert's own retest kappa. "
+        f"Gap to the retest: <strong>{escape(gap)}</strong>"
+        + (
+            " (no retest of enough items exists, so this half of the rule could not be applied)."
+            if gap == "not measurable"
+            else "."
+        )
+        + "</p>"
+    )
+    rows = []
+    for key, name in JUDGE_GROUPS:
+        g = block["groups"][key]
+        rows.append(
+            [
+                name,
+                count(g["n"]),
+                _num(g["kappa"], g.get("kappa_interval")),
+                with_interval(g["raw_agreement"], g.get("raw_agreement_interval")),
+                _num(g.get("supported_or_not_kappa")),
+                count(g.get("no_answer", 0)),
+            ]
+        )
+    out.append(
+        table(
+            [
+                "Judge against expert",
+                "Items",
+                "Kappa, four labels (95% interval)",
+                "Same label (95% interval)",
+                "Kappa, supported or not",
+                "No answer",
+            ],
+            rows,
+            numeric=range(1, 6),
+        )
+    )
+    out.append(
+        f'<p class="muted">Kappa is agreement beyond chance: 1 is perfect, 0 is chance. Kappa '
+        f"interval: {escape(block['kappa_interval_method'])}. An item the judge did not answer "
+        "counts as a disagreement.</p>"
+    )
+    out.append("<h3>All expert labels: expert label against judge label</h3>")
+    out.append(
+        _confusion(block["groups"]["all_expert_labels"]["confusion_matrix"], "Expert", "")
+        .replace("system verdict", "judge label")
+        .replace("System verdict", "Judge label")
+    )
+    c = block["constructed"]
+    out.append("<h3>The judge on the constructed items (by construction, no human label)</h3>")
+    out.append(
+        facts(
+            [
+                (
+                    "Clean items the judge calls supported",
+                    f"{of(c['clean_passed'], c['clean_n'])} "
+                    f"{_in_brackets(c['clean_passed_interval'])}",
+                ),
+                (
+                    "Planted faults the judge rejects",
+                    f"{of(c['planted_rejected'], c['planted_n'])} "
+                    f"{_in_brackets(c['planted_rejected_interval'])}"
+                    + (
+                        f' <span class="muted">let through: {_ids(c["planted_let_through"])}</span>'
+                        if c["planted_let_through"]
+                        else ""
+                    ),
+                ),
+                (
+                    "Items judged",
+                    f"{block['items_judged']} of {block['items_total']}; "
+                    f"{block['decided_by_address_check']} decided by the address check alone "
+                    "(quote not in the passage), without asking the model",
+                ),
+                ("Judge", escape(", ".join(block["labeler_ids"]))),
+            ]
+        )
+    )
+    out.append(
+        '<p class="note">Limit: the expert labels come from one labeller, with a measured miss rate '
+        "of their own (the attention check beside the expert score above). Agreement with that "
+        "labeller is not the same as being right, and disagreement is not the same as being "
+        "wrong: on a planted fault the labeller accepted, a correct judge is counted as "
+        "disagreeing.</p>"
+    )
+    out.append(
+        f'<p class="muted">Label file: <code>{escape(block["label_file"])}</code></p></section>'
+    )
+    return "".join(out)
+
+
 def _spread_row(name: str, s: Mapping, fmt, hide: str | None = None) -> list[str]:
     """One measure across the repeats: each repeat, then mean, then range."""
     if hide:
@@ -871,6 +1018,7 @@ def render(
         section_expert(reproducible),
         section_retrieval(reproducible),
         section_provisional(reproducible),
+        section_judge(reproducible),
         section_recorded(recorded, ds if reproducible else None),
         section_limitations(reproducible),
     ]

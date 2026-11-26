@@ -77,6 +77,7 @@ def test_tiny_dataset_validates(tiny):
         "pools_current": 2,
         "expert_support_records": 5,
         "provisional_support_records": 2,
+        "judge_support_records": 0,
         "expert_relevance_records": 4,
     }
 

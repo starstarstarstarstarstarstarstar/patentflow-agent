@@ -159,6 +159,18 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"(provisional AI labels, not a result: n={cv['provisional_ai']['n']} "
             f"accuracy={cv['provisional_ai']['accuracy']:.3f})"
         )
+    judge = cv["llm_judge"]
+    if judge["verdict"] is None:
+        print(f"judge     not measured: {judge['reason']}")
+    else:
+        everyone = judge["groups"]["all_expert_labels"]
+        alone = judge["groups"]["not_ai_led"]
+        print(
+            f"judge     {judge['verdict']} (provisional AI, scores nothing): kappa "
+            f"{everyone['kappa']:.3f} on n={everyone['n']}, {alone['kappa']:.3f} on the "
+            f"{alone['n']} labels not AI-led; needs {judge['kappa_min']:.2f} on both; "
+            f"gap to retest {judge['c2_gap_to_retest']}"
+        )
     print(f"retrieval {result['retrieval']['status']}")
     print(f"written   {path}")
     return 0

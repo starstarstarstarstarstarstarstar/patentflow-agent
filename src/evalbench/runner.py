@@ -36,7 +36,8 @@ from evalbench.io import (
     sha256_file,
     verify_manifest,
 )
-from evalbench.label_facts import beside_the_score
+from evalbench.judge import calibrate
+from evalbench.label_facts import beside_the_score, load_facts
 from evalbench.labelling import (
     QUESTIONS_FILE,
     RELEVANCE_LABELS_FILE,
@@ -83,6 +84,9 @@ RESULT_SCHEMA = "evalbench.result/1"
 AWAITING = "awaiting expert labels"
 SUPPORT_ITEMS_FILE = "support_items.jsonl"
 PROVISIONAL_SUPPORT_FILE = "provisional/support_ai_labels.jsonl"
+# The LLM judge's labels (see `evalbench.judge`). A file of its own, on purpose: the judge is
+# a second AI labeller, and an item may hold one live AI record per file, not two in one.
+JUDGE_SUPPORT_FILE = "provisional/support_judge_labels.jsonl"
 # Folders the manifest does not pin: labels grow with every judgment, drafts are not released.
 UNPINNED_DIRS = ("labels", "drafts")
 SUPPORT_LABELS = [label.value for label in SupportLabel]
@@ -118,6 +122,7 @@ class Loaded:
     drafts: int = 0
     expert_support: list[SupportLabelRecord] = field(default_factory=list)
     provisional_support: list[SupportLabelRecord] = field(default_factory=list)
+    judge_support: list[SupportLabelRecord] = field(default_factory=list)
     relevance: list[RelevanceLabelRecord] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
@@ -290,6 +295,10 @@ def load_dataset(folder: Path | str) -> Loaded:
     _check_label_file(
         loaded, PROVISIONAL_SUPPORT_FILE, loaded.provisional_support, LabelerKind.ai, item_targets
     )
+    loaded.judge_support = _read(loaded, JUDGE_SUPPORT_FILE, SupportLabelRecord)
+    _check_label_file(
+        loaded, JUDGE_SUPPORT_FILE, loaded.judge_support, LabelerKind.ai, item_targets
+    )
     loaded.relevance = _read(loaded, RELEVANCE_LABELS_FILE, RelevanceLabelRecord)
     _check_label_file(
         loaded, RELEVANCE_LABELS_FILE, loaded.relevance, LabelerKind.expert, pool_targets
@@ -299,6 +308,10 @@ def load_dataset(folder: Path | str) -> Loaded:
         resolve([*loaded.expert_support, *loaded.provisional_support])
     except LabelFileError as e:
         loaded.problems.append(f"{SUPPORT_LABELS_FILE} + {PROVISIONAL_SUPPORT_FILE}: {e}")
+    try:
+        resolve([*loaded.expert_support, *loaded.judge_support])
+    except LabelFileError as e:
+        loaded.problems.append(f"{SUPPORT_LABELS_FILE} + {JUDGE_SUPPORT_FILE}: {e}")
     if not loaded.expert_support and not loaded.relevance:
         loaded.notes.append("labels: no expert label exists yet")
     return loaded
@@ -327,6 +340,7 @@ def _counts(loaded: Loaded) -> dict[str, int]:
         "pools_current": len(loaded.current_pools),
         "expert_support_records": len(loaded.expert_support),
         "provisional_support_records": len(loaded.provisional_support),
+        "judge_support_records": len(loaded.judge_support),
         "expert_relevance_records": len(loaded.relevance),
     }
 
@@ -477,6 +491,67 @@ def retest_agreement(records: Sequence[SupportLabelRecord]) -> dict:
             {"first": first, "retest": second, "count": n}
             for (first, second), n in sorted(agreement.disagreements.items())
         ],
+    }
+
+
+def judge_calibration(loaded: Loaded, facts_path: Path | str | None) -> dict:
+    """The LLM judge against the expert labels, or the reason it could not be measured.
+
+    The judge's labels are never used as gold anywhere in a run. This block only answers "may
+    this judge be leaned on?", and the answer is PASS or FAIL by the rule in `evalbench.judge`.
+    Never raises for a missing facts file: the result is still written, with the reason.
+    """
+
+    def unmeasured(status: str, reason: str) -> dict:
+        return {
+            "status": status,
+            "reason": reason,
+            "verdict": None,
+            "label_file": JUDGE_SUPPORT_FILE,
+            "provisional": True,
+        }
+
+    assert loaded.manifest is not None
+    if not loaded.judge_support:
+        return unmeasured("no judge labels", "no LLM judge has been run on this dataset")
+    expert_gold = _support_gold(loaded.expert_support, expert=True)
+    if not expert_gold:
+        return unmeasured("not calibrated", "there is no expert label to calibrate against")
+    if facts_path is None or not Path(facts_path).is_file():
+        return unmeasured(
+            "not calibrated",
+            "no label facts file was given, so the AI-led labels and the planted faults are "
+            "not known to this run",
+        )
+    try:
+        facts = load_facts(facts_path)
+    except ValueError as e:
+        return unmeasured("not calibrated", str(e))
+    if (facts.dataset_name, facts.dataset_version) != (
+        loaded.manifest.name,
+        loaded.manifest.version,
+    ):
+        return unmeasured(
+            "not calibrated",
+            f"the label facts file is about {facts.dataset_name} {facts.dataset_version}, "
+            f"not about {loaded.manifest.name} {loaded.manifest.version}",
+        )
+    retest = retest_agreement(loaded.expert_support)
+    # A retest kappa from a handful of pairs is not a reference worth comparing against.
+    retest_kappa = None if retest["too_small_to_interpret"] else retest["kappa"]
+    return {
+        "label_file": JUDGE_SUPPORT_FILE,
+        "reason": None,
+        **calibrate(
+            loaded.items,
+            # Live records only: a corrected judge record stays in the file but is not used.
+            [r.deciding for r in resolve(loaded.judge_support).values() if r.deciding],
+            expert_gold,
+            ai_led=facts.ai_led_items,
+            clean=facts.clean_items,
+            planted=facts.planted_fault_items,
+            retest_kappa=retest_kappa,
+        ),
     }
 
 
@@ -747,6 +822,9 @@ def run(
                     expert_records=loaded.expert_support,
                 ),
             },
+            # The LLM judge, measured against the expert. Its labels score nothing above or
+            # below: this block is about the judge itself.
+            "llm_judge": judge_calibration(loaded, label_facts),
             "provisional_ai": {
                 "provisional": True,
                 "warning": (

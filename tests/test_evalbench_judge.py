@@ -293,3 +293,133 @@ def test_a_judge_that_calls_everything_supported_fails():
     )
     assert result["verdict"] == "FAIL"
     assert result["groups"]["all_expert_labels"]["raw_agreement"] == pytest.approx(0.5)
+
+
+# --- the judge in a run and in the report ----------------------------------------------------
+# Imports sit here, beside the tests that use them: everything above needs no dataset at all.
+
+from evalbench_dummy import (  # noqa: E402
+    DummyAdapter,
+    add_expert_labels,
+    build_tiny_dataset,
+    support_label,
+    tiny_label_facts,
+)
+
+from evalbench.io import append_jsonl, file_entry, load_manifest, save_manifest  # noqa: E402
+from evalbench.report import render  # noqa: E402
+from evalbench.runner import JUDGE_SUPPORT_FILE, run, validate  # noqa: E402
+
+
+def _tiny_with_judge(tmp_path, judge_labels: dict[str, str], kind: str = "ai"):
+    """The tiny dataset with expert labels and a pinned judge file. Returns (folder, facts)."""
+    folder = build_tiny_dataset(tmp_path / "ds")
+    add_expert_labels(folder)
+    for item_id, label in judge_labels.items():
+        append_jsonl(
+            folder / JUDGE_SUPPORT_FILE,
+            support_label(f"judge-p1-{item_id}", item_id, label, kind=kind),
+        )
+    manifest = load_manifest(folder)
+    files = {**manifest.files, JUDGE_SUPPORT_FILE: file_entry(folder / JUDGE_SUPPORT_FILE)}
+    save_manifest(folder, manifest.model_copy(update={"files": files}))
+    return folder, tiny_label_facts(folder)
+
+
+def test_a_run_without_a_judge_file_says_the_judge_was_not_measured(tmp_path):
+    folder = build_tiny_dataset(tmp_path / "ds")
+    add_expert_labels(folder)
+    result = run(folder, DummyAdapter(), label_facts=tiny_label_facts(folder))
+    block = result["citation_verification"]["llm_judge"]
+    assert block["status"] == "no judge labels" and block["verdict"] is None
+    page = render(result)
+    assert "Not measured" in page and "JUDGE: FAILED" not in page and "JUDGE: PASSED" not in page
+
+
+def test_a_failed_judge_is_shown_as_failed_and_scores_nothing(tmp_path):
+    # This judge calls every item "supported". The expert did not: kappa is 0, far below 0.70.
+    everything = {f"s{n}": "supported" for n in range(1, 6)}
+    folder, facts = _tiny_with_judge(tmp_path, everything)
+    assert validate(folder).ok
+    result = run(folder, DummyAdapter(), label_facts=facts)
+    block = result["citation_verification"]["llm_judge"]
+    assert block["verdict"] == "FAIL"
+    assert block["groups"]["all_expert_labels"]["n"] == 5
+    assert block["groups"]["not_ai_led"]["n"] == 4  # s3 is AI-led in the tiny facts file
+    page = render(result)
+    assert "JUDGE: FAILED" in page and "Its labels score nothing" in page
+
+    # "Scores nothing": the expert and provisional scores are the same with or without it.
+    plain = build_tiny_dataset(tmp_path / "plain" / "ds")
+    add_expert_labels(plain)
+    without = run(plain, DummyAdapter(), label_facts=tiny_label_facts(plain))
+    for part in ("expert", "provisional_ai"):
+        for key in ("n", "accuracy", "confusion_matrix"):
+            got = result["citation_verification"][part][key]
+            assert got == without["citation_verification"][part][key]
+
+
+def test_a_judge_that_agrees_with_the_expert_passes_and_stays_provisional(tmp_path):
+    same = {
+        "s1": "supported",
+        "s2": "partial",
+        "s3": "supported",
+        "s4": "invalid_citation",
+        "s5": "invalid_citation",
+    }
+    folder, facts = _tiny_with_judge(tmp_path, same)
+    result = run(folder, DummyAdapter(), label_facts=facts)
+    block = result["citation_verification"]["llm_judge"]
+    assert block["verdict"] == "PASS" and block["provisional"] is True
+    assert block["c2_gap_to_retest"] == "not measurable"
+    page = render(result)
+    assert "JUDGE: PASSED" in page and "provisional AI labeller" in page
+
+
+def test_a_judge_file_must_hold_ai_records_only(tmp_path):
+    folder, _ = _tiny_with_judge(tmp_path, {"s6": "supported"}, kind="expert")
+    problems = validate(folder).problems
+    assert any(JUDGE_SUPPORT_FILE in p and "not 'ai' labels" in p for p in problems)
+
+
+def test_without_a_facts_file_the_judge_is_not_calibrated(tmp_path):
+    folder, _ = _tiny_with_judge(tmp_path, {"s1": "supported"})
+    block = run(folder, DummyAdapter())["citation_verification"]["llm_judge"]
+    assert block["status"] == "not calibrated" and block["verdict"] is None
+
+
+# --- the real dataset: the document must say what the run measures ----------------------------
+
+from pathlib import Path  # noqa: E402
+
+from evalbench.adapters import load_adapter  # noqa: E402
+from evalbench.label_facts import DEFAULT_FACTS_FILE  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+REAL = ROOT / "datasets" / "patent-chem-v1"
+
+
+@pytest.fixture(scope="module")
+def real_judge():
+    result = run(REAL, load_adapter("patentflow"), label_facts=ROOT / DEFAULT_FACTS_FILE)
+    return result["citation_verification"]["llm_judge"]
+
+
+def test_the_real_judge_file_covers_every_item_and_is_ai_only(real_judge):
+    assert real_judge["items_judged"] == real_judge["items_total"] == 200
+    assert real_judge["groups"]["all_expert_labels"]["n"] == 72
+    assert real_judge["groups"]["not_ai_led"]["n"] == 56
+    assert real_judge["constructed"]["clean_n"] == real_judge["constructed"]["planted_n"] == 20
+
+
+def test_the_judge_document_says_what_the_run_measures(real_judge):
+    # JUDGE.md is written by hand. If the labels, the judge file or the rule change, the
+    # figures in it go stale; this test then fails and names the figure.
+    doc = (ROOT / "docs" / "evalbench" / "JUDGE.md").read_text(encoding="utf-8")
+    assert f"**Verdict: {real_judge['verdict']}**" in doc
+    for name, group in real_judge["groups"].items():
+        assert f"{group['kappa']:.3f}" in doc, f"kappa of {name} is not in JUDGE.md"
+    c = real_judge["constructed"]
+    assert f"{c['clean_passed']} of {c['clean_n']}" in doc
+    assert f"{c['planted_rejected']} of {c['planted_n']}" in doc
+    assert "—" not in doc  # no em dashes in the docs
