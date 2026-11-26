@@ -1,2 +1,5 @@
+# pnpm asks, for each package that wants to run a script while it is installed, whether it
+# may. esbuild (inside Vite) has such a script; it only checks its own install. The build
+# and the tests were run without it, so it stays off: no package runs code at install time.
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: false
