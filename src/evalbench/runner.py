@@ -777,7 +777,7 @@ def _evidence_check(loaded: Loaded, grades: Mapping[str, Mapping[str, int]]) -> 
         ),
         "evidence_pairs": len(pairs),
         "judged": len(judged),
-        "not_in_a_pool": sorted(f"{qid}/{doc}" for qid, doc, g in graded if g is None),
+        "without_a_grade": sorted(f"{qid}/{doc}" for qid, doc, g in graded if g is None),
         "graded_2": sum(1 for g in judged if g == 2),
         "graded_2_interval": _interval(
             wilson_interval(sum(1 for g in judged if g == 2), len(judged))

@@ -43,7 +43,9 @@ in the first pass (3 of 6 after a second look). Read `docs/evalbench/LABEL-LOG.m
 prints those facts beside every expert figure and prints no expert figure without them
 (`tests/test_evalbench_beside_score.py`). DONE 2026-11-26, with a limit: the 12 questions are frozen
 WITHOUT expert review (an AI wrote them; the owner ordered the freeze), and 12 full pools are
-built from three retrievers (225 documents, none judged). NOT DONE and not planned: expert
+built from three retrievers (225 documents, none judged by an expert; all 225 graded by an
+LLM judge on 2026-11-26 as provisional AI grades that cannot be calibrated, see
+`docs/evalbench/RELEVANCE-JUDGE.md`). NOT DONE and not planned: expert
 relevance judgments, the seven-day retest (the owner replaced it with a same-day second look
 at 20 items, which is a correction pass and not a consistency measure). The owner has closed
 labelling: nothing below may wait for another label.

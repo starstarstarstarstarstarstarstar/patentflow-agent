@@ -64,8 +64,12 @@ What the two files hold today, on the real dataset:
   It is drawn in its own dashed box titled "NOT A RESULT".
 - The **LLM judge** section says whether the judge passed its calibration against the expert
   labels. Today it says FAILED, and that its labels score nothing (`JUDGE.md`).
-- **Retrieval** is not scored: the 12 questions are frozen and pooled, but no document has a
-  relevance judgment.
+- **Retrieval** has no expert score: the 12 questions are frozen and pooled, but no document
+  has an expert relevance judgment, so every expert retrieval cell says "awaiting expert
+  labels".
+- The **provisional retrieval** section shows pooled Recall@10 per retriever against the
+  grades of an LLM judge that cannot be calibrated (no expert relevance label exists). It is
+  drawn in its own dashed box titled PROVISIONAL (`RELEVANCE-JUDGE.md`).
 - The **recorded** section is empty: no run with a language model has been recorded.
 
 ![The expert section of the real report on 2026-11-26: the controls stand above the scores](img/report-real-expert-with-controls.png)
@@ -260,6 +264,9 @@ Read these before quoting anything.
 - An LLM judge for support items exists and FAILED its calibration on 2026-11-26 (kappa 0.562
   against the 72 expert labels, 0.70 needed; `JUDGE.md`). Its labels are provisional AI and no
   score uses them.
+- A relevance judge graded all 225 pooled (question, document) pairs on 2026-11-26. It is not
+  calibrated and cannot be; its grades are provisional AI and feed the provisional retrieval
+  section only (`RELEVANCE-JUDGE.md`).
 - No second model, no experiment tracker, no PDF or OCR input: out of scope (SPEC, "Not in
   the MVP").
 
@@ -296,10 +303,11 @@ All six lines are met since the push of 2026-11-25.
 | Path | What |
 |---|---|
 | `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
-| `docs/evalbench/DEBUGGING-NOTES.md` | seventeen real bugs from the build, each with a short exercise |
+| `docs/evalbench/DEBUGGING-NOTES.md` | eighteen real bugs from the build, each with a short exercise |
 | `docs/evalbench/JUDGE.md` | the LLM judge for support items: its rule, the measurement, the verdict (FAIL), the limits |
+| `docs/evalbench/RELEVANCE-JUDGE.md` | the relevance judge for pooled documents: its rules, why it cannot be calibrated, the provisional recall table, the limits |
 | `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
-| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list, LLM judge (`judge.py`) and its model client (`llm.py`) |
+| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list, LLM judge (`judge.py`), relevance judge (`relevance_judge.py`) and their model client (`llm.py`) |
 | `src/evalbench/adapters/` | the adapter contract and the one PatentFlow adapter |
 | `ui/evalbench_label.py` | the labelling page |
 | `benchmarks/evalbench/` | scripts run by hand: corpus build, the draw, question drafts, pool overlap, screenshots |

@@ -166,3 +166,22 @@ def test_a_half_graded_pool_is_marked_not_comparable(pooled):
     prov = section(render(result), "retrieval-provisional")
     assert "NOT COMPARABLE" in prov
     assert "has a grade, so the rows can be set side by side" not in prov
+
+
+def test_on_the_real_dataset_every_pooled_pair_has_an_ai_grade_and_no_expert_cell_is_filled():
+    """The real files, as committed: 225 AI grades, and an expert retrieval block that still
+    awaits labels. If an expert relevance label is ever added, the first half still holds."""
+    from pathlib import Path
+
+    from evalbench.adapters import load_adapter
+
+    real = Path(__file__).resolve().parents[1] / "datasets" / "patent-chem-v1"
+    result = run(real, load_adapter("patentflow"))
+    prov = result["retrieval_provisional"]
+    assert prov["provisional"] is True and prov["measured_against"] == "provisional AI"
+    assert prov["judge"]["pairs_judged"] == prov["judge"]["pairs_in_pools"] == 225
+    assert prov["judge"]["calibration"]["possible"] is False
+    assert all(d["summary"]["comparable"] for d in prov["retrievers"].values())
+    if not (real / "labels" / "relevance.jsonl").is_file():
+        assert result["retrieval"]["status"] == AWAITING
+        assert all(r is None for r in recalls(result["retrieval"]))
