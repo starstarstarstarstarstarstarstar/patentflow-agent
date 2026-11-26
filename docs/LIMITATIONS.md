@@ -65,8 +65,8 @@ Detail: [evalbench/LABEL-LOG.md](evalbench/LABEL-LOG.md).
 - The 160 drawn support items come from runs on a 2024 publication week; their documents are
   not in the corpus, and each item carries its own passage text.
 - The 40 constructed items probe chosen failure modes and are easier than real output. Their
-  statements have a median of 2.5 content words, which is why they never showed the checker's
-  blind spots (section 5).
+  statements have a median of 2.5 content words, which is why they never showed the two
+  blind spots the papers showed (section 5).
 - Redistribution: two points in the dataset's `REDISTRIBUTION.md` are marked UNVERIFIED.
 - `papers-mini-v0`: 15 arXiv papers. **By construction only.** No label exists, none may be
   added, and no figure on it may be called accuracy.
@@ -79,16 +79,30 @@ Detail: [evalbench/LABEL-LOG.md](evalbench/LABEL-LOG.md).
 
 Detail: [prooflayer/VERIFY.md](prooflayer/VERIFY.md), [prooflayer/EVAL.md](prooflayer/EVAL.md) section 7.
 
-- **It lets a swapped name through: 0 of 28 caught. It lets a swapped unit through: 0 of 13.**
+- **Rules version 4 let a swapped name through (0 of 28 caught) and a swapped unit (0 of 13).**
   A statement passes when 8 in 10 of its words are in the quote, and the checker knows 11
   units, all from battery chemistry. In a sentence-long statement one wrong word is inside that
   margin.
+- **Rules version 5 (2026-11-26) rejects both, by construction only:** unit 7 of 7 and name
+  16 of 16 on the development papers, 6 of 6 and 12 of 12 on the held-out papers, scored once.
+  Both halves were made by the same planting script, so this shows the rule holds across
+  papers, not across the kinds of mistake a real model makes. The script replaces exactly one
+  word and the rule looks for exactly one replaced word. Detail:
+  [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).
+- What version 5 still lets through: an ordinary word swapped for another ("silicon" for
+  "germanium"), a name written like an ordinary word, two words swapped in a row, and any swap
+  in a statement that does not follow its quote word for word.
+- What version 5 wrongly rejects (made-up text, pinned by tests): "2 hours" for "2 h", two
+  abbreviations of one material, a list of two names in the other order with words between.
+- On the 160 real PatentFlow outputs the new rules fire 0 times. No cost there, and no
+  evidence there either.
 - 5 of 30 added conditions pass as supported, and 10 more pass as "partial".
 - 2 of 20 planted faults in the patent controls pass (con-E036, con-E037).
 - It holds back true statements. Recall for "supported" against the labeller is 40 of 50.
 - The word check is literal: "adding" and "Added" are different words to it.
-- **None of this was fixed.** A fix has to be shaped on half the papers and scored on the other
-  half, and it needs a new rules version.
+- The name and unit gap was closed in rules version 5 (above). **Nothing else in this list
+  was fixed**: added conditions, the two patent controls, recall and the literal word check
+  are as they were.
 - The optional model judge beside the rules is off and was never run with a model.
 
 ## 6. The engine

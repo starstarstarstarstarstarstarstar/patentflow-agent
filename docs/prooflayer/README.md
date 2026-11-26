@@ -28,7 +28,7 @@ test holds that). The plan of record is [SPEC.md](SPEC.md). Back to the
 | Store | `store/` | SQLite (FTS5, vectors as bytes) or PostgreSQL (full text, pgvector with HNSW), one interface, Alembic migrations | [STORE.md](STORE.md) |
 | Retrieve | `retrieve/` | Embedder (bge-small, ONNX, on the processor), keyword, vector, hybrid by reciprocal rank fusion, an optional reranker that is off | [RETRIEVAL.md](RETRIEVAL.md) |
 | Generate | `generate/` | One OpenAI-compatible client with timeout and retry; claims with quotes as structured output | [GENERATE.md](GENERATE.md) |
-| Verify | `verify/` | The rule-based checker (rules version 4); an optional model judge that can only downgrade and is off | [VERIFY.md](VERIFY.md) |
+| Verify | `verify/` | The rule-based checker (rules version 5); an optional model judge that can only downgrade and is off | [VERIFY.md](VERIFY.md) |
 | Pipeline | `pipeline.py` | `answer_question(...)`: retrieve, draft, check, keep or drop, or abstain with a reason | [GENERATE.md](GENERATE.md) |
 | Agent | `agent/` | A LangGraph graph around the same parts: plan, retrieve, extract, verify, decide, rewrite, at most 2 extra rounds; every step in a trace that replays with no model | [AGENT.md](AGENT.md) |
 | API | `api/` | FastAPI, 12 routes, no sign-in, 127.0.0.1:8640 | [API.md](API.md) |
@@ -83,17 +83,20 @@ All of it is in [EVAL.md](EVAL.md), with the commands to repeat it. In short:
 | Would more chunks fix it? | No. 24 chunks instead of 8: still 5 of 50 | same |
 | Agent against plain pipeline | 9 against 5 of 50, for 69 model calls against 12 and 263 s against 77 s. Better on 3 of 12 questions, the same on 9 (sign test p = 0.25): not shown to hold beyond these questions | same |
 | PatentFlow on the engine against PatentFlow before | 7 of 17 required facts in every arm (4 questions, 1 repeat). Not shown better | same |
-| The checker on scientific papers | clean passed 125 of 125; planted faults rejected 79 of 125. Number 24 of 24, negation 30 of 30, added condition 25 of 30, **unit 0 of 13, name 0 of 28** | by construction |
+| The checker on scientific papers, rules version 4 | clean passed 125 of 125; planted faults rejected 79 of 125. Number 24 of 24, negation 30 of 30, added condition 25 of 30, **unit 0 of 13, name 0 of 28** | by construction |
+| The same with rules version 5, on the papers the rule was not shaped on, scored once | clean passed 58 of 58; unit 6 of 6, name 12 of 12, number 12 of 12, negation 14 of 14, added condition 10 of 14 | by construction; one script planted the faults of both halves |
 
 ## What it cannot do
 
 The full list with the reasons is in [LIMITATIONS.md](../LIMITATIONS.md). The ones that matter
 most for the engine:
 
-- **The checker lets a one-word swap through in a long sentence.** It accepts a statement when
-  8 in 10 of its words are in the quote, and it knows 11 units, all from battery chemistry. A
-  wrong name or a wrong unit passes. Not fixed: a fix has to be shaped on half the papers and
-  scored on the other half.
+- **The checker still lets some one-word swaps through in a long sentence.** It accepts a
+  statement when 8 in 10 of its words are in the quote. Rules version 5 (2026-11-26) rejects a
+  swapped name written with capitals or digits and a swapped word after a number, shown by
+  construction on held-out papers ([CHECKER-V5.md](../evalbench/CHECKER-V5.md)). An ordinary
+  word swapped for another ("silicon" for "germanium") still passes, and nothing is known
+  about real model output: one script planted every fault the rule was scored on.
 - **There is no accuracy figure for the PDF parser.** Three papers were parsed and read by an
   AI. Tables come out with merged rows, formulas in fragments, page headers inside sentences.
 - **OCR was run on one made page.** No real scan.

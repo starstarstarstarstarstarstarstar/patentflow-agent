@@ -4,6 +4,11 @@
 `patentflow.pipeline.verification.check_fact` (rules only, no model). Version 3 is the old one,
 version 4 the new one.
 
+Note, 2026-11-26: the checker is version 5 now (`CHECKER-V5.md`). Nothing on this page was
+measured again. Run today with no option, `compare_verifier.py` compares version 3 with the
+rules on disk, which are version 5; `compare_verifier.py --new 4` prints the table of this
+page (line 2 then names the frozen copy of version 4).
+
 Read this first: **the figures below do not show that version 4 is better.** They show what
 moved. Why they cannot show more is in "Limits" at the end.
 

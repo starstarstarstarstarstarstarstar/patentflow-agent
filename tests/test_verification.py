@@ -596,6 +596,26 @@ def test_e_known_cost_two_abbreviations_of_one_material_are_taken_for_two_names(
     assert v.status == SupportStatus.unsupported
 
 
+def test_e_two_names_that_trade_roles_are_caught():
+    # Both names are in both texts, but each stands in the other's place with the same words
+    # between them: the statement says the opposite of the quote.
+    quote = "In the second test the NMC cell outperforms the LFP cell at every measured rate."
+    v = _judge(
+        quote, quote.replace("NMC cell outperforms the LFP", "LFP cell outperforms the NMC"), quote
+    )
+    assert v.status == SupportStatus.unsupported
+    assert not _check(v, "names_supported").passed
+
+
+def test_e_known_cost_a_list_in_another_order_with_words_between_is_rejected():
+    # The price of the test above. Here the order means nothing, the statement is true, and
+    # the rule rejects it: the line-up cannot tell a list from a comparison. With the two
+    # names side by side ("NMC and LFP cathodes") it is not rejected; see the test further up.
+    quote = "Both the NMC cathode and the LFP cathode were cycled at room temperature."
+    v = _judge(quote, quote.replace("NMC cathode and the LFP", "LFP cathode and the NMC"), quote)
+    assert v.status == SupportStatus.unsupported
+
+
 def test_e_known_limit_an_ordinary_word_exchanged_for_another_still_passes():
     # "silicon" for "germanium" is as wrong as "GGA" for "DFT". It is written like any other
     # word, and by rules alone it cannot be told from a synonym ("film" for "layer").

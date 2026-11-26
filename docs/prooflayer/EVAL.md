@@ -667,6 +667,11 @@ aside first. The recorded runs need the model and about 9 minutes each on this m
 A script made each statement from its quote, so which item is clean and which carries a fault
 is known without a label. This is not an expert figure and must not be quoted as accuracy.
 
+**Follow-up, 2026-11-26, after the build:** everything from here to "Reproduce" was measured
+with rules version 4 and stays as it was measured. Rules version 5 closes the unit and entity
+rows. What it does, on which half of the papers it was scored and what that does not show is
+at the end of this section, "Follow-up: rules version 5".
+
 ### What was run
 
 `datasets/papers-mini-v0`: fifteen arXiv papers (13 CC BY 4.0, 2 CC0 1.0), parsed by
@@ -765,3 +770,61 @@ PATENTFLOW_ENGINE_RETRIEVAL=on  .venv/bin/evalbench run --dataset $D --label-fac
 .venv/bin/evalbench run --dataset $D --label-facts $F --adapter evalbench.adapters.prooflayer:ProofLayerAdapter --out $R/papers-prooflayer.json
 .venv/bin/python benchmarks/papers/papers_table.py $R/papers-patentflow-old-path.json $R/papers-patentflow-on-engine.json $R/papers-prooflayer.json
 ```
+
+### Follow-up: rules version 5 (2026-11-26, after the build)
+
+**Still BY CONSTRUCTION, every figure. No label exists for the papers.**
+
+What "What was decided" asked for was done, in that order. The fifteen papers were split by
+paper before any look (8 development, 7 held out; `sampling/dev_papers_1.json`, commit
+`da87302`). A rule for names and units was written with failing tests on made-up text first,
+checked on the development half, and committed (`8f64326`). Then the held-out half was scored
+**once**. The full account, with the commands and the output as printed, is
+`docs/evalbench/CHECKER-V5.md`.
+
+The rule: line the statement up with the quote word by word and look at the places where
+exactly one word was replaced by exactly one word. If both are written like names (a capital
+after the first letter, or a digit), or if the word stands right after the same number, the
+verdict is `unsupported`. Neither candidate named above was used as written: "every name of
+the statement must be in the quote" would have rejected a statement that names its subject
+where the quote does not.
+
+| planted faults rejected | development, v4 | development, v5 | held out, v4 | held out, v5 (scored once) |
+|---|---|---|---|---|
+| unit | 0 of 7 | 7 of 7 | 0 of 6 | 6 of 6 |
+| entity | 0 of 16 | 16 of 16 | 0 of 12 | 12 of 12 |
+| number | 12 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+| negation | 16 of 16 | 16 of 16 | 14 of 14 | 14 of 14 |
+| added_condition | 15 of 16 | 15 of 16 | 10 of 14 | 10 of 14 |
+| clean items passed | 67 of 67 | 67 of 67 | 58 of 58 | 58 of 58 |
+
+**What the held-out column does and does not show.** Both halves were made by the same
+planting script. The column shows that the rule holds on papers it was not shaped on. It does
+not show that the rule catches the mistakes a real model makes: the script replaces exactly
+one word, and the rule looks for exactly one replaced word. The rule was written knowing how
+the script works, and it scored 7 of 7 and 16 of 16 on the development half on its first run.
+6 and 12 are also small numbers.
+
+All 250 items, the three adapters again (the commands above, run after the held-out scoring;
+this is the two halves added up, not a new measurement):
+
+| | PatentFlow (old path) | PatentFlow (on the engine) | ProofLayer |
+|---|---|---|---|
+| clean items passed | 125 of 125 | 125 of 125 | 125 of 125 |
+| planted faults rejected | 120 of 125 | 120 of 125 | 120 of 125 |
+| &nbsp;&nbsp;number | 24 of 24 | 24 of 24 | 24 of 24 |
+| &nbsp;&nbsp;unit | 13 of 13 | 13 of 13 | 13 of 13 |
+| &nbsp;&nbsp;entity | 28 of 28 | 28 of 28 | 28 of 28 |
+| &nbsp;&nbsp;negation | 30 of 30 | 30 of 30 | 30 of 30 |
+| &nbsp;&nbsp;added_condition | 25 of 30 | 25 of 30 | 25 of 30 |
+
+What it cost, measured: no clean paper item is newly rejected (0 of 125), and no verdict
+moved on the 200 patent items (controls 20 of 20 and 18 of 20, expert 47 of 72, 40 of 41,
+40 of 50, all as before). Costs known from made-up text and pinned by tests: "2 hours" for
+"2 h" is rejected, two abbreviations of one material (NMC, NCM) count as two names, and a
+list of two names given in the other order is rejected when words stand between them.
+
+Still open: added condition 25 of 30, unchanged. An ordinary word swapped for another
+("silicon" for "germanium"), a name written like an ordinary word, and two words swapped in a
+row still pass. On the 160 real PatentFlow outputs the new rules fire 0 times, so nothing is
+known about how often a model makes this kind of mistake.

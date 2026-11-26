@@ -76,7 +76,9 @@ re-ranker. Vector search exists only in the separate art-search tool (`artsearch
 
 **Verification** (`check_fact`, verifier version 4 since 2026-11-25; this audit first described
 version 3, and what changed and what it cost is in
-[evalbench/CHECKER-V4.md](evalbench/CHECKER-V4.md)). Rules, no model:
+[evalbench/CHECKER-V4.md](evalbench/CHECKER-V4.md); version 5 since 2026-11-26 also rejects a
+name or a unit put in the place of the quote's,
+[evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md)). Rules, no model:
 the quote must occur in the cited passage; every number, unit and chemical formula of the
 statement must be in the quote; the statement's other words must be in the quote or the
 sentence around it; negation must agree. In version 4 a formula that is the subject of the

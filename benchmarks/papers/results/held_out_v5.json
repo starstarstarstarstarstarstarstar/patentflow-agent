@@ -1,0 +1,56 @@
+{
+  "what": "checker on the held-out papers of papers-mini-v0, scored once, by construction",
+  "verifier_version": 5,
+  "rules_file": "src/prooflayer/verify/rules.py",
+  "rules_sha256": "b6e84da134cb81e5d3163aacf379017b5419022e529a8666d50523044f5721af",
+  "code_commit": "8f64326",
+  "split": "datasets/papers-mini-v0/sampling/dev_papers_1.json",
+  "counts": {
+    "items": 116,
+    "clean_passed": 58,
+    "clean_total": 58,
+    "planted_rejected": 54,
+    "planted_total": 58,
+    "by_fault_kind": {
+      "number": {
+        "rejected": 12,
+        "total": 12,
+        "verdicts": {
+          "unsupported": 12
+        }
+      },
+      "unit": {
+        "rejected": 6,
+        "total": 6,
+        "verdicts": {
+          "unsupported": 6
+        }
+      },
+      "entity": {
+        "rejected": 12,
+        "total": 12,
+        "verdicts": {
+          "unsupported": 12
+        }
+      },
+      "negation": {
+        "rejected": 14,
+        "total": 14,
+        "verdicts": {
+          "unsupported": 13,
+          "partial": 1
+        }
+      },
+      "added_condition": {
+        "rejected": 10,
+        "total": 14,
+        "verdicts": {
+          "unsupported": 7,
+          "partial": 3,
+          "supported": 4
+        }
+      }
+    }
+  },
+  "limits": "Both halves were made by the same planting script. The figure shows that the rule holds on papers it was not shaped on, not that it catches the mistakes a real model makes. No label exists; this is not accuracy."
+}

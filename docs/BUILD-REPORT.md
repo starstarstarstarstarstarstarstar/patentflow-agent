@@ -16,6 +16,8 @@ pushed, nothing deployed**. Front page: [README.md](../README.md). Every weaknes
   answer pipeline finds 5 of 50 required facts where PatentFlow's finds 15, and the checker
   lets every swapped name (0 of 28 caught) and every swapped unit (0 of 13) through** in
   sentence-long statements. Both are written up and neither is fixed.
+  *Note, 2026-11-26, after this report: the second one was fixed in rules version 5 and scored
+  once on held-out papers, by construction only. See section 4, item 1.*
 - The one human-labelled figure rests on 72 labels from one labeller with known faults. It is
   a pilot reading. No person has reviewed the service's code, its security or its page.
 - One thing is left for the owner: the live deployment (section 8). My advice is not to do it
@@ -169,6 +171,14 @@ Measured, written up, not fixed. Detail and more in [LIMITATIONS.md](LIMITATIONS
 1. **The checker misses swapped names and units**: 0 of 28 and 0 of 13 on the papers, by
    construction. The 20 patent controls could not show it (their statements are 2 or 3 words
    long). This is the most important finding of the build, because the checker is the product.
+   *Note, 2026-11-26, after this report: closed in rules version 5, by the method of section
+   9, step 2. The papers were split by paper first (8 development, 7 held out). Rejected, by
+   construction: unit 7 of 7 and name 16 of 16 on the development half, 6 of 6 and 12 of 12
+   on the held-out half, scored once. No clean item newly rejected, no verdict moved on the
+   200 patent items, 47 of 72 unchanged. Both halves were made by the same planting script,
+   so the held-out figure shows the rule holds across papers, not across the mistakes a real
+   model makes. An ordinary word swapped for another still passes, and 5 of 30 added
+   conditions still pass. [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).*
 2. **The engine's answer pipeline has low recall**: 5 of 50 against PatentFlow's 15
    (provisional). More chunks did not help. The agent reached 9 for 5.8 times the model calls.
 3. **The LLM judge failed its calibration** (kappa 0.562, 0.70 needed). No model-graded figure
@@ -379,6 +389,8 @@ is started by hand, needs four repository secrets, and has never run.
    needs no label and no model, and it is the finding a reader of this repository will care
    about most: the build found a real weakness in its own core, by construction, and the
    natural next commit closes it with a held-out number.
+   *Done 2026-11-26: [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md). Read its "Limits"
+   before quoting the held-out number.*
 3. **Put the real model behind the containers and through the page once, and record it.**
    Every browser test and every picture so far used a script in the model's place. One run
    with the local model, five real PDFs, the answers and the evidence screens saved, would

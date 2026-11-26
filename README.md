@@ -44,16 +44,22 @@ Every number in these pages is one of three kinds, and the kind is always named:
 | Claims the labeller calls "supported" that the checker lets through | 40 of 50 | expert, same limits |
 | Clean constructed patent items the checker passes | 20 of 20 | by construction |
 | Planted faults in patent items the checker rejects | 18 of 20 | by construction |
-| Planted faults in scientific-paper items the checker rejects | 79 of 125: number 24 of 24, negation 30 of 30, added condition 25 of 30, **unit 0 of 13, name 0 of 28** | by construction |
+| Planted faults in scientific-paper items the checker rejects, rules version 4 | 79 of 125: number 24 of 24, negation 30 of 30, added condition 25 of 30, **unit 0 of 13, name 0 of 28** | by construction |
+| The same after the fix (rules version 5), on the half of the papers the rule was not shaped on, scored once | unit 6 of 6, name 12 of 12; number 12 of 12, negation 14 of 14, added condition 10 of 14; clean passed 58 of 58 | by construction; one script planted the faults of both halves |
 | The LLM support judge, against the same 72 labels | kappa 0.562; the bar set in advance was 0.70. **It failed** and scores nothing | expert, same limits |
 | Mean pooled Recall@10 over 12 questions: PatentFlow keyword 0.858, engine hybrid 0.897 | no engine retriever could be told apart from a PatentFlow one | provisional AI |
 | Required facts matched, of 50: PatentFlow's pipeline 15, the engine's plain pipeline 5, the engine's agent 9 | **the engine lost on recall**; it used 77 s and 263 s against 2,009 s | provisional AI, matcher not audited |
 
-The two rows that say the most are the losses. The checker lets a swapped name or a swapped unit
-through in a sentence-long statement, and the engine's own answer pipeline finds a third of the
-facts PatentFlow's slower pipeline finds. Both were found by measuring, both are written up
-([docs/prooflayer/EVAL.md](docs/prooflayer/EVAL.md), sections 4, 5 and 7), and neither was
-fixed.
+The rows that say the most are the losses. The checker of the build (rules version 4) let a
+swapped name or a swapped unit through in a sentence-long statement, and the engine's own
+answer pipeline finds a third of the facts PatentFlow's slower pipeline finds. Both were found
+by measuring and both are written up ([docs/prooflayer/EVAL.md](docs/prooflayer/EVAL.md),
+sections 4, 5 and 7). The first was then fixed in rules version 5: the papers were split in
+two by paper before any look, the rule was written against failing tests on made-up text,
+checked on one half and scored once on the other
+([docs/evalbench/CHECKER-V5.md](docs/evalbench/CHECKER-V5.md)). That figure shows the rule
+holds across papers. It does not show it catches the mistakes a real model makes, because one
+script planted every fault. The second loss was not fixed.
 
 ## Run each in under ten minutes
 
@@ -133,7 +139,9 @@ No key and no model. The rest is in [docs/patentflow/README.md](docs/patentflow/
 - **No review by a person** of the service's security, of the pictures of the page, or of the
   12 questions. "Tested" in these pages means the named test passed, never "secure".
 - **No expert relevance judgment.** Every retrieval figure is provisional.
-- **No fix for the checker's two blind spots** (names and units in long sentences).
+- **No evidence from real model output for the checker's fix** for swapped names and units
+  (rules version 5). It is shown by construction only. An ordinary word swapped for another
+  and 5 of 30 added conditions still pass.
 - **Financial filings**: a description of the work, nothing built
   ([docs/evalbench/README.md](docs/evalbench/README.md)).
 

@@ -18,6 +18,7 @@ dataset and there never was one. Results on it are in `docs/prooflayer/EVAL.md`,
 | `sources.json` | Per paper: arXiv id, version, licence, URLs, title, authors, checksum of the PDF. |
 | `SOURCES.md` | The same for a person, with the attribution CC BY asks for and what was changed. |
 | `build_info.json` | Parser and chunker versions, and per paper what the parser reported. |
+| `sampling/dev_papers_1.json` | Which 8 papers are development data and which 7 are held out, and the rule that decided (added 2026-11-26; items and version unchanged). |
 | `dataset.json` | The manifest: a checksum for every file above. |
 
 The PDFs are not here. `benchmarks/papers/fetch_papers.py fetch` downloads them.
@@ -53,6 +54,20 @@ The item ids (`pm0-0001`) say nothing about clean or fault. The split is in `con
     --adapter evalbench.adapters.prooflayer:ProofLayerAdapter --out var/evalbench/papers-prooflayer.json
 .venv/bin/python benchmarks/papers/papers_table.py var/evalbench/papers-*.json
 ```
+
+The two halves. A rule for the checker may be shaped on the development papers only. The
+held-out papers are scored once, when the rule is finished and committed. The script prints
+counts and has no option that prints a held-out item. What was done with the split so far:
+`docs/evalbench/CHECKER-V5.md`.
+
+```bash
+.venv/bin/python benchmarks/papers/split_papers.py --check
+.venv/bin/python benchmarks/papers/score_split.py --checker 4
+.venv/bin/python benchmarks/papers/score_split.py --checker live --half dev
+```
+
+Both halves were made by the same planting script. A figure on the held-out half shows that
+a rule holds across papers, not across the kinds of mistake a real model makes.
 
 Build it again from the PDFs, and check that the same files come out:
 

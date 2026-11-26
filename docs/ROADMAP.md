@@ -231,7 +231,8 @@ built and run.
 
 - Data model and interfaces: BUILT (build step 07). The interfaces have only been exercised
   with stand-ins; the first real implementation of each may change it.
-- Verification: BUILT (build step 08). The rule-based checker, version 4, moved from
+- Verification: BUILT (build step 08). The rule-based checker (version 4 then, version 5 since
+  2026-11-26, `docs/evalbench/CHECKER-V5.md`) moved from
   PatentFlow into `src/prooflayer/verify/` with the same verdict, checks and warnings on all
   200 benchmark items; PatentFlow imports it back. The LLM judge is there as an optional
   second opinion that may only lower a verdict. It is off by default: it failed its

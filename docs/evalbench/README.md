@@ -233,8 +233,10 @@ scale, so support items could be made by construction with faults that matter in
 right number from the wrong year, thousands for millions, a loss printed in brackets read as a
 gain). The checker would need all of that first. Today it compares numbers as printed, knows
 eleven units from battery chemistry, and has no idea of a period or a scale; and the papers
-dataset has already shown that it lets a swapped name through in a long sentence, which in a
-filing is the wrong company or the wrong line item. Until that is built and measured, no claim
+dataset has already shown that it let a swapped name through in a long sentence, which in a
+filing is the wrong company or the wrong line item (rules version 5 rejects a swapped name
+written with capitals or digits, by construction only; a company name written like ordinary
+words would still pass, `CHECKER-V5.md`). Until that is built and measured, no claim
 about financial documents is made here.
 
 ## Limitations

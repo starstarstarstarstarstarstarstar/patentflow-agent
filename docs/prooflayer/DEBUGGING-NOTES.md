@@ -502,3 +502,66 @@ settings alone, with a database URL. Before the fix: the `ImportError` above, at
 **Exercise.** An import inside a function runs only when the function is called. What does
 that mean for a typo in it, compared with an import at the top of the file?
 
+## 16. A check that counts words could not see one wrong word (2026-11-26, rules version 5)
+
+**In plain words.** The checker decides whether a quote backs a statement. One of its checks
+counts: how many of the statement's content words are in the quote? If 8 in 10 are, the check
+passes. That allowance is there on purpose, so that a statement may sum a quote up in its own
+words. But it works both ways. A statement that copies a long sentence and changes ONE word
+has 13 of its 14 words in the quote, and it passes too. The one changed word can be the
+whole point: "computed with GGA" where the quote says "computed with DFT". The unit check
+had the same hole for a different reason: it looks for eleven units it knows by name, so
+"12 MPa" for "12 kPa" gave it nothing to compare. A count cannot see WHICH word is missing,
+and a list cannot see what is not on it.
+
+**Why nothing noticed.** The planted faults of the patent dataset are short labels
+("Material: hard carbon anode material", a median of 2.5 content words). One wrong word in
+three is a third of the statement, far below 8 in 10, so those faults were rejected and the
+controls read 18 of 20. The check was fine on short statements and blind on long ones, and
+every test statement was short.
+
+**Where.** `src/prooflayer/verify/rules.py`, function `check_support`: the line
+`passed=ratio >= 0.8` of the check `terms_supported` (line 620), and the table `UNITS` at the
+top of the file (line 49) with the function `units` (line 178) that reads it.
+
+**How it was reproduced.** First by measuring: build step 16 planted 28 name swaps and 13
+unit swaps in sentences of scientific papers, and the checker passed all 41
+(`docs/prooflayer/EVAL.md`, section 7). Then by hand, on a made-up sentence, in two lines:
+
+```python
+from prooflayer.verify.rules import check_support
+text = "The band gap of the annealed film was computed with DFT and compared with the optical measurement."
+print(check_support(text.replace("DFT", "GGA"), text, text).status)
+```
+
+With rules version 4 this printed `SupportStatus.supported`.
+
+**The failing tests.** `tests/test_verification.py`, section "verifier version 5", all on
+made-up sentences: `test_e_a_swapped_name_in_a_long_statement_is_unsupported`,
+`test_f_a_swapped_unit_the_list_does_not_know_is_unsupported`,
+`test_f_a_swapped_unit_written_as_a_word_is_unsupported`,
+`test_f_percent_turned_into_ppm_is_unsupported`. Before the fix each one failed the same way:
+
+```
+>       assert v.status == SupportStatus.unsupported
+E       AssertionError: assert <SupportStatu...: 'supported'> == <SupportStatu...'unsupported'>
+```
+
+**The fix.** Not a stricter count and not a longer list. A new function, `exchanged_words`
+(`rules.py`, line 476), lines the statement up with the quote word by word with
+`difflib.SequenceMatcher` and returns the places where exactly one word was replaced by
+exactly one word. `check_support` rejects the statement when such a word is written like a
+name (rule E, the new check `names_supported`) or stands right after the same number (rule
+F, reported in `units_supported`). A word the statement ADDS is not a replacement, so a
+statement that names its subject where the quote does not is judged as before.
+
+How it was measured, and why the order of the steps matters more than the rule (split the
+papers first, shape on one half, score the other half once): `docs/evalbench/CHECKER-V5.md`.
+What it still misses is pinned by tests whose names start with `test_e_known_limit`.
+
+**Exercise.** `test_e_known_limit_an_ordinary_word_exchanged_for_another_still_passes` shows
+that "silicon" for "germanium" still passes. Suppose you changed `_is_name` to return `True`
+for every word, so that any exchanged word is rejected. Before running anything, write down
+one true statement that would now be rejected. Then find the test in
+`tests/test_verification_moved.py` that would tell you how many of the 200 patent items
+change their verdict, and say why you would want that number before keeping the change.
