@@ -40,6 +40,27 @@ def wilson_interval(successes: int, n: int, z: float = Z_95) -> tuple[float, flo
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+def mcnemar_exact(only_first_right: int, only_second_right: int) -> float:
+    """Two systems judged the SAME items: is one right more often than the other?
+
+    Items where both are right, or both wrong, say nothing about a difference. Only the
+    items where exactly one of the two is right count. If the two systems were equally good,
+    each such item would be a coin toss: as likely to favour the first as the second. The
+    value returned is the chance that a fair coin gives a split at least as uneven as the
+    one seen (the exact McNemar test, two-sided). Small = hard to explain by chance.
+
+    By hand: 1 against 4 is 5 tosses. A split as uneven as that is 0, 1, 4 or 5 heads:
+    (1 + 5 + 5 + 1) / 32 = 0.375. No item differing at all gives 1.0.
+    """
+    n = only_first_right + only_second_right
+    if n == 0:
+        return 1.0
+    fewer = min(only_first_right, only_second_right)
+    # math.comb(n, k) = the number of ways to get k heads in n tosses.
+    one_tail = sum(math.comb(n, k) for k in range(fewer + 1)) / 2**n
+    return min(1.0, 2 * one_tail)
+
+
 def _ratio(num: int, den: int) -> float | None:
     return num / den if den else None
 

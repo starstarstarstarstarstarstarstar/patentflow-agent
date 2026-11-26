@@ -19,9 +19,13 @@ What "noise" means depends on the figure, and each row names the rule it used:
    nothing changed (of the 20 ways to deal 6 values into two hands of 3, 2 put all the high
    ones in one hand). So "outside the noise of 3 repeats" is a hint, not a proof.
 3. Reproducible figures (no model: same input, same output, so no run-to-run noise at all):
-   the noise is the choice of items. Inside the noise = the two 95% intervals overlap. Both
-   runs score the same items, so this rule is cautious: it can call a real difference noise;
-   it will rarely call noise a difference.
+   the noise is the choice of items.
+   a. Both runs judged the same items and the result says item by item whether the verdict
+      equals the label: only the items where exactly one run agrees count, and the exact
+      McNemar test says how likely so uneven a split is by chance. Outside the noise = under
+      0.05. Five items better and none worse is 0.0625: still inside.
+   b. Otherwise: inside the noise = the two 95% intervals overlap. This rule is cautious:
+      it can call a real difference noise; it will rarely call noise a difference.
 
 An exact count on fixed items (planted faults rejected: 18 of 20) has no interval. A change
 there is real for those items and says little beyond them; the reading says "changed".
@@ -34,6 +38,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 
+from evalbench.metrics import mcnemar_exact
 from evalbench.runner import RunError, _mean_interval
 
 COMPARISON_SCHEMA = "evalbench.comparison/1"
@@ -63,6 +68,11 @@ RULE_INTERVALS = (
     "the two 95% intervals overlap or not; both runs score the same items, so this is a "
     "cautious reading that can call a real difference noise"
 )
+RULE_ITEMS = (
+    "the same items, item by item: only the items where exactly one run agrees with the "
+    "label count (exact McNemar test); outside the noise = p under 0.05"
+)
+P_MAX = 0.05
 RULE_COUNT = (
     "an exact count on fixed items: real for those items, no interval, says little beyond them"
 )
@@ -80,9 +90,11 @@ class Metric:
     value: float | None = None
     low: float | None = None  # the interval, or the lowest repeat
     high: float | None = None
-    of: int | None = None  # for a count: the total it is out of
+    hits: int | None = None  # for a share: the count on top (40 in "40 of 41")
+    of: int | None = None  # for a count or a share: the total it is out of
     repeats: int | None = None  # recorded runs: how many repeats the range covers
     per_question: dict[str, float | None] | None = None
+    per_item: dict[str, bool] | None = None  # item id -> does the verdict equal the label
     missing: str | None = None  # why there is no value, in the result's own words
     note: str | None = None  # a caveat that must stay beside the figure
 
@@ -96,37 +108,52 @@ def _support_metrics(result: Mapping) -> list[Metric]:
     out: list[Metric] = []
     expert = cv["expert"]
     if expert.get("n"):
-        n = expert["n"]
+        # The counts ("40 of 41") go into the Metric, not into the label: the label of a row
+        # is shared by both runs, and the two runs have different counts.
+        matrix = expert.get("confusion_matrix") or {}
         low, high = _pair(expert.get("accuracy_interval"))
         out.append(
             Metric(
                 "support.expert.accuracy",
-                f"Support verdicts: accuracy against expert labels (n={n})",
+                "Support verdicts: accuracy against expert labels",
                 EXPERT,
                 "share",
                 expert["accuracy"],
                 low,
                 high,
+                hits=sum(matrix[label][label] for label in matrix),
+                of=expert["n"],
+                per_item=expert.get("agrees_per_item"),
             )
         )
         gate = expert.get("supported_gate") or {}
-        for name, text in (
+        for name, text, total, empty in (
             (
                 "precision",
-                f"'supported' precision ({gate.get('correct')} of {gate.get('predicted')})",
+                "of the items it calls supported, how many the expert does",
+                "predicted",
+                "undefined: the system calls no item supported",
             ),
-            ("recall", f"'supported' recall ({gate.get('correct')} of {gate.get('support')})"),
+            (
+                "recall",
+                "of the items the expert calls supported, how many it lets through",
+                "support",
+                "undefined: the expert calls no item supported",
+            ),
         ):
             low, high = _pair(gate.get(f"{name}_interval"))
             out.append(
                 Metric(
                     f"support.expert.supported_{name}",
-                    f"Support verdicts: {text}",
+                    f"Support verdicts, 'supported' {name}: {text}",
                     EXPERT,
                     "share",
                     gate.get(name),
                     low,
                     high,
+                    hits=gate.get("correct"),
+                    of=gate.get(total),
+                    missing=None if gate.get(name) is not None else empty,
                 )
             )
     else:
@@ -164,16 +191,20 @@ def _support_metrics(result: Mapping) -> list[Metric]:
         )
     prov = cv.get("provisional_ai") or {}
     if prov.get("n"):
+        prov_matrix = prov.get("confusion_matrix") or {}
         low, high = _pair(prov.get("accuracy_interval"))
         out.append(
             Metric(
                 "support.provisional_ai.accuracy",
-                f"Support verdicts: accuracy against AI-written labels (n={prov['n']})",
+                "Support verdicts: accuracy against AI-written labels",
                 PROVISIONAL_AI,
                 "share",
                 prov["accuracy"],
                 low,
                 high,
+                hits=sum(prov_matrix[label][label] for label in prov_matrix),
+                of=prov["n"],
+                per_item=prov.get("agrees_per_item"),
                 note="a change detector only, never a result",
             )
         )
@@ -297,7 +328,7 @@ def metrics_of(result: Mapping, retriever: str | None = None) -> list[Metric]:
 
 def read_difference(a: Metric | None, b: Metric | None) -> dict:
     """The difference B - A of one measure, with a reading and the rule the reading used."""
-    out: dict = {"difference": None, "difference_interval": None, "basis": None}
+    out: dict = {"difference": None, "difference_interval": None, "basis": None, "paired": None}
     if a is None or b is None or a.value is None or b.value is None:
         return {**out, "reading": NOT_COMPARABLE, "basis": "one side has no value"}
     out["difference"] = b.value - a.value
@@ -332,6 +363,21 @@ def read_difference(a: Metric | None, b: Metric | None) -> dict:
         overlap = a.low <= b.high and b.low <= a.high
         basis = f"{RULE_REPEATS} (A: {a.repeats} repeats, B: {b.repeats})"
         return {**out, "reading": INSIDE if overlap else OUTSIDE, "basis": basis}
+
+    # Rule 3a: the same items judged by both runs. Asked before "is it equal": two runs can
+    # have the same accuracy and be right on different items.
+    if a.per_item and b.per_item and set(a.per_item) == set(b.per_item):
+        only_a = sum(a.per_item[i] and not b.per_item[i] for i in a.per_item)
+        only_b = sum(b.per_item[i] and not a.per_item[i] for i in a.per_item)
+        p = mcnemar_exact(only_a, only_b)
+        out["paired"] = {"only_a_right": only_a, "only_b_right": only_b, "p_value": p}
+        out["basis"] = (
+            f"{RULE_ITEMS} ({len(a.per_item)} items: only A agrees on {only_a}, only B on "
+            f"{only_b}, p = {p:.3f})"
+        )
+        if only_a == only_b == 0:
+            return {**out, "reading": SAME}
+        return {**out, "reading": OUTSIDE if p < P_MAX else INSIDE}
 
     if a.value == b.value and a.of == b.of:
         return {**out, "reading": SAME, "basis": "the two figures are equal"}
@@ -467,6 +513,8 @@ def show_side(side: Mapping | None) -> str:
     if fmt == "count" and side["of"] is not None:
         return f"{int(side['value'])} of {side['of']}"
     text = _one(side["value"], fmt)
+    if fmt == "share" and side["hits"] is not None and side["of"] is not None:
+        text += f" = {side['hits']} of {side['of']}"
     if side["low"] is not None and side["high"] is not None:
         text += f" ({_one(side['low'], fmt)} to {_one(side['high'], fmt)})"
     return text

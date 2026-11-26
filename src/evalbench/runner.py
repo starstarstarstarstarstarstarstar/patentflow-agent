@@ -446,6 +446,10 @@ def score_support(
         )
     out["by_origin_kind"] = by_kind
     out["interval_method"] = INTERVAL_METHOD
+    # Item by item: does the system's verdict equal the label? Two runs on the same items can
+    # then be compared item by item (`evalbench compare`), which is sharper than holding two
+    # intervals against each other. It repeats no label: only "agrees" or "does not".
+    out["agrees_per_item"] = {i.item_id: predicted[i.item_id] == gold[i.item_id] for i in scored}
     return out
 
 

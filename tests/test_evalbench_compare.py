@@ -41,7 +41,9 @@ from evalbench.compare import (
     compare,
     format_table,
     read_difference,
+    show_side,
 )
+from evalbench.metrics import mcnemar_exact
 from evalbench.pools import build_pools, freeze_questions
 from evalbench.recorded import run_recorded
 from evalbench.registry import default_index, describe_run, find, read_index, register
@@ -419,3 +421,91 @@ def test_cli_report_takes_a_comparison(tiny, tmp_path):
     args = ["report", str(tmp_path / "a.json"), "--compare", first, second, "--out", str(page)]
     assert cli.main(args) == 0
     assert second in section(page.read_text(encoding="utf-8"), "comparison")
+
+
+def test_a_row_label_never_carries_the_counts_of_one_side(tiny, tmp_path):
+    """The bug this guards: the label of a row was taken from run A, counts included, so the
+    row "precision (37 of 37)" stood beside run B's figure, which was 40 of 41."""
+    facts = tiny_label_facts(tiny)
+    a = registered(run(tiny, DummyAdapter(), label_facts=facts), tmp_path, "a.json")
+    b = registered(run(tiny, StrictDummy(), label_facts=facts), tmp_path, "b.json")
+    rows = {row["key"]: row for row in compare(a, b)["rows"]}
+    for key in ("support.expert.accuracy", "support.expert.supported_recall"):
+        row = rows[key]
+        assert not re.search(r"\d", row["label"]), row["label"]
+        for side, (_, result) in (("a", a), ("b", b)):
+            block = result["citation_verification"]["expert"]
+            gate = block["supported_gate"]
+            hits, of = (
+                (round(block["accuracy"] * block["n"]), block["n"])
+                if key.endswith("accuracy")
+                else (gate["correct"], gate["support"])
+            )
+            assert (row[side]["hits"], row[side]["of"]) == (hits, of)
+            assert f"{hits} of {of}" in show_side(row[side])
+    # The strict system calls nothing supported: its precision is undefined, and says so.
+    assert "undefined" in show_side(rows["support.expert.supported_precision"]["b"])
+
+
+# ------------------------------------------------------------------ the same items, one by one
+
+
+def test_mcnemar_by_hand():
+    """Only the items where the two runs disagree in correctness count. Under 'nothing
+    changed' each such item is a coin toss, so the chance of a split at least this uneven is:
+
+        0 against 5:  2 * (1/32)        = 0.0625   five of five one way is still not under 0.05
+        0 against 6:  2 * (1/64)        = 0.03125
+        1 against 4:  2 * (1 + 5)/32    = 0.375
+        2 against 2:  more than 1, cut to 1
+        0 against 0:  no item differs   = 1
+    """
+    assert mcnemar_exact(0, 5) == pytest.approx(0.0625)
+    assert mcnemar_exact(6, 0) == pytest.approx(0.03125)
+    assert mcnemar_exact(1, 4) == pytest.approx(0.375)
+    assert mcnemar_exact(2, 2) == 1.0
+    assert mcnemar_exact(0, 0) == 1.0
+
+
+def per_item(right: str, wrong: str):
+    """A share over lettered items: right on the letters of `right`, wrong on `wrong`."""
+    agrees = {**dict.fromkeys(right, True), **dict.fromkeys(wrong, False)}
+    n = len(agrees)
+    return share(len(right) / n, 0.0, 1.0, hits=len(right), of=n, per_item=agrees)
+
+
+def test_the_same_items_are_read_one_by_one():
+    a = per_item("abc", "defghi")
+    five = read_difference(a, per_item("abcdefgh", "i"))  # 5 items better, none worse
+    assert five["reading"] == INSIDE and five["paired"] == {
+        "only_a_right": 0,
+        "only_b_right": 5,
+        "p_value": 0.0625,
+    }
+    six = read_difference(a, per_item("abcdefghi", ""))  # 6 better, none worse
+    assert six["reading"] == OUTSIDE and six["paired"]["p_value"] == pytest.approx(0.03125)
+    # Same accuracy, different items: 2 lost and 2 won. Equal figures are not "no difference".
+    swapped = read_difference(a, per_item("ade", "bcfghi"))
+    assert swapped["difference"] == 0 and swapped["reading"] == INSIDE
+    assert (swapped["paired"]["only_a_right"], swapped["paired"]["only_b_right"]) == (2, 2)
+    assert read_difference(a, a)["reading"] == SAME
+    # Different items on the two sides: no pairing, back to the two intervals (0 to 1 here).
+    other = read_difference(a, per_item("xyz", "uvw"))
+    assert other["paired"] is None and other["reading"] == INSIDE
+
+
+def test_a_result_says_item_by_item_where_the_system_agrees_with_the_expert(tiny, tmp_path):
+    facts = tiny_label_facts(tiny)
+    a = registered(run(tiny, DummyAdapter(), label_facts=facts), tmp_path, "a.json")
+    b = registered(run(tiny, StrictDummy(), label_facts=facts), tmp_path, "b.json")
+    for _, result in (a, b):
+        block = result["citation_verification"]["expert"]
+        agrees = block["agrees_per_item"]
+        assert len(agrees) == block["n"]
+        assert sum(agrees.values()) == round(block["accuracy"] * block["n"])
+    row = {r["key"]: r for r in compare(a, b)["rows"]}["support.expert.accuracy"]
+    agrees_a = a[1]["citation_verification"]["expert"]["agrees_per_item"]
+    agrees_b = b[1]["citation_verification"]["expert"]["agrees_per_item"]
+    assert row["paired"]["only_a_right"] == sum(agrees_a[i] and not agrees_b[i] for i in agrees_a)
+    assert row["paired"]["only_b_right"] == sum(agrees_b[i] and not agrees_a[i] for i in agrees_a)
+    assert "item by item" in row["basis"]
