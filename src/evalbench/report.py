@@ -1044,6 +1044,23 @@ def section_recorded(recorded: Sequence[tuple[str, Mapping]], current: Mapping |
                 ]
             )
         )
+        # Three things a reader must see BEFORE the numbers. `.get` because result files
+        # written before these blocks existed have none of them.
+        scope = rec.get("scope") or {}
+        if rec.get("complete") is False:
+            out.append(
+                f'<p class="note"><strong>UNFINISHED: {len(rec["repeats"])} of '
+                f"{rec['repeats_requested']} repeats.</strong> The run was still going, or it "
+                "stopped early, when this file was written.</p>"
+            )
+        if scope and not scope["all_questions"]:
+            out.append(
+                f'<p class="note"><strong>SUBSET: {len(scope["questions_run"])} of '
+                f"{scope['questions_in_dataset']} questions.</strong> A smoke test, not the "
+                "benchmark figure.</p>"
+            )
+        if scope.get("questions_note"):
+            out.append(f'<p class="note">{escape(scope["questions_note"])}</p>')
         s = rec["summary"]
         n = len(rec["repeats"])
         head = ["Measure", *[f"Repeat {i}" for i in range(1, n + 1)], "Mean", "Range"]
@@ -1065,6 +1082,14 @@ def section_recorded(recorded: Sequence[tuple[str, Mapping]], current: Mapping |
                 s["latency_s"],
                 lambda v: words("a question failed") if v is None else f"{v:,.1f}",
             ),
+            *[
+                _spread_row(
+                    f"Latency, stage {stage} (seconds)",
+                    values,
+                    lambda v: words("a question failed") if v is None else f"{v:,.1f}",
+                )
+                for stage, values in (s.get("stage_latency_s") or {}).items()
+            ],
             _spread_row("Prompt tokens", s["prompt_tokens"], lambda v: count(v, NOT_MEASURED)),
             _spread_row(
                 "Completion tokens", s["completion_tokens"], lambda v: count(v, NOT_MEASURED)
@@ -1077,10 +1102,14 @@ def section_recorded(recorded: Sequence[tuple[str, Mapping]], current: Mapping |
         ]
         out.append(table(head, rows, numeric=range(1, len(head))))
         cost = rec["repeats"][0]["totals"]["cost"]
+        charged = s["api_charges_usd"]["values"]
+        # Fixed wording for a local model. Never "$0 in total cost": the electricity and the
+        # hardware were not measured.
+        zero = "$0 in API charges. " if charged and all(c == 0 for c in charged) else ""
         out.append(
             facts(
                 [
-                    ("API charges", escape(str(cost["api_charges_basis"]))),
+                    ("API charges", zero + escape(str(cost["api_charges_basis"]))),
                     (
                         "Computing cost",
                         words(str(cost["computing_cost"]))

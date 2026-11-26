@@ -539,6 +539,22 @@ class PatentFlowAdapter(Adapter):
             "is_result": not mock,
         }
 
+    def run_settings(self) -> dict[str, str | int | float | bool | None]:
+        # Read from the same settings object the pipeline uses, so what is written down is
+        # what ran. These are the ones set by hand for a real model (see LIVE-RUN-CHECK.md).
+        settings = self._settings or get_settings()
+        return {
+            "max_documents": settings.max_documents,
+            "passages_per_document": settings.passages_per_document,
+            "llm_max_tokens": settings.llm_max_tokens,
+            "llm_context_length": settings.llm_context_length,
+            "llm_structured_output": settings.llm_structured_output,
+            "llm_json_retries": settings.llm_json_retries,
+            "stage_max_retries": settings.stage_max_retries,
+            "max_llm_calls": settings.max_llm_calls,
+            "max_steps": settings.max_steps,
+        }
+
     # ------------------------------------------------------------------ (c) full question
     def run_question(self, question: QuestionItem) -> QuestionRun:
         """Run the whole PatentFlow pipeline on one question, over the dataset corpus.
@@ -571,12 +587,20 @@ class PatentFlowAdapter(Adapter):
                     reported=fact.fact_id in reported,
                 )
             )
+        # The pipeline writes an event with a duration each time a stage attempt ends. A stage
+        # that was tried twice counts twice here: the question waited for both attempts.
+        stage_s: dict[str, float] = {}
+        for event in run.events:
+            if event.duration_ms is not None:
+                name = event.stage.value
+                stage_s[name] = round(stage_s.get(name, 0.0) + event.duration_ms / 1000, 3)
         measured = run.llm_backend != "mock"
         return QuestionRun(
             question_id=question.item_id,
             claims=tuple(claims),
             retrieved_doc_ids=tuple(d.publication_number for d in run.documents),
             latency_s=latency,
+            stage_latency_s=stage_s,
             prompt_tokens=run.budget.prompt_tokens if measured else None,
             completion_tokens=run.budget.completion_tokens if measured else None,
             model=run.llm_model,

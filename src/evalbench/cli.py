@@ -77,28 +77,75 @@ def cmd_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_run_recorded(args: argparse.Namespace) -> int:
+    chosen = [q.strip() for q in args.questions.split(",") if q.strip()] if args.questions else None
+    written: list[Path] = []
+
+    def said(repeat: int, entry: dict) -> None:
+        # One line per question, pushed out at once (flush): a run of hours is watched through
+        # its log, and a line that waits in a buffer says nothing about where the run is.
+        seconds = entry.get("latency_s")
+        took = f"{seconds:.1f} s" if seconds is not None else "no time"
+        recall = (entry.get("required_facts") or {}).get("recall")
+        print(
+            f"repeat {repeat} of {args.repeats}  {entry['question_id']}  {entry['status']}  "
+            f"{took}  recall {'none' if recall is None else f'{recall:.3f}'}"
+            + (f"  error: {entry['error']}" if entry.get("error") else ""),
+            flush=True,
+        )
+
+    def keep(result: dict) -> None:
+        # Written after EVERY repeat, to the same file: if the process dies in repeat 3, the
+        # file on the disk holds repeats 1 and 2 and says `complete: false`.
+        if not written:
+            ds = result["dataset"]
+            stamp = result["created_at"].replace(":", "").replace("-", "")[:15]
+            name = f"{ds['name']}-{ds['version']}-{stamp}.recorded.json"
+            written.append(args.out or RECORDED_DIR / name)
+        write_result(result, written[0])
+        print(
+            f"written   {written[0]} ({len(result['repeats'])} of "
+            f"{result['repeats_requested']} repeats)",
+            flush=True,
+        )
+
     result = run_recorded(
         args.dataset,
         load_adapter(args.adapter),
         repeats=args.repeats,
         quantisation=args.quantisation,
         prices=load_prices(args.prices),
+        questions=chosen,
+        on_question=said,
+        on_repeat=keep,
     )
     ds = result["dataset"]
-    stamp = result["created_at"].replace(":", "").replace("-", "")[:15]
-    out = args.out or RECORDED_DIR / f"{ds['name']}-{ds['version']}-{stamp}.recorded.json"
-    path = write_result(result, out)
     summary = result["summary"]
+    scope = result["scope"]
     print(f"dataset   {ds['name']} {ds['version']}")
+    if not scope["all_questions"]:
+        print(
+            f"SUBSET    {len(scope['questions_run'])} of {scope['questions_in_dataset']} "
+            "questions were run: this is not the benchmark figure"
+        )
+    if scope["questions_note"]:
+        print(f"NOTE      {scope['questions_note']}")
     print(f"repeats   {len(result['repeats'])} (kept apart; mean and range in the file)")
     if not result["is_result"]:
         print(f"WARNING   {result['warning']}")
     else:
         print(f"recall    required facts, per repeat: {summary['required_fact_recall']['values']}")
     print(f"latency   seconds per repeat: {summary['latency_s']['values']}")
-    print(f"cost      API charges per repeat (USD): {summary['api_charges_usd']['values']}")
+    for stage, values in summary["stage_latency_s"].items():
+        print(f"          stage {stage}: {values['values']}")
+    charges = summary["api_charges_usd"]["values"]
+    if charges and all(c == 0 for c in charges):
+        # The wording is fixed: a local model costs nothing in API charges. Its electricity
+        # and hardware were not measured, so "total cost" is never said to be zero.
+        print("cost      $0 in API charges (local model: no API is called)")
+    else:
+        print(f"cost      API charges per repeat (USD): {charges}")
     print(f"          computing cost: {summary['computing_cost']}")
-    print(f"written   {path}")
+    print(f"written   {written[0]}")
     return 0
 
 
@@ -244,6 +291,10 @@ def build_parser() -> argparse.ArgumentParser:
     r = add("run", cmd_run, "reproducible tier by default; --tier recorded needs a model")
     r.add_argument("--tier", choices=("reproducible", "recorded"), default="reproducible")
     r.add_argument("--repeats", type=int, default=DEFAULT_REPEATS, help="recorded tier only")
+    r.add_argument(
+        "--questions",
+        help="recorded tier: run only these frozen questions (ids, comma-separated); a smoke test",
+    )
     r.add_argument("--quantisation", help="recorded tier: the model's quantisation, e.g. Q4_K_M")
     r.add_argument("--prices", type=Path, help="recorded tier: JSON price table for an API model")
     r.add_argument("--adapter", default=DEFAULT_ADAPTER)

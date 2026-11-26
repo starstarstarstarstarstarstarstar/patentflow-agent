@@ -137,6 +137,8 @@ class Scripted(DummyAdapter):
             claims=claims,
             retrieved_doc_ids=("D1", "D3"),
             latency_s=LATENCY[n - 1],
+            # Two made-up stages: planning always takes 0.25 s, extracting takes the rest.
+            stage_latency_s={"plan": 0.25, "extract": LATENCY[n - 1] - 0.25},
             prompt_tokens=1000,
             completion_tokens=COMPLETION[n - 1],
             model=str(self.facts["model"]),
@@ -449,3 +451,210 @@ def test_cli_refuses_a_recorded_run_the_adapter_cannot_describe(frozen, tmp_path
     )
     assert code == 1 and "REFUSED" in capsys.readouterr().out
     assert not (tmp_path / "never.json").exists()
+
+
+# ------------------------------------------------------------------ added for the first real run
+# (step 05 of the build queue: what a long detached run with a real model needed)
+
+
+def test_latency_per_stage_by_hand(api_run):
+    """Each question reports plan 0.25 s and extract = its latency minus 0.25 s.
+
+    Repeat 1 runs calls 1 and 2 (latency 1.0 and 2.0): plan 0.5, extract 0.75 + 1.75 = 2.5.
+    Repeat 2 runs calls 3 and 4 (1.5 and 2.5): plan 0.5, extract 3.5. Repeat 3: plan 0.5, 4.5.
+    """
+    first = api_run["repeats"][0]
+    assert first["per_question"][0]["stage_latency_s"] == {"plan": 0.25, "extract": 0.75}
+    assert first["totals"]["stage_latency_s"] == {"plan": 0.5, "extract": 2.5}
+    stages = api_run["summary"]["stage_latency_s"]
+    assert stages["plan"]["values"] == [0.5, 0.5, 0.5]
+    assert stages["extract"]["values"] == [2.5, 3.5, 4.5]
+    assert stages["extract"]["mean"] == 3.5
+
+
+def test_a_failed_question_leaves_the_stage_latency_of_that_repeat_empty(frozen):
+    result = run_recorded(
+        frozen, Scripted(fail_on={4}), repeats=3, quantisation="Q4_K_M", prices=PRICES
+    )
+    assert result["repeats"][1]["totals"]["stage_latency_s"] is None
+    assert result["summary"]["stage_latency_s"]["plan"]["values"] == [0.5, None, 0.5]
+    assert result["summary"]["stage_latency_s"]["plan"]["mean"] is None
+
+
+def test_one_question_can_be_run_alone_and_the_result_says_it_is_a_subset(frozen):
+    adapter = Scripted()
+    result = run_recorded(
+        frozen, adapter, repeats=1, quantisation="Q4_K_M", prices=PRICES, questions=["q1"]
+    )
+    assert adapter.calls == 1
+    assert [q["question_id"] for q in result["repeats"][0]["per_question"]] == ["q1"]
+    assert result["scope"]["questions_run"] == ["q1"]
+    assert result["scope"]["questions_in_dataset"] == 2
+    assert result["scope"]["all_questions"] is False
+    full = run_recorded(frozen, Scripted(), repeats=1, quantisation="Q4_K_M", prices=PRICES)
+    assert full["scope"]["all_questions"] is True
+
+
+def test_a_question_that_is_not_frozen_cannot_be_asked_for(frozen):
+    with pytest.raises(RunError, match="q9"):
+        run_recorded(frozen, Scripted(), repeats=1, quantisation="Q4_K_M", questions=["q9"])
+
+
+class Crashing(Scripted):
+    """Raises an error the adapter contract does not name, on the calls listed."""
+
+    def run_question(self, question):
+        if self.calls + 1 in self.fail_on:
+            self.calls += 1
+            raise ValueError("'maybe' is not a valid SupportLabel")
+        return super().run_question(question)
+
+
+def test_an_unexpected_error_fails_one_question_and_the_run_goes_on(frozen, capsys):
+    result = run_recorded(
+        frozen, Crashing(fail_on={1}), repeats=2, quantisation="Q4_K_M", prices=PRICES
+    )
+    first = result["repeats"][0]
+    assert first["totals"]["questions_failed"] == ["q1"]
+    assert first["per_question"][0]["error"].startswith("unexpected ValueError: 'maybe'")
+    # The other question of that repeat and the whole second repeat still ran.
+    assert first["per_question"][1]["status"] == "completed"
+    assert result["repeats"][1]["totals"]["questions_failed"] == []
+    # The traceback goes to the log, so the cause can be found afterwards.
+    assert "Traceback" in capsys.readouterr().err
+
+
+def test_progress_is_handed_out_after_every_question_and_every_repeat(frozen):
+    seen_questions, seen_repeats = [], []
+    result = run_recorded(
+        frozen,
+        Scripted(),
+        repeats=3,
+        quantisation="Q4_K_M",
+        prices=PRICES,
+        on_question=lambda repeat, entry: seen_questions.append((repeat, entry["question_id"])),
+        on_repeat=lambda partial: seen_repeats.append(partial),
+    )
+    assert seen_questions == [(1, "q1"), (1, "q2"), (2, "q1"), (2, "q2"), (3, "q1"), (3, "q2")]
+    # After each repeat the caller holds a complete result file of the repeats done so far.
+    assert [len(p["repeats"]) for p in seen_repeats] == [1, 2, 3]
+    assert [p["complete"] for p in seen_repeats] == [False, False, True]
+    assert seen_repeats[0]["summary"]["latency_s"]["values"] == [3.0]
+    assert seen_repeats[-1] == result
+
+
+def test_the_cli_writes_the_file_after_each_repeat(frozen, tmp_path, capsys, monkeypatch):
+    """If the process dies during repeat 3, repeats 1 and 2 are already on the disk."""
+    out = tmp_path / "run.recorded.json"
+    on_disk = []
+    real = cli.write_result
+
+    def spy(result, path):
+        written = real(result, path)
+        on_disk.append(len(json.loads(Path(written).read_text())["repeats"]))
+        return written
+
+    monkeypatch.setattr(cli, "write_result", spy)
+    code = cli.main(
+        [
+            "run", "--dataset", str(frozen), "--tier", "recorded", "--repeats", "3",
+            "--adapter", "test_evalbench_recorded:ScriptedLocal",
+            "--quantisation", "Q4_K_M", "--out", str(out),
+        ]
+    )  # fmt: skip
+    assert code == 0
+    assert on_disk == [1, 2, 3]
+    printed = capsys.readouterr().out
+    assert "repeat 2 of 3  q1" in printed and "$0 in API charges" in printed
+
+
+def test_the_cli_runs_one_question(frozen, tmp_path, capsys):
+    out = tmp_path / "one.recorded.json"
+    code = cli.main(
+        [
+            "run", "--dataset", str(frozen), "--tier", "recorded", "--repeats", "1", "--questions", "q2",
+            "--adapter", "test_evalbench_recorded:ScriptedLocal",
+            "--quantisation", "Q4_K_M", "--out", str(out),
+        ]
+    )  # fmt: skip
+    assert code == 0
+    assert json.loads(out.read_text())["scope"]["questions_run"] == ["q2"]
+    assert "SUBSET" in capsys.readouterr().out
+
+
+def test_unreviewed_questions_are_counted_from_their_notes(tmp_path):
+    folder = build_tiny_dataset(
+        tmp_path / "ds",
+        notes="Written by an AI. Frozen without item-by-item expert review.",
+    )
+    assert freeze_questions(folder, confirm=True)[0] == 0
+    result = run_recorded(folder, ScriptedLocal(), repeats=1, quantisation="Q4_K_M")
+    assert result["scope"]["questions_unreviewed"] == 2
+    assert "AI-written, unreviewed questions" in result["scope"]["questions_note"]
+
+
+def test_reviewed_questions_carry_no_such_note(api_run):
+    assert api_run["scope"]["questions_unreviewed"] == 0
+    assert api_run["scope"]["questions_note"] is None
+
+
+def page_of(result) -> str:
+    from evalbench.report import render
+
+    return render(None, [("run.recorded.json", result)])
+
+
+def test_the_report_shows_stage_latency_and_the_api_charge_wording(frozen):
+    page = page_of(run_recorded(frozen, ScriptedLocal(), repeats=3, quantisation="Q4_K_M"))
+    assert "Latency, stage plan (seconds)" in page
+    assert "Latency, stage extract (seconds)" in page
+    assert "$0 in API charges" in page
+    assert "$0 in total cost" not in page
+
+
+def test_the_report_says_when_the_questions_are_unreviewed(tmp_path):
+    folder = build_tiny_dataset(
+        tmp_path / "ds",
+        notes="Written by an AI. Frozen without item-by-item expert review.",
+    )
+    assert freeze_questions(folder, confirm=True)[0] == 0
+    page = page_of(run_recorded(folder, ScriptedLocal(), repeats=1, quantisation="Q4_K_M"))
+    assert "AI-written, unreviewed questions" in page
+
+
+def test_the_report_marks_a_subset_and_an_unfinished_run(frozen):
+    partials = []
+    run_recorded(
+        frozen,
+        ScriptedLocal(),
+        repeats=2,
+        quantisation="Q4_K_M",
+        on_repeat=partials.append,
+    )
+    assert "UNFINISHED: 1 of 2 repeats" in page_of(partials[0])
+    assert "UNFINISHED" not in page_of(partials[1])
+    one = run_recorded(frozen, ScriptedLocal(), repeats=1, quantisation="Q4_K_M", questions=["q1"])
+    assert "SUBSET: 1 of 2 questions" in page_of(one)
+
+
+def test_an_older_result_file_without_the_new_blocks_still_renders(frozen):
+    """Result files written before this step have no scope and no stage latency."""
+    old = run_recorded(frozen, ScriptedLocal(), repeats=1, quantisation="Q4_K_M")
+    for key in ("scope", "complete"):
+        del old[key]
+    del old["summary"]["stage_latency_s"]
+    assert "RECORDED runs" in page_of(old)
+
+
+class WithSettings(ScriptedLocal):
+    def run_settings(self):
+        return {"max_documents": 10, "passages_per_document": 15}
+
+
+def test_the_manifest_carries_the_settings_the_run_was_made_with(frozen):
+    """Two runs with a different number of documents read are different experiments."""
+    result = run_recorded(frozen, WithSettings(), repeats=1, quantisation="Q4_K_M")
+    manifest = result["repeats"][0]["manifest"]
+    assert manifest["settings"] == {"max_documents": 10, "passages_per_document": 15}
+    plain = run_recorded(frozen, ScriptedLocal(), repeats=1, quantisation="Q4_K_M")
+    assert plain["repeats"][0]["manifest"]["settings"] == {}

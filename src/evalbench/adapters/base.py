@@ -77,6 +77,10 @@ class QuestionRun(_Shape):
     claims: tuple[CitedClaim, ...]
     retrieved_doc_ids: tuple[str, ...]  # the documents the system read, in its own order
     latency_s: float = Field(ge=0)
+    # Seconds spent in each stage of the system, under the system's own stage names. Empty =
+    # the system does not time its stages. The stages need not add up to `latency_s`: time
+    # between stages (saving, waiting before a retry) belongs to no stage.
+    stage_latency_s: dict[str, float] = Field(default_factory=dict)
     # None means "not measured", which is not the same as zero tokens.
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
@@ -156,6 +160,15 @@ class Adapter(ABC):
         a mock or any stand-in whose output must never be shown as a result), `runs_locally`
         (True = no API is called, None = unknown), `verifier_version`, `prompt_hash`, `backend`.
         An empty answer means "this adapter has no model", and a recorded run is refused.
+        """
+        return {}
+
+    def run_settings(self) -> dict[str, str | int | float | bool | None]:
+        """Settings that change what a full run produces, for the manifest of a recorded run.
+
+        For example how many documents the system reads for a question. Two runs with
+        different values here are different experiments, so the manifest has to tell them
+        apart. Never a key, an address or anything that names a person. Default: none.
         """
         return {}
 

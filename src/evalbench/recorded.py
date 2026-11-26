@@ -25,6 +25,7 @@ import json
 import platform
 import subprocess
 import time
+import traceback
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -53,6 +54,14 @@ MATCHER_NOTE = (
 COST_NOTE = (
     "API charges and computing cost are two different things. A local model has API charges "
     "of $0; its computing cost (electricity, hardware wear) was not measured, which is not $0."
+)
+
+# How a frozen question says that no expert read it before the freeze. The words are in the
+# question's own `notes`, so the count below is read from the pinned file, not remembered.
+UNREVIEWED_MARKER = "without item-by-item expert review"
+UNREVIEWED_NOTE = (
+    "AI-written, unreviewed questions: {n} of {of} questions were written by an AI and frozen "
+    "without item-by-item expert review. Required-fact recall on them is not an expert figure."
 )
 
 # The price table that ships with the package holds NO model: no price is invented here.
@@ -285,8 +294,19 @@ def run_recorded(
     quantisation: str | None = None,
     prices: Mapping | None = None,
     now: Callable[[], str] = _now,
+    questions: Sequence[str] | None = None,
+    on_question: Callable[[int, dict], None] | None = None,
+    on_repeat: Callable[[dict], None] | None = None,
 ) -> dict:
-    """Run every frozen question `repeats` times and keep each repeat apart."""
+    """Run every frozen question `repeats` times and keep each repeat apart.
+
+    `questions` = item ids to run instead of all of them (a smoke test of one question). The
+    result then says it is a subset, and no report shows it as the benchmark figure.
+    `on_question(repeat, entry)` is called after every question and `on_repeat(result)` after
+    every repeat with a full result file of the repeats done so far. A real run takes hours;
+    with these two, a process that dies has already said how far it got and has already
+    handed over every finished repeat.
+    """
     if repeats < 1:
         raise RunError("a recorded run needs at least one repeat")
     loaded = load_dataset(folder)
@@ -300,6 +320,27 @@ def run_recorded(
             "no question has been frozen: the recorded tier runs only on frozen questions "
             f"({loaded.drafts} drafts are waiting for the owner)"
         )
+    chosen = list(loaded.questions)
+    if questions is not None:
+        known = {q.item_id for q in loaded.questions}
+        unknown = [q for q in questions if q not in known]
+        if unknown or not questions:
+            raise RunError(
+                "--questions takes ids of frozen questions; not frozen in this dataset: "
+                + (", ".join(unknown) or "(none given)")
+            )
+        # Dataset order, not the order typed: two runs of the same subset are then alike.
+        chosen = [q for q in loaded.questions if q.item_id in set(questions)]
+    unreviewed = sum(1 for q in loaded.questions if UNREVIEWED_MARKER in q.notes)
+    scope = {
+        "questions_in_dataset": len(loaded.questions),
+        "questions_run": [q.item_id for q in chosen],
+        "all_questions": len(chosen) == len(loaded.questions),
+        "questions_unreviewed": unreviewed,
+        "questions_note": (
+            UNREVIEWED_NOTE.format(n=unreviewed, of=len(loaded.questions)) if unreviewed else None
+        ),
+    }
     facts = adapter.model_facts()
     missing = [key for key in REQUIRED_MODEL_FACTS if key not in facts]
     if missing:
@@ -318,19 +359,78 @@ def run_recorded(
     code = git_state()
     adapter.prepare(loaded.corpus)
 
-    done_repeats = []
+    done_repeats: list[dict] = []
+
+    def assemble() -> dict:
+        """A full result file of the repeats done so far."""
+
+        def over(key: str, inner: str | None = None) -> dict:
+            values = []
+            for r in done_repeats:
+                value = r["totals"][key]
+                values.append(value[inner] if inner and value is not None else value)
+            return spread(values)
+
+        # Every stage any repeat timed, in the order first seen. A repeat without that stage
+        # (it had a failed question) gives None, and `spread` then gives no mean.
+        stage_names: list[str] = []
+        for r in done_repeats:
+            for q in r["per_question"]:
+                stage_names += [s for s in q.get("stage_latency_s", {}) if s not in stage_names]
+        stages = {
+            name: spread([(r["totals"]["stage_latency_s"] or {}).get(name) for r in done_repeats])
+            for name in stage_names
+        }
+        result = {
+            "schema": RECORDED_SCHEMA,
+            "tier": "recorded",
+            "created_at": now(),
+            "is_result": is_result,
+            "warning": None if is_result else MOCK_WARNING,
+            "dataset": identity,
+            "repeats_requested": repeats,
+            # False while repeats are still to come: the file is written after each one.
+            "complete": len(done_repeats) == repeats,
+            "scope": scope,
+            "summary": {
+                "required_fact_recall": over("required_fact_recall", "recall"),
+                "latency_s": over("latency_s"),
+                "stage_latency_s": stages,
+                "prompt_tokens": over("prompt_tokens"),
+                "completion_tokens": over("completion_tokens"),
+                "claims_reported": over("claims_reported"),
+                "api_charges_usd": over("cost", "api_charges_usd"),
+                "computing_cost": done_repeats[0]["totals"]["cost"]["computing_cost"],
+            },
+            "notes": {"matcher": MATCHER_NOTE, "cost": COST_NOTE},
+            "prices": {k: prices.get(k) for k in ("schema", "currency", "as_of", "source")},
+            "repeats": done_repeats,
+        }
+        # Same last step as the reproducible tier: what the caller holds is what the file holds.
+        return json.loads(json.dumps(result, allow_nan=False))
+
+    result: dict = {}
     for number in range(1, repeats + 1):
         started_at, clock_start = now(), time.perf_counter()
         per_question, all_matches = [], []
-        for question in loaded.questions:
+        for question in chosen:
             try:
                 run = adapter.run_question(question)
-            except AdapterError as e:
+            except Exception as e:  # noqa: BLE001  (see the comment below)
                 # One failed question does not end the repeat; it is recorded as failed and
                 # its numbers stay None, so the totals of this repeat become None too.
-                per_question.append(
-                    {"question_id": question.item_id, "status": "failed", "error": str(e)}
-                )
+                # An AdapterError is the adapter saying "I could not". Anything else is a bug
+                # nobody foresaw. Both are caught: hours of finished questions are not thrown
+                # away for one of them. The unforeseen kind is named as such in the result and
+                # its traceback goes to the log, so it is recorded, not hidden.
+                error = str(e)
+                if not isinstance(e, AdapterError):
+                    error = f"unexpected {type(e).__name__}: {e}"
+                    traceback.print_exc()
+                entry = {"question_id": question.item_id, "status": "failed", "error": error}
+                per_question.append(entry)
+                if on_question:
+                    on_question(number, entry)
                 continue
             matches = match_question(question, reported_claims(run.claims))
             all_matches.extend(matches)
@@ -341,6 +441,7 @@ def run_recorded(
                     "error": run.details.get("error"),
                     "model": run.model,
                     "latency_s": round(run.latency_s, 3),
+                    "stage_latency_s": {k: round(v, 3) for k, v in run.stage_latency_s.items()},
                     "prompt_tokens": run.prompt_tokens,
                     "completion_tokens": run.completion_tokens,
                     "claims": len(run.claims),
@@ -358,7 +459,17 @@ def run_recorded(
                     ],
                 }
             )
+            if on_question:
+                on_question(number, per_question[-1])
         failed = [q["question_id"] for q in per_question if q["status"] == "failed"]
+        # Seconds per stage, added over the questions of this repeat. Same rule as the total
+        # latency: with a failed question the sum would cover only part of the repeat.
+        stage_totals: dict[str, float] | None = None
+        if not failed:
+            stage_totals = {}
+            for q in per_question:
+                for stage, seconds in q["stage_latency_s"].items():
+                    stage_totals[stage] = round(stage_totals.get(stage, 0.0) + seconds, 3)
         prompt = _sum_or_none([q.get("prompt_tokens") for q in per_question])
         completion = _sum_or_none([q.get("completion_tokens") for q in per_question])
         latency = [q.get("latency_s") for q in per_question]
@@ -366,6 +477,7 @@ def run_recorded(
             "questions": len(per_question),
             "questions_failed": failed,
             "latency_s": round(sum(latency), 3) if None not in latency else None,
+            "stage_latency_s": stage_totals,
             "wall_clock_s": round(time.perf_counter() - clock_start, 3),
             "prompt_tokens": prompt,
             "completion_tokens": completion,
@@ -384,6 +496,7 @@ def run_recorded(
                     **code,
                     "dataset": identity,
                     "adapter": adapter.describe(),
+                    "settings": adapter.run_settings(),
                     "model": {
                         "name": facts["model"],
                         "quantisation": quantisation or "not applicable (mock model)",
@@ -402,34 +515,9 @@ def run_recorded(
                 "per_question": per_question,
             }
         )
-
-    def over(key: str, inner: str | None = None) -> dict:
-        values = []
-        for r in done_repeats:
-            value = r["totals"][key]
-            values.append(value[inner] if inner and value is not None else value)
-        return spread(values)
-
-    result = {
-        "schema": RECORDED_SCHEMA,
-        "tier": "recorded",
-        "created_at": now(),
-        "is_result": is_result,
-        "warning": None if is_result else MOCK_WARNING,
-        "dataset": identity,
-        "repeats_requested": repeats,
-        "summary": {
-            "required_fact_recall": over("required_fact_recall", "recall"),
-            "latency_s": over("latency_s"),
-            "prompt_tokens": over("prompt_tokens"),
-            "completion_tokens": over("completion_tokens"),
-            "claims_reported": over("claims_reported"),
-            "api_charges_usd": over("cost", "api_charges_usd"),
-            "computing_cost": done_repeats[0]["totals"]["cost"]["computing_cost"],
-        },
-        "notes": {"matcher": MATCHER_NOTE, "cost": COST_NOTE},
-        "prices": {k: prices.get(k) for k in ("schema", "currency", "as_of", "source")},
-        "repeats": done_repeats,
-    }
-    # Same last step as the reproducible tier: what the caller holds is what the file holds.
-    return json.loads(json.dumps(result, allow_nan=False))
+        # Inside the loop on purpose: each finished repeat is handed out at once, so the
+        # caller can put it on the disk before the next repeat starts.
+        result = assemble()
+        if on_repeat:
+            on_repeat(result)
+    return result

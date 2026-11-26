@@ -587,3 +587,89 @@ skips what is finished.
 
 **Exercise.** Why would the same retry be reasonable for a model running at temperature 0.8?
 What would you log to tell "cut off at the limit" apart from "the server was down"?
+
+## 19. A run of hours kept everything in memory until its last line (2026-11-26)
+
+**Cause, in plain English.** `run_recorded` ran every question of every repeat, built one big
+dictionary at the very end and returned it, and only then did the command line write a file.
+With the mock model a run takes under a second, so nobody noticed. With the real model one
+question took 216 seconds, which makes the full run (12 questions, 3 repeats) about two hours.
+For those two hours nothing was on the disk and nothing was printed. If the process had died
+in the last question, every finished repeat would have been lost, and while it ran there was
+no way to tell "working" from "stuck".
+
+**Where.** `src/evalbench/recorded.py`, function `run_recorded` (the result was assembled
+after the `for number in range(1, repeats + 1):` loop), and `src/evalbench/cli.py`, function
+`cmd_run_recorded` (one `write_result` call after `run_recorded` returned).
+
+**How it was reproduced.** By reading the code before the first real run, then with a test:
+a spy on `write_result` counts how many repeats are in the file each time it is written.
+
+**The failing test.** `tests/test_evalbench_recorded.py`,
+`test_the_cli_writes_the_file_after_each_repeat` (seen to fail: the file was written once,
+with 3 repeats, where `[1, 2, 3]` was expected) and
+`test_progress_is_handed_out_after_every_question_and_every_repeat`.
+
+**The fix.** `run_recorded` takes two callbacks. `on_question(repeat, entry)` is called after
+every question; the command line prints one line and flushes it. `on_repeat(result)` is called
+after every repeat with a full result file of the repeats done so far; the command line
+writes it to the same path each time. The file says `"complete": false` until the last repeat
+is in, and the report prints "UNFINISHED: 2 of 3 repeats" for such a file.
+
+**What it did not change.** There is no resume: a run that dies is started again from repeat
+1. The finished repeats in the file are still a record (each has its own manifest).
+
+**Exercise.** `print(..., flush=True)`: what happens to a printed line when the output goes to
+a file instead of a terminal and `flush` is left out? Try `python -c "import time;
+print('a'); time.sleep(30)" > /tmp/out.txt &` and read the file after five seconds.
+
+## 20. One unforeseen error would have ended the whole run (2026-11-26)
+
+**Cause, in plain English.** The loop over the questions caught `AdapterError` only. That is
+the error an adapter raises on purpose ("I cannot do this"). Any other error (a `ValueError`
+from a status the adapter does not know, a `KeyError`, a validation error) would have left the
+loop, left `run_recorded`, and ended the process with nothing written. A question failing is
+a fact about the system under test, and the run exists to record such facts.
+
+**Where.** `src/evalbench/recorded.py`, function `run_recorded`, the line
+`except AdapterError as e:` (now `except Exception as e:`).
+
+**How it was reproduced.** With a scripted adapter that raises `ValueError` on its first call
+(class `Crashing` in the test file). Before the fix the test ended with that `ValueError`.
+
+**The failing test.** `tests/test_evalbench_recorded.py`,
+`test_an_unexpected_error_fails_one_question_and_the_run_goes_on`.
+
+**The fix.** Every exception fails that one question. An unforeseen one is written into the
+result as `unexpected ValueError: ...` and its traceback is printed to the log, so it can be
+found and fixed afterwards. The repeat it happened in has no totals (same rule as before for
+a failed question), and the other questions and repeats still run.
+
+**Why catching everything is acceptable here and usually is not.** A broad `except` normally
+hides bugs. Here it does the opposite of hiding: the error text goes into the result file,
+the traceback into the log, and the repeat loses its totals so nobody can miss it.
+
+**Exercise.** `KeyboardInterrupt` (Ctrl-C) is not caught by `except Exception`. Why is that
+what you want here? (Look up which class `KeyboardInterrupt` inherits from.)
+
+## 21. The pidfile named a process that had already gone (2026-11-26)
+
+**Cause, in plain English.** The smoke test was started with
+`setsid nohup python script.py & echo $! > file.pid`. `$!` is the process the shell started,
+which is `setsid`. `setsid` started Python as a new process and exited at once. So the file
+held the number of a process that no longer existed, while Python ran under another number.
+`ps -p $(cat file.pid)` printed nothing, which reads as "the run is dead" when it was alive.
+Stopping "by PID" with that file would have stopped nothing.
+
+**Where.** Not in the repository: the shell line used to start a detached run.
+
+**How it was reproduced.** `ps -p <pid from the file>` printed nothing; `pgrep -af
+smoke_q01.py` showed the same script running under a number two higher.
+
+**The fix.** Let the process write its own number, then turn into Python without a new
+process: `setsid nohup bash -c 'echo $$ > run.pid; exec python ...' > run.log 2>&1 &`.
+`$$` is the shell's own number and `exec` replaces that shell with Python, so the number
+stays the same. Checked: `ps -p $(cat run.pid)` then shows the Python command.
+
+**Exercise.** What does `exec` do differently from running a command the normal way? What
+would the pidfile hold if `exec` were left out, and would `kill` on it stop Python?

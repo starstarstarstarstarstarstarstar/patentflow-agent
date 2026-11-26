@@ -215,3 +215,33 @@ def test_full_pipeline_plumbing_with_the_mock_model():
     assert set(run.retrieved_doc_ids) <= {"D1", "D2", "D3", "D4"}
     assert all(c.doc_id in run.retrieved_doc_ids for c in run.claims)
     assert all(c.passage_id.startswith(c.doc_id + ":") for c in run.claims)
+
+
+def test_a_full_question_reports_the_seconds_spent_in_each_stage():
+    """The pipeline times its five stages; the adapter hands those times to the harness.
+
+    With the mock model the times are tiny, so only their shape is checked: all five stages
+    are there, none is negative, and together they are not more than the whole question took
+    (plus a little for rounding each stage to a millisecond).
+    """
+    from patentflow.config import Settings
+
+    a = PatentFlowAdapter(settings=Settings(llm_backend="mock", _env_file=None))
+    a.prepare(tiny_corpus())
+    run = a.run_question(tiny_questions()[0])
+    assert list(run.stage_latency_s) == ["plan", "retrieve", "extract", "verify", "synthesize"]
+    assert all(seconds >= 0 for seconds in run.stage_latency_s.values())
+    assert sum(run.stage_latency_s.values()) <= run.latency_s + 0.01
+
+
+def test_the_adapter_states_the_settings_a_full_run_depends_on():
+    from patentflow.config import Settings
+
+    a = PatentFlowAdapter(
+        settings=Settings(llm_backend="mock", max_documents=7, llm_max_tokens=6000, _env_file=None)
+    )
+    settings = a.run_settings()
+    assert settings["max_documents"] == 7 and settings["llm_max_tokens"] == 6000
+    assert {"passages_per_document", "llm_context_length", "llm_structured_output"} <= set(settings)
+    # Nothing secret and nothing that names a person or a machine goes into a manifest.
+    assert not any("key" in name or "url" in name for name in settings)
