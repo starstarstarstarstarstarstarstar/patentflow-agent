@@ -357,3 +357,38 @@ it exists to test. The adapter was not changed.
 prompt. Then answer without running anything: if `onnxruntime` were installed but `tokenizers`
 were not, which message would `vector_search_problem()` return, and would it mention the model?
 Read the function to check.
+
+## 13. Five tests failed the moment the first real labels were committed
+
+**In plain English.** Five tests checked that the real dataset had no expert label yet. That was
+true for every day the tests existed, so they passed. On 2026-11-25 the first 60 labels were
+committed, the statement stopped being true, and the tests failed. Nothing in the program was
+broken: the tests had pinned a moment in time, not a rule.
+
+**Where.** `tests/test_evalbench_runner.py` (`test_real_dataset_validates`,
+`test_real_run_shows_nulls_not_zeros_for_expert_scores`,
+`test_real_run_counts_items_and_keeps_ai_labels_apart`), `tests/test_evalbench_report.py`
+(`test_real_report_expert_section_awaits_labels_and_shows_no_percentage`) and
+`tests/test_evalbench_support_items.py`
+(`test_legacy_gold_became_provisional_ai_labels_in_a_separate_file`).
+
+**How it was reproduced.** Commit `datasets/patent-chem-v1/labels/support.jsonl`, run
+`.venv/bin/pytest | tail -1`: `5 failed, 363 passed`. One of the messages:
+
+```
+assert ('scored', None, 60) == ('awaiting expert labels', 'awaiting expert labels', 0)
+```
+
+**The failing tests.** The five named above.
+
+**The fix.** The rule these tests protect is "a dataset nobody has labelled shows the words
+'awaiting expert labels' and no number". That rule is now tested on a copy of the real dataset
+with the `labels/` folder left out (`copy_without_expert_labels` in `tests/evalbench_dummy.py`),
+so it holds whether or not the real one has labels. One new test runs the real dataset as it
+is and checks what must hold at any stage: 200 items, each in one status, and the expert score
+counting exactly the settled items. No program code changed.
+
+**Exercise.** A test can check a rule ("an unlabelled dataset shows no score") or a snapshot
+("this dataset has 0 labels today"). Open `tests/test_evalbench_runner.py`, find
+`test_real_run_counts_items_and_keeps_ai_labels_apart`, and say which of its assertions are
+rules and which are snapshots. Which ones will need the unlabelled copy for ever?

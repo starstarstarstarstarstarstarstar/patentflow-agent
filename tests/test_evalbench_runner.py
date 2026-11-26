@@ -22,6 +22,7 @@ from evalbench_dummy import (
     add_expert_labels,
     add_relevance_labels,
     build_tiny_dataset,
+    copy_without_expert_labels,
     support_label,
 )
 
@@ -343,15 +344,31 @@ def test_the_harness_runs_without_loading_the_application(tiny, tmp_path):
 
 
 @pytest.fixture(scope="module")
-def real_result():
-    return run(REAL, load_adapter("patentflow"))
+def real_result(tmp_path_factory):
+    """The real dataset as it stood before any expert label: see `copy_without_expert_labels`."""
+    folder = copy_without_expert_labels(REAL, tmp_path_factory.mktemp("real") / "ds")
+    return run(folder, load_adapter("patentflow"))
 
 
 def test_real_dataset_validates():
     report = validate(REAL)
     assert report.problems == ()
     assert (report.counts["corpus_documents"], report.counts["support_items"]) == (325, 200)
-    assert report.counts["expert_support_records"] == 0
+    labels = REAL / "labels" / "support.jsonl"
+    on_file = len(labels.read_text(encoding="utf-8").splitlines()) if labels.exists() else 0
+    assert report.counts["expert_support_records"] == on_file
+
+
+def test_real_run_with_the_labels_on_file_counts_every_item_once():
+    """Whatever has been labelled so far: 200 items, each in exactly one status, and the expert
+    score counts exactly the items an expert has settled."""
+    result = run(REAL, load_adapter("patentflow"))
+    status = result["items"]["support"]["by_label_status"]
+    assert sum(status.values()) == 200
+    expert = result["citation_verification"]["expert"]
+    settled = status["expert_verified"] + status["expert_adjudicated"]
+    assert expert["n"] == settled
+    assert (expert["status"] == AWAITING) == (settled == 0)
 
 
 def test_real_run_shows_nulls_not_zeros_for_expert_scores(real_result):

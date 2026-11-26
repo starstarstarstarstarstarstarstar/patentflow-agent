@@ -45,6 +45,7 @@ from __future__ import annotations
 import gzip
 import json
 import re
+import shutil
 from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -131,6 +132,17 @@ TITLES = {
     "D4": "Copper electrode",
 }
 WHEN = datetime(2026, 1, 1, tzinfo=UTC)
+
+
+def copy_without_expert_labels(dataset: Path, target: Path) -> Path:
+    """A copy of a dataset folder as it stood before anyone labelled it.
+
+    Tests that check the "awaiting expert labels" state must not depend on whether the real
+    dataset has been labelled yet: they run on this copy. `labels/` holds expert records only
+    and is not listed in the manifest, so the copy still validates.
+    """
+    shutil.copytree(dataset, target, ignore=shutil.ignore_patterns("labels"))
+    return target
 
 
 def tiny_corpus() -> list[CorpusDocument]:

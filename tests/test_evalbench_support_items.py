@@ -176,8 +176,12 @@ def test_legacy_gold_became_provisional_ai_labels_in_a_separate_file(items):
     resolved = resolve(records)
     assert {r.status for r in resolved.values()} == {LabelStatus.provisional_ai}
     assert expert_only(resolved) == {}
-    # No label of any kind was written where expert labels will live.
-    assert not (DATASET / "labels" / "support.jsonl").exists()
+    # None of them was written where expert labels live.
+    expert_file = DATASET / "labels" / "support.jsonl"
+    if expert_file.exists():
+        on_file = read_jsonl(expert_file, SupportLabelRecord)
+        assert {r.labeler_kind.value for r in on_file} == {"expert"}
+        assert not {r.record_id for r in on_file} & {r.record_id for r in records}
 
 
 def test_no_item_file_holds_a_verdict_or_a_stratum(items, strata):

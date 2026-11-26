@@ -46,6 +46,7 @@ from evalbench_dummy import (
     add_expert_labels,
     add_relevance_labels,
     build_tiny_dataset,
+    copy_without_expert_labels,
     support_label,
 )
 from test_evalbench_recorded import PRICES, Scripted, bump_version
@@ -98,8 +99,10 @@ def tiny_retested(tiny):
 
 
 @pytest.fixture(scope="module")
-def real_html():
-    return render(run(REAL, load_adapter("patentflow")))
+def real_html(tmp_path_factory):
+    """The page for the real dataset as it stood before any expert label."""
+    folder = copy_without_expert_labels(REAL, tmp_path_factory.mktemp("real") / "ds")
+    return render(run(folder, load_adapter("patentflow")))
 
 
 # ------------------------------------------------------------------ new result fields
