@@ -381,6 +381,8 @@ src/evalbench/         benchmark harness (imports patentflow in one adapter file
 ui/evalbench_label.py  blind labelling page
 datasets/patent-chem-v1/  frozen corpus, support items, labelling guide, draft questions
 docs/evalbench/        EvalBench README, SPEC, debugging notes
+src/prooflayer_cloud/   web service core: sign-in, roles, ownership, rate limits (docs/cloud/SPEC.md;
+                       no upload, no worker and no front end yet)
 examples/outputs/      offline demo, a real landscape report, a real prosecution report
 ```
 

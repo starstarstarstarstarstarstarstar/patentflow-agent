@@ -53,6 +53,13 @@ prooflayer = [
   # path, the header helper, the ASGI types), and what is imported is declared.
   "starlette>=0.40",
 ]
+# What `src/prooflayer_cloud/` (the web service) imports beyond the two lists above. Install it
+# together with the engine: pip install -e ".[dev,prooflayer,cloud]".
+# tests/test_cloud_hardening.py fails when the service imports something not listed.
+cloud = [
+  # Password hashing with argon2id (docs/DECISIONS.md entry 23). Only 25.1.0 was run.
+  "argon2-cffi>=23.1",
+]
 
 [project.scripts]
 patentflow = "patentflow.cli:main"

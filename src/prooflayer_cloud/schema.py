@@ -1,0 +1,150 @@
+"""The service's own tables, in the same PostgreSQL database as the engine's.
+
+    users            one row per account: email, password hash (argon2id), role, active or not
+    sessions         one row per sign-in. Signing out marks the row revoked.
+    session_tokens   the access and refresh tokens of a session, stored as SHA-256 only
+    user_documents   a document a user owns (the engine's own `documents` table has no owner)
+    user_answers     a question a user asked and, later, its answer
+    jobs             a piece of background work a user owns (the queue itself is step 18)
+    rate_counters    how many requests one key made in one time window
+
+Every row a user can read carries `owner_id`, and every read puts the owner in the SQL
+`WHERE`. The names avoid the engine's (`documents`, `answers`) on purpose: both sets of
+tables live in one database and each has its own Alembic history.
+"""
+
+from __future__ import annotations
+
+import sqlalchemy as sa
+
+from prooflayer.store.schema import JSON_TYPE, UtcDateTime
+
+ID_LENGTH = 32  # uuid4().hex
+ROLES = ("user", "admin")
+TOKEN_KINDS = ("access", "refresh")
+JOB_KINDS = ("ingest", "ask")
+JOB_STATES = ("queued", "running", "done", "failed", "cancelled")
+
+metadata = sa.MetaData()
+
+
+def _owner() -> sa.Column:
+    # ON DELETE CASCADE: removing an account removes what it owns. Indexed: every read
+    # filters on it.
+    return sa.Column(
+        "owner_id",
+        sa.String(ID_LENGTH),
+        sa.ForeignKey("users.user_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+
+
+users = sa.Table(
+    "users",
+    metadata,
+    sa.Column("user_id", sa.String(ID_LENGTH), primary_key=True),
+    # Stored lower-case, so "A@x.org" and "a@x.org" cannot be two accounts.
+    sa.Column("email", sa.String(254), nullable=False, unique=True),
+    sa.Column("password_hash", sa.Text, nullable=False),
+    sa.Column("role", sa.String(20), nullable=False),
+    sa.Column("is_active", sa.Boolean, nullable=False),
+    sa.Column("created_at", UtcDateTime, nullable=False),
+    sa.CheckConstraint("role IN ('user', 'admin')", name="users_role_known"),
+)
+
+sessions = sa.Table(
+    "sessions",
+    metadata,
+    sa.Column("session_id", sa.String(ID_LENGTH), primary_key=True),
+    sa.Column(
+        "user_id",
+        sa.String(ID_LENGTH),
+        sa.ForeignKey("users.user_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    sa.Column("created_at", UtcDateTime, nullable=False),
+    sa.Column("revoked_at", UtcDateTime, nullable=True),
+    # Why it ended: "sign_out", "sign_out_all", "refresh_reused", "deactivated".
+    sa.Column("revoked_reason", sa.String(30), nullable=True),
+)
+
+session_tokens = sa.Table(
+    "session_tokens",
+    metadata,
+    # SHA-256 of the token, in hex. The token itself is never stored: someone who reads this
+    # table (a leaked backup) cannot sign in with what they find.
+    sa.Column("token_hash", sa.String(64), primary_key=True),
+    sa.Column(
+        "session_id",
+        sa.String(ID_LENGTH),
+        sa.ForeignKey("sessions.session_id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    ),
+    sa.Column("kind", sa.String(10), nullable=False),
+    sa.Column("issued_at", UtcDateTime, nullable=False),
+    sa.Column("expires_at", UtcDateTime, nullable=False, index=True),
+    # Set the moment a refresh token is exchanged. A refresh token arriving with this
+    # already set has been used twice: one of the two senders stole it.
+    sa.Column("used_at", UtcDateTime, nullable=True),
+    sa.CheckConstraint("kind IN ('access', 'refresh')", name="session_tokens_kind_known"),
+)
+
+user_documents = sa.Table(
+    "user_documents",
+    metadata,
+    sa.Column("document_id", sa.String(ID_LENGTH), primary_key=True),
+    _owner(),
+    sa.Column("title", sa.Text, nullable=False),
+    sa.Column("source_name", sa.Text, nullable=False),
+    sa.Column("status", sa.String(20), nullable=False),
+    # The id the engine gave the document once it was ingested (step 18 fills it in).
+    sa.Column("engine_document_id", sa.String(64), nullable=True),
+    sa.Column("created_at", UtcDateTime, nullable=False),
+)
+
+user_answers = sa.Table(
+    "user_answers",
+    metadata,
+    sa.Column("answer_id", sa.String(ID_LENGTH), primary_key=True),
+    _owner(),
+    sa.Column("question", sa.Text, nullable=False),
+    sa.Column("status", sa.String(20), nullable=False),
+    # What was asked for (mode, which documents) and, once the job ran, the engine's answer.
+    sa.Column("request", JSON_TYPE, nullable=False),
+    sa.Column("body", JSON_TYPE, nullable=True),
+    sa.Column("created_at", UtcDateTime, nullable=False),
+)
+
+jobs = sa.Table(
+    "jobs",
+    metadata,
+    sa.Column("job_id", sa.String(ID_LENGTH), primary_key=True),
+    _owner(),
+    sa.Column("kind", sa.String(20), nullable=False),
+    sa.Column("status", sa.String(20), nullable=False, index=True),
+    # The document or the answer the job works on.
+    sa.Column("subject_id", sa.String(ID_LENGTH), nullable=False),
+    sa.Column("attempts", sa.Integer, nullable=False),
+    sa.Column("error", sa.Text, nullable=True),
+    sa.Column("created_at", UtcDateTime, nullable=False),
+    sa.Column("updated_at", UtcDateTime, nullable=False),
+    sa.CheckConstraint("kind IN ('ingest', 'ask')", name="jobs_kind_known"),
+    sa.CheckConstraint(
+        "status IN ('queued', 'running', 'done', 'failed', 'cancelled')", name="jobs_status_known"
+    ),
+)
+
+rate_counters = sa.Table(
+    "rate_counters",
+    metadata,
+    # For example "signin:addr:203.0.113.9". A key built from an email holds its SHA-256,
+    # not the address itself.
+    sa.Column("key", sa.String(200), primary_key=True),
+    sa.Column("window_start", UtcDateTime, primary_key=True),
+    sa.Column("count", sa.Integer, nullable=False),
+)
+
+TABLE_NAMES = frozenset(table.name for table in metadata.sorted_tables)

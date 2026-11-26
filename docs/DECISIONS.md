@@ -644,3 +644,68 @@ the old path with no failed question. Four arms on 4 questions matched 7 of 17 e
 (`docs/prooflayer/EVAL.md` section 6). That is weak evidence: one question lost a fact,
 another gained one, 41 fewer claims were reported and nobody judged them. The default goes
 back to `off` if a larger run comes out lower.
+
+## 23. Passwords: argon2id through `argon2-cffi` (2026-11-26)
+
+**The problem.** The web service stores passwords (decision D8). A stolen `users` table must
+not give the passwords away, so they are stored through a hash that is slow and needs memory
+on purpose.
+
+**The simpler choice.** Python has `hashlib.scrypt` built in, with no package to install. It
+was not taken: D8 names argon2, and with scrypt the salt, the cost settings and the storage
+format would be this project's own code, which is where such code goes wrong.
+
+**Taken.** `argon2-cffi` (25.1.0 run here), in a new optional group `cloud`. Its
+`PasswordHasher` makes the salt, writes the settings into the hash, compares in constant time
+and says when an old hash should be remade (`check_needs_rehash`, used at sign-in). Defaults:
+64 MiB, 3 passes, 4 lanes. The settings refuse anything below 19 MiB and 2 passes, the lowest
+setting OWASP lists. The tests run at that floor to stay quick; it is still real argon2id.
+
+**What it costs.** Four packages (`argon2-cffi`, its bindings, `cffi`, `pycparser`) and
+64 MiB of memory for the length of each sign-in. How long one hash takes at the default
+setting was not measured here.
+
+## 24. Tokens: random strings looked up in the database, not JWTs; the refresh token in a cookie (2026-11-26)
+
+**The problem.** D8 asks for a short-lived access token and a refresh token, with rotation
+and sign-out.
+
+**The usual choice.** A JWT: a signed token the server can check without the database. It was
+not taken. This service reads the database on every request anyway, because signing out, an
+admin switching an account off and a change of role must take effect at once and a signed
+token stays valid until it runs out. Once that lookup exists, the signature adds a package,
+a signing secret to keep and rotate, and a family of mistakes (algorithm confusion, a weak
+secret), and takes nothing away.
+
+**Taken.** Both tokens are 32 random bytes with a prefix (`pla_`, `plr_`). The table holds
+their SHA-256 only. One query per request joins token, session and user and checks expiry,
+session not ended, account active (`CloudDb.principal_for`). The service holds no secret
+except the database URL. A refresh token works once; a second use ends the session, except
+within 10 seconds of the first (two tabs; `docs/cloud/DEBUGGING-NOTES.md` note 3).
+
+**The refresh token travels in a cookie** (`HttpOnly`, `Secure`, `SameSite=strict`,
+`Path=/v1/auth`) and never in a response body, so a script injected into the front end cannot
+read it. The access token is in the body and the front end keeps it in memory. A cookie is
+sent by the browser on its own, so the two routes that act on it refuse a foreign `Origin`.
+
+**What it costs.** One indexed read per request (not timed). Another service cannot check a
+token without asking this database; there is no other service. A client that is not a browser
+must keep a cookie.
+
+## 25. Rate limits: counters in PostgreSQL, fixed windows (2026-11-26)
+
+**The problem.** Sign-in must be slowed per account and per address, and `ask` per user and
+per address.
+
+**The simpler choice.** A dictionary in the server's memory. It is wrong as soon as there are
+two server processes (each has its own count) and it forgets on restart. The usual answer is
+Redis, which the contract rules out (D7) and which this load does not need.
+
+**Taken.** One table, `rate_counters`, and one statement per counted request:
+`INSERT ... ON CONFLICT DO UPDATE SET count = count + 1 RETURNING count`. The two limited
+routes are the two expensive ones (an argon2 hash, a model call), so one small write beside
+them is not what limits them. A window is a fixed slice of time (60 seconds by default).
+
+**What it costs, and what it does not do.** Up to twice the allowance can pass across the
+edge of two windows. The address is the connection's peer (see `docs/cloud/SPEC.md` section
+5 for proxies). The write was not timed and nothing was load tested.

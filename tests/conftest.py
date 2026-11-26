@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from cloud_fixtures import cloud, cloud_url, make_cloud  # noqa: F401  (fixtures for the web service tests)
 from prooflayer_stores import postgres_url, prooflayer_store  # noqa: F401  (fixtures for the store tests)
 
 from patentflow.config import Settings
