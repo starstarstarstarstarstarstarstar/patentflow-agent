@@ -1,0 +1,36 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q08",
+  "question_sha256": "900b420fc711ed4d73c4becd6f49c30dc342549686e767f794c00e738c610f60",
+  "recorded_at": "2026-11-26T06:18:37+00:00",
+  "required_terms": [
+    "precipitation",
+    "calcination"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "precipitation pH",
+    "pH range",
+    "calcination temperature",
+    "calcination atmosphere",
+    "calcination time",
+    "precursor synthesis",
+    "active material preparation",
+    "lithium cobalt oxide",
+    "lithium nickel oxide",
+    "lithium manganese oxide",
+    "lithium iron phosphate",
+    "hydroxide precipitation",
+    "carbonate precipitation",
+    "hydroxide precursor",
+    "carbonate precursor",
+    "thermal treatment",
+    "heat treatment",
+    "sintering conditions"
+  ],
+  "temperature": 0.0
+}

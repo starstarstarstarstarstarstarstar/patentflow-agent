@@ -1,0 +1,463 @@
+{
+  "not_built": {},
+  "note": "A pool is the union of the top k documents of each retriever, shuffled by hash. A document outside a pool is unjudged, which means unknown, not irrelevant. A pool with an entry under 'skipped' is a partial pool.",
+  "pools": {
+    "pcv1-q01": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 21,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "cd2709d1f196e812e01982a1578c5810a233121c64cfb14234d6f31f58e59668",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q02": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 23,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "b23aa42a24b713f4de7b6c011f90bedf8a3ea890b4f7bc9e49ed6285998f4758",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q03": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 22,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "6cf5c2eb8329209756cc7417d509f1cc598351619bd46dd54ffa21397b4d0c69",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q04": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 18,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "eebe15615175ad3710349c0d5bad5f1ef0cfe72feac9131f1c6c43edcc6ee9ee",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q05": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 1,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 15,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "e3406ac6a79535a1d97bc82839eec3d3a5303a354180cd9b7723f503c7a0a7d7",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q06": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 3,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 17,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "fb691b66c5b5c1068378756fe003367c947a2f25f4a28b0d32b2a3d008e5104f",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q07": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 2,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 17,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "db08c2ecf1150028179c71e6ff7f0f4b11b7ca0366831052b0c83ed7640d5e6c",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q08": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 21,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "900b420fc711ed4d73c4becd6f49c30dc342549686e767f794c00e738c610f60",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q09": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 16,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "b26f1076180b8d46db86464487348762f8a7935496b86309c223531a655222a7",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q10": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 16,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "aaf698e5ec2b5a7d7526403c6325fb2466e7db1d027d6912f4210e1d687ad8b0",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q11": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 17,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "d06f9346e2a96d1578cdb76f51a46e40c67dff6d0d72bf920fde1ca5e98049ba",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    },
+    "pcv1-q12": {
+      "adapter": "patentflow",
+      "contributed": {
+        "keyword_planned_terms": 10,
+        "keyword_question": 10,
+        "vector_search": 10
+      },
+      "entries": 22,
+      "k": 10,
+      "planned": [
+        "keyword_question",
+        "keyword_planned_terms",
+        "vector_search"
+      ],
+      "question_sha256": "d24a327273fa98f5bb7bd41e1eb5f58ea0a2f33373f77af73799cb33d0ab73d4",
+      "retrievers": {
+        "keyword_planned_terms": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any search term of the recorded plan, BM25 over title (weight 3) and body (weight 1); the plan's required terms are not used as a filter",
+          "plans": "pools/plans/<question id>.json"
+        },
+        "keyword_question": {
+          "index": "patentflow.retrieval.index.CorpusIndex",
+          "method": "any question word, BM25 over title (weight 3) and body (weight 1)",
+          "stop_words_sha256": "ec50a7a522e07b5e62eca81dbd43778ec43be8b9bce1a7158866c5885e8a2289"
+        },
+        "vector_search": {
+          "local_only": true,
+          "max_tokens": 256,
+          "method": "cosine similarity; a document scores as its best passage; exact search",
+          "min_chars": 40,
+          "model": "BAAI/bge-small-en-v1.5",
+          "model_snapshot": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+        }
+      },
+      "seed": "pools/shuffle/1",
+      "skipped": {}
+    }
+  },
+  "schema": "evalbench.pools/1"
+}

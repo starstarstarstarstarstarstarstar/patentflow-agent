@@ -1,0 +1,40 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q11",
+  "question_sha256": "d06f9346e2a96d1578cdb76f51a46e40c67dff6d0d72bf920fde1ca5e98049ba",
+  "recorded_at": "2026-11-26T06:21:56+00:00",
+  "required_terms": [
+    "anode",
+    "electrolyte"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "seawater electrolysis",
+    "saline water splitting",
+    "anode structure",
+    "anode material",
+    "electrolyte composition",
+    "current density",
+    "chlorine evolution",
+    "oxygen evolution",
+    "corrosion resistant anode",
+    "dimensionally stable anode",
+    "DSA",
+    "mixed metal oxide",
+    "iridium oxide",
+    "ruthenium oxide",
+    "titanium substrate",
+    "nickel substrate",
+    "fluoride electrolyte",
+    "hydroxide electrolyte",
+    "acidic electrolyte",
+    "neutral electrolyte",
+    "high current density",
+    "low current density"
+  ],
+  "temperature": 0.0
+}

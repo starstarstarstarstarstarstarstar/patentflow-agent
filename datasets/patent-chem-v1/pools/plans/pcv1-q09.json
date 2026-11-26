@@ -1,0 +1,37 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q09",
+  "question_sha256": "b26f1076180b8d46db86464487348762f8a7935496b86309c223531a655222a7",
+  "recorded_at": "2026-11-26T06:19:38+00:00",
+  "required_terms": [
+    "sorbent",
+    "metal"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "sorbent",
+    "adsorbent",
+    "ion exchange resin",
+    "chelating agent",
+    "metal removal",
+    "heavy metal removal",
+    "water treatment",
+    "contaminant removal",
+    "metal scavenger",
+    "ligand functionalized",
+    "nanoparticle sorbent",
+    "biochar",
+    "activated carbon",
+    "polymer bead",
+    "hydrogel",
+    "functionalized silica",
+    "metal chelation",
+    "precipitation reagent",
+    "complexing agent"
+  ],
+  "temperature": 0.0
+}

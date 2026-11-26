@@ -1,0 +1,41 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q02",
+  "question_sha256": "b23aa42a24b713f4de7b6c011f90bedf8a3ea890b4f7bc9e49ed6285998f4758",
+  "recorded_at": "2026-11-26T06:11:52+00:00",
+  "required_terms": [
+    "carbon dioxide",
+    "membrane"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "carbon dioxide separation membrane",
+    "CO2 permeable membrane",
+    "gas separation membrane",
+    "membrane preparation method",
+    "membrane fabrication process",
+    "polymer membrane",
+    "inorganic membrane",
+    "mixed matrix membrane",
+    "composite membrane",
+    "nanofiltration membrane",
+    "reverse osmosis membrane",
+    "gas permeation membrane",
+    "selective permeation membrane",
+    "membrane casting",
+    "phase inversion",
+    "solvent casting",
+    "spin coating",
+    "dip coating",
+    "extrusion",
+    "sintering",
+    "cross-linking",
+    "blending",
+    "composite formation"
+  ],
+  "temperature": 0.0
+}

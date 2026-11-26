@@ -229,3 +229,19 @@ This is not a label, but it belongs in this log because it limits what any later
   against AI-written, unreviewed questions. They are never `expert` figures and are never mixed
   into the expert score above. A question found to be wrong later is corrected in a new dataset
   version, not in place.
+
+### The pools built on these questions (2026-11-26)
+
+- Built after the frozen questions were committed, with all three retrievers, top 10 each:
+  12 full pools, 225 documents, 15 to 23 a question. No retriever was skipped.
+- No document in a pool has a relevance judgment. `evalbench run` prints retrieval as
+  "awaiting expert labels" for every question and every retriever: unknown, not zero.
+- The search terms of `keyword_planned_terms` were written by a local model (Qwen 3.5 9B,
+  4-bit file, temperature 0), one recorded plan a question in `pools/plans/`. They are a
+  model's output and nobody reviewed them. On pcv1-q05, q06 and q07 they found 1, 3 and 2
+  documents, because each term is searched as an exact phrase.
+- 26 of the 27 documents the questions cite as evidence are in their question's pool. The one
+  that is not (cited by pcv1-q09) is invisible to anyone who judges from the pool.
+- The owner has closed labelling, so no expert relevance judgment is planned. A relevance
+  judgment by a model, if one is made, is `provisional AI`: kept in its own file, printed
+  under that name, and never merged into an expert figure.

@@ -1,0 +1,32 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q06",
+  "question_sha256": "fb691b66c5b5c1068378756fe003367c947a2f25f4a28b0d32b2a3d008e5104f",
+  "recorded_at": "2026-11-26T06:15:48+00:00",
+  "required_terms": [
+    "chlorine dioxide",
+    "aqueous"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "chlorine dioxide solution",
+    "aqueous chlorine dioxide",
+    "ClO2 solution",
+    "chlorine dioxide production",
+    "chlorine dioxide synthesis",
+    "chlorine dioxide preparation",
+    "chlorine dioxide generator",
+    "chlorine dioxide reactor",
+    "chlorine dioxide concentration",
+    "chlorine dioxide molar ratio",
+    "chlorine dioxide temperature",
+    "chlorine dioxide reactants",
+    "chlorine dioxide composition",
+    "chlorine dioxide formulation"
+  ],
+  "temperature": 0.0
+}

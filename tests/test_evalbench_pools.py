@@ -248,12 +248,39 @@ def test_a_relevance_label_outside_the_pool_is_a_problem(frozen):
 # ------------------------------------------------------------------ the real dataset is left alone
 
 
-def test_real_questions_are_frozen_and_a_second_freeze_is_refused(capsys):
-    # State since 2026-11-26: the 12 questions are frozen (without expert review, see
-    # docs/evalbench/LABEL-LOG.md). This test never runs build-pools on the real dataset:
-    # with frozen questions that command would write, and a test must not build a real pool.
-    assert (REAL / "questions.jsonl").is_file()
-    assert not (REAL / "pools").exists()
+THREE = ["keyword_planned_terms", "keyword_question", "vector_search"]
+
+
+def test_real_pools_are_full_pools_of_three_retrievers():
+    # State since 2026-11-26: 12 frozen questions (frozen without expert review, see
+    # docs/evalbench/LABEL-LOG.md), each with a pool built from all three retrievers.
+    index = json.loads((REAL / "pools" / "index.json").read_text("utf-8"))
+    assert index["not_built"] == {}
+    assert sorted(index["pools"]) == [f"pcv1-q{n:02d}" for n in range(1, 13)]
+    for qid, tag in index["pools"].items():
+        assert sorted(tag["retrievers"]) == THREE, qid
+        assert sorted(tag["planned"]) == THREE, qid
+        assert tag["skipped"] == {}, qid  # a skipped retriever would make the pool partial
+        assert tag["k"] == 10, qid
+        entries = read_jsonl(REAL / "pools" / f"{qid}.jsonl", PoolEntry)
+        doc_ids = [e.doc_id for e in entries]
+        assert len(doc_ids) == len(set(doc_ids)) == tag["entries"], qid
+        # Three top-10 lists merged: at least 10 documents (all agree), at most 30 (none do).
+        assert 10 <= len(doc_ids) <= 30, qid
+        # A retriever that ran may have found fewer than 10, never more, never none.
+        assert all(1 <= n <= 10 for n in tag["contributed"].values()), qid
+    report = validate(REAL)
+    assert report.problems == ()
+    assert (report.counts["pools_current"], report.partial_pools) == (12, 0)
+
+
+def test_tests_cannot_change_the_real_questions_or_pools(capsys):
+    # These assertions come FIRST on purpose. build-pools writes when a frozen question has
+    # no current pool. Only when every one of the 12 has a current pool can the command do
+    # nothing but report "kept", so the commands below are reached only in that case.
+    report = validate(REAL)
+    assert report.problems == ()
+    assert report.counts["pools_current"] == 12
     before = {p.relative_to(REAL): p.read_bytes() for p in REAL.rglob("*") if p.is_file()}
 
     # Frozen questions are never replaced, with or without --confirm.
@@ -261,5 +288,10 @@ def test_real_questions_are_frozen_and_a_second_freeze_is_refused(capsys):
     assert "already exists" in capsys.readouterr().out
     assert cli.main(["freeze-questions", "--dataset", str(REAL), "--confirm"]) == 1
     assert "already exists" in capsys.readouterr().out
+    # A pool that is built is never rebuilt: judgments may already hang on it.
+    assert cli.main(["build-pools", "--dataset", str(REAL)]) == 0
+    out = capsys.readouterr().out
+    assert out.count("its pool is current and was left alone") == 12
+    assert "built " not in out
     after = {p.relative_to(REAL): p.read_bytes() for p in REAL.rglob("*") if p.is_file()}
     assert after == before

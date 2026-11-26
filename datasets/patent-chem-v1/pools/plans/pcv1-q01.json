@@ -1,0 +1,38 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q01",
+  "question_sha256": "cd2709d1f196e812e01982a1578c5810a233121c64cfb14234d6f31f58e59668",
+  "recorded_at": "2026-11-26T06:10:36+00:00",
+  "required_terms": [
+    "interfacial polymerization",
+    "polyamide"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "interfacial polymerization",
+    "polyamide layer",
+    "reverse osmosis membrane",
+    "composite semipermeable membrane",
+    "monomer concentration",
+    "drying condition",
+    "drying temperature",
+    "drying time",
+    "m-phenylenediamine",
+    "p-phenylenediamine",
+    "trimesoyl chloride",
+    "trimellitic anhydride",
+    "terephthaloyl chloride",
+    "isophthaloyl chloride",
+    "hexamethylenediamine",
+    "diaminobenzene",
+    "tricarboxylic acid chloride",
+    "acid chloride",
+    "drying step",
+    "solvent removal"
+  ],
+  "temperature": 0.0
+}

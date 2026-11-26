@@ -1,0 +1,33 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q03",
+  "question_sha256": "6cf5c2eb8329209756cc7417d509f1cc598351619bd46dd54ffa21397b4d0c69",
+  "recorded_at": "2026-11-26T06:12:50+00:00",
+  "required_terms": [
+    "Fischer-Tropsch",
+    "cobalt"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "cobalt loading",
+    "cobalt content",
+    "cobalt wt%",
+    "cobalt source",
+    "cobalt precursor",
+    "cobalt oxide",
+    "cobalt carbonate",
+    "cobalt acetate",
+    "cobalt nitrate",
+    "calcination temperature",
+    "reduction temperature",
+    "activation temperature",
+    "Fischer-Tropsch catalyst",
+    "FT catalyst",
+    "cobalt catalyst"
+  ],
+  "temperature": 0.0
+}

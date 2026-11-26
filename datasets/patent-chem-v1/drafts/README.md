@@ -93,5 +93,11 @@ A full pool comes from three retrievers. Two of them need things that exist only
   and `validate` reports a `partial pool (N of 3 retrievers)`. A pool that is built is never
   rebuilt, so read the output BEFORE committing: delete `../pools/` and build again if you
   wanted all three.
+- If LM Studio cannot load the model (seen 2026-11-26: another job held the graphics card),
+  any server that speaks the same protocol will do, for example llama.cpp on the processor
+  with the same model file, thinking switched off:
+  `llama-server -m <Qwen3.5-9B-Q4_K_M.gguf> -c 16384 -ngl 0 --port 8611 --alias qwen/qwen3.5-9b --reasoning off`,
+  then add `PATENTFLOW_LLM_BASE_URL=http://127.0.0.1:8611/v1 PATENTFLOW_LLM_TIMEOUT_S=600` to
+  the build command. Measured that day: 50 to 102 seconds a question.
 - To see what each retriever would add without touching this folder:
   `.venv/bin/python benchmarks/evalbench/pool_overlap.py /tmp/some-empty-folder`.

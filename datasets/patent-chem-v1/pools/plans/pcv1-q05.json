@@ -1,0 +1,26 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q05",
+  "question_sha256": "e3406ac6a79535a1d97bc82839eec3d3a5303a354180cd9b7723f503c7a0a7d7",
+  "recorded_at": "2026-11-26T06:14:33+00:00",
+  "required_terms": [
+    "graphene",
+    "graphene oxide"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "graphene oxide preparation",
+    "graphene synthesis method",
+    "exfoliation graphite",
+    "chemical reduction graphene",
+    "oxidation graphite precursor",
+    "layer graphene formation",
+    "graphene oxide layer deposition",
+    "reduction graphene oxide process"
+  ],
+  "temperature": 0.0
+}

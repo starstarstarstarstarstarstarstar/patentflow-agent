@@ -609,11 +609,14 @@ def test_relevance_needs_frozen_questions_and_a_pool(tiny):
     assert deck.order == () and "no pool has been built" in deck.problems[0]
 
 
-def test_real_dataset_has_nothing_to_grade_until_pools_are_built():
-    # The questions were frozen on 2026-11-26; a relevance deck also needs the pools.
+def test_real_dataset_offers_every_pooled_document_for_grading_once():
+    # State since 2026-11-26: 12 frozen questions, each with a pool. Worked out by hand from
+    # the build output: the 12 pools hold 21+23+22+18+15+17+17+21+16+16+17+22 = 225 documents.
     deck = lab.load_relevance_deck(DATASET)
-    assert deck.order == ()
-    assert "no pool has been built" in deck.problems[0]
+    assert deck.problems == ()
+    assert len(deck.questions) == 12
+    assert len(deck.order) == 225
+    assert len(set(deck.order)) == 225  # no (question, document) pair is offered twice
 
 
 def test_relevance_order_is_a_fixed_shuffle_and_the_view_is_blind(tiny):

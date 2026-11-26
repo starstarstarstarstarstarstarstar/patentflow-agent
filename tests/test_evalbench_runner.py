@@ -387,6 +387,7 @@ def test_real_run_shows_nulls_not_zeros_for_expert_scores(real_result):
     # Frozen questions, no relevance judgment: retrieval is unknown, which is not zero.
     assert (r["status"], r["questions"]) == (AWAITING, 12)
     assert r["reason"] == "no expert relevance judgment exists yet"
+    assert (r["pools"]["current"], r["pools"]["partial"]) == (12, 0)
     for name, block in r["retrievers"].items():
         assert [q["recall"] for q in block["per_question"]] == [None] * 12, name
     assert real_result["required_fact_recall"]["recall"] is None

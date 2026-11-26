@@ -1,0 +1,36 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q10",
+  "question_sha256": "aaf698e5ec2b5a7d7526403c6325fb2466e7db1d027d6912f4210e1d687ad8b0",
+  "recorded_at": "2026-11-26T06:20:36+00:00",
+  "required_terms": [
+    "electrode",
+    "water"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "electrode material",
+    "anode",
+    "cathode",
+    "electrolysis",
+    "electrochemical oxidation",
+    "electrochemical reduction",
+    "water treatment",
+    "wastewater treatment",
+    "electrodeposition",
+    "electrocoagulation",
+    "graphite electrode",
+    "boron-doped diamond",
+    "dimensionally stable anode",
+    "metal oxide coated titanium",
+    "carbon felt",
+    "activated carbon",
+    "metal foam",
+    "porous electrode"
+  ],
+  "temperature": 0.0
+}

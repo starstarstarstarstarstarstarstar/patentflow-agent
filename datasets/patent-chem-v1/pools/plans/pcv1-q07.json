@@ -1,0 +1,43 @@
+{
+  "backend": "openai_compatible",
+  "concepts": [],
+  "is_result": true,
+  "model": "qwen/qwen3.5-9b",
+  "prompts_sha256": "1b0148f6a997c441111464dc076720fb8e70e78f8105714ae0adb78f9b686bf5",
+  "question_id": "pcv1-q07",
+  "question_sha256": "db08c2ecf1150028179c71e6ff7f0f4b11b7ca0366831052b0c83ed7640d5e6c",
+  "recorded_at": "2026-11-26T06:17:30+00:00",
+  "required_terms": [
+    "MoO2Cl2",
+    "molybdenum oxychloride"
+  ],
+  "schema": "evalbench.plan/1",
+  "search_terms": [
+    "molybdenum oxychloride",
+    "MoO2Cl2",
+    "molybdenum dichloride dioxide",
+    "MoO2Cl2 preparation",
+    "MoO2Cl2 synthesis",
+    "MoO2Cl2 purification",
+    "MoO2Cl2 recrystallization",
+    "MoO2Cl2 sublimation",
+    "MoO2Cl2 distillation",
+    "molybdenum oxychloride production",
+    "MoO2Cl2 formation",
+    "MoO2Cl2 reaction",
+    "MoO2Cl2 annealing",
+    "MoO2Cl2 calcination",
+    "MoO2Cl2 thermal treatment",
+    "MoO2Cl2 pressure",
+    "MoO2Cl2 temperature",
+    "MoO2Cl2 atmosphere",
+    "MoO2Cl2 precursor",
+    "MoO2Cl2 intermediate",
+    "MoO2Cl2 crystal growth",
+    "MoO2Cl2 deposition",
+    "MoO2Cl2 coating",
+    "MoO2Cl2 film",
+    "MoO2Cl2 powder"
+  ],
+  "temperature": 0.0
+}

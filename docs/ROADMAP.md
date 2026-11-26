@@ -41,7 +41,9 @@ expert label (one labeller, guide 1.0). The labels have known faults: 16 follow 
 3 are known to be wrong, and the labeller caught 0 of 6 planted faults that only reading finds
 in the first pass (3 of 6 after a second look). Read `docs/evalbench/LABEL-LOG.md`. The report
 prints those facts beside every expert figure and prints no expert figure without them
-(`tests/test_evalbench_beside_score.py`). NOT DONE and not planned: frozen questions, pools,
+(`tests/test_evalbench_beside_score.py`). DONE 2026-11-26, with a limit: the 12 questions are frozen
+WITHOUT expert review (an AI wrote them; the owner ordered the freeze), and 12 full pools are
+built from three retrievers (225 documents, none judged). NOT DONE and not planned: expert
 relevance judgments, the seven-day retest (the owner replaced it with a same-day second look
 at 20 items, which is a correction pass and not a consistency measure). The owner has closed
 labelling: nothing below may wait for another label.

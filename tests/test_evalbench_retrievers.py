@@ -458,7 +458,16 @@ def test_overlap_and_coverage_words_by_hand():
     assert coverage_text(old).startswith("pool of unknown completeness") and not is_partial(old)
 
 
-def test_the_real_questions_are_frozen_and_no_real_pool_or_plan_exists_yet():
+def test_every_real_question_has_a_recorded_plan_written_for_its_exact_wording():
+    # State since 2026-11-26. A plan is the list of search terms the local model wrote for one
+    # question. It is recorded once, so a later run reads it and needs no model.
     real = pf.Path(__file__).resolve().parents[1] / "datasets" / "patent-chem-v1"
-    assert not (real / "pools").exists()
-    assert len(read_jsonl(real / "questions.jsonl", pf.QuestionItem)) == 12
+    questions = read_jsonl(real / "questions.jsonl", pf.QuestionItem)
+    assert len(questions) == 12
+    for q in questions:
+        plan = json.loads((real / "pools" / "plans" / f"{q.item_id}.json").read_text("utf-8"))
+        assert plan["question_sha256"] == pf.question_hash(q.question), q.item_id
+        # is_result False would mean the mock wrote it, which is never fit for a real pool.
+        assert plan["is_result"] is True, q.item_id
+        assert plan["model"] == "qwen/qwen3.5-9b", q.item_id
+        assert plan["search_terms"], q.item_id

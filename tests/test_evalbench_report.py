@@ -171,8 +171,16 @@ def test_real_report_expert_section_awaits_labels_and_shows_no_percentage(real_h
     # No percent sign at all, and no figure dressed as a score.
     assert "%" not in expert
     assert not re.search(r">\s*0(\.0+)?\s*<", expert), "a bare 0 would read as a measurement"
-    assert AWAITING in section(real_html, "retrieval")
-    assert "%" not in section(real_html, "retrieval")
+    # Retrieval, state since 2026-11-26: 12 frozen questions with pools, no relevance judgment.
+    # Recall is unknown and every recall cell must say so (12 questions for each retriever
+    # that can run here; two of the three need no model files).
+    retrieval = section(real_html, "retrieval")
+    assert retrieval.count(AWAITING) >= 24
+    assert "NOT COMPARABLE" in retrieval
+    # The only percentage allowed is the judged share, and with nothing judged it is 0.0%.
+    # That is a count of work done ("0 of 10"), not a score, and it stands beside its count.
+    assert set(re.findall(r"\d+(?:\.\d+)?%", retrieval)) == {"0.0%"}
+    assert "0.0% (0 of 10)" in re.sub(r"<[^>]+>", "", retrieval)
 
 
 def test_real_report_keeps_ai_scores_inside_the_provisional_box(real_html):

@@ -101,6 +101,21 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   optional methods only: `use_dataset`, `files_written`, `retrievers_planned`, and the
   exception `RetrieverSkipped`. Pool index entries gained `planned`, `contributed`, `skipped`.
   The real drafts are still not frozen and no real pool exists: the owner does both.
+- 2026-11-26: the real pools were built, after the frozen questions were committed (f522f8e)
+  and before any retriever had been run on them. 12 full pools (3 of 3 retrievers, top 10
+  each), 225 documents in all, 15 to 23 a question; nothing was skipped. `vector_search` read
+  the cached passage vectors (43,101 passages, built 2026-11-25), which matched the corpus and
+  model facts. `keyword_planned_terms` used plans written by the local model
+  (`Qwen3.5-9B-Q4_K_M.gguf`, temperature 0, thinking off) served by llama.cpp on the
+  processor, not by LM Studio on the graphics card as planned: the card was in use by another
+  job and LM Studio could not load the model. Same model file, another server. Three things a
+  reader of a later score must know. (1) A planned search term is searched as an exact
+  phrase, so on three questions the planned terms found few documents (pcv1-q05: 1, q06: 3,
+  q07: 2); the retriever ran, it was not skipped. (2) Of the 27 documents the questions cite
+  as evidence, 26 are in their question's pool; one cited by pcv1-q09 is not, so a judgment
+  made from the pools alone never sees it. (3) All three retrievers belong to the one system
+  under test, so pooled recall on these pools says which of the three found what the others
+  found too. It is not recall over the corpus.
 - 2026-11-25: a pool that is current is never rebuilt, and a stale pool of a question that
   already has relevance judgments cannot be rebuilt at all (the edited question needs a new id).
   Reason: a judgment is about one question text and one document. Adding nominations from a

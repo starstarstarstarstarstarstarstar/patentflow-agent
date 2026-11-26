@@ -3,7 +3,8 @@
 EvalBench is three things in one folder of this repository:
 
 1. **A frozen dataset** (`datasets/patent-chem-v1/`): 325 published US patent applications,
-   200 "does this quote support this statement?" items, and 12 draft questions.
+   200 "does this quote support this statement?" items, and 12 questions with a judging pool
+   each. An AI wrote the questions; they were frozen on 2026-11-26 without expert review.
 2. **A small harness** (`src/evalbench/`): it checks the dataset, runs a system against it, and
    writes one JSON result and one HTML page.
 3. **A labelling page** (`ui/evalbench_label.py`): where a patent expert gives the judgments
@@ -22,8 +23,10 @@ DeepEval, Inspect or promptfoo.
 > of 20 clean constructed items and rejects 18 of 20 planted faults. The labeller caught 0 of 6
 > planted faults that only reading finds in the first pass and 3 of 6 after a second look, and
 > 16 of the 72 labels follow an answer the labeller asked an AI for. **This is a pilot reading,
-> not a validated accuracy.** No question is frozen, no pool is built, no relevance judgment
-> and no retest exists: every retrieval cell reads "awaiting expert labels". The 40 AI-written
+> not a validated accuracy.** The 12 questions are frozen and each has a judging pool, but no
+> relevance judgment and no retest exists: every retrieval cell reads "awaiting expert labels"
+> (unknown, not zero). The questions were written by an AI and frozen on the owner's instruction
+> without item-by-item expert review, so no figure built on them is an `expert` figure. The 40 AI-written
 > labels in `provisional/` are a change detector for the code, not a measurement.
 >
 > The report prints an expert figure only together with those controls. A result that does
@@ -129,9 +132,10 @@ purpose: a judgment given under a guide that later changes cannot be compared wi
 
 Screenshots whose file name contains `demo` (`label-retest-demo.png`,
 `label-adjudication-demo.png`, `label-relevance-demo-draft-question.png`) show made-up state on
-a temporary copy of the dataset, because the real dataset has no retest, no frozen question
-and no pool to show. `label-relevance-empty.png` is what the relevance task shows on the real
-dataset today.
+a temporary copy of the dataset, because when they were taken the real dataset had no retest,
+no frozen question and no pool to show. `label-relevance-empty.png` is what the relevance task
+showed on the real dataset before the questions were frozen and the pools built (2026-11-26);
+no screenshot of the relevance task on the real pools has been taken.
 
 ## Stage B: what the owner does, in order
 
@@ -141,7 +145,10 @@ below is either the expert's judgment or the expert's sign-off.
 "Measured" means somebody ran it and the time is in a step report or a README of this
 repository. "Estimate" means **nobody timed it** when the table was written. Steps 2 to 5 have
 since been done (72 items, see [LABEL-LOG.md](LABEL-LOG.md)); labelling is closed for this
-version, and steps 6 to 12 are open and not planned.
+version. Steps 6 and 7 were done on 2026-11-26 by the build queue, on the owner's instruction:
+the questions were frozen as drafted, WITHOUT the review step 6 describes (the record is in
+[LABEL-LOG.md](LABEL-LOG.md), "Questions frozen without expert review"), and the pools were
+built. Steps 8 to 12 are open and not planned.
 
 | # | Step | Command or file | Time |
 |---|---|---|---|
@@ -151,7 +158,7 @@ version, and steps 6 to 12 are open and not planned.
 | 4 | Label batch 1 of the support items: 60 items (the 40 constructed items and the first block of 20 drawn from stored runs). Task "Support", pass "First pass". | the labelling page, above | Estimate: 1 to 2 hours (1 to 2 minutes an item). |
 | 5 | Commit `labels/support.jsonl`. Run and read the first expert numbers. | `.venv/bin/evalbench run` then `.venv/bin/evalbench report ...` | Run measured: about 0.15 s. |
 | 6 | Review the 12 draft questions: edit, drop, and delete the DRAFT marker from each one that is now the owner's own. Freeze. **Freeze before step 7, never after.** | [drafts/README.md](../../datasets/patent-chem-v1/drafts/README.md); `.venv/bin/evalbench freeze-questions --confirm` | Estimate: 2 to 3 hours (10 to 15 minutes a question; each has 2 to 5 facts to check against the passage). |
-| 7 | Build the judging pools with all three retrievers. Read the output for the word `SKIPPED` **before** committing: a built pool is never rebuilt. | "Build the pools" in [drafts/README.md](../../datasets/patent-chem-v1/drafts/README.md) | Measured: about 6 s a question for the model's search terms. The passage vectors are already cached on the owner's machine; the first build took 24 minutes on a busy machine. |
+| 7 | Build the judging pools with all three retrievers. Read the output for the word `SKIPPED` **before** committing: a built pool is never rebuilt. | "Build the pools" in [drafts/README.md](../../datasets/patent-chem-v1/drafts/README.md) | Measured: about 6 s a question for the model's search terms. The passage vectors are already cached on the owner's machine; the first build took 24 minutes on a busy machine. Measured 2026-11-26 with the model on the processor instead (the graphics card was in use): 50 to 102 s a question, 819 s for the 12. |
 | 8 | Judge relevance, a few questions at a time. A full pool holds between 10 and 30 documents a question. Task "Relevance". | the labelling page | Estimate: 30 to 60 minutes a question. For scale: the 12 unedited drafts pooled 224 documents in a trial on a temporary copy. |
 | 9 | **At least seven days after step 4:** the blind retest. 12 of the 60 batch-1 items come back (one in five, fixed in advance). Pass "Retest". | the labelling page | Estimate: 15 to 25 minutes. |
 | 10 | Adjudicate the items where the first pass and the retest disagree. Pass "Adjudication". | the labelling page | Depends on how many disagree: unknown. |
