@@ -439,3 +439,53 @@ tracked files scanned: 581; findings: 0
 
 The containers and the browser tests were not run a second time: that commit changed no file
 they are built from. This paragraph was added in a following commit that changes two pages only.
+
+## 11. After the report: the checker fix, before and after (2026-11-26)
+
+Section 4, item 1 said the checker let every swapped name and every swapped unit through.
+That was fixed the same day, by the method of section 9, step 2. In plain words:
+
+- The 15 papers were split in two by paper, 8 for development and 7 held out, before anything
+  was looked at. The rule was written, then the held-out papers were scored one time.
+- The new rule lines the statement up with its quote word by word. Where exactly one word
+  was put in the place of another, and that word is written like a name or stands right
+  after the same number (a unit), the statement is `unsupported`.
+- A failing test was written first. The rules version went from 4 to 5.
+
+Every figure below is by construction: a script planted the fault and nobody judged the item.
+None of it is accuracy.
+
+| What was counted | Before (rules version 4) | After (rules version 5) |
+|---|---|---|
+| Held-out papers: swapped units caught | 0 of 6 | 6 of 6 |
+| Held-out papers: swapped names caught | 0 of 12 | 12 of 12 |
+| Held-out papers: all planted faults caught | 36 of 58 | 54 of 58 |
+| Held-out papers: clean items passed | 58 of 58 | 58 of 58 |
+| Development papers: swapped units caught | 0 of 7 | 7 of 7 |
+| Development papers: swapped names caught | 0 of 16 | 16 of 16 |
+| Development papers: all planted faults caught | 43 of 67 | 66 of 67 |
+| Development papers: clean items passed | 67 of 67 | 67 of 67 |
+| Patent controls: clean passed, planted faults caught | 20 of 20, 18 of 20 | 20 of 20, 18 of 20 |
+| Patent items where the checker agrees with the labeller | 47 of 72 | 47 of 72 |
+| Patent items whose verdict changed | | 0 of 200 |
+
+What these numbers do not show:
+
+- The planting script swaps exactly one word and the rule looks for exactly one swapped word.
+  The rule was also written before any development item was read, and was not adjusted. So
+  the full marks are close to a check that the rule was coded correctly.
+- Both halves were made by the same script. The held-out figure shows the rule holds on
+  papers it was not written on. It does not show the rule catches the mistakes a real model
+  makes. On the 160 real patent outputs the new rule fires 0 times.
+- Still let through: an ordinary word swapped for another, a name written like an ordinary
+  word, two words swapped in a row. Added conditions did not move (10 of 14 on the held-out
+  papers, 25 of 30 over all papers).
+- Wrongly rejected, on made-up text: "2 hours" for "2 h", and two names listed in the other
+  order.
+
+Also fixed: `python -m evalbench` now runs the same command line as `evalbench`. The dataset
+is given as `--dataset datasets/patent-chem-v1`.
+
+Commits da87302 (the split), a2ed54c, 8f64326 (the rule), 62ec101 (the one scoring and the
+write-up). Tests: 1231 pass with PostgreSQL up. Detail:
+[evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).

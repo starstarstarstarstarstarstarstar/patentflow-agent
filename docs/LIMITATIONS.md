@@ -89,6 +89,22 @@ Detail: [prooflayer/VERIFY.md](prooflayer/VERIFY.md), [prooflayer/EVAL.md](proof
   papers, not across the kinds of mistake a real model makes. The script replaces exactly one
   word and the rule looks for exactly one replaced word. Detail:
   [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).
+  Before and after, by construction (a script planted each fault; this is not accuracy):
+
+  | What was counted | Before (rules version 4) | After (rules version 5) |
+  |---|---|---|
+  | Held-out papers: swapped units caught | 0 of 6 | 6 of 6 |
+  | Held-out papers: swapped names caught | 0 of 12 | 12 of 12 |
+  | Held-out papers: all planted faults caught | 36 of 58 | 54 of 58 |
+  | Held-out papers: clean items passed | 58 of 58 | 58 of 58 |
+  | Development papers: swapped units caught | 0 of 7 | 7 of 7 |
+  | Development papers: swapped names caught | 0 of 16 | 16 of 16 |
+  | Development papers: all planted faults caught | 43 of 67 | 66 of 67 |
+  | Development papers: clean items passed | 67 of 67 | 67 of 67 |
+  | Patent controls: clean passed, planted faults caught | 20 of 20, 18 of 20 | 20 of 20, 18 of 20 |
+  | Patent items where the checker agrees with the labeller | 47 of 72 | 47 of 72 |
+  | Patent items whose verdict changed | | 0 of 200 |
+
 - What version 5 still lets through: an ordinary word swapped for another ("silicon" for
   "germanium"), a name written like an ordinary word, two words swapped in a row, and any swap
   in a statement that does not follow its quote word for word.
