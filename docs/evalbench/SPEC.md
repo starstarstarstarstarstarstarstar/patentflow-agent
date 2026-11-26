@@ -118,6 +118,20 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
     hash. Reason: the shuffle hides retriever rank; one question at a time keeps it in mind.
   - Expert labels are refused while the guide version ends in "-draft", unless
     `EVALBENCH_ALLOW_DRAFT_GUIDE=1` is set for a demo on a temp copy. No schema change.
+- 2026-11-25 (later): a same-day "recheck" was added (pass "Recheck" on the page, rules in
+  `evalbench.labelling`, list written by `benchmarks/evalbench/build_recheck.py`). Reason: the
+  first pass of batch 1 was fast and missed six planted faults (LABEL-LOG.md), and the guide
+  lets a plain slip be corrected with a new record.
+  - It is a correction pass on a fixed list of 20 items: every item labelled alone whose label
+    differs from the checker's verdict (13), plus 7 agreeing items chosen by hash so that the
+    list is not an answer sheet. The 16 labels made after discussion with an AI are left out.
+  - The page shows a recheck item exactly as in the first pass, plus one reminder line. The
+    earlier label, the verdict and the group are not shown; the group file is never opened.
+  - A recheck answer is a first-pass record whose `supersedes` names the earlier record and
+    whose note starts with `recheck:`. It is written even when the label is unchanged. No
+    schema change.
+  - The retest rule above is unchanged: 20% of items, blind, after at least seven days. A
+    recheck is not a retest and gives no pair for Cohen's kappa.
 
 **6. Two tiers of result, never blurred.**
 

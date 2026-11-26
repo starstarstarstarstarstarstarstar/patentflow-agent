@@ -1,0 +1,37 @@
+{
+  "schema": "recheck-groups/1",
+  "name": "recheck_1",
+  "note": "Why each item is on the recheck list. Kept out of sampling/recheck_1.json so that the list cannot be read as an answer sheet. The labelling page never opens this file.",
+  "adapter": "patentflow",
+  "counts": {
+    "labelled_in_batch_1": 60,
+    "excluded": 16,
+    "remaining": 44,
+    "label_differs_from_verdict": 13,
+    "label_agrees_with_verdict_available": 31,
+    "label_agrees_with_verdict_taken": 7,
+    "list_size": 20
+  },
+  "groups": {
+    "con-E022": "label_differs_from_verdict",
+    "con-E023": "label_differs_from_verdict",
+    "con-E025": "label_differs_from_verdict",
+    "con-E027": "label_differs_from_verdict",
+    "con-E028": "label_differs_from_verdict",
+    "con-E030": "label_differs_from_verdict",
+    "sys-01f0e7651876": "label_differs_from_verdict",
+    "sys-01f158ebbcdc": "label_differs_from_verdict",
+    "sys-33b49bc6a890": "label_differs_from_verdict",
+    "sys-422e92d2f495": "label_differs_from_verdict",
+    "sys-589f1a2fcd1f": "label_differs_from_verdict",
+    "sys-8ea31c244330": "label_differs_from_verdict",
+    "sys-e69555e34c8a": "label_differs_from_verdict",
+    "con-E004": "label_agrees_with_verdict",
+    "con-E008": "label_agrees_with_verdict",
+    "con-E014": "label_agrees_with_verdict",
+    "con-E017": "label_agrees_with_verdict",
+    "con-E018": "label_agrees_with_verdict",
+    "sys-14cf794a7734": "label_agrees_with_verdict",
+    "sys-23678e357d75": "label_agrees_with_verdict"
+  }
+}

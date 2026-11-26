@@ -22,7 +22,7 @@ from streamlit.testing.v1 import AppTest
 
 from evalbench import labelling as lab
 from evalbench.io import read_jsonl
-from evalbench.labels import LabelStatus, resolve
+from evalbench.labels import LabelStatus, expert_only, resolve, retest_pairs
 from evalbench.schema import (
     CorpusDocument,
     CorpusPassage,
@@ -191,6 +191,16 @@ def test_labelling_never_needs_the_verdict_or_ai_label_files(tmp_path):
     page_source = Path(PAGE).read_text()
     for word in ("origin", "nominations", "strata", "provisional", "passage_id"):
         assert word not in page_source, f"the page source mentions {word!r}"
+    # The recheck list: the page reads the order file and nothing else. The file that says why
+    # each item is on the list was NOT copied, and the list still loads.
+    (folder / lab.RECHECK_LIST_FILE).write_bytes((DATASET / lab.RECHECK_LIST_FILE).read_bytes())
+    listed = json.loads((DATASET / lab.RECHECK_LIST_FILE).read_text())
+    assert lab.load_recheck_list(folder, deck) == tuple(("support", i) for i in listed["order"])
+    assert not (folder / "sampling" / "recheck_1_strata.json").exists()
+    module_code = Path(lab.__file__).read_text().split('"""', 2)[2]  # skip the module docstring
+    for name in ("recheck_1_strata", "support_draw_strata", "support_ai_labels"):
+        assert name not in module_code, f"evalbench.labelling names {name}"
+        assert name not in page_source
 
 
 # ---- who may record ----------------------------------------------------------------------
@@ -384,6 +394,178 @@ def test_disagreement_goes_to_adjudication_and_needs_a_note(tiny):
     assert resolve(records)[t("t01")].status is LabelStatus.expert_adjudicated
 
 
+# ---- recheck: a second look on the same day, saved as a correction ----------------------------
+
+
+def add_recheck_list(folder: Path, ids: list[str]) -> None:
+    (folder / lab.RECHECK_LIST_FILE).write_text(json.dumps({"order": ids}))
+
+
+def labelled_five(folder: Path) -> lab.Session:
+    """t01..t05 labelled `supported` at DAY0, and a recheck list of t04 then t02."""
+    add_recheck_list(folder, ["t04", "t02"])
+    s = session_at(folder, DAY0)
+    for item_id in IDS[:5]:
+        s.record(t(item_id), SupportLabel.supported)
+    return session_at(folder, DAY0 + timedelta(hours=3))
+
+
+def recheck_state(folder: Path) -> lab.RecheckQueue:
+    listed = lab.load_recheck_list(folder, lab.load_support_deck(folder))
+    return lab.recheck_queue(listed, support_records(folder), "tester")
+
+
+def test_recheck_note_marks_the_record_and_keeps_what_was_typed():
+    assert lab.recheck_note("") == "recheck:"
+    assert lab.recheck_note("  1,200 against 1,000 ") == "recheck: 1,200 against 1,000"
+    record = lab.make_record(
+        t("t01"),
+        SupportLabel.supported,
+        labeler_id="tester",
+        guide_version="1.0",
+        label_pass=LabelPass.first,
+        now=DAY0,
+        note=lab.recheck_note(""),
+    )
+    assert lab.is_recheck(record)
+    plain = record.model_copy(update={"note": "I will recheck: later"})
+    assert not lab.is_recheck(plain)  # only a note that STARTS with the mark counts
+
+
+def test_recheck_list_serves_only_what_is_listed_and_not_yet_rechecked(tiny):
+    later = labelled_five(tiny)
+    queue = recheck_state(tiny)
+    assert (queue.pending, queue.done, queue.total) == ((t("t04"), t("t02")), 0, 2)
+    assert queue.position(t("t04")) == 1 and queue.position(t("t02")) == 2
+
+    later.recheck(t("t04"), SupportLabel.supported)
+    queue = recheck_state(tiny)
+    assert (queue.pending, queue.done, queue.total) == ((t("t02"),), 1, 2)
+    assert queue.position(t("t02")) == 2  # "item 2 of 2": its place in the list, not a count
+
+
+def test_recheck_is_saved_as_a_correction_even_when_the_label_is_the_same(tiny):
+    later = labelled_five(tiny)
+    before = {r.item_id: r for r in support_records(tiny)}
+    path = lab.labels_path(tiny, "support")
+    text_before = path.read_text()
+
+    changed = later.recheck(
+        t("t04"), SupportLabel.unsupported, reason=ErrorReason.wrong_number, note="1,200 not 1,000"
+    )
+    same = later.recheck(t("t02"), SupportLabel.supported)  # a confirmation: still written
+
+    assert path.read_text().startswith(text_before)  # the five old lines are untouched
+    assert (changed.label_pass, changed.supersedes) == (LabelPass.first, before["t04"].record_id)
+    assert changed.note == "recheck: 1,200 not 1,000"
+    assert (same.label_pass, same.supersedes, same.note) == (
+        LabelPass.first,
+        before["t02"].record_id,
+        "recheck:",
+    )
+    assert same.label is before["t02"].label
+    assert recheck_state(tiny).pending == ()
+
+
+def test_after_a_recheck_the_item_counts_once_with_the_new_label(tiny):
+    order = lab.load_support_deck(tiny).targets()
+    later = labelled_five(tiny)
+    sample = lab.retest_sample(order)
+    target = next(x for x in order[:5] if x in sample)  # the one of t01..t05 due for a retest
+    add_recheck_list(tiny, [target[1]])
+    queue_before = lab.retest_queue(order, support_records(tiny), DAY0 + timedelta(days=1))
+    later.recheck(target, SupportLabel.partial, reason=ErrorReason.wrong_number)
+
+    records = support_records(tiny)
+    assert len(records) == 6  # five first-pass lines and one correction
+    resolved = resolve(records)
+    assert len(resolved) == 5  # five items, each once
+    assert resolved[target].value == "partial"
+    assert resolved[target].status is LabelStatus.expert_verified
+    assert len(expert_only(resolved)) == 5
+    assert retest_pairs(resolved) == []  # a recheck is NOT a retest: no pair for kappa
+    # First pass: still done, the page does not ask for the item again.
+    done = lab.first_pass_done(records)
+    assert target in done and lab.next_unlabelled(order, done) == 5
+    assert lab.progress(order, done, 5).text() == "5 of 10 labelled · batch 1: 5 of 5"
+    # Retest: the item is still in the sample and still waiting. Its seven days now run from
+    # the recheck (the live first-pass record), as for any corrected label.
+    queue = lab.retest_queue(order, records, DAY0 + timedelta(days=1))
+    assert (queue.sample_size, queue.waiting, queue.done, queue.due) == (
+        queue_before.sample_size,
+        queue_before.waiting,
+        0,
+        (),
+    )
+    assert queue.next_due_at == DAY0 + timedelta(hours=3) + timedelta(days=7)
+    due = lab.retest_queue(order, records, DAY0 + timedelta(days=8)).due
+    assert due == (target,)
+
+
+def test_recheck_refusals_write_nothing(tiny):
+    later = labelled_five(tiny)
+    with pytest.raises(lab.LabellingError, match="no first-pass label of yours"):
+        later.recheck(t("t09"), SupportLabel.supported)  # never labelled
+    with pytest.raises(lab.LabellingError, match="'other' needs a note"):
+        later.recheck(t("t04"), SupportLabel.unsupported, reason=ErrorReason.other, note="  ")
+    with pytest.raises(lab.LabellingError, match="needs an error reason"):
+        later.recheck(t("t04"), SupportLabel.partial)
+    stranger = lab.open_session(tiny, {lab.LABELER_ENV: "someone-else"}, lambda: DAY0)
+    with pytest.raises(lab.LabellingError, match="no first-pass label of yours"):
+        stranger.recheck(t("t04"), SupportLabel.supported)
+    assert len(support_records(tiny)) == 5
+
+    later.recheck(t("t04"), SupportLabel.supported)
+    with pytest.raises(lab.LabellingError, match="already had its second look"):
+        later.recheck(t("t04"), SupportLabel.supported)  # a key pressed twice
+    assert len(support_records(tiny)) == 6
+
+
+def test_undo_in_a_recheck_never_reaches_back_into_the_first_pass(tiny):
+    later = labelled_five(tiny)
+    # Newest line = the first-pass label of t05. A recheck must not offer to "correct" it:
+    # that would put an earlier answer on the screen.
+    assert lab.last_undoable(support_records(tiny), "tester").item_id == "t05"
+    assert lab.last_undoable(support_records(tiny), "tester", recheck_only=True) is None
+
+    slip = later.recheck(t("t04"), SupportLabel.supported)
+    last = lab.last_undoable(support_records(tiny), "tester", recheck_only=True)
+    assert last.record_id == slip.record_id
+    # The correction of a recheck is itself marked, so the item still counts as rechecked
+    # once, and the label is the corrected one.
+    fixed = later.record(
+        t("t04"),
+        SupportLabel.unsupported,
+        reason=ErrorReason.negation,
+        note="sign",
+        supersedes=slip.record_id,
+        recheck=True,
+    )
+    assert fixed.note == "recheck: sign"
+    queue = recheck_state(tiny)
+    assert (queue.done, queue.pending) == (1, (t("t02"),))
+    assert resolve(support_records(tiny))[t("t04")].value == "unsupported"
+    with pytest.raises(lab.LabellingError, match="'other' needs a note"):
+        later.record(
+            t("t04"),
+            SupportLabel.partial,
+            reason=ErrorReason.other,
+            supersedes=fixed.record_id,
+            recheck=True,
+        )
+
+
+def test_a_recheck_list_must_name_real_items_and_may_be_absent(tiny):
+    deck = lab.load_support_deck(tiny)
+    assert lab.load_recheck_list(tiny, deck) == ()  # no list in this dataset: nothing to serve
+    add_recheck_list(tiny, ["t04", "nope"])
+    with pytest.raises(lab.LabellingError, match="nope"):
+        lab.load_recheck_list(tiny, deck)
+    add_recheck_list(tiny, ["t04", "t04"])
+    with pytest.raises(lab.LabellingError, match="twice"):
+        lab.load_recheck_list(tiny, deck)
+
+
 # ---- relevance -----------------------------------------------------------------------------
 
 
@@ -529,6 +711,95 @@ def test_page_saves_on_each_key_and_a_new_session_resumes(monkeypatch, tiny):
     records = support_records(tiny)
     assert len(records) == 3 and records[2].supersedes == records[1].record_id
     assert resolve(records)[t("t02")].value == "supported"
+
+
+def main_texts(at: AppTest) -> list[str]:
+    """Every piece of text the main column shows (not the side bar)."""
+    kinds = ("markdown", "caption", "warning", "info", "success", "error")
+    return [el.value for kind in kinds for el in getattr(at.main, kind)]
+
+
+def test_page_recheck_shows_the_item_blind_and_saves_a_correction(monkeypatch, tiny):
+    labelled_five(tiny)
+    old = {r.item_id: r for r in support_records(tiny)}
+    first = run_page(monkeypatch, tiny)
+    at = run_page(monkeypatch, tiny)
+    at.sidebar.button_group[1].set_value("Recheck").run()
+    assert not at.exception
+
+    captions = [c.value for c in at.main.caption]
+    assert captions == ["Recheck · item 1 of 2", lab.RECHECK_REMINDER]
+    assert lab.RECHECK_REMINDER == (
+        "Second look. Compare every number, unit, sign and formula in the statement with the quote."
+    )
+    texts = main_texts(at)
+    assert any("Statement of t04" in x for x in texts)
+    # Nothing on screen but the item: no id, no earlier answer, no date of it, no warning.
+    for secret in ("t04", "2026-01-01", "supported,", "earlier", "Correcting", "was:"):
+        assert not any(secret in x.replace("Statement of t04", "") for x in texts), secret
+    assert list(at.main.warning) == [] and list(at.main.info) == []
+    # The same answer keys as the first pass, in the same order.
+    assert [b.label for b in at.button] == [b.label for b in first.button]
+
+    at.button(key="label-supported-support-recheck-1").click().run()
+    records = support_records(tiny)
+    assert len(records) == 6
+    assert (records[5].item_id, records[5].supersedes, records[5].note) == (
+        "t04",
+        old["t04"].record_id,
+        "recheck:",
+    )
+    assert [c.value for c in at.main.caption][0] == "Recheck · item 2 of 2"
+
+    # A non-supported answer waits for its reason, as in the first pass; the note is kept.
+    at.button(key="label-unsupported-support-recheck-2").click().run()
+    assert len(support_records(tiny)) == 6
+    at.text_input[0].set_value("minus sign dropped").run()
+    at.button(key="reason-negation-support-recheck-2").click().run()
+    records = support_records(tiny)
+    assert (records[6].item_id, records[6].label.value, records[6].supersedes, records[6].note) == (
+        "t02",
+        "unsupported",
+        old["t02"].record_id,
+        "recheck: minus sign dropped",
+    )
+    assert any("Recheck complete (2 of 2)" in x.value for x in at.main.success)
+
+    # Undo: the last recheck comes back; the new answer replaces it and keeps the mark.
+    at.button(key="undo").click().run()
+    assert "Correcting your last answer" in at.warning[0].value
+    assert [c.value for c in at.main.caption] == ["Correction · item 2 of 2", lab.RECHECK_REMINDER]
+    at.button(key="label-supported-support-recheck-2").click().run()
+    records = support_records(tiny)
+    assert len(records) == 8
+    assert (records[7].supersedes, records[7].note) == (records[6].record_id, "recheck:")
+    assert resolve(records)[t("t02")].value == "supported"
+    assert len(resolve(records)) == 5
+
+
+def test_page_recheck_undo_does_not_show_a_first_pass_answer(monkeypatch, tiny):
+    labelled_five(tiny)
+    at = run_page(monkeypatch, tiny)
+    at.sidebar.button_group[1].set_value("Recheck").run()
+    at.button(key="undo").click().run()
+    assert "Nothing to undo" in at.error[0].value
+    assert list(at.main.warning) == []
+    assert [c.value for c in at.main.caption][0] == "Recheck · item 1 of 2"
+    assert len(support_records(tiny)) == 5
+
+
+def test_page_recheck_without_a_list_says_so(monkeypatch, tiny):
+    at = run_page(monkeypatch, tiny)
+    at.sidebar.button_group[1].set_value("Recheck").run()
+    assert not at.exception
+    assert "no recheck list" in at.main.info[0].value
+    assert not (tiny / "labels").exists()
+    # A list, but no label of this labeller to replace: say so, show no item and no keys.
+    add_recheck_list(tiny, ["t04"])
+    at = run_page(monkeypatch, tiny)
+    at.sidebar.button_group[1].set_value("Recheck").run()
+    assert "no first-pass label" in at.main.info[0].value
+    assert [b.label for b in at.button] == ["Undo last"]
 
 
 def test_no_draft_or_demo_label_is_in_the_real_dataset():

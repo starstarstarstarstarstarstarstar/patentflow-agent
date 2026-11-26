@@ -75,9 +75,26 @@ The pseudonym is written into every label record, so do not use a real name.
 | Z | undo the last answer (the old record stays; the new one names it as replaced) |
 
 The side bar chooses the task (support or relevance) and the pass (first pass, retest,
-adjudication). The page is blind: it shows no AI label, no verifier verdict, no retriever name
+adjudication, recheck). The page is blind: it shows no AI label, no verifier verdict, no retriever name
 and, for a support item, no id at all. Every key press is saved at once to
 `labels/support.jsonl` or `labels/relevance.jsonl`; closing the browser loses nothing.
+
+**Recheck (a second look on the same day).** Start the page with the same command and choose
+the pass "Recheck" in the side bar. It serves a fixed list of 20 already-labelled support
+items, one at a time ("Recheck · item N of 20"), with the same keys. The earlier label is not
+shown. Each answer is saved as a correction of the earlier record, with a note that starts
+with `recheck:`, even when the label is the same. Z undoes the last recheck answer only. This
+is a correction pass, not the seven-day retest; the rule and its limits are in
+[LABEL-LOG.md](LABEL-LOG.md), "Recheck 1".
+
+```bash
+# the page: same command as above, then side bar > Pass > Recheck
+EVALBENCH_LABELER_ID=<a pseudonym> .venv/bin/streamlit run ui/evalbench_label.py \
+    --server.address 127.0.0.1 -- --dataset datasets/patent-chem-v1
+
+# the list: check that the committed files are what the rule gives (writes nothing)
+.venv/bin/python benchmarks/evalbench/build_recheck.py --check
+```
 
 The page **refuses to show an item while the guide version ends in `-draft`**. That is on
 purpose: a judgment given under a guide that later changes cannot be compared with the next one.

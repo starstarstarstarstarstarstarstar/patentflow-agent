@@ -71,3 +71,74 @@ append-only).
 2. Report the six planted-fault items the labeller meets alone as an attention check beside
    every expert score.
 3. The page should refuse a reason that does not belong to the label.
+
+## Recheck 1 (2026-11-25)
+
+A second look at 20 of the 60 labelled items, on the same day, by the same labeller. Built
+because six planted faults were missed in a fast first pass (section 2 above) and the owner
+does not want to wait a week to correct plain slips. The guide allows it (section 3: "A plain
+slip is corrected with a new record; the old one stays").
+
+**It is a correction pass. It is not the consistency retest.** The retest rule is unchanged:
+one item in five, blind, at least seven days after the first label. A second look on the same
+day says nothing about how stable the labeller's judgment is over time.
+
+### The rule
+
+Fixed before the first recheck answer, written by `benchmarks/evalbench/build_recheck.py`
+into `datasets/patent-chem-v1/sampling/recheck_1.json`:
+
+1. Start from the 60 labelled items of batch 1.
+2. Leave out the 16 items of section 1 (labelled after discussion with an AI). 44 remain.
+3. (a) Take every remaining item whose label differs from the support verdict of the system
+   under test: **13 items** (6 constructed, 7 system outputs).
+4. (b) Add 7 of the 31 remaining items where label and verdict agree, chosen by hash with a
+   fixed seed: **7 items**. They are there so that being on the list does not say which way an
+   item went.
+5. Show the **20 items** in a hash-shuffled order, not grouped.
+
+Which item is in (a) and which in (b) is in `sampling/recheck_1_strata.json`. The labelling
+page never opens that file, and the labeller should not open it before the recheck is done.
+
+### What the page does
+
+Pass "Recheck" shows the statement, the quote and the cited passage exactly as the first pass
+does, with one extra line: "Second look. Compare every number, unit, sign and formula in the
+statement with the quote." It does not show the earlier label, the checker's verdict, an AI
+label or the group. Each answer is appended as a first-pass record whose `supersedes` names
+the labeller's earlier record and whose note starts with `recheck:`. It is written even when
+the label is the same as before. No earlier line is changed or removed, and the schema is the
+same.
+
+Checked on a temporary copy of the dataset (the real label file was not touched): the keys,
+the reason step, undo, and resuming in a new browser session. `evalbench validate`, `run` and
+`report` work on a label file that holds recheck records, and each item is still counted once.
+
+### Limits
+
+- **24 items were not looked at again:** the 31 remaining items where label and checker agree,
+  minus the 7 on the list. A wrong label that happens to agree with the checker is still there.
+- **The 16 labels made after discussion with an AI are untouched.** They are still an AI's
+  reading confirmed by the expert.
+- **The recheck is blind on the page, not in the labeller's head.** It comes hours after the
+  first pass, and section 2 above names the six missed faults and what each one is. If the
+  labeller has read it, finding those six again shows that a known fault can be found, not
+  that it would have been caught unaided.
+- **The guide allows a slip to be corrected, not a change of mind.** Its section 3 says: "Do
+  not revise earlier labels to match a later thought. A plain slip is corrected with a new
+  record". A misread number, unit, sign or formula is a slip. A different reading of the same
+  words is a later thought. The page cannot tell the two apart: it saves both the same way.
+  When a label changes for a reason other than a misread, the labeller should say so in the
+  note, so that the change can be told from a slip later.
+- A label that changes in the recheck replaces the first-pass label in every score. Scores
+  computed after the recheck are scores on corrected labels. The first answers stay in the
+  file, so both can be compared; no tool that tabulates "changed against confirmed" is built.
+- The list was chosen by looking at the checker's verdicts: 13 of the 20 are on it because
+  they disagree with the checker. A second look aimed at those items tends to move labels
+  toward the checker, so agreement with the checker after the recheck is not an independent
+  measure of the checker.
+- Three of the 12 batch-1 items in the retest sample are on the list. For a rechecked item the
+  seven days of the retest run from the recheck record, as for any corrected label.
+- A recheck pair is not used for Cohen's kappa. Only a first pass and a retest make a pair.
+
+**Status when this was written: 0 of 20 rechecked.**

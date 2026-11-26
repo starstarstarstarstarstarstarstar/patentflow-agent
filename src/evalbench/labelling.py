@@ -15,7 +15,8 @@ when a key is pressed. Four ideas shape everything here:
    by hand and gives the same answer on every machine.
 
 This module never opens `sampling/support_draw_strata.json` or `provisional/`: those hold the
-verifier's verdicts and the AI labels, which the expert must not see.
+verifier's verdicts and the AI labels, which the expert must not see. The same goes for the
+file that says why an item is on a recheck list: only the list itself is read here.
 """
 
 from __future__ import annotations
@@ -39,6 +40,7 @@ from evalbench.labels import (
     Resolved,
     Target,
     resolve,
+    target_of,
 )
 from evalbench.sampling import hash_key, hash_order
 from evalbench.schema import (
@@ -70,6 +72,7 @@ RELEVANCE_ORDER_SEED = "labelling/relevance-order/1"
 SUPPORT_LABELS_FILE = "labels/support.jsonl"
 RELEVANCE_LABELS_FILE = "labels/relevance.jsonl"
 SUPPORT_DRAW_FILE = "sampling/support_draw.json"
+RECHECK_LIST_FILE = "sampling/recheck_1.json"  # written by benchmarks/evalbench/build_recheck.py
 QUESTIONS_FILE = "questions.jsonl"  # exists only once the owner has frozen the questions
 POOLS_DIR = "pools"
 POOLS_INDEX = "pools/index.json"
@@ -93,6 +96,14 @@ REASON_KEYS: dict[str, ErrorReason] = {
 GRADE_KEYS: dict[str, int] = {"0": 0, "1": 1, "2": 2}
 UNDO_KEY = "Z"
 BACK_KEY = "B"
+
+# A recheck is a second look at an item on the same day, saved as a correction of the first
+# answer. The record has no field of its own for that (the schema is frozen), so the note
+# carries a fixed mark at its start, and whatever the labeller typed follows it.
+RECHECK_PREFIX = "recheck:"
+RECHECK_REMINDER = (
+    "Second look. Compare every number, unit, sign and formula in the statement with the quote."
+)
 
 
 class LabellingError(ValueError):
@@ -473,18 +484,102 @@ def save(dataset: Path | str, record: LabelRecord) -> Path:
     return path
 
 
-def last_undoable(records: Sequence[LabelRecord], labeler_id: str) -> LabelRecord | None:
+def last_undoable(
+    records: Sequence[LabelRecord], labeler_id: str, *, recheck_only: bool = False
+) -> LabelRecord | None:
     """The record "undo last" would correct: the newest line by this labeller, if it is live.
 
     Undo does not delete. The page shows the item again, and the new answer is saved as a
     record whose `supersedes` names this one. If the newest line has itself been replaced
     already, there is nothing to undo.
+
+    `recheck_only`: during a recheck, only a recheck answer can be undone. Without this, the
+    first press of "undo" would bring up the newest first-pass line and print what it said,
+    and a recheck must not show an earlier answer.
     """
     replaced = {r.supersedes for r in records if r.supersedes}
     mine = [r for r in records if r.labeler_id == labeler_id]
     if not mine or mine[-1].record_id in replaced:
         return None
+    if recheck_only and not is_recheck(mine[-1]):
+        return None
     return mine[-1]
+
+
+# --------------------------------------------------------------------------------------
+# Recheck: a second look on the same day, saved as a correction
+# --------------------------------------------------------------------------------------
+
+
+def recheck_note(typed: str) -> str:
+    """The note of a recheck record: the mark, then what the labeller typed.
+
+    recheck_note("") -> "recheck:"        recheck_note("sign") -> "recheck: sign"
+    """
+    return f"{RECHECK_PREFIX} {typed.strip()}".strip()
+
+
+def is_recheck(record: LabelRecord) -> bool:
+    return record.note.startswith(RECHECK_PREFIX)
+
+
+def load_recheck_list(dataset: Path | str, deck: SupportDeck) -> tuple[Target, ...]:
+    """The items to look at again, in the order the list file gives. No file = nothing to do.
+
+    Only the `order` of the file is used. Why an item is on the list is kept in another file,
+    which is not opened here: the page must not be able to tell.
+    """
+    path = Path(dataset) / RECHECK_LIST_FILE
+    if not path.is_file():
+        return ()
+    order = json.loads(path.read_text(encoding="utf-8"))["order"]
+    if len(order) != len(set(order)):
+        raise LabellingError(f"{RECHECK_LIST_FILE} names an item twice")
+    unknown = [i for i in order if i not in deck.items]
+    if unknown:
+        raise LabellingError(
+            f"{RECHECK_LIST_FILE} names items that are not in support_items.jsonl: "
+            + ", ".join(unknown[:5])
+        )
+    return tuple(("support", item_id) for item_id in order)
+
+
+def own_first(
+    records: Sequence[LabelRecord], target: Target, labeler_id: str
+) -> LabelRecord | None:
+    """This labeller's live first-pass record for the target: the one a recheck replaces."""
+    resolved = resolve(records).get(target)
+    first = resolved.first if resolved else None
+    return first if first is not None and first.labeler_id == labeler_id else None
+
+
+def rechecked(records: Sequence[LabelRecord], labeler_id: str) -> set[Target]:
+    """Targets that have a recheck record by this labeller, replaced since or not."""
+    return {target_of(r) for r in records if r.labeler_id == labeler_id and is_recheck(r)}
+
+
+@dataclass(frozen=True)
+class RecheckQueue:
+    listed: tuple[Target, ...]  # the whole list, in page order
+    pending: tuple[Target, ...]  # not yet looked at again
+    done: int
+
+    @property
+    def total(self) -> int:
+        return len(self.listed)
+
+    def position(self, target: Target) -> int:
+        """1-based place of the target in the list ("item 3 of 20")."""
+        return self.listed.index(target) + 1
+
+
+def recheck_queue(
+    listed: Sequence[Target], records: Sequence[LabelRecord], labeler_id: str
+) -> RecheckQueue:
+    """Which listed items still wait for their second look. Worked out from the label file."""
+    seen = rechecked(records, labeler_id)
+    pending = tuple(t for t in listed if t not in seen)
+    return RecheckQueue(tuple(listed), pending, len(listed) - len(pending))
 
 
 # --------------------------------------------------------------------------------------
@@ -592,10 +687,20 @@ class Session:
         reason: ErrorReason | None = None,
         note: str = "",
         supersedes: str | None = None,
+        recheck: bool = False,
     ) -> LabelRecord:
-        """Build one record and append it. Refused while the guide is a draft (see the gate)."""
+        """Build one record and append it. Refused while the guide is a draft (see the gate).
+
+        `recheck=True` puts the recheck mark in front of the note.
+        """
         if not self.gate.allowed:
             raise LabellingError(self.gate.message)
+        if recheck:
+            # The mark makes the note non-empty, so the schema's own rule ("the reason `other`
+            # needs a note") would pass with nothing typed. Apply the rule to what was typed.
+            if reason is ErrorReason.other and not note.strip():
+                raise LabellingError("the reason 'other' needs a note saying what it was")
+            note = recheck_note(note)
         record = make_record(
             target,
             answer,
@@ -619,6 +724,41 @@ class Session:
             raise LabellingError(f"Not saved, the label file would contradict itself: {e}") from e
         save(self.dataset, record)
         return record
+
+    def recheck(
+        self,
+        target: Target,
+        answer: SupportLabel,
+        *,
+        reason: ErrorReason | None = None,
+        note: str = "",
+    ) -> LabelRecord:
+        """Save a second look at an item this labeller already labelled.
+
+        The new record is a first-pass record that names the labeller's current one in
+        `supersedes`, so `resolve` takes the new label and still counts the item once. It is
+        written even when the label is the same as before: a confirmation is a fact worth
+        having on file. To change a recheck answer, use undo (a correction of the correction).
+        """
+        records = load_records(labels_path(self.dataset, "support"), SupportLabelRecord)
+        if target in rechecked(records, self.labeler_id):
+            raise LabellingError(
+                "Not saved: this item already had its second look. Use undo to change that answer."
+            )
+        old = own_first(records, target, self.labeler_id)
+        if old is None:
+            raise LabellingError(
+                "Not saved: there is no first-pass label of yours for this item to look at again."
+            )
+        return self.record(
+            target,
+            answer,
+            label_pass=LabelPass.first,
+            reason=reason,
+            note=note,
+            supersedes=old.record_id,
+            recheck=True,
+        )
 
 
 def open_session(

@@ -29,6 +29,14 @@
       "records": 40,
       "sha256": "6c6170f7437986ab148d3e5db8a05a281dfc580b444b59cf060588f288f7ba3a"
     },
+    "sampling/recheck_1.json": {
+      "records": null,
+      "sha256": "17c5f2ef5d33077dca0fab9ca59d7e675cc8ed7a11fa4523965465619b5c2d24"
+    },
+    "sampling/recheck_1_strata.json": {
+      "records": null,
+      "sha256": "5597747f5b473c06d8e81fc30a1caa0c42748ba781b9c1abfddbc7b2bb308273"
+    },
     "sampling/support_draw.json": {
       "records": null,
       "sha256": "f9f535f62b5c7fda4ac56ed769808d4f2c290fb0437da451d78a1bf3bb64c784"

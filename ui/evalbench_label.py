@@ -34,6 +34,9 @@ PASSES = {
     "Retest": LabelPass.retest,
     "Adjudication": LabelPass.adjudication,
 }
+# A recheck is a second look at listed items on the same day. Its records are first-pass
+# records that replace the earlier ones, so it is a choice of its own beside the three passes.
+RECHECK = "Recheck"
 LABEL_HELP = {
     "supported": "the quote is in the passage and backs the whole statement",
     "partial": "the quote is there and backs part of the statement",
@@ -72,18 +75,25 @@ def now() -> datetime:
 # --------------------------------------------------------------------------------------
 
 
-def commit(session, target, answer, label_pass, reason=None) -> None:
+def commit(session, target, answer, label_pass, reason=None, recheck=False) -> None:
     ss = st.session_state
     correcting = ss.get("correcting")
     try:
-        record = session.record(
-            target,
-            answer,
-            label_pass=label_pass,
-            reason=reason,
-            note=ss.get("note", ""),
-            supersedes=correcting["record_id"] if correcting else None,
-        )
+        if recheck and not correcting:
+            # The session looks up the labeller's current record itself and names it in the
+            # new one. The page never holds the earlier answer.
+            record = session.recheck(target, answer, reason=reason, note=ss.get("note", ""))
+        else:
+            record = session.record(
+                target,
+                answer,
+                label_pass=label_pass,
+                reason=reason,
+                note=ss.get("note", ""),
+                supersedes=correcting["record_id"] if correcting else None,
+                # Undoing a recheck answer: the replacement keeps the recheck mark.
+                recheck=bool(correcting and correcting["recheck"]),
+            )
     except lab.LabellingError as e:
         ss["error"] = str(e)
         return
@@ -95,18 +105,18 @@ def commit(session, target, answer, label_pass, reason=None) -> None:
     ss["note"] = ""
 
 
-def choose_label(session, target, label, label_pass) -> None:
+def choose_label(session, target, label, label_pass, recheck=False) -> None:
     if label is SupportLabel.supported:
-        commit(session, target, label, label_pass)
+        commit(session, target, label, label_pass, recheck=recheck)
     else:
         # Not saved yet: a non-supported label is only complete with its reason.
         st.session_state["pending"] = {"target": target, "label": label}
 
 
-def choose_reason(session, target, reason, label_pass) -> None:
+def choose_reason(session, target, reason, label_pass, recheck=False) -> None:
     pending = st.session_state.get("pending")
     if pending and pending["target"] == target:
-        commit(session, target, pending["label"], label_pass, reason)
+        commit(session, target, pending["label"], label_pass, reason, recheck)
 
 
 def back() -> None:
@@ -114,8 +124,8 @@ def back() -> None:
     st.session_state["correcting"] = None
 
 
-def undo(records, labeler_id) -> None:
-    last = lab.last_undoable(records, labeler_id)
+def undo(records, labeler_id, recheck_only=False) -> None:
+    last = lab.last_undoable(records, labeler_id, recheck_only=recheck_only)
     if last is None:
         st.session_state["error"] = "Nothing to undo."
         return
@@ -125,6 +135,7 @@ def undo(records, labeler_id) -> None:
         "target": target_of(last),
         "label_pass": last.label_pass,
         "was": lab.describe_answer(last),
+        "recheck": lab.is_recheck(last),
     }
 
 
@@ -188,7 +199,7 @@ def draw_document(view: lab.RelevanceView) -> None:
         st.markdown(body, unsafe_allow_html=True)
 
 
-def support_keys(session, task, label_pass, n) -> None:
+def support_keys(session, task, label_pass, n, recheck=False) -> None:
     pending = st.session_state.get("pending")
     if pending and pending["target"] == task.target:
         label = pending["label"].value
@@ -201,7 +212,7 @@ def support_keys(session, task, label_pass, n) -> None:
                 key=f"reason-{reason.value}-{n}",
                 shortcut=key,
                 on_click=choose_reason,
-                args=(session, task.target, reason, label_pass),
+                args=(session, task.target, reason, label_pass, recheck),
                 width="stretch",
             )
         slots[-1].button(
@@ -217,7 +228,7 @@ def support_keys(session, task, label_pass, n) -> None:
             shortcut=key,
             help=LABEL_HELP[label.value],
             on_click=choose_label,
-            args=(session, task.target, label, label_pass),
+            args=(session, task.target, label, label_pass, recheck),
             type="primary" if label is SupportLabel.supported else "secondary",
         )
 
@@ -253,8 +264,9 @@ def main() -> None:
     # A second click on the chosen button un-chooses it and gives None: fall back to the first.
     kind = st.sidebar.segmented_control("Task", ["Support", "Relevance"], default="Support")
     kind = kind or "Support"
-    pass_name = st.sidebar.segmented_control("Pass", list(PASSES), default="First pass")
+    pass_name = st.sidebar.segmented_control("Pass", [*PASSES, RECHECK], default="First pass")
     pass_name = pass_name or "First pass"
+    rechecking = pass_name == RECHECK
     st.sidebar.caption(
         f"Labeller: `{session.labeler_id}`  \nGuide version: `{session.guide_version}`  \n"
         f"Dataset folder: `{folder}`"
@@ -269,6 +281,9 @@ def main() -> None:
         st.warning(session.gate.message)
 
     task_kind = kind.lower()
+    if rechecking and task_kind != "support":
+        st.info("A recheck is for support items only. Choose the task Support.")
+        st.stop()
     if task_kind == "support":
         deck = support_deck(str(folder))
         model = SupportLabelRecord
@@ -299,7 +314,7 @@ def main() -> None:
         key="undo",
         shortcut=lab.UNDO_KEY,
         on_click=undo,
-        args=(records, session.labeler_id),
+        args=(records, session.labeler_id, rechecking),
         help="Shows your last item again. The new answer is saved as a correction; nothing is deleted.",
     )
 
@@ -312,16 +327,37 @@ def main() -> None:
     correcting = ss.get("correcting")
     if correcting and correcting["target"][0] != task_kind:
         correcting = ss["correcting"] = None
-    label_pass = PASSES[pass_name]
+    label_pass = LabelPass.first if rechecking else PASSES[pass_name]
     adjudicating = None
+    recheck_list = lab.load_recheck_list(folder, deck) if task_kind == "support" else ()
     if correcting:
         target, label_pass = correcting["target"], correcting["label_pass"]
         position, total = order.index(target) + 1, len(order)
+        if correcting["recheck"] and target in recheck_list:
+            # Count in the recheck list, as the screen did when the answer was given.
+            position, total = recheck_list.index(target) + 1, len(recheck_list)
         st.warning(
             f"Correcting your last answer (it was: {correcting['was']}). The new answer replaces "
             "it; the old line stays in the file."
         )
         st.button("Keep the old answer", shortcut=lab.BACK_KEY, on_click=back, key="keep")
+    elif rechecking:
+        if not recheck_list:
+            st.info("This dataset has no recheck list: there is nothing to look at again.")
+            st.stop()
+        queue = lab.recheck_queue(recheck_list, records, session.labeler_id)
+        if not queue.pending:
+            st.success(f"Recheck complete ({queue.done} of {queue.total}).")
+            st.stop()
+        target, total = queue.pending[0], queue.total
+        position = queue.position(target)
+        if lab.own_first(records, target, session.labeler_id) is None:
+            # Only said, never guessed around: a recheck needs an answer of yours to replace.
+            st.info(
+                f"Item {position} of {total} on the recheck list has no first-pass label by "
+                f"`{session.labeler_id}`, so there is nothing to look at again."
+            )
+            st.stop()
     elif label_pass is LabelPass.first:
         index = lab.next_unlabelled(order, done)
         if index is None:
@@ -351,7 +387,9 @@ def main() -> None:
 
     # ---- draw it -----------------------------------------------------------------------
     st.caption(f"{pass_name if not correcting else 'Correction'} · item {position} of {total}")
-    n = f"{task_kind}-{label_pass.value}-{position}"
+    if rechecking:
+        st.caption(lab.RECHECK_REMINDER)
+    n = f"{task_kind}-{'recheck' if rechecking else label_pass.value}-{position}"
     if task_kind == "support":
         task = lab.Task(target, lab.support_view(deck.items[target[1]], position, total))
         draw_support(task.view)
@@ -368,7 +406,7 @@ def main() -> None:
         )
 
     if task_kind == "support":
-        support_keys(session, task, label_pass, n)
+        support_keys(session, task, label_pass, n, recheck=rechecking)
     else:
         relevance_keys(session, task, label_pass, n)
     st.text_input(
