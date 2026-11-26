@@ -613,12 +613,13 @@ def test_real_dataset_offers_every_pooled_document_for_grading_once():
     # State since 2026-11-26: 12 frozen questions, each with a pool. Worked out by hand from
     # the build output: the 12 pools hold 21+23+22+18+15+17+17+21+16+16+17+22 = 225 documents.
     # Build step 11 appended the unjudged documents the four ProofLayer retrievers found
-    # (`evalbench top-up-pools`): 4+7+6+0+3+7+12+10+9+3+3+6 = 70 more, 295 in all.
+    # (`evalbench top-up-pools`): 4+7+6+0+3+7+12+10+9+3+3+6 = 70 more, and the same keyword
+    # search run on PostgreSQL added 1+2+1+2+3+3+7+0+2+3+1+2 = 27: 322 in all.
     deck = lab.load_relevance_deck(DATASET)
     assert deck.problems == ()
     assert len(deck.questions) == 12
-    assert len(deck.order) == 295
-    assert len(set(deck.order)) == 295  # no (question, document) pair is offered twice
+    assert len(deck.order) == 322
+    assert len(set(deck.order)) == 322  # no (question, document) pair is offered twice
 
 
 def test_relevance_order_is_a_fixed_shuffle_and_the_view_is_blind(tiny):

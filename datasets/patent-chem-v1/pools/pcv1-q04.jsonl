@@ -16,3 +16,5 @@
 {"doc_id": "US20210001318A1", "nominations": [{"rank": 5, "retriever": "keyword_planned_terms"}], "question_id": "pcv1-q04", "schema_version": 1}
 {"doc_id": "US20210017033A1", "nominations": [{"rank": 9, "retriever": "keyword_planned_terms"}, {"rank": 10, "retriever": "keyword_question"}], "question_id": "pcv1-q04", "schema_version": 1}
 {"doc_id": "US20210001317A1", "nominations": [{"rank": 6, "retriever": "keyword_planned_terms"}], "question_id": "pcv1-q04", "schema_version": 1}
+{"doc_id": "US20210008535A1", "nominations": [{"rank": 9, "retriever": "pl_keyword_pg"}], "question_id": "pcv1-q04", "schema_version": 1}
+{"doc_id": "US20210016254A1", "nominations": [{"rank": 10, "retriever": "pl_keyword_pg"}], "question_id": "pcv1-q04", "schema_version": 1}

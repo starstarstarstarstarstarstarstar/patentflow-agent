@@ -84,9 +84,9 @@ question "copper" scores 1/sqrt(2) = 0.7071). They run on SQLite and on PostgreS
 - **The reranker was trained on web search questions**, not on patents or papers.
 - **Chunk size and overlap were not compared.** One setting was run (1200 characters, 150
   overlap). This was owed by this step and is still owed.
-- **PostgreSQL's `ts_rank` was not run through EvalBench against SQLite's BM25.** The
-  retrieval tests pass on both back ends on the tiny corpora; the benchmark ran on SQLite
-  only. Also owed by this step and still owed.
+- **PostgreSQL was measured for keyword search only.** `ts_rank` against SQLite's BM25 on
+  the benchmark: not told apart (`EVAL.md` section 3). Vector search through pgvector's
+  approximate index was not measured against SQLite's exact search.
 - **Text longer than 512 tokens is cut** before embedding. The default chunk (1200 characters)
   is usually shorter, but a chunk of dense formulas or numbers can be longer in tokens; how
   many chunks were cut was not counted.

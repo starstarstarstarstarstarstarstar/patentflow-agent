@@ -18,3 +18,4 @@
 {"doc_id": "US20210017658A1", "nominations": [{"rank": 10, "retriever": "pl_keyword"}], "question_id": "pcv1-q11", "schema_version": 1}
 {"doc_id": "US20210002147A1", "nominations": [{"rank": 8, "retriever": "pl_vector"}], "question_id": "pcv1-q11", "schema_version": 1}
 {"doc_id": "US20210002144A1", "nominations": [{"rank": 9, "retriever": "pl_keyword"}], "question_id": "pcv1-q11", "schema_version": 1}
+{"doc_id": "US20210009443A1", "nominations": [{"rank": 9, "retriever": "pl_keyword_pg"}], "question_id": "pcv1-q11", "schema_version": 1}

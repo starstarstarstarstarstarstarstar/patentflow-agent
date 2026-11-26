@@ -429,5 +429,5 @@ and no existing pool entry changed.
 
 **What this costs.** A document that was already pooled does not record that a later
 retriever also proposed it (only the count per retriever is kept). The appended documents
-were judged in a second sitting, after the first 225; the judge is the same model with the
-same prompt, but a person comparing the two sittings should know they were two.
+were judged in later sittings, after the first 225; the judge is the same model with the
+same prompt, but a person comparing the sittings should know they were separate.

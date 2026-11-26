@@ -124,8 +124,9 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   appends to each current pool the top-K documents of a later system that are not in it yet.
   It never changes or removes an existing entry and never rebuilds a pool; what it added is
   written under `top_ups` in `pools/index.json` and the files are pinned again. It was used
-  once: the four ProofLayer retrievers added 70 documents (4, 7, 6, 0, 3, 7, 12, 10, 9, 3, 3,
-  6 for q01 to q12), 295 in all, and the provisional judge graded the 70 before any
+  twice: the four ProofLayer retrievers added 70 documents (4, 7, 6, 0, 3, 7, 12, 10, 9, 3, 3,
+  6 for q01 to q12), then the same keyword search on PostgreSQL added 27 (1, 2, 1, 2, 3, 3,
+  7, 0, 2, 3, 1, 2): 322 in all, and the provisional judge graded all 97 before any
   comparison (`docs/prooflayer/EVAL.md` section 3). The dataset version did not change: no
   question, corpus document or existing pool entry changed (`docs/DECISIONS.md` entry 17).
   A document that was already pooled keeps its old line; that a later retriever also

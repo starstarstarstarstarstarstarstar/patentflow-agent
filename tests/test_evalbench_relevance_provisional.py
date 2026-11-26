@@ -169,7 +169,7 @@ def test_a_half_graded_pool_is_marked_not_comparable(pooled):
 
 
 def test_on_the_real_dataset_every_pooled_pair_has_an_ai_grade_and_no_expert_cell_is_filled():
-    """The real files, as committed: 295 AI grades (225 from the first pools, 70 for the
+    """The real files, as committed: 322 AI grades (225 from the first pools, 70 + 27 for the
     documents appended in build step 11), and an expert retrieval block that still awaits
     labels. If an expert relevance label is ever added, the first half still holds."""
     from pathlib import Path
@@ -180,7 +180,7 @@ def test_on_the_real_dataset_every_pooled_pair_has_an_ai_grade_and_no_expert_cel
     result = run(real, load_adapter("patentflow"))
     prov = result["retrieval_provisional"]
     assert prov["provisional"] is True and prov["measured_against"] == "provisional AI"
-    assert prov["judge"]["pairs_judged"] == prov["judge"]["pairs_in_pools"] == 295
+    assert prov["judge"]["pairs_judged"] == prov["judge"]["pairs_in_pools"] == 322
     assert prov["judge"]["calibration"]["possible"] is False
     assert all(d["summary"]["comparable"] for d in prov["retrievers"].values())
     if not (real / "labels" / "relevance.jsonl").is_file():

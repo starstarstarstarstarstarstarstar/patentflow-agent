@@ -23,3 +23,4 @@
 {"doc_id": "US20210008499A1", "nominations": [{"rank": 9, "retriever": "pl_keyword"}], "question_id": "pcv1-q01", "schema_version": 1}
 {"doc_id": "US20210008526A1", "nominations": [{"rank": 10, "retriever": "pl_hybrid"}, {"rank": 8, "retriever": "pl_keyword"}], "question_id": "pcv1-q01", "schema_version": 1}
 {"doc_id": "US20210002137A1", "nominations": [{"rank": 9, "retriever": "pl_hybrid_rerank"}, {"rank": 10, "retriever": "pl_keyword"}], "question_id": "pcv1-q01", "schema_version": 1}
+{"doc_id": "US20210016232A1", "nominations": [{"rank": 7, "retriever": "pl_keyword_pg"}], "question_id": "pcv1-q01", "schema_version": 1}

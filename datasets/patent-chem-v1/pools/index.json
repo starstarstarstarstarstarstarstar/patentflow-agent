@@ -9,7 +9,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 25,
+      "entries": 26,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -93,6 +93,26 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210016232A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -103,7 +123,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 30,
+      "entries": 32,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -190,6 +210,27 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210001306A1",
+            "US20210016245A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -200,7 +241,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 28,
+      "entries": 29,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -286,6 +327,26 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210008533A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -296,7 +357,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 18,
+      "entries": 20,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -325,7 +386,30 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210008535A1",
+            "US20210016254A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q05": {
       "adapter": "patentflow",
@@ -334,7 +418,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 18,
+      "entries": 21,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -417,6 +501,28 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210002139A1",
+            "US20210009430A1",
+            "US20210008476A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -427,7 +533,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 24,
+      "entries": 27,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -514,6 +620,28 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210009438A1",
+            "US20210016252A1",
+            "US20210002153A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -524,7 +652,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 29,
+      "entries": 36,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -612,6 +740,32 @@
               "document_score": "place of its best chunk",
               "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
               "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210016252A1",
+            "US20210008485A1",
+            "US20210017062A1",
+            "US20210001317A1",
+            "US20210001247A1",
+            "US20210009429A1",
+            "US20210009431A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
               "parser": "plaintext/1"
             }
           },
@@ -726,7 +880,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 25,
+      "entries": 27,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -815,6 +969,27 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210001323A1",
+            "US20210002153A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -825,7 +1000,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 19,
+      "entries": 22,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -908,6 +1083,28 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210001323A1",
+            "US20210008495A1",
+            "US20210009455A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -918,7 +1115,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 20,
+      "entries": 21,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -1001,6 +1198,26 @@
             }
           },
           "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210009443A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
         }
       ]
     },
@@ -1011,7 +1228,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 28,
+      "entries": 30,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -1093,6 +1310,27 @@
               "document_score": "place of its best chunk",
               "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
               "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        },
+        {
+          "adapter": "prooflayer-postgres",
+          "added": [
+            "US20210001285A1",
+            "US20210002133A1"
+          ],
+          "contributed": {
+            "pl_keyword_pg": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_keyword_pg": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
               "parser": "plaintext/1"
             }
           },

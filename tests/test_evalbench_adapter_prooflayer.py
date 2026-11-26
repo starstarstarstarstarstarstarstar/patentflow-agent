@@ -258,3 +258,43 @@ def test_top_up_refuses_what_it_cannot_do_honestly(tmp_path, pooled, capsys):
         == 0
     )
     assert "waiting for a judgment: 0" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ the PostgreSQL adapter
+
+
+def test_postgres_adapter_runs_the_same_chunks_through_the_other_keyword_index(postgres_url):
+    from evalbench.adapters.prooflayer import PL_KEYWORD_PG, ProofLayerPostgresAdapter
+
+    system = ProofLayerPostgresAdapter(url=postgres_url)
+    system.prepare(CORPUS)
+    assert system.retrievers() == (PL_KEYWORD_PG,) and system.retrievers_not_built() == {}
+    assert system.retrieve(question("membrane"), PL_KEYWORD_PG, 10).doc_ids == ("P2",)
+    assert system.retrieve(question("desalination"), PL_KEYWORD_PG, 10).doc_ids == ("P2",)
+    ranked = system.retrieve(question("copper wire water zinc furnace"), PL_KEYWORD_PG, 10)
+    assert sorted(ranked.doc_ids) == ["P1", "P2", "P3", "P4"]
+    assert system.store_built and "ts_rank" in system.retriever_config(PL_KEYWORD_PG)["method"]
+    with pytest.raises(AdapterError, match="no retriever"):
+        system.retrieve(question("membrane"), PL_KEYWORD, 10)
+
+    # A second adapter finds the same documents already stored and saves nothing.
+    again = ProofLayerPostgresAdapter(url=postgres_url)
+    again.prepare(CORPUS)
+    assert again.retrieve(question("membrane"), PL_KEYWORD_PG, 10).doc_ids == ("P2",)
+    assert not again.store_built
+    # Another corpus: the stored documents are replaced, not mixed with the new ones.
+    other = ProofLayerPostgresAdapter(url=postgres_url)
+    other.prepare(CORPUS[:1])
+    assert other.retrieve(question("membrane"), PL_KEYWORD_PG, 10).doc_ids == ()
+    assert other.store_built
+
+
+def test_postgres_adapter_says_why_when_the_database_is_not_there():
+    from evalbench.adapters.prooflayer import PL_KEYWORD_PG, ProofLayerPostgresAdapter
+
+    # Port 1 on this machine: nothing listens there.
+    system = ProofLayerPostgresAdapter(url="postgresql+psycopg://u:p@127.0.0.1:1/nowhere")
+    system.prepare(CORPUS)
+    with pytest.raises(RetrieverSkipped, match="PostgreSQL is not reachable at 127.0.0.1:1"):
+        system.retrieve(question("membrane"), PL_KEYWORD_PG, 10)
+    assert "deploy/dev/pg.sh up" in system.retrievers_not_built()[PL_KEYWORD_PG]

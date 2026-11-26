@@ -28,11 +28,14 @@ model). Change any of them and a new folder is built; a stale store cannot be pi
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
+
+import sqlalchemy as sa
 
 from evalbench import dense
 from evalbench.adapters.base import Adapter, AdapterError, RankedDocs, RetrieverSkipped
@@ -136,7 +139,7 @@ class ProofLayerAdapter(Adapter):
 
     def retrievers(self) -> tuple[str, ...]:
         missing = self.retrievers_not_built()
-        return tuple(name for name in PLANNED if name not in missing)
+        return tuple(name for name in self.retrievers_planned() if name not in missing)
 
     def describe(self) -> dict[str, str | int | float | bool | None]:
         return {
@@ -270,7 +273,7 @@ class ProofLayerAdapter(Adapter):
         return RerankingRetriever(hybrid, self._reranker, depth=RERANK_DEPTH, name=PL_HYBRID_RERANK)
 
     def retrieve(self, question: QuestionItem, retriever: str, k: int) -> RankedDocs:
-        if retriever not in PLANNED:
+        if retriever not in self.retrievers_planned():
             raise AdapterError(f"adapter '{self.name}' has no retriever '{retriever}'")
         problem = self.retrievers_not_built().get(retriever)
         if problem:
@@ -290,3 +293,116 @@ class ProofLayerAdapter(Adapter):
             if len(doc_ids) == k:
                 break
         return RankedDocs(question_id=question.item_id, retriever=retriever, doc_ids=tuple(doc_ids))
+
+
+# ---------------------------------------------------------------------------------------
+# The same chunks in PostgreSQL: keyword search only
+# ---------------------------------------------------------------------------------------
+
+PL_KEYWORD_PG = "pl_keyword_pg"
+PG_URL_ENV = "EVALBENCH_PROOFLAYER_PG_URL"
+# The local development container (`bash deploy/dev/pg.sh up`): it listens on 127.0.0.1 only
+# and its password is the one written in that script. A database of its own, so a benchmark
+# run never touches the database a person works in.
+PG_DEFAULT_URL = "postgresql+psycopg://prooflayer:prooflayer@127.0.0.1:8632/prooflayer_evalbench"
+
+
+class ProofLayerPostgresAdapter(ProofLayerAdapter):
+    """The engine's keyword search on PostgreSQL (`ts_rank`), to hold against SQLite's BM25.
+
+    WHY a second adapter: the two databases rank keyword hits differently, and PostgreSQL's
+    ranking is not BM25 (`docs/DECISIONS.md` entry 15). Same parser, same chunker, same
+    chunks; only the store differs. One retriever, `pl_keyword_pg`. No vectors are written:
+    vector search gives the same cosines on both back ends, so it would measure nothing new.
+    """
+
+    name = "prooflayer-postgres"
+
+    def __init__(self, *, url: str | None = None, **settings: Any) -> None:
+        super().__init__(**settings)
+        self._url = url or os.environ.get(PG_URL_ENV, PG_DEFAULT_URL)
+        self._problem: str | None = None
+
+    def retrievers_planned(self) -> tuple[str, ...]:
+        return (PL_KEYWORD_PG,)
+
+    def retrievers_not_built(self) -> dict[str, str]:
+        return {PL_KEYWORD_PG: self._problem} if self._problem else {}
+
+    def describe(self) -> dict[str, str | int | float | bool | None]:
+        return {**super().describe(), "store": "prooflayer.store.postgres.PostgresStore"}
+
+    def retriever_config(self, retriever: str) -> dict[str, str | int | float | bool | None]:
+        if retriever != PL_KEYWORD_PG:
+            return {}
+        return {
+            "parser": self._parser.name,
+            "chunker": self._chunker.name,
+            "document_score": "place of its best chunk",
+            "chunk_depth": CHUNK_DEPTH,
+            "method": "any question word, PostgreSQL ts_rank (normalization 1) over heading and text",
+        }
+
+    def _ready(self) -> Any:
+        if self._store is not None:
+            return self._store
+        if not self._corpus:
+            raise AdapterError("the ProofLayer adapter was given no corpus to search")
+        from prooflayer.store.postgres import PostgresStore, upgrade
+
+        target = sa.make_url(self._url)
+        try:
+            # CREATE DATABASE cannot run inside a transaction, hence AUTOCOMMIT.
+            admin = sa.create_engine(
+                target.set(database="postgres"),
+                isolation_level="AUTOCOMMIT",
+                connect_args={"connect_timeout": 3},
+            )
+            with admin.connect() as conn:
+                exists = conn.execute(
+                    sa.text("SELECT 1 FROM pg_database WHERE datname = :name"),
+                    {"name": target.database},
+                ).scalar()
+                if not exists:
+                    conn.execute(sa.text(f'CREATE DATABASE "{target.database}"'))
+            admin.dispose()
+            upgrade(self._url)
+            store = PostgresStore(self._url)
+        except sa.exc.OperationalError as error:
+            first_line = str(error.orig).strip().splitlines()[0] if error.orig else "no detail"
+            self._problem = (
+                f"skipped: PostgreSQL is not reachable at {target.host}:{target.port} "
+                f"({first_line}); start it with: bash deploy/dev/pg.sh up"
+            )
+            raise RetrieverSkipped(self._problem) from error
+
+        doc_of: dict[str, str] = {}
+        expected: dict[str, tuple[Any, list]] = {}
+        for doc in self._corpus:
+            document = self._parser.parse(
+                document_text(doc).encode("utf-8"), source_name=doc.doc_id, collection=COLLECTION
+            )
+            if document.document_id in doc_of:
+                raise AdapterError(
+                    f"{doc.doc_id} and {doc_of[document.document_id]} have identical text"
+                )
+            doc_of[document.document_id] = doc.doc_id
+            expected[document.document_id] = (document, self._chunker.chunk(document))
+        total = sum(len(chunks) for _, chunks in expected.values())
+        # The database is reused only if it holds exactly these documents and this many chunks.
+        # A document id is a hash of the text, so the same ids means the same texts.
+        stored = {d.document_id for d in store.list_documents(collection=COLLECTION)}
+        if stored != set(expected) or store.counts()["chunks"] != total:
+            for document_id in stored:
+                store.delete_document(document_id)
+            for position, (document, chunks) in enumerate(expected.values(), start=1):
+                store.save_document(document, chunks)
+                if self._progress and position % 25 == 0:
+                    print(f"  {position}/{len(expected)} documents saved", file=sys.stderr)
+            self.store_built = True
+        self._doc_of, self._store, self.chunks = doc_of, store, total
+        return store
+
+    def _retriever(self, name: str) -> Any:
+        store = self._ready()
+        return KeywordRetriever(store, store.keyword_index, name=PL_KEYWORD_PG)

@@ -271,8 +271,13 @@ def test_real_pools_are_full_pools_of_three_retrievers():
         added = [d for top_up in tag.get("top_ups", []) for d in top_up["added"]]
         assert doc_ids[len(doc_ids) - len(added) :] == added, qid
         for top_up in tag.get("top_ups", []):
-            assert top_up["adapter"] == "prooflayer" and top_up["k"] == 10, qid
-            assert sorted(top_up["retrievers"]) == PL_FOUR, qid
+            # Two top-ups were made: the four SQLite-backed retrievers, then the same keyword
+            # search on PostgreSQL. A question either of them added nothing to has no record.
+            assert top_up["k"] == 10, qid
+            assert (top_up["adapter"], sorted(top_up["retrievers"])) in (
+                ("prooflayer", PL_FOUR),
+                ("prooflayer-postgres", ["pl_keyword_pg"]),
+            ), qid
         first = entries[: len(entries) - len(added)]
         # The first build: three top-10 lists merged, so at least 10 documents (all agree)
         # and at most 30 (none do), nominated by the three original retrievers only.
@@ -280,7 +285,7 @@ def test_real_pools_are_full_pools_of_three_retrievers():
         assert {n.retriever for e in first for n in e.nominations} <= set(THREE), qid
         # An appended document is one the first three had not proposed.
         late = {n.retriever for e in entries[len(first) :] for n in e.nominations}
-        assert late <= set(PL_FOUR), qid
+        assert late <= {*PL_FOUR, "pl_keyword_pg"}, qid
         # A retriever that ran may have found fewer than 10, never more, never none.
         assert all(1 <= n <= 10 for n in tag["contributed"].values()), qid
     report = validate(REAL)

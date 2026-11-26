@@ -279,9 +279,9 @@ Read these before quoting anything.
   score uses them.
 - A relevance judge graded all 225 pooled (question, document) pairs on 2026-11-26. It is not
   calibrated and cannot be; its grades are provisional AI and feed the provisional retrieval
-  section only (`RELEVANCE-JUDGE.md`). Later the same day the pools were topped up with 70
+  section only (`RELEVANCE-JUDGE.md`). Later the same day the pools were topped up with 97
   documents found by the ProofLayer retrievers (`evalbench top-up-pools`) and the same judge
-  graded those too: 295 pairs now.
+  graded those too: 322 pairs now.
 - No second model, no experiment tracker, no PDF or OCR input: out of scope (SPEC, "Not in
   the MVP").
 
