@@ -93,3 +93,14 @@ def test_the_command_writes_the_file_or_refuses(folder, tmp_path, capsys):
     assert "unfinished" in capsys.readouterr().err and not out.exists()
     assert main([str(whole), "--dataset", str(folder), "--out", str(out)]) == 0
     assert "current, not stale" in out.read_text()
+
+
+def test_a_limit_only_the_operator_knows_can_be_added(folder, tmp_path):
+    result = run_recorded(folder, ScriptedLocal(), repeats=1, quantisation="Q4_K_M")
+    source, out = tmp_path / "r.json", tmp_path / "doc.md"
+    source.write_text(json.dumps(result))
+    said = "Other jobs used the machine during repeats 2 and 3."
+    assert main([str(source), "--dataset", str(folder), "--out", str(out), "--limit", said]) == 0
+    text = out.read_text()
+    assert f"- {said}" in text
+    assert text.index(said) < text.index("## Results")

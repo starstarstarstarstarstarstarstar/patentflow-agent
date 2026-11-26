@@ -69,7 +69,14 @@ def refusal(result: Mapping, *, allow_unfinished: bool) -> str | None:
     return None
 
 
-def build_markdown(result: Mapping, *, file_name: str, stale: Sequence[str], title: str) -> str:
+def build_markdown(
+    result: Mapping,
+    *,
+    file_name: str,
+    stale: Sequence[str],
+    title: str,
+    extra_limits: Sequence[str] = (),
+) -> str:
     """The whole document. `stale` = reasons from `stale_reasons` (empty = current)."""
     repeats = result["repeats"]
     n = len(repeats)
@@ -116,6 +123,8 @@ def build_markdown(result: Mapping, *, file_name: str, stale: Sequence[str], tit
         result["notes"]["cost"],
         "One model, one machine, one day. The repeats show how much the same setup varies; "
         "they say nothing about another model or other settings.",
+        # Limits only the person who ran it can know (what else the machine was doing).
+        *extra_limits,
     ]
     out += [f"- {line}" for line in limits] + [""]
 
@@ -224,6 +233,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--title", default="Recorded run 1: the pipeline with the real model")
     parser.add_argument("--allow-unfinished", action="store_true")
+    parser.add_argument(
+        "--limit",
+        action="append",
+        default=[],
+        help="one more sentence for the limits list (repeatable), e.g. what shared the machine",
+    )
     args = parser.parse_args(argv)
     try:
         result = load_result(args.result)
@@ -235,6 +250,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             file_name=args.result.name,
             stale=stale_reasons(result, args.dataset),
             title=args.title,
+            extra_limits=args.limit,
         )
     except (RunError, DatasetError, OSError) as e:
         print(f"ERROR     {e}", file=sys.stderr)
