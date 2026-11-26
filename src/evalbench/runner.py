@@ -38,6 +38,8 @@ from evalbench.io import (
     verify_manifest,
 )
 from evalbench.judge import calibrate
+from evalbench.judge_split import SPLIT_FILE, load_split
+from evalbench.judge_v2 import calibrate_v2
 from evalbench.label_facts import beside_the_score, load_facts
 from evalbench.labelling import (
     QUESTIONS_FILE,
@@ -89,6 +91,9 @@ PROVISIONAL_SUPPORT_FILE = "provisional/support_ai_labels.jsonl"
 # The LLM judge's labels (see `evalbench.judge`). A file of its own, on purpose: the judge is
 # a second AI labeller, and an item may hold one live AI record per file, not two in one.
 JUDGE_SUPPORT_FILE = "provisional/support_judge_labels.jsonl"
+# Version 2 of that judge (see `evalbench.judge_v2`). Its own file: the version 1 labels stay
+# exactly as they were published, and the two are measured by two different rules.
+JUDGE_V2_SUPPORT_FILE = "provisional/support_judge_labels_v2.jsonl"
 # The relevance judge's grades (see `evalbench.relevance_judge`). AI records only. They feed
 # the block `retrieval_provisional` and nothing else: the expert block `retrieval` reads
 # `labels/relevance.jsonl` and never this file.
@@ -129,6 +134,7 @@ class Loaded:
     expert_support: list[SupportLabelRecord] = field(default_factory=list)
     provisional_support: list[SupportLabelRecord] = field(default_factory=list)
     judge_support: list[SupportLabelRecord] = field(default_factory=list)
+    judge_support_v2: list[SupportLabelRecord] = field(default_factory=list)
     relevance: list[RelevanceLabelRecord] = field(default_factory=list)
     judge_relevance: list[RelevanceLabelRecord] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
@@ -306,6 +312,10 @@ def load_dataset(folder: Path | str) -> Loaded:
     _check_label_file(
         loaded, JUDGE_SUPPORT_FILE, loaded.judge_support, LabelerKind.ai, item_targets
     )
+    loaded.judge_support_v2 = _read(loaded, JUDGE_V2_SUPPORT_FILE, SupportLabelRecord)
+    _check_label_file(
+        loaded, JUDGE_V2_SUPPORT_FILE, loaded.judge_support_v2, LabelerKind.ai, item_targets
+    )
     loaded.relevance = _read(loaded, RELEVANCE_LABELS_FILE, RelevanceLabelRecord)
     _check_label_file(
         loaded, RELEVANCE_LABELS_FILE, loaded.relevance, LabelerKind.expert, pool_targets
@@ -327,6 +337,10 @@ def load_dataset(folder: Path | str) -> Loaded:
         resolve([*loaded.expert_support, *loaded.judge_support])
     except LabelFileError as e:
         loaded.problems.append(f"{SUPPORT_LABELS_FILE} + {JUDGE_SUPPORT_FILE}: {e}")
+    try:
+        resolve([*loaded.expert_support, *loaded.judge_support_v2])
+    except LabelFileError as e:
+        loaded.problems.append(f"{SUPPORT_LABELS_FILE} + {JUDGE_V2_SUPPORT_FILE}: {e}")
     if not loaded.expert_support and not loaded.relevance:
         loaded.notes.append("labels: no expert label exists yet")
     return loaded
@@ -571,6 +585,70 @@ def judge_calibration(loaded: Loaded, facts_path: Path | str | None) -> dict:
             clean=facts.clean_items,
             planted=facts.planted_fault_items,
             retest_kappa=retest_kappa,
+        ),
+    }
+
+
+def judge_v2_calibration(loaded: Loaded, facts_path: Path | str | None) -> dict:
+    """Version 2 of the LLM judge, measured on the held-out half only.
+
+    The same care as `judge_calibration`: the judge's labels are never gold, and a missing
+    file gives a reason, not an error. The difference is the rule. Version 2 was shaped on the
+    development half of `sampling/judge_split_2.json`, so only the held-out half decides.
+    """
+
+    def unmeasured(status: str, reason: str) -> dict:
+        return {
+            "status": status,
+            "reason": reason,
+            "verdict": None,
+            "label_file": JUDGE_V2_SUPPORT_FILE,
+            "provisional": True,
+        }
+
+    assert loaded.manifest is not None
+    if not loaded.judge_support_v2:
+        return unmeasured("no judge labels", "version 2 of the judge has not been run here")
+    expert_gold = _support_gold(loaded.expert_support, expert=True)
+    if not expert_gold:
+        return unmeasured("not calibrated", "there is no expert label to calibrate against")
+    try:
+        split = load_split(loaded.folder)
+    except ValueError as e:
+        # Without the split nobody can say which items the judge was shaped on, and a score
+        # over all items would count those as if they were a test.
+        return unmeasured("not calibrated", f"no usable split into halves ({e})")
+    if facts_path is None or not Path(facts_path).is_file():
+        return unmeasured(
+            "not calibrated",
+            "no label facts file was given, so the AI-led labels and the planted faults are "
+            "not known to this run",
+        )
+    try:
+        facts = load_facts(facts_path)
+    except ValueError as e:
+        return unmeasured("not calibrated", str(e))
+    if (facts.dataset_name, facts.dataset_version) != (
+        loaded.manifest.name,
+        loaded.manifest.version,
+    ):
+        return unmeasured(
+            "not calibrated",
+            f"the label facts file is about {facts.dataset_name} {facts.dataset_version}, "
+            f"not about {loaded.manifest.name} {loaded.manifest.version}",
+        )
+    return {
+        "label_file": JUDGE_V2_SUPPORT_FILE,
+        "split_file": SPLIT_FILE,
+        "reason": None,
+        **calibrate_v2(
+            loaded.items,
+            [r.deciding for r in resolve(loaded.judge_support_v2).values() if r.deciding],
+            expert_gold,
+            split,
+            ai_led=facts.ai_led_items,
+            clean=facts.clean_items,
+            planted=facts.planted_fault_items,
         ),
     }
 
@@ -1038,6 +1116,9 @@ def run(
             # The LLM judge, measured against the expert. Its labels score nothing above or
             # below: this block is about the judge itself.
             "llm_judge": judge_calibration(loaded, label_facts),
+            # Version 2 of that judge, by its own rule (held-out half only). A second block,
+            # so the version 1 measurement above stays exactly what it was.
+            "llm_judge_v2": judge_v2_calibration(loaded, label_facts),
             "provisional_ai": {
                 "provisional": True,
                 "warning": (

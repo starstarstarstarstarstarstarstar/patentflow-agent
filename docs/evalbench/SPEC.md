@@ -262,6 +262,17 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   (kappa 0.562 on 72, 0.426 on 56). The judge is the same model that wrote the system-output
   statements, which this decision said it should not be; that is a stated limit. Its labels are
   provisional AI and enter no score.
+- 2026-11-26, later: version 2 of the judge (`evalbench.judge_v2`, `JUDGE.md` Part 2). This
+  time the split this decision asks for was made: the 72 labelled items in a development half
+  (35) and a held-out half (37) by source document, fixed and committed before any item was
+  read (`sampling/judge_split_2.json`). The judge was shaped on the development half and on
+  made-up probes, frozen with its rule, then run once. The rule: the same 0.70, on the
+  held-out half, on all its labels and on those not AI-led; the retest mark still "not
+  measurable". Result: PASS (kappa 0.898 on 37, 0.783 on 26; intervals 0.740 to 1.000 and
+  0.465 to 1.000). "Passing is necessary, not sufficient, if the sample is small" applies in
+  full: 37 items, one labeller, 11 AI-led labels. The judge is a larger model of the same
+  family as the writer of the statements, still not an independent model. Its labels are
+  provisional AI and enter no score.
 
 **8. Boundary with examining work.**
 

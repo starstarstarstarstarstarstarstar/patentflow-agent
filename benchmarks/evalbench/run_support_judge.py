@@ -8,6 +8,12 @@
     # 3. re-pin the manifest
     .venv/bin/python benchmarks/evalbench/build_corpus.py manifest
 
+`--prompt-version 2` runs version 2 of the judge (`src/evalbench/judge_v2.py`) and publishes to
+its own file; version 1 is the default and its published file is never touched. While
+version 2 was being shaped it was run with `--half development`, which keeps only the
+expert-labelled items of the development half BEFORE anything is read or sent to the model
+(`sampling/judge_split_2.json`).
+
 WHY two steps: every file inside the dataset folder is pinned by a checksum. A half-written
 label file there would make `evalbench validate` fail for as long as the run lasts, so the run
 writes to a work file under `var/` and the finished file is copied in once.
@@ -20,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -27,13 +34,26 @@ from pathlib import Path
 
 from evalbench.io import append_jsonl, load_manifest, read_jsonl
 from evalbench.judge import run_judge
+from evalbench.judge_split import SPLIT_FILE
+from evalbench.judge_v2 import FROZEN_MODEL, run_judge_v2
 from evalbench.llm import OpenAICompatibleClient
 from evalbench.schema import SupportItem, SupportLabelRecord
 
 DATASET = Path("datasets/patent-chem-v1")
-WORK = Path("var/evalbench/judge/support_judge_labels.work.jsonl")
-FAILURES = Path("var/evalbench/judge/failures.jsonl")
-PUBLISHED = "provisional/support_judge_labels.jsonl"
+# One work file, one failures file and one published file for each prompt version.
+WORK = {
+    1: Path("var/evalbench/judge/support_judge_labels.work.jsonl"),
+    2: Path("var/evalbench/judge/support_judge_labels_v2.work.jsonl"),
+}
+FAILURES = {
+    1: Path("var/evalbench/judge/failures.jsonl"),
+    2: Path("var/evalbench/judge/failures_v2.jsonl"),
+}
+PUBLISHED = {
+    1: "provisional/support_judge_labels.jsonl",
+    2: "provisional/support_judge_labels_v2.jsonl",
+}
+RUNNERS = {1: run_judge, 2: run_judge_v2}
 
 
 def _items_in_draw_order(dataset: Path) -> list[SupportItem]:
@@ -54,13 +74,27 @@ def cmd_judge(args: argparse.Namespace) -> int:
     dataset: Path = args.dataset
     manifest = load_manifest(dataset)
     guide_text = (dataset / "GUIDE.md").read_text(encoding="utf-8")
-    items = _items_in_draw_order(dataset)[: args.limit]
+    items = _items_in_draw_order(dataset)
+    if args.half == "development":
+        # Filter FIRST, by id: no held-out item is kept in memory, printed or sent anywhere.
+        split = json.loads((dataset / SPLIT_FILE).read_text(encoding="utf-8"))
+        wanted = set(split["development"]["item_ids"])
+        items = [i for i in items if i.item_id in wanted]
+    items = items[: args.limit]
     done = (
         [r.item_id for r in read_jsonl(args.work, SupportLabelRecord)]
         if args.work.is_file()
         else []
     )
-    client = OpenAICompatibleClient()
+    if args.prompt_version == 2 and not os.environ.get("EVALBENCH_LLM_MODEL"):
+        # Version 2 is frozen on one model. Without this line the client would fall back to
+        # its own default, which is the model of version 1.
+        client = OpenAICompatibleClient(model=FROZEN_MODEL)
+    else:
+        client = OpenAICompatibleClient()
+    if args.prompt_version == 2 and client.model != FROZEN_MODEL:
+        print(f"NOTE: {client.model} is not the frozen model of version 2 ({FROZEN_MODEL}).")
+        print("      This run is another judge; the published calibration does not describe it.")
     print(f"items {len(items)}, already judged {len(done)}, model {client.model}", flush=True)
 
     lock = threading.Lock()
@@ -81,7 +115,7 @@ def cmd_judge(args: argparse.Namespace) -> int:
             with args.failures.open("a", encoding="utf-8") as f:
                 f.write(json.dumps({"item_id": item_id, "why": why}) + "\n")
 
-    judged = run_judge(
+    judged = RUNNERS[args.prompt_version](
         items,
         guide_text,
         client,
@@ -103,7 +137,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
     if missing and not args.allow_missing:
         print(f"{len(missing)} items have no judgment yet (first: {missing[0]}); not published")
         return 1
-    out = dataset / PUBLISHED
+    out = dataset / PUBLISHED[args.prompt_version]
     if out.exists():
         print(f"{out} exists already. A label file is append-only: it is not overwritten.")
         return 1
@@ -119,12 +153,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["judge", "publish"])
     parser.add_argument("--dataset", type=Path, default=DATASET)
-    parser.add_argument("--work", type=Path, default=WORK)
-    parser.add_argument("--failures", type=Path, default=FAILURES)
+    parser.add_argument("--prompt-version", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--half", choices=["all", "development"], default="all")
+    parser.add_argument("--work", type=Path, default=None)
+    parser.add_argument("--failures", type=Path, default=None)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--allow-missing", action="store_true")
     args = parser.parse_args(argv)
+    args.work = args.work or WORK[args.prompt_version]
+    args.failures = args.failures or FAILURES[args.prompt_version]
+    if args.command == "publish" and args.half != "all":
+        parser.error("only a run over all items is published")
     return cmd_judge(args) if args.command == "judge" else cmd_publish(args)
 
 
