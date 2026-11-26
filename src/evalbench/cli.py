@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 from evalbench.adapters import AdapterError, load_adapter
-from evalbench.compare import compare, format_table
+from evalbench.compare import compare, format_markdown, format_table
 from evalbench.io import DatasetError
 from evalbench.label_facts import DEFAULT_FACTS_FILE
 from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions
@@ -34,7 +34,7 @@ from evalbench.recorded import (
     run_recorded,
     stale_reasons,
 )
-from evalbench.registry import default_index, find, read_index, register
+from evalbench.registry import default_index, find, read_index, register, telling_apart
 from evalbench.report import render
 from evalbench.runner import AWAITING, RunError, run, validate, write_result
 
@@ -269,7 +269,7 @@ def _compare_refs(ref_a: str, ref_b: str, index: Path | None) -> dict:
 
 def cmd_compare(args: argparse.Namespace) -> int:
     comparison = _compare_refs(args.run_a, args.run_b, args.registry)
-    print(format_table(comparison))
+    print(format_markdown(comparison) if args.markdown else format_table(comparison))
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps(comparison, indent=2, ensure_ascii=False, allow_nan=False)
@@ -284,7 +284,7 @@ def cmd_runs(args: argparse.Namespace) -> int:
         entry = register(load_result(path), path, index)
         print(f"added     {entry['id']}  <- {path}")
     entries = read_index(index)
-    for e in entries:
+    for e, differs in zip(entries, telling_apart(entries), strict=True):
         model = (e.get("model") or {}).get("name") or "no model"
         state = "" if e.get("complete", True) else f"  UNFINISHED ({e.get('repeats')} repeats)"
         print(
@@ -292,6 +292,10 @@ def cmd_runs(args: argparse.Namespace) -> int:
             f"adapter {e['adapter']}  {model}  commit {str(e.get('git_commit'))[:7]}"
             f"{'+uncommitted' if e.get('git_dirty') else ''}{state}"
         )
+        # Under each run: only the settings that are not the same in every run of the list.
+        for key, value in differs.items():
+            text = str(value)
+            print(f"    {key}: {text if len(text) <= 70 else text[:67] + '...'}")
     print(f"runs: {len(entries)} in {index}")
     return 0
 
@@ -389,6 +393,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("run_a", help="a run id, the start of one, or a result file; RUN@retriever")
     c.add_argument("run_b", help="the run it is compared with (B - A is the difference shown)")
     c.add_argument("--json", type=Path, help="also write the comparison as JSON here")
+    c.add_argument("--markdown", action="store_true", help="print a Markdown table for a document")
     c.add_argument("--registry", type=Path, help=registry_help)
     c.set_defaults(run=cmd_compare)
 

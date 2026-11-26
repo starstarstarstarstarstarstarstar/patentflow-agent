@@ -673,3 +673,30 @@ stays the same. Checked: `ps -p $(cat run.pid)` then shows the Python command.
 
 **Exercise.** What does `exec` do differently from running a command the normal way? What
 would the pidfile hold if `exec` were left out, and would `kill` on it stop Python?
+
+## 22. A row's label carried one run's counts beside the other run's figure (2026-11-26)
+
+**Cause, in plain English.** `evalbench compare` puts two runs on one row. The text at the
+left of the row (the label) was built from run A alone, and the counts were part of that
+text: "'supported' precision (37 of 37)". Run B's figure on the same row was 0.976, which is
+40 of 41. So the row said "37 of 37" and showed a figure that was not 37 of 37. Nothing was
+computed wrongly; a true number stood under a label that belonged to another number.
+
+**Where.** `src/evalbench/compare.py`, function `_support_metrics` (the labels were f-strings
+with the counts inside) and function `compare` (the row takes its label from the first side:
+`first = ma or mb`).
+
+**How it was reproduced.** `evalbench compare` on checker version 3 against version 4, real
+dataset: the precision row read "(37 of 37)" with B at 0.976.
+
+**The failing test.** `tests/test_evalbench_compare.py::
+test_a_row_label_never_carries_the_counts_of_one_side`: a label may hold no digit, and each
+side must carry its own counts. Seen failing on "accuracy against expert labels (n=5)".
+
+**The fix.** The counts moved out of the label into the figure of each side (`Metric.hits`,
+`Metric.of`), and are printed with it: "0.976 = 40 of 41 (0.874 to 0.996)". Checked on the
+same two runs.
+
+**Exercise.** A value that is shared by two things must not be built from one of them. Find
+`first = ma or mb` in `compare`. Which other fields of the row are taken from `first`, and
+could any of them differ between the two runs?

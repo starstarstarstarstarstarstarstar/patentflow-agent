@@ -46,7 +46,14 @@ from evalbench.compare import (
 from evalbench.metrics import mcnemar_exact
 from evalbench.pools import build_pools, freeze_questions
 from evalbench.recorded import run_recorded
-from evalbench.registry import default_index, describe_run, find, read_index, register
+from evalbench.registry import (
+    default_index,
+    describe_run,
+    find,
+    read_index,
+    register,
+    telling_apart,
+)
 from evalbench.report import render
 from evalbench.runner import RunError, run, write_result
 from evalbench.schema import SupportLabel
@@ -375,6 +382,12 @@ def test_cli_compare_prints_the_table_and_writes_json(tiny, tmp_path, capsys):
     saved = json.loads(out.read_text(encoding="utf-8"))
     assert saved["schema"] == "evalbench.comparison/1" and saved["a"]["id"] == first
 
+    assert cli.main(["compare", first, second, "--markdown"]) == 0
+    printed = capsys.readouterr().out
+    assert "| Measure | Measured against | A | B | B - A | Reading |" in printed
+    assert "- differs: `adapter`: dummy -> strict_dummy" in printed
+    assert "\nwritten " not in printed  # nothing but the table: it is pasted into a document
+
     assert cli.main(["compare", first, "no-such-run"]) == 1
     assert "REFUSED" in capsys.readouterr().out
 
@@ -509,3 +522,18 @@ def test_a_result_says_item_by_item_where_the_system_agrees_with_the_expert(tiny
     assert row["paired"]["only_a_right"] == sum(agrees_a[i] and not agrees_b[i] for i in agrees_a)
     assert row["paired"]["only_b_right"] == sum(agrees_b[i] and not agrees_a[i] for i in agrees_a)
     assert "item by item" in row["basis"]
+
+
+def test_the_list_shows_the_settings_that_tell_runs_apart():
+    """By hand: three runs, `k` is 10 in all of them, the checker version is not."""
+    entries = [
+        {"config": {"k": 10, "verifier_version": 3}},
+        {"config": {"k": 10, "verifier_version": 4}},
+        {"config": {"k": 10}},
+    ]
+    assert telling_apart(entries) == [
+        {"verifier_version": 3},
+        {"verifier_version": 4},
+        {"verifier_version": None},
+    ]
+    assert telling_apart(entries[:1]) == [{}]

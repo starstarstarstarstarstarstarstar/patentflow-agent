@@ -75,6 +75,11 @@ What the two files hold today, on the real dataset:
   first full run with the real model was started on 2026-11-26; until its three repeats are
   in, the page prints UNFINISHED above its numbers. A run on fewer than all questions prints
   SUBSET, and every run on the present questions prints "AI-written, unreviewed questions".
+- The **comparison** section appears when two runs are named (`evalbench report RESULT.json
+  --compare RUN_A RUN_B`). It shows both runs side by side, what differs in their settings,
+  and for each figure whether the difference is inside or outside the noise. Every
+  `evalbench run` is listed in a run registry (`evalbench runs`); see
+  [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ![The expert section of the real report on 2026-11-26: the controls stand above the scores](img/report-real-expert-with-controls.png)
 
@@ -310,11 +315,13 @@ All six lines are met since the push of 2026-11-25.
 | Path | What |
 |---|---|
 | `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
-| `docs/evalbench/DEBUGGING-NOTES.md` | eighteen real bugs from the build, each with a short exercise |
+| `docs/evalbench/DEBUGGING-NOTES.md` | twenty-two real bugs from the build, each with a short exercise |
+| `docs/evalbench/EXPERIMENTS.md` | the run registry and `evalbench compare`: the commands, how a difference is read, two demonstrations, the limits |
+| `docs/DECISIONS.md` | choices that could have gone the other way, each with its reason (entry 1: a JSONL index, no MLflow) |
 | `docs/evalbench/JUDGE.md` | the LLM judge for support items: its rule, the measurement, the verdict (FAIL), the limits |
 | `docs/evalbench/RELEVANCE-JUDGE.md` | the relevance judge for pooled documents: its rules, why it cannot be calibrated, the provisional recall table, the limits |
 | `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
-| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, deny-list, LLM judge (`judge.py`), relevance judge (`relevance_judge.py`) and their model client (`llm.py`) |
+| `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, run registry (`registry.py`), comparison (`compare.py`), deny-list, LLM judge (`judge.py`), relevance judge (`relevance_judge.py`) and their model client (`llm.py`) |
 | `src/evalbench/adapters/` | the adapter contract and the one PatentFlow adapter |
 | `ui/evalbench_label.py` | the labelling page |
 | `benchmarks/evalbench/` | scripts run by hand: corpus build, the draw, question drafts, pool overlap, screenshots |

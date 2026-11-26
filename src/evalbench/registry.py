@@ -212,3 +212,18 @@ def find(ref: str, index: Path | str | None = None) -> tuple[dict, dict]:
             "path instead of the id to compare what is in the file now."
         )
     return {**entry, "registered": True}, _load(path)
+
+
+def telling_apart(entries: list[dict]) -> list[dict]:
+    """For a list of runs: per run, the settings whose value is not the same in all of them.
+
+    A list that prints every setting of every run is unreadable, and one that prints none
+    shows two runs with different checkers as the same line. So only what differs is shown.
+    """
+    keys = sorted({key for e in entries for key in (e.get("config") or {})})
+    differing = [
+        key
+        for key in keys
+        if len({json.dumps((e.get("config") or {}).get(key), sort_keys=True) for e in entries}) > 1
+    ]
+    return [{key: (e.get("config") or {}).get(key) for key in differing} for e in entries]

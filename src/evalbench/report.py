@@ -25,8 +25,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from html import escape
 
+from evalbench.compare import how_it_was_read, show_difference, show_side
 from evalbench.compare import name_of as compare_name
-from evalbench.compare import show_difference, show_side
 from evalbench.recorded import compare_identity, identity_of
 from evalbench.runner import AWAITING
 
@@ -87,6 +87,7 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .beside { border:2px solid var(--accent); border-radius:8px; padding:4px 16px 12px;
   margin:14px 0 18px; }
 .beside h3 { margin-top: 14px; }
+.nw { white-space:nowrap; }
 .reading { font-weight:600; white-space:nowrap; }
 .reading.outside { color: var(--accent); }
 .reading.inside, .reading.unknown { color: var(--muted); }
@@ -1146,6 +1147,15 @@ READING_CLASS = {
 }
 
 
+def _figure(text: str) -> str:
+    """A figure and its interval on two lines that do not break inside: in a narrow column
+    "0.611 = 44 of 72 (0.496 to 0.715)" would otherwise wrap after any word."""
+    value, bracket, rest = text.partition(" (")
+    if not bracket:
+        return escape(text)
+    return f'<span class="nw">{escape(value)}</span><br><span class="nw">({escape(rest)}</span>'
+
+
 def _one_comparison(comparison: Mapping) -> str:
     a, b = comparison["a"], comparison["b"]
     out = []
@@ -1176,7 +1186,11 @@ def _one_comparison(comparison: Mapping) -> str:
             table(
                 ["Setting", "A", "B"],
                 [
-                    [f"<code>{escape(d['what'])}</code>", escape(str(d["a"])), escape(str(d["b"]))]
+                    [
+                        f'<code class="nw">{escape(d["what"])}</code>',
+                        escape(str(d["a"])),
+                        escape(str(d["b"])),
+                    ]
                     for d in differ
                 ],
             )
@@ -1193,21 +1207,28 @@ def _one_comparison(comparison: Mapping) -> str:
             [
                 label,
                 escape(row["kind"]),
-                escape(show_side(row["a"])),
-                escape(show_side(row["b"])),
-                escape(show_difference(row)),
+                _figure(show_side(row["a"])),
+                _figure(show_side(row["b"])),
+                _figure(show_difference(row)),
                 f'<span class="reading {cls}">{escape(row["reading"])}</span>',
-                f'<span class="muted">{escape(row["basis"] or "")}</span>',
             ]
         )
     out.append("<h4>Side by side</h4>")
     out.append(
         table(
-            ["Measure", "Measured against", "A", "B", "B minus A", "Reading", "How it was read"],
+            ["Measure", "Measured against", "A", "B", "B minus A", "Reading"],
             rows,
             numeric=(2, 3, 4),
         )
     )
+    # Under the table and not in it: one rule is used on many rows, and a column of long
+    # sentences squeezed the figures. Each rule is said once, with the rows it was used on.
+    labels = {row["key"]: row["label"] for row in comparison["rows"]}
+    out.append("<h4>How each reading was made</h4><ul>")
+    for basis, keys in how_it_was_read(comparison):
+        used = "; ".join(escape(labels[k]) for k in keys)
+        out.append(f'<li>{escape(basis)}<br><span class="muted">Used for: {used}</span></li>')
+    out.append("</ul>")
     return "".join(out)
 
 

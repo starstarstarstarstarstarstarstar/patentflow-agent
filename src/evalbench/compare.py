@@ -541,6 +541,15 @@ def what_the_brackets_are(row: Mapping) -> str:
     return "95% interval"
 
 
+def how_it_was_read(comparison: Mapping) -> list[tuple[str, list[str]]]:
+    """Each rule that was used, once, with the keys of the rows it was used on."""
+    by_basis: dict[str, list[str]] = {}
+    for row in comparison["rows"]:
+        if row["basis"]:
+            by_basis.setdefault(row["basis"], []).append(row["key"])
+    return list(by_basis.items())
+
+
 def format_table(comparison: Mapping) -> str:
     """The comparison as plain text for a terminal."""
     a, b = comparison["a"], comparison["b"]
@@ -578,15 +587,41 @@ def format_table(comparison: Mapping) -> str:
         lines.append("  ".join(c.ljust(w) for c, w in zip(cells, widths, strict=True)).rstrip())
     lines.append("")
     lines.append("In brackets: a 95% interval, or for a recorded run the lowest to highest repeat.")
-    # Each rule that was used is printed once, with the rows it was used on.
-    by_basis: dict[str, list[str]] = {}
-    for row in comparison["rows"]:
-        if row["basis"]:
-            by_basis.setdefault(row["basis"], []).append(row["key"])
     lines.append("How each reading was made:")
-    for basis, keys in by_basis.items():
+    for basis, keys in how_it_was_read(comparison):
         lines.append(f"  {basis}")
         lines.append(f"      used for: {', '.join(keys)}")
     notes = sorted({row["note"] for row in comparison["rows"] if row["note"]})
     lines += [f"NOTE     {n}" for n in notes]
+    return "\n".join(lines)
+
+
+def format_markdown(comparison: Mapping) -> str:
+    """The comparison as a Markdown table, to paste into a document without retyping a number."""
+    a, b = comparison["a"], comparison["b"]
+    lines = [f"A = `{name_of(a)}`, B = `{name_of(b)}`", ""]
+    lines += [f"**WARNING** {w}" for w in comparison["warnings"]]
+    for s in comparison["settings_that_differ"]:
+        lines.append(f"- differs: `{s['what']}`: {s['a']} -> {s['b']}")
+    lines += [
+        "",
+        "| Measure | Measured against | A | B | B - A | Reading |",
+        "|---|---|---|---|---|---|",
+    ]
+    for row in comparison["rows"]:
+        note = f" ({row['note']})" if row["note"] else ""
+        cells = [
+            row["label"] + note,
+            row["kind"],
+            show_side(row["a"]),
+            show_side(row["b"]),
+            show_difference(row),
+            row["reading"],
+        ]
+        lines.append("| " + " | ".join(c.replace("|", "/") for c in cells) + " |")
+    lines.append("")
+    lines.append("How each reading was made:")
+    labels = {row["key"]: row["label"] for row in comparison["rows"]}
+    for basis, keys in how_it_was_read(comparison):
+        lines.append(f"- {basis}. Used for: {'; '.join(labels[k] for k in keys)}.")
     return "\n".join(lines)

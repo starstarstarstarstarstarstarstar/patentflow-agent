@@ -205,6 +205,17 @@ largest measured fault on the prosecution set.
 | Acceptance | On EvalBench expert labels: citation recall rises and citation precision does not fall by more than its interval; no planted fault that is rejected today is passed. Decided before the run, written down first. |
 | Tests | `tests/test_verification.py`, one case per rule, each seen to fail first. |
 
+### E8. Experiment tracking and comparison. EVIDENCE-BACKED
+
+**Status 2026-11-26: DONE.** Every `evalbench run` adds one line to a run registry
+(`var/evalbench/runs/index.jsonl`) and `evalbench compare RUN_A RUN_B` holds two runs side by
+side with a reading of each difference: inside or outside the noise, and by which rule. Shown
+on checker version 3 against 4 (3 more of 72 items agree with the expert, none fewer, p =
+0.250: inside the noise) and on the three retrievers against the provisional AI grades (no
+pair shown to differ). Read `docs/evalbench/EXPERIMENTS.md`; why no MLflow:
+`docs/DECISIONS.md`. NOT DONE: a comparison of two recorded runs on real data (one recorded
+run exists).
+
 ---
 
 ## 2. ProofLayer: a document intelligence engine. ORDERED BY THE OWNER 2026-11-26
