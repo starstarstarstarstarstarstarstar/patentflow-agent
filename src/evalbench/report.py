@@ -1112,10 +1112,10 @@ def section_judge_v2(result: Mapping | None) -> str:
     out.append(facts(pairs))
     out.append(
         '<p class="note">Limit: the expert labels come from one labeller, with a measured miss '
-        "rate of their own (the attention check beside the expert score above). Three of those "
-        "labels accept a changed unit and are wrong by construction; a judge that reads the "
-        "unit is counted as disagreeing on them. Agreement with that labeller is not the same "
-        "as being right.</p>"
+        "rate of their own (the attention check beside the expert score above). Agreement with "
+        "that labeller is not the same as being right: on a planted fault the labeller "
+        "accepted, a judge that rejects it is counted as disagreeing, and a judge that also "
+        "accepts it is counted as agreeing.</p>"
     )
     out.append(
         f'<p class="muted">Label file: <code>{escape(block["label_file"])}</code>. Split: '

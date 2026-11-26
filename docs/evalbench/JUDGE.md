@@ -1,4 +1,4 @@
-# The LLM judge for support items: version 1 failed, version 2 scored on a held-out half
+# The LLM judge for support items: version 1 failed, version 2 passed on a held-out half
 
 Written 2026-11-26. Two parts, in the order things happened.
 
@@ -7,8 +7,10 @@ Written 2026-11-26. Two parts, in the order things happened.
   untouched.
 - **Part 2, version 2.** Why version 1 disagreed with the expert, what was changed, the rule
   fixed before the test, and the result on a half of the items that version 2 was not shaped
-  on. **Version 2 verdict: not run yet at this commit.** The judge, its model and its rule are
-  frozen here; the held-out half has not been judged.
+  on. **Version 2 verdict: PASS**, by that rule: kappa 0.898 on the 37 held-out items and
+  0.783 on the 26 of them that were not AI-led, 0.70 needed on both. The second interval runs
+  from 0.465 to 1.000. A pass on 37 items is a point estimate, not a proof, and every limit in
+  Part 2 stands beside it.
 
 Neither version scores anything. The labels of both are provisional AI labels: no expert
 figure in any EvalBench report is computed with them.
@@ -400,4 +402,213 @@ turn a fail into a pass:
 
 ### What was measured
 
-Not run yet at this commit. This section is filled in by the commit that holds the run.
+One run of the frozen judge over all 200 items (commit 4235994 holds the judge and the rule;
+the run started after it). Its 200 records are in
+`datasets/patent-chem-v1/provisional/support_judge_labels_v2.jsonl`, `labeler_kind: ai`,
+labeler `judge-qwen-qwen3.6-27b-prompt2`. The version 1 file is unchanged. The held-out half
+was scored one time. Every figure below comes from `evalbench run`
+(`citation_verification.llm_judge_v2`) or from `benchmarks/evalbench/judge_halves.py`, and a
+test fails if a kappa in this section stops matching the label file
+(`tests/test_evalbench_judge_v2.py`).
+
+**Version 2 verdict: PASS**, by the rule above.
+
+Held-out half, judge against expert. This is the test.
+
+| Held-out group | Items | Version 1: kappa (95% interval) | Version 1: same label | Version 2: kappa (95% interval) | Version 2: same label (95% interval) | Version 2 reaches 0.70 |
+|---|---|---|---|---|---|---|
+| All expert labels | 37 | 0.668 (0.475 to 0.850) | 30 of 37 | 0.898 (0.740 to 1.000) | 35 of 37, 0.946 (0.823 to 0.985) | yes |
+| Labels that were not AI-led | 26 | 0.605 (0.284 to 0.896) | 22 of 26 | 0.783 (0.465 to 1.000) | 24 of 26, 0.923 (0.759 to 0.979) | yes |
+| System outputs only | 17 | not printed | not printed | 0.843 (0.485 to 1.000) | 16 of 17, 0.941 (0.730 to 0.990) | not part of the rule |
+
+Kappa intervals: percentile bootstrap, 2000 resamples of the items, fixed seed. Agreement
+intervals: Wilson. No item went unanswered.
+
+Confusion matrix of version 2 on the 37 held-out items (rows: expert label, columns: judge
+label):
+
+| Expert \ Judge | supported | partial | unsupported | invalid citation | Total |
+|---|---|---|---|---|---|
+| supported | 23 | 1 | 0 | 0 | 24 |
+| partial | 0 | 3 | 0 | 1 | 4 |
+| unsupported | 0 | 0 | 1 | 0 | 1 |
+| invalid citation | 0 | 0 | 0 | 8 | 8 |
+
+Version 1 on the same 37 items, for comparison: expert `supported` 24 went to 21 supported, 2
+partial, 1 unsupported; expert `partial` 4 went to 3 unsupported, 1 invalid citation; the 1
+`unsupported` and the 8 `invalid citation` were the same. Seven disagreements, against two for
+version 2.
+
+The two held-out disagreements of version 2, read after the score was taken:
+
+- `con-E027`: the statement says "200-400 Wh/kg", the quote "200-400 mAh/g". A planted unit
+  fault, one of the three labels known to be wrong. The expert says `supported`, the judge
+  `partial`, `wrong_number`. The judge is right by construction.
+- `sys-14cf794a7734`: the code does not find the quote in the cited passage and answers
+  `invalid_citation`. The expert's record has the reason `quote_not_in_passage` with the label
+  `partial`, one of the four pairs that do not fit (`LABEL-LOG.md`). The model was not asked.
+
+Development half, **tuned on, not evidence**. The judge was shaped on these 35 items, so these
+figures decide nothing and prove nothing about new items.
+
+| Development group | Items | Version 1: kappa (95% interval) | Version 1: same label | Version 2: kappa (95% interval) | Version 2: same label (95% interval) |
+|---|---|---|---|---|---|
+| All expert labels | 35 | 0.432 (0.208 to 0.663) | 24 of 35 | 0.624 (0.330 to 0.865) | 29 of 35, 0.829 (0.673 to 0.919) |
+| Labels that were not AI-led | 30 | 0.286 (0.064 to 0.540) | 20 of 30 | 0.400 (0.020 to 0.726) | 24 of 30, 0.800 (0.627 to 0.905) |
+
+Version 2 is under 0.70 on the half it was shaped on and over it on the half it never saw.
+The usual worry with a tuned judge is the other way round. The reason is in the items: the
+development half is the harder one for any judge that follows the guide. It holds two of the
+three labels that are wrong by construction and both shortened-quote items of kind (c), and
+26 of its 35 labels are `supported`, so each disagreement costs more kappa there. The side
+figure above says the same: a judge that follows the guide could not have reached 0.70 on
+the development half. It also means the two halves differ a great deal, and that a third
+sample could land on either side of the mark.
+
+Version 2's six development disagreements: the two known wrong labels (`con-E025`,
+`con-E030`), the owner-ruling item (`sys-01f0e7651876`), the two shortened quotes
+(`sys-0ac5b1c26efc`, `sys-256602db1132`), and one new one. `sys-01f158ebbcdc` says the brazing
+material "comprises Silicon from 1.5 to 1.7%"; the quote is that range, taken from a
+dependent claim. The expert says `partial`, `over_generalised`; version 2 says `supported`,
+as owner ruling C reads for a bare range. Version 1 had agreed with the expert on this item,
+by the same over-strictness that made it wrong on the two items like it. It is the same
+pattern as `sys-a7cbfdd36680`, which the expert labelled `supported`.
+
+#### The 40 constructed items, by construction
+
+No human label is used here: 20 items were written clean and 20 carry one planted fault.
+
+| | Version 1 | Version 2 |
+|---|---|---|
+| Held out: clean items called supported | 9 of 9 | 9 of 9 (0.701 to 1.000) |
+| Held out: planted faults rejected | 11 of 11 | 10 of 11 (0.623 to 0.984) |
+| Development (tuned on): clean items called supported | 9 of 11 | 11 of 11 (0.741 to 1.000) |
+| Development (tuned on): planted faults rejected | 8 of 9 | 8 of 9 (0.565 to 0.980) |
+
+- Version 2 no longer refuses a clean item (20 of 20, version 1: 18 of 20).
+- **Version 2 lets through one planted fault that version 1 caught**: `con-E036`, held out.
+  The statement is "Material: graphite"; the quote says graphite electrodes deliver a certain
+  capacity. By construction the fault is that graphite appears only as a comparison with
+  earlier work, but the item's passage is that one sentence and says nothing of the kind.
+  Version 1 called it `partial` for another reason. The expert accepted it, so this miss
+  counts as an agreement in the kappa above. Both versions let `con-E037` through
+  ("Material: H 2 O 2", where the passage calls it the oxidant). Over all 40, version 2
+  rejects 18 of 20 planted faults, version 1 19 of 20, and the rule-based checker 18 of 20
+  (Part 1).
+
+#### Side figure: without the three labels known to be wrong
+
+Not the rule, not the headline, fixed before the run. With `con-E025`, `con-E027` and
+`con-E030` left out:
+
+| Half | Items | Version 1: kappa | Version 2: kappa (95% interval) | Version 2: same label |
+|---|---|---|---|---|
+| Held out, all | 36 | 0.704 | 0.947 (0.828 to 1.000) | 35 of 36 |
+| Held out, not AI-led | 25 | 0.675 | 0.882 (0.638 to 1.000) | 24 of 25 |
+| Development (tuned on), all | 33 | 0.491 | 0.726 (0.454 to 0.927) | 29 of 33 |
+| Development (tuned on), not AI-led | 28 | 0.341 | 0.533 (0.160 to 0.857) | 24 of 28 |
+
+#### What the 200 labels look like
+
+Version 2 over all 200 items: 152 supported, 15 partial, 3 unsupported, 30 invalid citation
+(version 1: 130, 24, 16, 30). The 30 are the address check, the same 30 items as in version
+1. The two versions give the same label on 169 of the 200 items. Version 2 calls supported
+every item version 1 did, and 22 more; it rejects nothing that version 1 accepted. Seven of
+those 22 have an expert label: the expert says `supported` for six and `partial` for one
+(`sys-01f158ebbcdc`), and one of the six is the planted fault `con-E036`. The other 15 have
+no expert label and nobody has checked them. Of the 170 items that went to the model, one
+answer contradicted itself and was asked about a second time; none ended as the forced
+`partial`.
+
+How the page draws it. This is the version 2 section alone, drawn by the report's own code
+from the real dataset's judge block and photographed in a browser on 2026-11-26:
+
+![The version 2 judge section, drawn from the real dataset's judge block: passed on 37 held-out items, with its limits](img/report-judge-v2.png)
+
+### Limits of version 2
+
+- **A pass on 37 items is a point estimate.** The interval of the main kappa runs from 0.740
+  to 1.000, and the interval on the 26 labels that were not AI-led from 0.465 to 1.000. The
+  second one reaches far below the mark. Two more disagreements among those 26 would have
+  been enough to fail.
+- **The two halves came out very different**: 0.898 held out against 0.624 on the half the
+  judge was shaped on. The split was fixed by a rule before any look, so this is not a
+  chosen result, but it shows how much a figure on about 36 items moves with the items.
+- **The yardstick is the same labeller as in Part 1**, with the same measured miss rate, and
+  11 of the 37 held-out labels are AI-led. Agreement with this labeller is not the same as
+  being right. One agreement in the held-out half is a planted fault that both accepted
+  (`con-E036`).
+- **Version 2 is more lenient than version 1.** It calls 152 of 200 items supported, version 1
+  called 130, and it never rejects what version 1 accepted. On the constructed items that
+  cost one planted fault (18 of 20 rejected, was 19) and won two clean items (20 of 20, was
+  18). Of the 22 items that moved to `supported`, 15 have no expert label; whether they are
+  right, nobody has checked.
+- **The label is derived from a table of five reasons.** A wrong number is always `partial`
+  and a wrong entity always `unsupported`, because the guide's worked calls say so. A case
+  where a wrong number makes the whole statement worthless still gets `partial`. The reason
+  `other` is only reachable through the contradiction check.
+- **The address check is unchanged.** A shortened or stitched quote is `invalid_citation`. The
+  guide has no rule for it and the expert key labels such quotes both ways. Three of the
+  eight disagreements of version 2 on all 72 items are items the address check refused and
+  the expert labelled `partial`.
+- **The judge is still a Qwen model.** The 160 system-output statements were written by
+  `qwen/qwen3.5-9b`; version 2 runs on `qwen/qwen3.6-27b`. A larger model of the same family
+  is not an independent reader. The one model of another family that was tried did worse on
+  the development half and was not used.
+- **One run.** Temperature 0 and seed 0 on one machine and one quantisation. The development
+  half was run twice with the same 35 labels; the held-out half was run once.
+- **What was known beforehand.** The label log and Part 1 name some held-out items, and the
+  held-out total of version 1 could be worked out by subtraction (see "The split"). The
+  prompt was shaped on development items and made-up probes only.
+- **Version 2 is not in the engine.** `JudgeVerifier` (the optional second opinion in
+  ProofLayer) still asks version 1. Nothing measured here says what version 2 would do there.
+- **It scores nothing.** A passed judge is still a provisional AI labeller. Its labels are in
+  their own file, are printed under that name, and never enter an expert figure.
+
+### What version 2 cost
+
+The one run: 200 items in 367 seconds on the graphics card, 170 of them sent to the model
+(one of those twice). Shaping it: seven runs over the 35 development items (four with the 9B
+model, two with the 27B model, one with the Mistral model; 34 to 71 seconds each, 328
+seconds together) and five runs of the 24 probes, which were not timed. Token counts were
+not recorded. $0 in API charges. That is not $0 in total cost: it used this machine's
+electricity and its graphics card for the length of the work.
+
+### Run version 2 again
+
+```bash
+~/.lmstudio/bin/lms load qwen/qwen3.6-27b --context-length 16384 --gpu max
+
+# the made-up probes (24 items, right answer by construction)
+.venv/bin/python benchmarks/evalbench/judge_probes.py
+
+# the judge over all items, into a work file under var/ (can be stopped and started again)
+.venv/bin/python benchmarks/evalbench/run_support_judge.py judge --prompt-version 2
+
+# both halves, version 1 beside version 2, from the published files (no model needed)
+.venv/bin/python benchmarks/evalbench/judge_halves.py development
+.venv/bin/python benchmarks/evalbench/judge_halves.py held-out
+
+~/.lmstudio/bin/lms unload qwen/qwen3.6-27b
+```
+
+The published file `provisional/support_judge_labels_v2.jsonl` is pinned in the manifest and
+is not overwritten: `publish --prompt-version 2` refuses when it exists. A changed prompt, a
+changed model or a changed setting is a new judge: a new prompt version, a new file, and a
+new test on items it was not shaped on. The 37 held-out items are now seen, so they cannot
+serve as that test a second time. The dataset version was not raised for the new file (the
+label facts file and the recorded runs are tied to 0.1.0, and items, corpus, questions and
+expert labels are unchanged); the file is pinned in `dataset.json` like every other.
+
+`evalbench run` prints one line for each version, and `evalbench report` draws one section
+for each, with no model needed.
+
+### What is still open
+
+- Labels with a lower miss rate, and more of them. More constructed items with planted
+  faults can be written without anyone's labelling time; the held-out interval will not
+  narrow any other way.
+- A guide rule for a shortened quote (guide 1.1), and a ruling on whether a range from a
+  dependent claim may be stated of the material as such.
+- A judge from another model family that does as well on the development half.
+- Whether the engine's second opinion should move to version 2, measured as its own step.

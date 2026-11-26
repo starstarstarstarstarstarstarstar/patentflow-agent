@@ -108,8 +108,17 @@ GUIDE_SAYS = {
 
 
 def _half_ids(half: str) -> list[str]:
+    """The labelled item ids of one half, in the order of `support_items.jsonl`.
+
+    WHY that order: the interval of kappa is a bootstrap with a fixed seed, and a bootstrap
+    draws by position. With the items in the same order as `evalbench run` uses, this script
+    prints the same interval as the run does. Only the id of each item is read here.
+    """
     split = json.loads((DATASET / "sampling" / "judge_split_2.json").read_text(encoding="utf-8"))
-    return split["development" if half == "development" else "held_out"]["item_ids"]
+    wanted = set(split["development" if half == "development" else "held_out"]["item_ids"])
+    with (DATASET / "support_items.jsonl").open(encoding="utf-8") as f:
+        in_file_order = [json.loads(line)["item_id"] for line in f if line.strip()]
+    return [i for i in in_file_order if i in wanted]
 
 
 def _labels(path: Path, keep: set[str]) -> dict[str, str]:

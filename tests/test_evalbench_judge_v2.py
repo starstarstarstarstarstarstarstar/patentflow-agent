@@ -577,3 +577,44 @@ def test_only_a_run_over_all_items_can_be_published(tmp_path):
     script = _run_script()
     with pytest.raises(SystemExit):
         script.main(["publish", "--prompt-version", "2", "--half", "development"])
+
+
+# --- the real dataset: the document must say what the run measures ---------------------------
+
+from evalbench.label_facts import DEFAULT_FACTS_FILE  # noqa: E402
+from evalbench.runner import judge_v2_calibration, load_dataset  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def real_v2():
+    # No adapter and no model: the published label file is read and compared with the
+    # expert labels, nothing else.
+    return judge_v2_calibration(load_dataset(REAL), ROOT / DEFAULT_FACTS_FILE)
+
+
+def test_the_real_version_2_file_covers_every_item_and_both_halves(real_v2):
+    assert real_v2["items_judged"] == real_v2["items_total"] == 200
+    assert real_v2["prompt_version"] == 2
+    assert real_v2["labeler_ids"] == [judge_labeler_id_v2(FROZEN_MODEL)]
+    held, dev = real_v2["halves"]["held_out"], real_v2["halves"]["development"]
+    assert (held["groups"]["all"]["n"], held["groups"]["not_ai_led"]["n"]) == (37, 26)
+    assert (dev["groups"]["all"]["n"], dev["groups"]["not_ai_led"]["n"]) == (35, 30)
+    assert held["constructed"]["clean_n"] + dev["constructed"]["clean_n"] == 20
+    assert held["constructed"]["planted_n"] + dev["constructed"]["planted_n"] == 20
+
+
+def test_the_judge_document_says_what_version_2_measured(real_v2):
+    # JUDGE.md is written by hand. If the labels, the judge file, the split or the rule
+    # change, the figures in it go stale; this test then fails and names the figure.
+    doc = (ROOT / "docs" / "evalbench" / "JUDGE.md").read_text(encoding="utf-8")
+    assert f"**Version 2 verdict: {real_v2['verdict']}**" in doc
+    for side, half in real_v2["halves"].items():
+        for name in ("all", "not_ai_led"):
+            group = half["groups"][name]
+            assert f"{group['kappa']:.3f}" in doc, f"kappa of {side} {name} is not in JUDGE.md"
+            same = round(group["raw_agreement"] * group["n"])
+            assert f"{same} of {group['n']}" in doc, f"agreement of {side} {name}"
+        c = half["constructed"]
+        assert f"{c['clean_passed']} of {c['clean_n']}" in doc
+        assert f"{c['planted_rejected']} of {c['planted_n']}" in doc
+    assert "—" not in doc  # no em dashes in the docs

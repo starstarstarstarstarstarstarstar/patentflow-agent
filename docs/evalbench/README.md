@@ -65,7 +65,10 @@ What the two files hold today, on the real dataset:
 - The **provisional** section scores PatentFlow's verifier against the 40 AI-written labels.
   It is drawn in its own dashed box titled "NOT A RESULT".
 - The **LLM judge** section says whether the judge passed its calibration against the expert
-  labels. Today it says FAILED, and that its labels score nothing (`JUDGE.md`).
+  labels. Today it says FAILED, and that its labels score nothing (`JUDGE.md`). That is
+  version 1. A second section shows **version 2**, which was shaped on half of the labelled
+  items and scored once on the other half: PASSED, kappa 0.898 on 37 held-out items and 0.783
+  on the 26 that were not AI-led, with wide intervals. Its labels score nothing either.
 - **Retrieval** has no expert score: the 12 questions are frozen and pooled, but no document
   has an expert relevance judgment, so every expert retrieval cell says "awaiting expert
   labels".
@@ -298,6 +301,11 @@ Read these before quoting anything.
 - An LLM judge for support items exists and FAILED its calibration on 2026-11-26 (kappa 0.562
   against the 72 expert labels, 0.70 needed; `JUDGE.md`). Its labels are provisional AI and no
   score uses them.
+- Version 2 of that judge passed the same mark on a held-out half later the same day (kappa
+  0.898 on 37 items, interval 0.740 to 1.000; 0.783 on the 26 not AI-led, interval 0.465 to
+  1.000). That is a point estimate on few items against one labeller with a measured miss
+  rate; it lets through 2 of 20 planted faults; its labels are provisional AI and no score
+  uses them (`JUDGE.md`, Part 2).
 - A relevance judge graded all 225 pooled (question, document) pairs on 2026-11-26. It is not
   calibrated and cannot be; its grades are provisional AI and feed the provisional retrieval
   section only (`RELEVANCE-JUDGE.md`). Later the same day the pools were topped up with 97
@@ -343,7 +351,7 @@ All six lines are met since the push of 2026-11-25.
 | `docs/evalbench/DEBUGGING-NOTES.md` | twenty-three real bugs from the build, each with a short exercise |
 | `docs/evalbench/EXPERIMENTS.md` | the run registry and `evalbench compare`: the commands, how a difference is read, two demonstrations, the limits |
 | `docs/DECISIONS.md` | choices that could have gone the other way, each with its reason (entry 1: a JSONL index, no MLflow) |
-| `docs/evalbench/JUDGE.md` | the LLM judge for support items: its rule, the measurement, the verdict (FAIL), the limits |
+| `docs/evalbench/JUDGE.md` | the LLM judge for support items: version 1 (its rule, the measurement, FAIL), why it disagreed, version 2 (its rule, the held-out result, PASS), the limits of both |
 | `docs/evalbench/RELEVANCE-JUDGE.md` | the relevance judge for pooled documents: its rules, why it cannot be calibrated, the provisional recall table, the limits |
 | `datasets/patent-chem-v1/` | corpus, items, guide, selection rule, redistribution record, drafts |
 | `src/evalbench/` | schema, label resolution, metrics, matcher, pools, runner, recorded tier, report, run registry (`registry.py`), comparison (`compare.py`), deny-list, LLM judge (`judge.py`), relevance judge (`relevance_judge.py`) and their model client (`llm.py`) |

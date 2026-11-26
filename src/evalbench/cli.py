@@ -249,8 +249,6 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"(provisional AI labels, not a result: n={cv['provisional_ai']['n']} "
             f"accuracy={cv['provisional_ai']['accuracy']:.3f})"
         )
-    # `.get`: a result written before version 2 existed has no such block.
-    print(judge_v2_line(cv.get("llm_judge_v2") or {"verdict": None, "reason": "not in this run"}))
     judge = cv["llm_judge"]
     if judge["verdict"] is None:
         print(f"judge     not measured: {judge['reason']}")
@@ -263,6 +261,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"{alone['n']} labels not AI-led; needs {judge['kappa_min']:.2f} on both; "
             f"gap to retest {judge['c2_gap_to_retest']}"
         )
+    # Version 2 of the judge, after version 1. `.get`: a result written before version 2
+    # existed has no such block.
+    print(judge_v2_line(cv.get("llm_judge_v2") or {"verdict": None, "reason": "not in this run"}))
     print(f"retrieval {result['retrieval']['status']}")
     prov = result["retrieval_provisional"]
     if prov["retrievers"]:
