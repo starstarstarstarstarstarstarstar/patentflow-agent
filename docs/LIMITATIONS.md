@@ -191,5 +191,6 @@ tests and build, the containers, the 11 browser tests ([BUILD-REPORT.md](BUILD-R
   named in CI and were not run in that check.
 - The 7 skipped tests did not run there: 3 need model files, 4 need private or large files.
 - It checked that things run. It did not check that any answer is right.
-- It tested the commit before these front pages were written; the pages themselves were then
-  covered by the test run in the working folder.
+- The full check (with the containers) tested the commit before these front pages were written.
+  The commit that holds the pages was then cloned the same way and passed its tests (1185 passed,
+  7 skipped); the containers were not started a second time.

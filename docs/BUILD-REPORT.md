@@ -410,3 +410,20 @@ problems: 0
 The deny-list line was printed before this step's new files were added to git; the run made
 just before the commit is in `var/pq/portfolio-build/steps/23.report.md`.
 
+### The commit that holds these pages, from a second clean clone
+
+Commit `3433926` (the pages, the test file, the fetch script) was cloned into a second empty
+folder with a second empty home folder, after it was made:
+
+```
+$ .venv/bin/pip install -e ".[dev,prooflayer,cloud]"       exit 0
+$ .venv/bin/pytest -rs
+1185 passed, 7 skipped in 101.02s (0:01:41)                 (the same 7 skips; 1179 + the 6 new tests)
+$ .venv/bin/evalbench validate | grep problems
+problems: 0
+$ .venv/bin/python -m evalbench.denylist | tail -1
+tracked files scanned: 581; findings: 0
+```
+
+The containers and the browser tests were not run a second time: that commit changed no file
+they are built from. This paragraph was added in a following commit that changes two pages only.
