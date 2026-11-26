@@ -311,3 +311,55 @@ delete looks for a new holder of the same bytes first. NOT reproduced and NOT te
 requests timed to the millisecond.
 **Exercise.** In `{"a": 1, **other}`, which value of `a` wins when `other` has one too?
 
+
+## 22. An error from one form shown under another (2026-11-26, seen in a screenshot)
+
+**In plain words.** Sign-in and sign-up are one React component in two modes. React keeps a
+component's state for as long as the same component stays at the same place on the page. So
+after a refused sign-in, a click on "Create one" changed the heading and kept everything else:
+the email, the password, and the error. The page then read "The account was not created. The
+email or the password is wrong." Nothing had been tried; the sentence was false.
+
+**Where.** `cloud/web/src/App.tsx`, function `App`, where `<SignInScreen>` is rendered.
+
+**How it showed.** In the first picture the tour took of the sign-up form
+(`benchmarks/cloud/web_tour.sh`). No test had failed: the unit tests rendered the inspector and
+the client, not two forms one after the other.
+
+**The failing test.** `src/App.test.tsx`, "does not carry a refused sign-in over to the form that
+creates an account". It failed with the alert still on the page.
+
+**The fix.** `key={"sign-up" or "sign-in"}` on the component. A different key tells React "this
+is another thing": it throws the old one away with its state and starts a new one.
+
+**Exercise.** The email typed in one form could be useful in the other. How would you keep the
+email and still drop the password and the error?
+
+## 23. A field name that was guessed, and a test that agreed with the guess (2026-11-26, caught by `tsc`)
+
+**In plain words.** The client turns the service's error body into an `ApiError`. Its first
+version read `details[].message`. The service calls that field `problem`. The unit test passed
+all the same, because the test's pretend error body was written by the same hand with the same
+wrong name: the code and the test agreed with each other and both disagreed with the service.
+
+**Where.** `cloud/web/src/api/client.ts`, function `toError`.
+
+**How it showed.** `pnpm run typecheck`: `Property 'message' does not exist on type
+'{ field: string; problem: string; }'`. That type is generated from the service's own schema.
+
+**The fix.** `d.problem`, in the code and in the test's pretend body.
+
+**Exercise.** A test that makes up the other side's data can only show that the code does what
+its author believed. Name two things in this repository that tie the front end to what the
+service really sends.
+
+## 24. Three smaller ones from the same pictures
+
+- The checker's reasons sat below the quoted passage. A passage can be a screen long, so the
+  reasons were out of sight in the picture. They now come first (`EvidenceInspector.tsx`).
+- "Keep" in the delete question removed the two buttons the keyboard was on, and the focus fell
+  back to the top of the page. It now returns to "Delete", and the question opens with the
+  focus on "Keep", not on "Yes, delete" (`DocumentsScreen.tsx`, `DeleteButton`).
+- `web_tour.sh` died with "unexpected end of file": an apostrophe inside
+  `"${NAME:-the engine's address}"` opens a quoted string in bash, even between double quotes.
+  `bash -n script.sh` finds this without running anything.

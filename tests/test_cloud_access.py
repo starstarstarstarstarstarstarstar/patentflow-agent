@@ -145,6 +145,9 @@ def test_a_user_gets_nothing_of_another_user_on_any_route(cloud):
         own = ada_client.request(method, fill(path, ids), headers=ada_headers)
         if path.endswith(("/claims", "/evidence")):
             assert own.status_code == 409 and own.json()["error"]["code"] == "answer_not_ready"
+        elif path.endswith("/passages"):
+            # The same for a document nobody has ingested yet (no worker runs in this test).
+            assert own.status_code == 409 and own.json()["error"]["code"] == "document_not_ready"
         else:
             assert own.status_code in (200, 204), f"{method} {path} answered {own.status_code}"
     assert {j["status"] for j in cloud.rows("jobs")} == {"cancelled"}  # Ada's cancel did work

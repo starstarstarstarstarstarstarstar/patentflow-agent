@@ -780,3 +780,37 @@ one place that knows the layout, which is where object storage would be put in l
 A file and its database row are written one after the other, not together: a crash in between
 leaves a file with no row (invisible, and overwritten by the next upload of the same bytes).
 
+
+## 29. The front end: React, TypeScript and Vite, with generated API types and little else (2026-11-26)
+
+**The problem.** The service needs a page: sign in, upload, ask, and look at the evidence behind
+each claim. The page must not drift from the service without anybody noticing.
+
+**The simpler choice.** Pages made on the server by FastAPI with templates, as PatentFlow's own
+UI is. No build step and no second language. But the brief asks for React and TypeScript (D1),
+the evidence inspector has state that a server page would hold badly (which claim is open, where
+the keyboard is), and a typed client is the point of the exercise.
+
+**Taken.** `cloud/web/`: React 19 and Vite 7, TypeScript in strict mode, pnpm. What each new
+package is for:
+
+- `react`, `react-dom`: the page. The only two packages that end up in the bundle.
+- `vite`, `@vitejs/plugin-react`, `typescript`: the dev server, the build and the type checker.
+- `openapi-typescript`: makes `src/api/schema.d.ts` from the service's OpenAPI schema. The
+  client's types are generated, not typed by hand; a pytest test fails when the copy of the
+  schema is stale, and `tsc` fails when the client calls a route or reads a field that is gone.
+- `vitest`, `jsdom`, `@testing-library/react`: unit tests that render a component without a browser.
+- `playwright-core`: drives the Chromium already on this machine for the picture tour. It
+  downloads no browser. Used by one script, never by the page.
+
+**Left out on purpose.** A routing library (five screens; `src/router.tsx` is 50 lines), a state
+library (the address bar and a few `useState`), a data fetching library (one `useLoad` hook), a
+CSS framework (one plain CSS file), a component library, a linter beyond `tsc`. Each can be
+added when a screen needs it. A generated client (functions, not only types) was left out too:
+the client here has rules of its own (one refresh at a time, the token in memory) that a
+generated one would have to be wrapped for anyway.
+
+**What it costs.** A second toolchain (Node, pnpm) beside Python, and about 180 packages in
+`node_modules` for development. Polling instead of a push channel: a request a second for each
+unfinished job. No linter means style is not checked. The hand-made router knows nothing about
+scroll position or nested routes.

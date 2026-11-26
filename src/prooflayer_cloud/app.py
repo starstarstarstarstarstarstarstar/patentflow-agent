@@ -512,6 +512,46 @@ def create_app(
             raise not_found("document")
         return {"document": found, "job": db.latest_job(me.user_id, document_id)}
 
+    @signed.get(
+        "/documents/{document_id}/passages",
+        tags=["documents"],
+        response_model=s.DocumentPassagesOut,
+        responses=error_responses(404, 409),
+        summary="The text of a document, passage by passage, with page numbers",
+    )
+    def document_passages(
+        document_id: IdPath, me: Signed, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
+    ) -> dict[str, Any]:
+        # The owner is checked in the SQL of this read; the engine id comes from the
+        # owner's OWN record, never from the request, so no id typed into the address bar
+        # can reach another person's chunks.
+        found = db.get_document(me.user_id, document_id)
+        if found is None:
+            raise not_found("document")
+        if found["status"] != "done" or not found.get("engine_document_id"):
+            raise CloudError(
+                409, "document_not_ready", f"The document is {found['status']}, not done."
+            )
+        # All chunks are read and then cut to the page asked for. Simple, and fine for the
+        # 25 MiB a file may have; a much larger limit would want the cut made in the SQL.
+        chunks = engine_store().chunks_of(found["engine_document_id"])
+        chunks.sort(key=lambda chunk: chunk.ordinal)
+        return {
+            "document": found,
+            "total": len(chunks),
+            "passages": [
+                {
+                    "chunk_id": chunk.chunk_id,
+                    "ordinal": chunk.ordinal,
+                    "kind": chunk.kind.value,
+                    "text": chunk.text,
+                    "heading_path": chunk.heading_path,
+                    "pages": sorted({span.page_number for span in chunk.spans}),
+                }
+                for chunk in chunks[offset : offset + limit]
+            ],
+        }
+
     @signed.post(
         "/ask",
         tags=["answers"],

@@ -84,6 +84,7 @@ Signed in (`Authorization: Bearer <access token>`), own things only:
 | `GET /v1/documents` | The caller's documents, paged |
 | `GET /v1/documents/{document_id}` | One document; 404 when it is not the caller's |
 | `POST /v1/documents` | Upload: the raw bytes are the body. 201 with the document and its ingest job; 200 when the caller already has this exact file |
+| `GET /v1/documents/{document_id}/passages` | The text of a finished document, passage by passage with page numbers, paged; 409 until ingest is done; 404 when it is not the caller's |
 | `GET /v1/documents/{document_id}/status` | The document and its newest ingest job (state, stage, tries, error) |
 | `DELETE /v1/documents/{document_id}` | Removes the record, the file and the chunks, and cancels a running ingest; 404 when it is not the caller's |
 | `POST /v1/ask` | Records a question and a queued job (202) that the worker answers. Named documents must be the caller's |

@@ -195,6 +195,59 @@ class DocumentStatusOut(BaseModel):
     job: JobOut | None = Field(description="The newest ingest job of the document")
 
 
+class OpenModel(BaseModel):
+    """A part of an answer as the engine stored it.
+
+    The fields the front end reads are NAMED here, so they are in the OpenAPI schema and the
+    TypeScript types generated from it: a field renamed in the engine then fails a check
+    instead of showing an empty box. Every other field passes through untouched
+    (`extra="allow"`), so naming a field never hides one.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+
+class SpanOut(OpenModel):
+    document_id: str
+    page_number: int
+    char_start: int
+    char_end: int
+
+
+class CheckOut(OpenModel):
+    """One rule of the support checker and what it found for this claim."""
+
+    name: str
+    passed: bool
+    detail: str = ""
+
+
+class ClaimEvidenceOut(OpenModel):
+    chunk_id: str
+    document_id: str = Field(description="The ENGINE's id; /evidence gives yours")
+    quote: str
+    spans: list[SpanOut] = Field(description="Empty: the quote was not found in the passage")
+
+
+class ClaimOut(OpenModel):
+    claim_id: str
+    statement: str
+    support: str = Field(description="supported, partial, unsupported, contradicted, unverified")
+    evidence: list[ClaimEvidenceOut]
+    checks: list[CheckOut]
+    warnings: list[str]
+    verifier: str | None = Field(description="Name and version of the checker that judged it")
+
+
+class QuoteOut(OpenModel):
+    claim_id: str
+    claim_kept: bool = Field(description="False: the claim was withheld from the answer")
+    support: str
+    quote: str
+    found_in_source: bool = Field(description="False: the quote is NOT in the passage it names")
+    spans: list[SpanOut]
+
+
 class ClaimsOut(BaseModel):
     """What a finished answer says, claim by claim, each with its quotes and its verdict."""
 
@@ -205,8 +258,8 @@ class ClaimsOut(BaseModel):
     abstain_detail: str
     text: str
     support: str
-    claims: list[dict[str, Any]] = Field(description="Kept: each with evidence, checks, verdict")
-    dropped: list[dict[str, Any]] = Field(description="Made by the model and withheld, with why")
+    claims: list[ClaimOut] = Field(description="Kept: each with evidence, checks, verdict")
+    dropped: list[ClaimOut] = Field(description="Made by the model and withheld, with why")
 
 
 class PassageOut(BaseModel):
@@ -216,14 +269,31 @@ class PassageOut(BaseModel):
     shown_to_model: bool = Field(description="False: the model cited a passage it was not shown")
     text: str | None
     heading_path: list[str]
-    spans: list[dict[str, Any]] = Field(description="Where the passage sits: page, characters")
+    spans: list[SpanOut] = Field(description="Where the passage sits: page, characters")
     cited_by: list[str] = Field(description="Ids of the claims that quote this passage")
-    quotes: list[dict[str, Any]] = Field(description="Each quote, its claim, and whether found")
+    quotes: list[QuoteOut] = Field(description="Each quote, its claim, and whether found")
 
 
 class EvidenceOut(BaseModel):
     answer_id: str
     passages: list[PassageOut]
+
+
+class DocumentPassageOut(BaseModel):
+    """One passage (chunk) of a document, as the search and the model see it."""
+
+    chunk_id: str
+    ordinal: int = Field(description="Position in the document, from 0")
+    kind: str = Field(description="text or table")
+    text: str
+    heading_path: list[str]
+    pages: list[int] = Field(description="The page numbers the passage sits on, from 1")
+
+
+class DocumentPassagesOut(BaseModel):
+    document: DocumentOut
+    total: int = Field(description="How many passages the document has in all")
+    passages: list[DocumentPassageOut]
 
 
 # What an admin sees: the same rows with the owner beside them.
