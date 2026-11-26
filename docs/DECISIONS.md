@@ -549,3 +549,47 @@ mistyped key shows up as a missing value, not as an error (the Pydantic models i
 state are still checked). LangGraph moves fast: only 1.2.24 was run, and the extra is pinned
 below 2. Whether the workflow is BETTER than the baseline is a separate question, answered
 with numbers in `docs/prooflayer/EVAL.md` section 5, including where it is not.
+
+## 21. The engine's HTTP API: raw-body upload, ingest in a background task, one error body (2026-11-26)
+
+**The problem.** Build step 14 puts the engine behind HTTP so that something other than Python
+can use it, and so that the web service (step 17 on) has a tested set of calls to build on.
+Four choices had to be made. No new package was installed for any of them.
+
+**Upload: the bytes as the request body, not a form.** A browser form sends a file as
+`multipart/form-data`, and FastAPI reads that only with the extra package `python-multipart`.
+The simpler choice needs no package: the file IS the body (`curl --data-binary @paper.pdf`),
+and the name, collection and title travel in the query string. A program calls this as easily
+as a form. A plain HTML form cannot; the web service's upload page will send the body with
+JavaScript, or step 18 adds the package there, where a browser is the client.
+
+**The file type comes from the first bytes.** A name and a `Content-Type` header are whatever
+the sender typed. `detect_media_type` looks at the bytes, in the same order as the engine's
+`parser_for`: `%PDF-` is a PDF; known binary signatures, a zero byte or bytes that are not
+UTF-8 are refused (415); what starts with `<` is XML; the rest is text. What it does not do:
+it does not prove a PDF is well formed (the parser finds that out, and the ingest ends
+`failed`), and it does not limit the number of pages.
+
+**Ingest runs in a background task of the server process, and its record is in memory.** The
+alternative that was not taken is a job table and a worker process. That is decision D7 and it
+belongs to the web service, which has PostgreSQL; building it here would be infrastructure this
+step does not use. The price is stated in `docs/prooflayer/API.md`: a restart forgets the
+ingest records and loses an ingest that was running, and only one server process may run.
+`wait=true` does the work before answering, for a caller that prefers one call.
+
+**One error body, and an abstention is not an error.** Every status of 400 or above carries
+`{"error": {"code", "message", "details", "request_id"}}`, including FastAPI's own validation
+errors and unknown paths, so a client needs one error parser. An answer that abstains is
+returned with 200, also when the cause is the model server (`abstain_reason: model_error`):
+the engine's pipeline treats that as an answer, saves it, and the API does not turn it into
+something else. The cost: a client that wants "model down" as an outage must read the field.
+
+**Starlette is declared.** `prooflayer.api` imports three names straight from Starlette, the
+library FastAPI is built on (always installed with it). `tests/test_prooflayer_imports.py`
+failed until `starlette` was added to the `[prooflayer]` extra: what is imported is declared.
+Only fastapi 0.163.2, starlette 1.10.0 and uvicorn 0.54.0 were run.
+
+**What it costs.** There is no sign-in, so the API must stay on 127.0.0.1. Agent traces are
+files in the data folder, not rows in the database, so two servers on one database would not
+share them. `GET /v1/documents` reads every summary and cuts the page out in Python.
+

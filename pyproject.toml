@@ -47,6 +47,11 @@ prooflayer = [
   # The agent workflow (entry 20): the graph with a loop in it that `prooflayer.agent` builds.
   # Imported only by `prooflayer.agent`; the plain pipeline does not need it. Only 1.2.24 was run.
   "langgraph>=1.2,<2",
+  # The HTTP API (entry 21). `fastapi`, `uvicorn` and `pydantic-settings` are in the core list
+  # above. Starlette is the library FastAPI is built on and is always installed with it;
+  # `prooflayer.api` imports three things straight from it (the error class for an unknown
+  # path, the header helper, the ASGI types), and what is imported is declared.
+  "starlette>=0.40",
 ]
 
 [project.scripts]

@@ -389,3 +389,62 @@ fail: the decide rule (`if made and not failed` cut to `if made`: 9 tests failed
 **Exercise.** The traceback's last frame was in the test's helper class, not in
 `src/prooflayer/`. Before reading any engine code, what does that alone tell you about where
 the mistake probably is?
+
+## 11. The API page promised one error body and the server sent another (2026-11-26)
+
+**In plain words.** FastAPI writes the page that describes an API (`/openapi.json`, shown at
+`/docs`) from the code. For every route that takes input it adds, by itself, "a 422 reply
+looks like `HTTPValidationError`", which is FastAPI's own shape. This API replaces that reply
+with its own error body (`install_error_handlers` in `src/prooflayer/api/errors.py`). The
+replacement changed what the server SENDS but not what the page SAYS. A client written from
+the page would have looked for `detail` and found `error`.
+
+**Where.** `src/prooflayer/api/app.py`, `create_app`: nothing corrected the generated page.
+
+**How it was reproduced.** `test_the_openapi_page_describes_every_route` in
+`tests/test_prooflayer_api.py` reads the page and checks every documented error reply for the
+name `ErrorBody`. It failed with `GET /v1/documents: the 422 response does not name the error
+body`.
+
+**The fix.** `create_app` wraps `app.openapi`: after FastAPI has built the page, every 422
+entry is pointed at `ErrorBody` and the two unused FastAPI shapes are removed. The test also
+checks that `HTTPValidationError` is gone. Verified: the 49 tests of the file pass, and the
+live `/openapi.json` lists 422 with `ErrorBody` on all 11 routes that take input.
+
+**Exercise.** The server's behaviour was right the whole time and a test of the behaviour
+(`test_search_input_limits`) passed. What kind of test catches a wrong DESCRIPTION of
+behaviour, and why can a test of the behaviour itself never catch it?
+
+## 12. An import that worked but was not declared (2026-11-26)
+
+**In plain words.** `src/prooflayer/api/` imported `starlette` directly. It worked, because
+Starlette is installed whenever FastAPI is. But `pyproject.toml` did not list it, and the
+project's rule is that the engine lists everything it imports: a package that is only there
+because another package brought it can vanish when that other package changes.
+
+**Where.** `src/prooflayer/api/app.py` and `errors.py` (the `from starlette...` lines).
+
+**How it was reproduced.** The full test run: `tests/test_prooflayer_imports.py`,
+`test_everything_the_engine_imports_is_declared_in_pyproject`, failed with
+`imported by src/prooflayer but not in pyproject.toml: {'starlette': ['starlette']}`. The 49
+new API tests alone were green; only the whole suite showed it.
+
+**The fix.** `starlette` was added to the `[prooflayer]` extra with a comment
+(`docs/DECISIONS.md` entry 21). Verified: the 5 tests of that file pass.
+
+**Exercise.** Why is "run only the tests of the file I changed" not enough before a commit?
+Name the test in this project that looks at ALL files of the engine at once.
+
+## 13. A pidfile written before its folder existed (2026-11-26, a shell mistake, no code)
+
+**In plain words.** The server was started with `mkdir -p DIR && nohup python ... & echo $! >
+DIR/server.pid`. The `&` puts everything before it into the background, the `mkdir` included.
+So the `echo` ran at once, before the folder was made, and failed with "No such file or
+directory". The server itself started fine, with no pidfile.
+
+**The fix.** The pid was read from the listening port (`ss -ltnp`), written to the pidfile,
+and the server was later stopped with `kill` on that pid. The right order is two commands:
+make the folder first, then start the server and write `$!`.
+
+**Exercise.** In `A && B & C`, which of A, B and C has finished when C starts?
+
