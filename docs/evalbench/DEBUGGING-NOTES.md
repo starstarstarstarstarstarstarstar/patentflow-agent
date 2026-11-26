@@ -700,3 +700,36 @@ same two runs.
 **Exercise.** A value that is shared by two things must not be built from one of them. Find
 `first = ma or mb` in `compare`. Which other fields of the row are taken from `first`, and
 could any of them differ between the two runs?
+
+## 23. One recorded run became a new run after every repeat (2026-11-26)
+
+**Cause, in plain English.** A run's id in the registry was built from the result's
+`created_at`. For the reproducible tier that is fine: the result is written once. A recorded
+result is written again after every repeat, and each write stamps a new `created_at`. So the
+same run got a different id after repeat 1, repeat 2 and repeat 3, and the registry would
+have listed three runs, two of them "unfinished" for ever.
+
+**Why the tests did not see it.** The test ran three repeats on the tiny dataset in well
+under a second. `created_at` is kept to the second, so all three writes carried the same
+time and the same id. The test passed because the test was fast, not because the code was
+right. A real repeat takes half an hour.
+
+**Where.** `src/evalbench/registry.py`, function `describe_run` (the line that built `stamp`
+and the `described` dictionary that is hashed into the id).
+
+**How it was reproduced.** `evalbench runs --add var/evalbench/recorded/run-1.recorded.json`
+on the real, unfinished run: the id came out as `rec-20261126T083147Z-...`. 08:31:47 is when
+repeat 1 was WRITTEN; the run began at 07:58:51.
+
+**The failing test.** `tests/test_evalbench_compare.py::
+test_a_recorded_run_keeps_its_id_from_the_first_repeat_to_the_last`: it takes the three
+results a run hands over, gives each a `created_at` an hour apart as a real run would, and
+asks for one registry entry.
+
+**The fix.** A recorded run's id is made from `started_at` of its first repeat's manifest,
+which never changes; `created_at` is still stored, outside the id. Checked on the real run:
+the id is now `rec-20261126T075851Z-4cd51c`.
+
+**Exercise.** The tiny test passed for a reason that had nothing to do with the code under
+test. Find another test in this file whose result could depend on how fast it runs. What
+would you change in it so that it does not?

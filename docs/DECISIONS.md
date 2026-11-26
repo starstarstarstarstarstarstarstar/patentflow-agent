@@ -19,7 +19,7 @@ dependency), `src/evalbench/compare.py`. How to use it: `docs/evalbench/EXPERIME
 
 **The choice not taken: MLflow** (or Weights & Biases, or any tracking server). Reasons:
 
-1. Size. On 2026-11-26 the registry holds 4 runs. A reproducible run takes 4 seconds and a
+1. Size. On 2026-11-26 the registry holds 5 runs. A reproducible run takes 4 seconds and a
    recorded run about 2 hours, so this project makes tens of runs a year, not thousands. A
    text file of that size (under 4 KB today) is read whole each time and can be read by eye.
 2. What a tracker stores is not what this project needs to keep safe. MLflow logs metrics as

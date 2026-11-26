@@ -531,9 +531,46 @@ def test_the_list_shows_the_settings_that_tell_runs_apart():
         {"config": {"k": 10, "verifier_version": 4}},
         {"config": {"k": 10}},
     ]
-    assert telling_apart(entries) == [
-        {"verifier_version": 3},
-        {"verifier_version": 4},
-        {"verifier_version": None},
-    ]
+    # The third run has no such setting: it gets no line, not a line saying "None".
+    assert telling_apart(entries) == [{"verifier_version": 3}, {"verifier_version": 4}, {}]
     assert telling_apart(entries[:1]) == [{}]
+
+
+def test_runs_of_another_tier_do_not_fill_the_list_with_settings_they_lack():
+    """Seen on the real registry: one recorded run among reproducible ones made every line
+    print a dozen settings as None, because each tier has settings the other has not."""
+    entries = [
+        {"tier": "reproducible", "config": {"k": 10, "verifier_version": 3}},
+        {"tier": "reproducible", "config": {"k": 10, "verifier_version": 4}},
+        {"tier": "recorded", "config": {"llm_max_tokens": 6000, "verifier_version": 4}},
+    ]
+    assert telling_apart(entries) == [{"verifier_version": 3}, {"verifier_version": 4}, {}]
+
+
+def test_a_recorded_run_keeps_its_id_from_the_first_repeat_to_the_last(tmp_path):
+    """The bug: the id was made from `created_at`, and a recorded result gets a new
+    `created_at` each time it is written, which is after every repeat. In a real run the
+    repeats are half an hour apart, so one run became three runs in the registry. The tiny
+    run of the test above writes its three repeats within one second and never showed it."""
+    folder = build_tiny_dataset(tmp_path / "ds")
+    assert freeze_questions(folder, confirm=True)[0] == 0
+    written = []
+    run_recorded(
+        folder,
+        Scripted(),
+        repeats=3,
+        quantisation="Q4_K_M",
+        prices=PRICES,
+        on_repeat=lambda result: written.append(json.loads(json.dumps(result))),
+    )
+    assert len(written) == 3
+    for n, result in enumerate(written):
+        # What a later write looks like in a real run: half an hour on the clock.
+        result["created_at"] = f"2026-01-01T0{n}:30:00+00:00"
+        register(result, write_result(result, tmp_path / "run.json"))
+    (entry,) = read_index()
+    assert entry["repeats"] == 3 and entry["complete"] is True
+    started = written[0]["repeats"][0]["manifest"]["started_at"]
+    assert entry["started_at"] == started
+    stamp = "".join(c for c in started[:19] if c.isdigit() or c == "T")
+    assert entry["id"].startswith(f"rec-{stamp}Z-")

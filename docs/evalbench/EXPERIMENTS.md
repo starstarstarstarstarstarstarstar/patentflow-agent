@@ -3,8 +3,8 @@
 What this is: a list of every run (`evalbench runs`) and a command that holds two of them
 side by side and says whether the difference is larger than the noise (`evalbench compare`).
 Why it is a text file and not MLflow: [`docs/DECISIONS.md`](../DECISIONS.md), entry 1.
-Everything below was run on 2026-11-26 at commit 9d53cf3; the tables are pasted from the
-command's own `--markdown` output, no number was typed by hand.
+Everything below was run on 2026-11-26 (the compared runs were made at commit 9d53cf3); the
+tables are pasted from the command's own `--markdown` output, no number was typed by hand.
 
 ## The commands
 
@@ -31,8 +31,9 @@ manifest), `adapter`, `config`, `model` (or `model_note` saying that no model wa
 
 Four things to know:
 
-1. The id is made from what the run WAS (tier, time, dataset, adapter, settings, commit), not
-   from what it scored. Example: `rep-20261126T084524Z-41d3f6`; `rep` = reproducible, `rec` =
+1. The id is made from what the run WAS (tier, the time it began, dataset, adapter, settings,
+   commit), not from what it scored. A recorded run keeps one id from its first repeat to its
+   last (DEBUGGING-NOTES 23 is the bug that taught this). Example: `rep-20261126T084524Z-99e037`; `rep` = reproducible, `rec` =
    recorded.
 2. The registry keeps its own copy of each result (`var/evalbench/runs/<id>.json`), because
    `evalbench run` writes to the same default path every time.
@@ -75,6 +76,19 @@ The rules, sharpest first:
 The kind of a figure (`expert`, `by construction`, `provisional AI`) is printed on every row.
 A comparison never turns a provisional figure into a result.
 
+## Two controls first: comparisons where nothing should be found
+
+A tool that reads differences has to be shown reading none where there is none.
+
+1. **The same system, run twice** (checker version 4 at commit 6b76fbb and again at 9d53cf3;
+   `evalbench compare rep-20261126T084153Z-6bbd6b rep-20261126T084524Z-99e037`). The only
+   setting that differs is `git_commit`. Of 12 rows: 9 read "no difference", 3 read "not
+   comparable" (awaiting expert labels), none reads anything else.
+2. **The one recorded run, against itself, while unfinished** (`rec-20261126T075851Z-4cd51c`,
+   1 of 3 repeats on the disk). The output warns UNFINISHED on both sides and all 10 rows read
+   "noise not measured": one repeat has no range, so the tool refuses to call two equal
+   numbers "no difference". This is the only time the repeats rule has met a real run.
+
 ## Demonstration 1: checker version 3 against version 4
 
 No model, no new label: the same system with the old checker (the frozen copy, through
@@ -84,10 +98,10 @@ No model, no new label: the same system with the old checker (the frozen copy, t
 .venv/bin/evalbench run --out var/evalbench/step06/checker-v4.json
 PYTHONPATH=benchmarks/evalbench .venv/bin/evalbench run \
     --adapter checker_v3_adapter:PatentFlowCheckerV3 --out var/evalbench/step06/checker-v3.json
-.venv/bin/evalbench compare rep-20261126T084527Z-923396 rep-20261126T084524Z-41d3f6 --markdown
+.venv/bin/evalbench compare rep-20261126T084527Z-a326aa rep-20261126T084524Z-99e037 --markdown
 ```
 
-A = `rep-20261126T084527Z-923396`, B = `rep-20261126T084524Z-41d3f6`
+A = `rep-20261126T084527Z-a326aa`, B = `rep-20261126T084524Z-99e037`
 
 - differs: `config.support_judge`: frozen copy of the checker, version 3 (benchmarks/evalbench/frozen/verification_v3.py; rules, no model) -> patentflow.pipeline.verification.check_fact (rules, no model)
 - differs: `config.verifier_version`: 3 -> 4
@@ -131,7 +145,7 @@ One run holds all three retrievers, so they are compared inside it with `RUN@ret
 There is no hybrid retriever in the repository yet (it belongs to the ProofLayer engine), so
 there is none in this table.
 
-A = `rep-20261126T084524Z-41d3f6@keyword_question`, B = `rep-20261126T084524Z-41d3f6@vector_search`
+A = `rep-20261126T084524Z-99e037@keyword_question`, B = `rep-20261126T084524Z-99e037@vector_search`
 
 - differs: `retriever`: keyword_question -> vector_search
 
@@ -144,7 +158,7 @@ How each reading was made:
 - one side has no value. Used for: Retrieval, the chosen retriever: mean pooled Recall@10 against expert grades.
 - difference per question, 95% bootstrap interval over the questions; inside the noise = the interval contains 0 (12 questions). Used for: Retrieval, the chosen retriever: mean pooled Recall@10 against provisional AI grades.
 
-A = `rep-20261126T084524Z-41d3f6@keyword_planned_terms`, B = `rep-20261126T084524Z-41d3f6@keyword_question`
+A = `rep-20261126T084524Z-99e037@keyword_planned_terms`, B = `rep-20261126T084524Z-99e037@keyword_question`
 
 - differs: `retriever`: keyword_planned_terms -> keyword_question
 
@@ -157,7 +171,7 @@ How each reading was made:
 - one side has no value. Used for: Retrieval, the chosen retriever: mean pooled Recall@10 against expert grades.
 - difference per question, 95% bootstrap interval over the questions; inside the noise = the interval contains 0 (12 questions). Used for: Retrieval, the chosen retriever: mean pooled Recall@10 against provisional AI grades.
 
-A = `rep-20261126T084524Z-41d3f6@keyword_planned_terms`, B = `rep-20261126T084524Z-41d3f6@vector_search`
+A = `rep-20261126T084524Z-99e037@keyword_planned_terms`, B = `rep-20261126T084524Z-99e037@vector_search`
 
 - differs: `retriever`: keyword_planned_terms -> vector_search
 

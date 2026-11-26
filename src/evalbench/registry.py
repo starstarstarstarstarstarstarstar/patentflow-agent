@@ -83,6 +83,10 @@ def describe_run(result: Mapping) -> dict:
         complete = bool(result.get("complete"))
         repeats = len(result.get("repeats") or [])
         is_result = bool(result.get("is_result"))
+        # When the run BEGAN: the start of its first repeat. `created_at` will not do for a
+        # recorded run: the result is written again after every repeat, with a new
+        # `created_at` each time, and the id must stay the same from repeat 1 to repeat 3.
+        started = manifest.get("started_at") or result["created_at"]
     else:
         adapter = dict(result.get("adapter") or {})
         config = {
@@ -93,9 +97,10 @@ def describe_run(result: Mapping) -> dict:
         code = result.get("code") or {}
         commit, dirty = code.get("git_commit"), code.get("git_dirty")
         complete, repeats, is_result = True, None, True
+        started = result["created_at"]  # written once, a few seconds after the start
     described = {
         "tier": tier,
-        "created_at": result["created_at"],
+        "started_at": started,
         "dataset": dataset,
         "adapter": adapter.get("name"),
         "config": config,
@@ -104,11 +109,12 @@ def describe_run(result: Mapping) -> dict:
         "git_commit": commit,
         "git_dirty": dirty,
     }
-    stamp = "".join(c for c in result["created_at"][:19] if c.isdigit() or c == "T")
+    stamp = "".join(c for c in started[:19] if c.isdigit() or c == "T")
     return {
         "id": f"{ID_PREFIX.get(tier, 'run')}-{stamp}Z-{_short_hash(described)}",
         **described,
-        # These three may change while a recorded run goes on, so they are not part of the id.
+        # These may change while a recorded run goes on, so they are not part of the id.
+        "created_at": result["created_at"],
         "complete": complete,
         "repeats": repeats,
         "is_result": is_result,
@@ -215,15 +221,24 @@ def find(ref: str, index: Path | str | None = None) -> tuple[dict, dict]:
 
 
 def telling_apart(entries: list[dict]) -> list[dict]:
-    """For a list of runs: per run, the settings whose value is not the same in all of them.
+    """For a list of runs: per run, the settings whose value is not the same in all runs OF
+    ITS TIER.
 
     A list that prints every setting of every run is unreadable, and one that prints none
     shows two runs with different checkers as the same line. So only what differs is shown.
+    Runs are held against runs of the same tier, because the two tiers have different
+    settings; and a setting a run does not have gets no line.
     """
-    keys = sorted({key for e in entries for key in (e.get("config") or {})})
-    differing = [
-        key
-        for key in keys
-        if len({json.dumps((e.get("config") or {}).get(key), sort_keys=True) for e in entries}) > 1
-    ]
-    return [{key: (e.get("config") or {}).get(key) for key in differing} for e in entries]
+    out = []
+    for entry in entries:
+        peers = [e.get("config") or {} for e in entries if e.get("tier") == entry.get("tier")]
+        mine = entry.get("config") or {}
+        out.append(
+            {
+                key: value
+                for key, value in sorted(mine.items())
+                if value is not None
+                and len({json.dumps(peer.get(key), sort_keys=True) for peer in peers}) > 1
+            }
+        )
+    return out

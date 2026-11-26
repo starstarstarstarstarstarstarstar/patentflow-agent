@@ -315,7 +315,7 @@ All six lines are met since the push of 2026-11-25.
 | Path | What |
 |---|---|
 | `docs/evalbench/SPEC.md` | every decision, dated, with its reason |
-| `docs/evalbench/DEBUGGING-NOTES.md` | twenty-two real bugs from the build, each with a short exercise |
+| `docs/evalbench/DEBUGGING-NOTES.md` | twenty-three real bugs from the build, each with a short exercise |
 | `docs/evalbench/EXPERIMENTS.md` | the run registry and `evalbench compare`: the commands, how a difference is read, two demonstrations, the limits |
 | `docs/DECISIONS.md` | choices that could have gone the other way, each with its reason (entry 1: a JSONL index, no MLflow) |
 | `docs/evalbench/JUDGE.md` | the LLM judge for support items: its rule, the measurement, the verdict (FAIL), the limits |
