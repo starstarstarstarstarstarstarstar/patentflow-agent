@@ -24,6 +24,10 @@ dependencies = [
 dev = ["pytest>=8", "respx>=0.21", "ruff>=0.4"]
 # Optional vector layer for `patentflow art-search --mode hybrid` (query side only).
 artsearch = ["faiss-cpu>=1.8", "onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=1.26"]
+# What `src/prooflayer/` imports beyond the core list above. It grows one line at a time: a
+# package is added here by the step that first imports it, with a paragraph in docs/DECISIONS.md.
+# tests/test_prooflayer_imports.py fails when the engine imports something not listed.
+prooflayer = ["numpy>=1.26"]
 
 [project.scripts]
 patentflow = "patentflow.cli:main"

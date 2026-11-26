@@ -220,8 +220,14 @@ run exists).
 
 ## 2. ProofLayer: a document intelligence engine. ORDERED BY THE OWNER 2026-11-26
 
-**Status 2026-11-26: NOT BUILT.** No code exists under `src/prooflayer/` at this commit. Each
-part gets its status line here when it is built and run.
+**Status 2026-11-26: SPECIFIED, SKELETON ONLY.** `docs/prooflayer/SPEC.md` is the plan of
+record. `src/prooflayer/` holds the data model, the eleven interfaces and stable ids, with
+tests that use in-memory stand-ins. No parser, no store, no search, no model call and no API
+exists yet, and nothing has been measured. Each part gets its status line here when it is
+built and run.
+
+- Data model and interfaces: BUILT (build step 07). The interfaces have only been exercised
+  with stand-ins; the first real implementation of each may change it.
 
 The owner's definition, in the owner's words: PDF ingestion, parsing, and OCR when needed;
 layout-aware text extraction; tables and structured information extraction; document chunking

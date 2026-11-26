@@ -59,3 +59,108 @@ second run: the list then names runs whose results no longer exist.
 copy with its sha256. `find` refuses a run whose file has changed since, instead of quietly
 comparing something else. Cost: each result is on the disk twice (a reproducible result is
 about 90 KB; the recorded result of 2026-11-26 was 24 KB after one repeat).
+
+## 3. ProofLayer ships as an extra of the same package, and the extra starts with one line (2026-11-26)
+
+**The problem.** The engine needs packages the rest of the repo does not (a PDF library, a
+database layer, an OCR engine, a workflow library). Someone who only wants EvalBench should
+not have to install them, and a clean clone that installs the engine must get all of them.
+
+**Simpler choices.** (a) Put everything in the core dependency list: one command, but every
+user of the harness installs a PDF library and a database driver. (b) Make ProofLayer its
+own package with its own `pyproject.toml`: the cleanest boundary, and a second build, a
+second version number and a second install line for one person to keep in step.
+
+**Taken.** One package, one optional group: `pip install -e ".[prooflayer]"`. The group holds
+only what `src/prooflayer/` imports beyond the core list. Today that is one line, `numpy`.
+A package is added by the step that first imports it, with its own entry here.
+`tests/test_prooflayer_imports.py::test_everything_the_engine_imports_is_declared_in_pyproject`
+reads every import in the engine and fails if one is not declared, so the list cannot fall
+behind the code. CI installs `.[dev,prooflayer]`.
+
+**Why numpy, and why now.** The `Embedder` and `VectorIndex` interfaces pass vectors around.
+The simpler type was a list of lists of floats, with no dependency. But every part that will
+sit behind those interfaces already speaks arrays: the ONNX runtime returns one, a vector
+stored as bytes in SQLite is one array call away, and comparing a query with ten thousand
+chunk vectors is one matrix product in numpy against a Python loop of millions of steps.
+numpy was already installed here through pandas (a core dependency). It is declared anyway,
+because the engine imports it by name and must not depend on what pandas happens to need.
+
+**What this costs.** The boundary between engine and application is held by a test, not by
+packaging. If ProofLayer is ever published on its own, it has to be split out then.
+
+## 4. Every position is a page number and two character offsets (2026-11-26)
+
+**The problem.** "Exact source citations" needs a definition of "where". PatentFlow cites a
+passage id plus a quote: the quote is then searched for in the passage. That works for one
+application whose passages never change. An engine that reads PDFs needs a place that a
+viewer can highlight and a machine can check without searching.
+
+**Simpler choice.** Keep passage ids: a chunk id and a quote. Nothing to compute, but a
+citation then means "somewhere in these 1,500 characters", a chunk that is re-cut by a new
+chunker orphans every citation, and a page viewer has nothing to draw.
+
+**Taken.** One ruler: `Page.text`. A block, a chunk span and an evidence span are each a page
+number and `[char_start, char_end)` into that text. Boxes ride along for display and are
+never used to decide anything. `Chunk.locate` converts a position inside a chunk into a
+position on the page, so a quote found in a chunk gets its place for free. Checking a
+citation is `page.text[start:end] == quote`.
+
+**What this costs.** (1) The page text is frozen at ingest. A better parser later means new
+offsets, so chunks and stored answers of that document are rebuilt, not patched.
+(2) Chunk text must be exactly the page text at its spans (joined by one newline): a chunker
+may not tidy whitespace or re-join hyphenated words. Cleaning belongs in the parser, before
+the page text is fixed. (3) A source with no pages (plain text, XML) is stored as one page,
+which is a small fiction. (4) Offsets count Python characters (code points). A front end in
+JavaScript counts differently for characters outside the basic plane (some symbols, emoji);
+the step that draws highlights must convert.
+
+## 5. Interfaces are Protocols, not base classes (2026-11-26)
+
+**The problem.** Eleven parts (parser, OCR, chunker, embedder, two indexes, retriever,
+reranker, generator, verifier, store) must be swappable: a real one in the service, a
+ten-line stand-in in a test.
+
+**Simpler choice.** Abstract base classes (`abc.ABC`), which is what PatentFlow's `LLMClient`
+and EvalBench's `Adapter` already use. A class that forgets a method fails the moment it is
+created, which is a real advantage.
+
+**Taken.** `typing.Protocol`. A class fits by having the methods; it inherits nothing. Two
+reasons. First, one object often plays several parts: the SQLite store will be the store,
+the keyword index and the vector index at once, because their writes share a transaction.
+Second, PatentFlow's existing classes can be made to fit an engine interface by adding a
+method, without importing an engine base class into every file.
+
+**What this costs.** Nothing checks a Protocol when a class is defined. `isinstance` against
+a `@runtime_checkable` Protocol checks only that the method NAMES exist, not arguments or
+return types. So the safety comes from tests that run each implementation
+(`tests/test_prooflayer_interfaces.py` does it for the stand-ins), not from the type itself.
+No static type checker (mypy, pyright) runs in this repo today; adding one would recover
+most of what the base classes gave. Not done in this step.
+
+## 6. An answer cannot be built in a state that overstates its support (2026-11-26)
+
+**The problem.** The failure this whole project is about is a fluent answer whose sources do
+not back it. A status field that any code can set to `supported` does not prevent that; it
+only records what the code hoped.
+
+**Simpler choice.** Plain fields and a convention: "the pipeline sets the status correctly".
+One forgotten branch, and an unchecked claim is displayed like a checked one.
+
+**Taken.** The rules live in the models and run on construction (`src/prooflayer/models.py`):
+
+- A fifth status, `unverified`, is the default for a new claim. PatentFlow and the EvalBench
+  labels have four statuses; the engine keeps those four spelt the same and adds this one, so
+  "nobody checked" has its own name.
+- A claim with a verdict must name the verifier that gave it. `supported` and `partial` need
+  at least one quote that was located in the source.
+- An answer either abstains (no text, no claims, a reason) or has at least one claim, and its
+  status is the worst status among its claims. Asking for a better one raises an error.
+- Models are read-only, and a changed copy is validated again (ProofLayer debugging note 1).
+
+**What this costs.** Less freedom: an application that wants to show free text with no claim
+behind it cannot use `Answer` for that, on purpose. And the rules are only as good as the
+verifier behind them: `supported` means "the named checker passed it". How often that
+checker agrees with the expert labels is a measured figure with stated limits; it is in
+`docs/evalbench/LABEL-LOG.md` and is not repeated here without them. The model makes it
+impossible to skip the check; it does not make the check right.
