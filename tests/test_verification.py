@@ -214,11 +214,7 @@ def _check(v, name):
     return next(c for c in v.checks if c.name == name)
 
 
-def test_verifier_version_is_4():
-    from patentflow.pipeline import verification
-
-    assert verification.VERIFIER_VERSION == 4
-
+# The version itself is pinned once, further down: `test_verifier_version_is_5`.
 
 # ---- B: the sentence around the quote
 
@@ -426,12 +422,14 @@ def test_d_a_formula_in_the_quote_needs_no_warning():
     assert FORMULA_WARNING not in v.warnings
 
 
-def test_d_known_cost_a_formula_swapped_for_its_neighbour_passes_with_the_warning():
-    # The cost of rule D, pinned so nobody reads it as fixed. The quote is about SiO2. The
-    # statement gives the same range to Al2O3, which stands later in the same sentence. Version 3
-    # said `unsupported` (formula not in the quote). Version 4 finds the formula in the sentence
-    # and lets it through; the only thing left is the warning. A narrower rule is proposed, not
-    # applied, in docs/evalbench/CHECKER-V4.md: use D only when the quote names no formula.
+def test_d_a_formula_swapped_for_its_neighbour_in_the_same_place_is_caught_since_version_5():
+    # This was the pinned cost of rule D. The quote is about SiO2. The statement gives the same
+    # range to Al2O3, which stands later in the same sentence. Version 3 said `unsupported`
+    # (formula not in the quote). Version 4 found the formula in the sentence and let it
+    # through with a warning. Version 5 says `unsupported` again, by rule E: the statement has
+    # Al2O3 exactly where the quote has SiO2, one name exchanged for another.
+    # Rule D still passes the formula check here, and the warning is still given: the two
+    # rules look at different things, and the stricter one decides.
     passage = (
         "The glass frit powder of the first example contains 5 to 10% SiO2 and 1 to 3% Al2O3. "
         "It is milled for 2 h."
@@ -440,5 +438,189 @@ def test_d_known_cost_a_formula_swapped_for_its_neighbour_passes_with_the_warnin
     v = _judge(
         passage, "The glass frit powder of the first example contains 5 to 10% Al2O3.", quote
     )
+    assert v.status == SupportStatus.unsupported
+    assert _check(v, "formulas_supported").passed
+    assert FORMULA_WARNING in v.warnings
+    assert not _check(v, "names_supported").passed
+
+
+def test_d_known_cost_a_formula_from_the_sentence_put_in_as_the_subject_still_passes():
+    # What is left of the cost of rule D after version 5. Here the wrong formula is not put in
+    # the place of the right one. It is put in FRONT, as a subject the quote does not have.
+    # Nothing is exchanged, so rule E has nothing to see, and rule D finds Al2O3 in the
+    # sentence. The statement is wrong (the quote's range belongs to SiO2) and it passes.
+    passage = (
+        "The frit contains Al2O3 as a second oxide, and SiO2 is present in the milled frit "
+        "powder at 5 to 10% by mass. It is sieved for 2 h."
+    )
+    quote = "is present in the milled frit powder at 5 to 10% by mass"
+    v = _judge(passage, "Al2O3 is present in the milled frit powder at 5 to 10% by mass.", quote)
     assert v.status == SupportStatus.supported
     assert FORMULA_WARNING in v.warnings
+
+
+# ------------------------------------------------------------------ verifier version 5
+# A swapped name and a swapped unit in a sentence-long statement. Every sentence below is made
+# up for the test; none is a benchmark item. Why version 4 let these through:
+# docs/prooflayer/EVAL.md section 7. What version 5 does: docs/evalbench/CHECKER-V5.md.
+
+ANNEAL = (
+    "The band gap of the annealed film was computed with DFT and compared with the optical "
+    "measurement of the same sample."
+)
+CHAMBER = (
+    "The chamber was held at a pressure of 12 kPa for the whole deposition run and then "
+    "cooled slowly."
+)
+STIRRED = (
+    "The slurry was stirred for 30 minutes in air before it was cast on the copper foil and dried."
+)
+PURITY = (
+    "The washed powder reached a purity of 95% after the second step of the process and was "
+    "stored dry."
+)
+
+
+def test_verifier_version_is_5():
+    from patentflow.pipeline import verification
+
+    assert verification.VERIFIER_VERSION == 5
+
+
+def test_e_a_swapped_name_in_a_long_statement_is_unsupported():
+    # One word differs: GGA where the quote says DFT. 13 of the 14 content words are in the
+    # quote, far above the 8 in 10 that `terms_supported` asks for, so version 4 passed it.
+    v = _judge(ANNEAL, ANNEAL.replace("DFT", "GGA"), ANNEAL)
+    assert v.status == SupportStatus.unsupported
+    assert not _check(v, "names_supported").passed
+    assert "GGA" in _check(v, "names_supported").detail
+
+
+def test_f_a_swapped_unit_the_list_does_not_know_is_unsupported():
+    # kPa and MPa are not among the eleven units of `UNITS`, so version 4 saw no unit at all.
+    v = _judge(CHAMBER, CHAMBER.replace("kPa", "MPa"), CHAMBER)
+    assert v.status == SupportStatus.unsupported
+    assert not _check(v, "units_supported").passed
+
+
+def test_f_a_swapped_unit_written_as_a_word_is_unsupported():
+    v = _judge(STIRRED, STIRRED.replace("30 minutes", "30 seconds"), STIRRED)
+    assert v.status == SupportStatus.unsupported
+    assert not _check(v, "units_supported").passed
+
+
+def test_f_percent_turned_into_ppm_is_unsupported():
+    v = _judge(PURITY, PURITY.replace("95%", "95 ppm"), PURITY)
+    assert v.status == SupportStatus.unsupported
+    assert not _check(v, "units_supported").passed
+
+
+# ---- E and F: what must NOT be taken for an exchanged word
+
+
+def test_e_a_name_the_statement_adds_as_its_subject_is_not_an_exchange():
+    # "NMC" replaces nothing: the quote starts at "kept". Whether the added subject is
+    # allowed is decided by the rule for the sentence around the quote, as before.
+    passage = "The NMC cathode kept a capacity of 180 mAh/g after 100 cycles. It was then opened."
+    v = _judge(
+        passage,
+        "The NMC cathode kept a capacity of 180 mAh/g after 100 cycles.",
+        "kept a capacity of 180 mAh/g after 100 cycles",
+    )
+    assert _check(v, "names_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+def test_e_two_names_in_another_order_are_not_an_exchange():
+    # Both names are in both texts. The line-up sees a word moved, not a word replaced.
+    quote = "The NMC and LFP cathodes were cycled at room temperature for the whole test."
+    v = _judge(quote, quote.replace("NMC and LFP", "LFP and NMC"), quote)
+    assert _check(v, "names_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+@pytest.mark.parametrize(
+    ("in_quote", "in_statement"),
+    [
+        ("PVDF", "PVdF"),  # capitals
+        ("GPT-4", "GPT4"),  # a hyphen
+        ("CNT", "CNTs"),  # a plural
+    ],
+)
+def test_e_two_spellings_of_one_name_are_not_an_exchange(in_quote, in_statement):
+    quote = f"The electrode was coated with a thin layer of {in_quote} before the first cycle."
+    v = _judge(quote, quote.replace(in_quote, in_statement), quote)
+    assert _check(v, "names_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+def test_f_a_unit_spelled_out_where_the_quote_shortens_it_is_the_same_unit():
+    quote = "The slurry was stirred for 30 min in air before it was cast on the copper foil."
+    v = _judge(quote, quote.replace("30 min", "30 minutes"), quote)
+    assert _check(v, "units_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+def test_f_the_degree_sign_may_stand_apart_from_its_letter():
+    quote = "The powder was calcined at 900° C. in a tube furnace under flowing argon."
+    v = _judge(quote, quote.replace("900° C.", "900 °C"), quote)
+    assert _check(v, "units_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+def test_f_the_small_words_after_a_number_are_not_units():
+    # "5 and" against "5 to": a word after the same number changed, but neither is a unit.
+    quote = "The layer has a thickness from 5 to 10 nm over the whole area of the wafer."
+    v = _judge(quote, quote.replace("from 5 to 10", "between 5 and 10"), quote)
+    assert _check(v, "units_supported").passed
+    assert v.status == SupportStatus.supported
+
+
+# ---- E and F: what they cost and what they still miss, pinned so nobody reads it as fixed
+
+
+def test_f_known_cost_one_letter_is_not_taken_for_a_spelled_out_unit():
+    # "h" and "hours" are the same unit, and the rule rejects the statement all the same. One
+    # letter is too little to go on: "m" also begins "mm", "min" and "mol". Version 4 already
+    # rejected this pair the other way round (statement "2 h", quote "2 hours").
+    quote = "The slurry was stirred for 2 h in air before it was cast on the copper foil."
+    v = _judge(quote, quote.replace("2 h", "2 hours"), quote)
+    assert v.status == SupportStatus.unsupported
+    assert "after the number 2" in _check(v, "units_supported").detail
+
+
+def test_e_known_cost_two_abbreviations_of_one_material_are_taken_for_two_names():
+    # NMC and NCM are the same cathode material. A rule that compares letters cannot know.
+    quote = "The NMC cathode was cycled at room temperature for the whole test."
+    v = _judge(quote, quote.replace("NMC", "NCM"), quote)
+    assert v.status == SupportStatus.unsupported
+
+
+def test_e_known_limit_an_ordinary_word_exchanged_for_another_still_passes():
+    # "silicon" for "germanium" is as wrong as "GGA" for "DFT". It is written like any other
+    # word, and by rules alone it cannot be told from a synonym ("film" for "layer").
+    quote = (
+        "The germanium wafer was etched in a dilute acid bath and rinsed twice before the "
+        "oxide layer was grown on its polished front side."
+    )
+    v = _judge(quote, quote.replace("germanium", "silicon"), quote)
+    assert v.status == SupportStatus.supported
+
+
+def test_e_known_limit_a_name_written_like_an_ordinary_word_still_passes():
+    quote = (
+        "The Raman spectrum of the annealed film was recorded at room temperature with a "
+        "green laser and a long working distance objective."
+    )
+    v = _judge(quote, quote.replace("Raman", "Infrared"), quote)
+    assert v.status == SupportStatus.supported
+
+
+def test_e_known_limit_two_words_exchanged_in_a_row_still_pass():
+    # "DFT results" became "GGA values": two words in a row, so no single word has a partner.
+    quote = (
+        "The DFT results for the annealed film were compared with the optical measurement of "
+        "the same sample in the second part of the study."
+    )
+    v = _judge(quote, quote.replace("DFT results", "GGA values"), quote)
+    assert v.status == SupportStatus.supported

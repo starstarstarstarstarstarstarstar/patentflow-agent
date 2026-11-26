@@ -30,6 +30,19 @@ The other mode, used once to choose the size of the context window:
 It tries 300, 600 and 1200 characters on the development items and the constructed items ONLY.
 It never prints a figure for the other documents, so the choice cannot be tuned on them.
 
+WHICH TWO VERSIONS. With no option the OLD checker is version 3 (from git) and the NEW one is
+whatever is on disk. Two options choose others:
+
+    --old 4            the frozen copy of version 4 (`frozen/rules_v4.py`, checksum-checked)
+    --new 4            the same frozen copy as the NEW checker
+
+    .venv/bin/python benchmarks/evalbench/compare_verifier.py --old 4         # 4 against disk
+    .venv/bin/python benchmarks/evalbench/compare_verifier.py --new 4         # 3 against 4,
+                                                   # the table of docs/evalbench/CHECKER-V4.md
+
+Version 5 (rules E and F, docs/evalbench/CHECKER-V5.md) was shaped on the papers dataset, not
+on this one. On this dataset it had one job: move nothing. `--old 4` is the check of that.
+
 The output is the same on every run: no clock, no random number, ids in sorted order.
 This script reads labels. It never writes one.
 """
@@ -55,9 +68,14 @@ from evalbench.schema import SupportItem, SupportLabelRecord
 # The sibling module builds a fact the way the adapter does and runs a checker's source as its
 # own module object; reuse it, do not copy it.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from checker_versions import judge, module_from_source  # noqa: E402  (after the sys.path line)
-
-from patentflow.pipeline.verification import check_fact_with  # noqa: E402
+from checker_versions import (  # noqa: E402  (after the sys.path line)
+    FROZEN,
+    around_rules,
+    frozen,
+    frozen_source,
+    judge,
+    module_from_source,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER = "src/patentflow/pipeline/verification.py"  # where the OLD checker is in git history
@@ -110,15 +128,7 @@ def live_checker(
     if unknown:
         sys.exit(f"{RULES} has no constant named {unknown}: a switch would patch nothing")
     rules.__dict__.update(constants)
-
-    def check_fact(fact, documents, statement=None, extra_label_words=frozenset()):
-        return check_fact_with(rules, fact, documents, statement, extra_label_words)
-
-    return types.SimpleNamespace(
-        check_fact=check_fact,
-        VERIFIER_VERSION=rules.VERIFIER_VERSION,
-        CONTEXT_CHARS=rules.CONTEXT_CHARS,
-    )
+    return around_rules(rules)
 
 
 def verdict(checker: types.ModuleType, item: SupportItem) -> str:
@@ -137,6 +147,12 @@ SWITCHES = {
 }
 C_TRACE = "sentence around the quote"  # in the detail of the negation check
 D_TRACE = "formula taken from the sentence"  # the start of the warning
+E_CHECK = "names_supported"  # version 5: the check that fails when a name was exchanged
+F_TRACE = "after the number"  # version 5: in the detail of the unit check
+# The switches above undo rules A and B, the changes of version 4. They say something only
+# when the OLD checker is older than version 4. With `--old 4` both checkers have A and B,
+# and `compare` empties this list so that no version 5 change is put down to them.
+_switches: dict[str, dict[str, object]] = dict(SWITCHES)
 
 
 def with_rules_off(source: str, names: tuple[str, ...]) -> types.SimpleNamespace:
@@ -148,13 +164,17 @@ def with_rules_off(source: str, names: tuple[str, ...]) -> types.SimpleNamespace
 
 
 def fired(result) -> list[str]:
-    """Rules C and D leave a trace in the result itself."""
+    """Rules C, D, E and F leave a trace in the result itself."""
     out = []
     negation = next((c for c in result.checks if c.name == "negation_consistent"), None)
     if negation is not None and C_TRACE in negation.detail:
         out.append("C negation from the sentence")
     if any(w.startswith(D_TRACE) for w in result.warnings):
         out.append("D formula from the sentence")
+    if any(c.name == E_CHECK and not c.passed for c in result.checks):
+        out.append("E exchanged name")
+    if any(c.name == "units_supported" and F_TRACE in c.detail for c in result.checks):
+        out.append("F word after a number")
     return out
 
 
@@ -167,12 +187,12 @@ def rules_behind(item: SupportItem, source: str, new: types.ModuleType) -> str:
     """
     result = judge(new, item)
     now = result.status.value
-    rules = [name for name in SWITCHES if verdict(with_rules_off(source, (name,)), item) != now]
+    rules = [name for name in _switches if verdict(with_rules_off(source, (name,)), item) != now]
     rules += fired(result)
     if rules:
         return "; ".join(rules)
     for size in (2, 3):
-        for names in itertools.combinations(SWITCHES, size):
+        for names in itertools.combinations(_switches, size):
             if verdict(with_rules_off(source, names), item) != now:
                 return "either of: " + " / ".join(names)
     return "not attributed"
@@ -319,46 +339,76 @@ def print_unlabelled(data: Data, old, new, source: str) -> None:
     print()
 
 
-def compare(folder: Path, commit: str) -> None:
+def is_frozen_number(text: str) -> bool:
+    return text.isdigit() and int(text) in FROZEN
+
+
+def compare(folder: Path, commit: str, new_version: str = "") -> None:
     data = Data(folder)
-    source = new_source()
-    old = module_from_source("checker_old", old_source(commit))
+    if is_frozen_number(commit):
+        old = frozen(int(commit))
+        where = f"frozen copy {FROZEN[int(commit)][0].name}"
+    else:
+        old = module_from_source("checker_old", old_source(commit))
+        where = f"file {commit}" if Path(commit).is_file() else f"git {commit}"
+    if new_version:
+        if not is_frozen_number(new_version) or FROZEN[int(new_version)][2] != "rules":
+            sys.exit("--new takes the number of a frozen copy of the engine's rule file: 4")
+        source = frozen_source(int(new_version))
+        new_where = f"frozen copy {FROZEN[int(new_version)][0].name}"
+    else:
+        source = new_source()
+        new_where = f"{RULES} on disk"
     new = live_checker(source)
-    where = f"file {commit}" if Path(commit).is_file() else f"git {commit}"
+    # See the comment at `_switches`: rules A and B are a difference only against version 3.
+    _switches.clear()
+    if old.VERIFIER_VERSION < 4:
+        _switches.update(SWITCHES)
     print(f"Old checker: {where}, verifier version {old.VERIFIER_VERSION}")
     print(
-        f"New checker: {RULES} on disk (sha256 {hashlib.sha256(source.encode()).hexdigest()[:12]}),"
+        f"New checker: {new_where} (sha256 {hashlib.sha256(source.encode()).hexdigest()[:12]}),"
         f" verifier version {new.VERIFIER_VERSION}, context window {new.CONTEXT_CHARS}"
     )
     print(f"Dataset: {folder.name}; a pass is the verdict `{PASS}`; intervals are Wilson 95%")
+    if old.VERIFIER_VERSION >= 4:
+        # Said in the output itself, so that the table cannot be read as proof of a gain.
+        print(
+            "Note: the rules new since version 4 (E, F) were shaped on the papers dataset, not "
+            "here. On this dataset they\nhad to leave every verdict as it was, and that was "
+            "looked at while they were written: this table is a check, not evidence."
+        )
     print()
     print_constructed(data, old, new, source)
     labelled = [i for i in data.system if i.item_id in data.expert]
     dev = [i for i in labelled if i.doc_id in data.dev_docs]
     held = [i for i in labelled if i.doc_id not in data.dev_docs]
-    print_labelled(
-        f"2a. Expert-labelled system outputs from the {len(data.dev_docs)} DEVELOPMENT documents"
-        " (the fix was designed on these: not evidence)",
-        dev,
-        data,
-        old,
-        new,
-        source,
-    )
-    print_labelled(
-        "2b. Expert-labelled system outputs from ALL OTHER documents (held out)",
-        held,
-        data,
-        old,
-        new,
-        source,
-    )
+    if old.VERIFIER_VERSION < 4:
+        title_dev = (
+            f"2a. Expert-labelled system outputs from the {len(data.dev_docs)} DEVELOPMENT"
+            " documents (the fix was designed on these: not evidence)"
+        )
+        title_held = "2b. Expert-labelled system outputs from ALL OTHER documents (held out)"
+    else:
+        title_dev = (
+            f"2a. Expert-labelled system outputs from the {len(data.dev_docs)} documents"
+            " version 4 was designed on"
+        )
+        title_held = "2b. Expert-labelled system outputs from all other documents"
+    print_labelled(title_dev, dev, data, old, new, source)
+    print_labelled(title_held, held, data, old, new, source)
     print_unlabelled(data, old, new, source)
     everything = [*data.constructed, *data.system]
-    traces = Counter(rule for i in everything for rule in fired(judge(new, i)))
+    results = {i.item_id: judge(new, i) for i in everything}
+    traces = Counter(rule for r in results.values() for rule in fired(r))
     print(f"4. Rules C and D on all {len(everything)} items, whether or not the verdict moved")
     for rule in ("C negation from the sentence", "D formula from the sentence"):
         print(f"  {rule}: fired on {traces[rule]}")
+    if new.VERIFIER_VERSION >= 5:
+        print()
+        print(f"5. Rules E and F on all {len(everything)} items, whether or not the verdict moved")
+        for rule in ("E exchanged name", "F word after a number"):
+            where_fired = sorted(i for i, r in results.items() if rule in fired(r))
+            print(f"  {rule}: fired on {len(where_fired)}" + "".join(f" {i}" for i in where_fired))
 
 
 # --------------------------------------------------------------------------- choosing the window
@@ -411,14 +461,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--dataset", type=Path, default=ROOT / "datasets" / "patent-chem-v1")
     parser.add_argument(
-        "--old", default=OLD_COMMIT, help="git commit of the old checker, or a file that holds it"
+        "--old",
+        default=OLD_COMMIT,
+        help="the old checker: a git commit, a file that holds it, or 3 or 4 for a frozen copy",
     )
+    parser.add_argument("--new", default="", help="4: use the frozen copy of version 4 as NEW")
     parser.add_argument("--windows", action="store_true", help="try the three context windows")
     args = parser.parse_args(argv)
     if args.windows:
         windows(args.dataset)
     else:
-        compare(args.dataset, args.old)
+        compare(args.dataset, args.old, args.new)
     return 0
 
 

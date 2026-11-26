@@ -14,8 +14,16 @@ day instead, and that checker is kept here as a file:
 
     frozen/verification_v3.py   an exact copy of src/patentflow/pipeline/verification.py as it
                                 was in git commit 685a9c5 (verifier version 3)
+    frozen/rules_v4.py          an exact copy of src/prooflayer/verify/rules.py as it was in
+                                git commit 8607e43 (verifier version 4), kept so that version 4
+                                can be run beside version 5 (docs/evalbench/CHECKER-V5.md)
 
-The copy is never edited. `frozen()` checks its sha256 before running it and stops if one
+The two copies are not the same kind of file. Version 3 is a whole PatentFlow module: it has
+its own `check_fact`. Version 4 is the engine's rule file, which works on plain strings
+(`check_support`) and knows nothing about patents; `frozen()` puts PatentFlow's `check_fact`
+around it (`around_rules`), exactly as the live checker has it around the live rules.
+
+A copy is never edited. `frozen()` checks its sha256 before running it and stops if one
 character differs. A copy in the repository, and not `git show <commit>`, because a shallow
 clone (what CI checks out) has no history, and a commit hash does not survive a rebase.
 
@@ -30,14 +38,23 @@ import types
 from pathlib import Path
 
 from evalbench.schema import SupportItem
+from patentflow.pipeline.verification import check_fact_with
 from patentflow.schemas import ExtractedFact, FactCategory, Passage, PatentDocument
 
 HERE = Path(__file__).resolve().parent
-# version -> (file, sha256 of the file)
+# version -> (file, sha256 of the file, what the file is)
+#   "module": a whole checker with its own `check_fact`
+#   "rules":  the engine's rule file; `check_fact` has to be put around it
 FROZEN = {
     3: (
         HERE / "frozen" / "verification_v3.py",
         "3c888ee1dae10477229d623661affbc70b5a382d4e9a5e0d0518e001b203e46d",
+        "module",
+    ),
+    4: (
+        HERE / "frozen" / "rules_v4.py",
+        "b36534cf32355e2815d5f1535ccdb0c619f20f8609627fc147a34933cae67e2f",
+        "rules",
     ),
 }
 
@@ -53,22 +70,40 @@ def module_from_source(name: str, source: str) -> types.ModuleType:
     return module
 
 
+def around_rules(rules: types.ModuleType) -> types.SimpleNamespace:
+    """A checker made from a copy of the engine's rule file: PatentFlow's part put around it.
+
+    The rule file judges three plain strings. `judge` below needs `check_fact`, which takes a
+    fact and its documents. `check_fact_with` is that outer part, and it uses whichever rule
+    module it is handed. What comes back has the three names the scripts read.
+    """
+
+    def check_fact(fact, documents, statement=None, extra_label_words=frozenset()):
+        return check_fact_with(rules, fact, documents, statement, extra_label_words)
+
+    return types.SimpleNamespace(
+        check_fact=check_fact,
+        VERIFIER_VERSION=rules.VERIFIER_VERSION,
+        CONTEXT_CHARS=rules.CONTEXT_CHARS,
+    )
+
+
 def frozen_source(version: int) -> str:
     if version not in FROZEN:
         raise SystemExit(f"no frozen copy of checker version {version}")
-    path, wanted = FROZEN[version]
+    path, wanted, _ = FROZEN[version]
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != wanted:
         raise SystemExit(f"{path} was edited: it must stay the exact copy it was frozen as")
     return data.decode("utf-8")
 
 
-def frozen(version: int) -> types.ModuleType:
-    """The checker of that version, as a module with `check_fact` and `VERIFIER_VERSION`."""
+def frozen(version: int) -> types.ModuleType | types.SimpleNamespace:
+    """The checker of that version: something with `check_fact` and `VERIFIER_VERSION`."""
     module = module_from_source(f"checker_v{version}", frozen_source(version))
     if version != module.VERIFIER_VERSION:
         raise SystemExit(f"the frozen file for version {version} says {module.VERIFIER_VERSION}")
-    return module
+    return around_rules(module) if FROZEN[version][2] == "rules" else module
 
 
 def judge(checker: types.ModuleType, item: SupportItem):

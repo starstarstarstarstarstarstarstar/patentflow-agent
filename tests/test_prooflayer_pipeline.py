@@ -2,7 +2,7 @@
 
 No test here needs a model, a key or a graphics card. The model is `ScriptedClient`: it returns
 what the test tells it to, so each test decides what the "model" claims and then looks at what
-the pipeline does with it. The checker is the REAL one (`RuleVerifier`, the rules of version 4).
+the pipeline does with it. The checker is the REAL one (`RuleVerifier`, the rules of version 5).
 
 The document is three made-up sentences, so the right verdict for each claim can be worked out
 by reading them.
@@ -137,7 +137,7 @@ def test_a_supported_answer_keeps_its_claims_and_places_each_quote(parts):
         assert evidence.located
         document = store.get_document(evidence.document_id)
         assert document.span_text(evidence.spans[0]) == evidence.quote
-        assert kept.verifier == "rules/4"
+        assert kept.verifier == "rules/5"
     # The text is put together from the kept claims, each with the number of its source.
     assert "calcined at 800 C" in answer.text and "[1]" in answer.text and "[2]" in answer.text
     assert answer.usage.model == "scripted" and answer.usage.model_calls == 1

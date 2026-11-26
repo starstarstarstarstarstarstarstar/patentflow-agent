@@ -5,8 +5,9 @@ only *downgrade* a fact (to `partial`, for human review); it can never upgrade o
 the guarantee simple: every reported fact has a quote that exists character-for-character in
 the cited passage, and every number and unit in the statement appears in that quote.
 
-WHERE THE RULES LIVE NOW. The rule code (version 4) moved to the ProofLayer engine in build
-step 08: `src/prooflayer/verify/rules.py`. This module imports every name it used to define,
+WHERE THE RULES LIVE NOW. The rule code moved to the ProofLayer engine in build step 08, as
+version 4: `src/prooflayer/verify/rules.py`. It is version 5 there now (a name or a unit put
+in the place of the quote's is `unsupported`; docs/evalbench/CHECKER-V5.md). This module imports every name it used to define,
 so `from patentflow.pipeline.verification import check_fact, normalize, VERIFIER_VERSION`
 works exactly as before, and there is one copy of the rules, not two.
 

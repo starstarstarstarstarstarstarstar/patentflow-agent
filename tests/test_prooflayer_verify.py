@@ -58,7 +58,7 @@ def check(claim: Claim, name: str):
 def test_it_fits_the_verifier_interface_and_names_its_version():
     verifier = RuleVerifier()
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/4"
+    assert verifier.name == "rules/5"
 
 
 def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page():
@@ -69,7 +69,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
     )
     checked = RuleVerifier().verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/4"
+    assert checked.verifier == "rules/5"
     (span,) = checked.evidence[0].spans
     # The span points at the ORIGINAL characters, line break and extra spaces included.
     assert document.span_text(span) == "stirred for 2 hours\nand   filtered"
@@ -81,6 +81,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
         "terms_supported",
         "formulas_supported",
         "negation_consistent",
+        "names_supported",  # version 5, rule E: last, so the older checks keep their places
     ]
 
 
@@ -356,3 +357,43 @@ def test_the_plain_string_entry_point_never_says_invalid_citation_or_unverified(
             SupportStatus.unsupported,
         )
         assert result.quote_found == (quote == "stirred for 2 hours")
+
+
+# ---- version 5: one word exchanged for another (made-up text; the fuller set of cases is in
+# tests/test_verification.py, section "verifier version 5")
+
+
+def test_the_line_up_finds_the_one_exchanged_word_and_says_what_stood_there():
+    from prooflayer.verify.rules import Exchange, exchanged_words
+
+    quote = "The film was grown by MBE and held at 12 kPa for 30 minutes."
+    # Nothing exchanged: a statement that repeats its quote.
+    assert exchanged_words(quote, quote) == []
+    # A name for a name: no number in front, so `number_before` is empty.
+    assert exchanged_words(quote.replace("MBE", "CVD"), quote) == [Exchange("MBE", "CVD", "")]
+    # The word after the same number: the number is kept, to be shown to the reader.
+    assert exchanged_words(quote.replace("kPa", "MPa"), quote) == [Exchange("kPa", "MPa", "12")]
+    assert exchanged_words(quote.replace("minutes", "days"), quote) == [
+        Exchange("minutes", "days", "30")
+    ]
+    # An ordinary word for another is not returned: it could be a synonym.
+    assert exchanged_words(quote.replace("grown", "deposited"), quote) == []
+    # Words added or dropped are not an exchange. The older rules weigh those.
+    assert exchanged_words(quote.replace("The film", "The thin GaN film"), quote) == []
+    assert exchanged_words("The film was held at 12 kPa.", quote) == []
+
+
+def test_the_engine_verifier_rejects_a_swapped_name_and_a_swapped_unit_without_patentflow():
+    _, known, chunks = parsed()
+    quote = "stirred for 2 hours and filtered"
+    swapped_unit = RuleVerifier().verify(
+        claim("The slurry was stirred for 2 days and filtered.", (chunks[0], quote)), known
+    )
+    assert swapped_unit.support is SupportStatus.unsupported
+    assert "after the number 2" in check(swapped_unit, "units_supported").detail
+
+    text = "The band gap was computed with DFT for every annealed film of the series."
+    result = check_support(text.replace("DFT", "GGA"), text, text)
+    assert result.status is SupportStatus.unsupported
+    names = next(c for c in result.checks if c.name == "names_supported")
+    assert not names.passed and "'DFT'" in names.detail and "'GGA'" in names.detail

@@ -46,7 +46,7 @@ def test_it_is_an_adapter_and_names_the_three_planned_retrievers(adapter):
     assert all(why.startswith("skipped: ") for why in adapter.retrievers_not_built().values())
     with pytest.raises(AdapterError, match="no retriever 'nonsense'"):
         adapter.retrieve(tiny_questions()[0], "nonsense", 10)
-    assert adapter.describe()["verifier_version"] == 4
+    assert adapter.describe()["verifier_version"] == 5
 
 
 def test_question_terms_by_hand():
@@ -155,9 +155,10 @@ def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made
     assert then.get("supported") == 80
     assert then.get("partial") == 24
     assert then.get("unsupported", 0) + then.get("invalid_citation", 0) == 56
-    # The same 160 items under the checker in use now (version 4). These three numbers are a
-    # change detector, not a score: 19 items moved to `supported` and 1 from `unsupported` to
-    # `partial` (docs/evalbench/CHECKER-V4.md). If the checker changes again they move again.
+    # The same 160 items under the checker in use now. These three numbers are a change
+    # detector, not a score. From version 3 to 4, 19 items moved to `supported` and 1 from
+    # `unsupported` to `partial` (docs/evalbench/CHECKER-V4.md). From version 4 to 5 none of
+    # the 160 moved (docs/evalbench/CHECKER-V5.md). If the checker changes again they may move.
     assert now.get("supported") == 99
     assert now.get("partial") == 18
     assert now.get("unsupported", 0) + now.get("invalid_citation", 0) == 43
@@ -189,6 +190,20 @@ def test_the_frozen_checker_is_the_file_git_has_for_version_3():
     if done.returncode != 0:
         pytest.skip("this clone does not hold commit 685a9c5 (a shallow clone has no history)")
     assert done.stdout == versions.frozen_source(3)
+
+
+def test_the_frozen_checker_is_the_file_git_has_for_version_4():
+    versions = load_checker_versions()
+    assert versions.frozen(4).VERIFIER_VERSION == 4
+    done = subprocess.run(
+        ["git", "show", "8607e43:src/prooflayer/verify/rules.py"],
+        cwd=REAL.parents[1],
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        pytest.skip("this clone does not hold commit 8607e43 (a shallow clone has no history)")
+    assert done.stdout == versions.frozen_source(4)
 
 
 def test_searching_with_no_corpus_is_an_error_not_an_empty_answer():

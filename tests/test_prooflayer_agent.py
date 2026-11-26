@@ -8,7 +8,7 @@ drafts are these, the rewrites are those":
     drafts    -> what the generator's model returns, one per search that brought passages
     rewrites  -> what the planner returns when asked for a new query after a failed round
 
-The checker is the REAL one (`RuleVerifier`, rules version 4), and the graph is the real
+The checker is the REAL one (`RuleVerifier`, rules version 5), and the graph is the real
 LangGraph graph. The document is three made-up sentences. With `top_k=1` each search brings
 exactly one of them, so a test can say which sentence each round reads.
 """

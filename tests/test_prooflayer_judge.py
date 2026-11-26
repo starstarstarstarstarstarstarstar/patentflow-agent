@@ -145,7 +145,7 @@ def judge_with(answers: list) -> tuple[JudgeVerifier, ScriptedClient]:
 def test_it_is_a_verifier_and_its_name_says_both_parts():
     verifier, _ = judge_with([])
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/4+judge/1"
+    assert verifier.name == "rules/5+judge/1"
 
 
 def test_it_refuses_to_run_without_a_guide():
@@ -158,7 +158,7 @@ def test_when_the_judge_agrees_the_claim_stays_supported_and_says_who_looked():
     draft, known = setup(*GOOD)
     checked = verifier.verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/4+judge/1"
+    assert checked.verifier == "rules/5+judge/1"
     last = checked.checks[-1]
     assert (last.name, last.passed) == ("model_judge", True)
     assert last.detail == "scripted/fake 1: compared the hours"

@@ -67,9 +67,12 @@ STAYED_IN_PATENTFLOW = [
 ]
 
 # sha256 of the dump made by `_dump()` below, taken BEFORE the move from the checker as it was
-# at commit 62e1d23. A change detector, not a score: when a rule changes on purpose, this
-# moves, and the new value goes in with the `VERIFIER_VERSION` bump.
+# at commit 62e1d23 (version 4). A change detector, not a score: when a rule changes on purpose,
+# this moves, and the new value goes in with the `VERIFIER_VERSION` bump.
 DUMP_BEFORE_THE_MOVE = "273941c2b2653313ab338c45675563248e65b64dba93fe0d27f5d24db8d8763b"
+# The same dump under version 5 (2026-11-26). The old value stays above: the frozen copy of
+# version 4 must still give it, which is the proof that the copy is the checker that was moved.
+DUMP_VERSION_5 = "6eac2b747dc83e85657562e9f6d0582f40c4459a367ecb17a814548a88df7d67"
 
 
 def load_script(name: str):
@@ -102,11 +105,11 @@ def test_the_rule_code_is_no_longer_written_in_the_patentflow_module():
     assert "VERIFIER_VERSION = " not in source
 
 
-def _dump() -> str:
+def _rows(checker=verification) -> list[dict]:
     versions = load_script("checker_versions")
     rows = []
     for item in read_jsonl(REAL / "support_items.jsonl", SupportItem):
-        v = versions.judge(verification, item)
+        v = versions.judge(checker, item)
         rows.append(
             {
                 "id": item.item_id,
@@ -115,11 +118,40 @@ def _dump() -> str:
                 "warnings": v.warnings,
             }
         )
-    return json.dumps(rows, ensure_ascii=False, indent=0, sort_keys=True)
+    return rows
 
 
-def test_all_200_items_get_the_same_verdict_checks_and_warnings_as_before_the_move():
-    assert hashlib.sha256(_dump().encode()).hexdigest() == DUMP_BEFORE_THE_MOVE
+def _dump(checker=verification) -> str:
+    return json.dumps(_rows(checker), ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def test_the_frozen_version_4_gives_all_200_items_the_dump_taken_before_the_move():
+    version_4 = load_script("checker_versions").frozen(4)
+    assert hashlib.sha256(_dump(version_4).encode()).hexdigest() == DUMP_BEFORE_THE_MOVE
+
+
+def test_all_200_items_get_the_verdict_checks_and_warnings_recorded_for_version_5():
+    assert hashlib.sha256(_dump().encode()).hexdigest() == DUMP_VERSION_5
+
+
+def test_version_5_moved_no_verdict_on_the_200_patent_items_and_this_is_all_it_changed():
+    # A hash only says "something moved". This says what, item by item, version 4 beside 5.
+    old = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(4))}
+    new = {r["id"]: r for r in _rows()}
+    assert [i for i in old if old[i]["status"] != new[i]["status"]] == []
+    assert [i for i in old if old[i]["warnings"] != new[i]["warnings"]] == []
+    # The new check (rule E) is one more row at the end. It fails on one item, a planted
+    # fault that was `unsupported` already because its formula is not in the quote.
+    names = {i: [c for c in new[i]["checks"] if c[0] == "names_supported"] for i in new}
+    assert sorted(i for i, rows in names.items() if rows and not rows[0][1]) == ["con-E028"]
+    # Take that row away and the checks are the old ones, except the unit check of two
+    # planted faults: rule F adds "after the number ..." to a detail that failed before.
+    older_checks_differ = sorted(
+        i
+        for i in old
+        if [c for c in new[i]["checks"] if c[0] != "names_supported"] != old[i]["checks"]
+    )
+    assert older_checks_differ == ["con-E025", "con-E030"]
 
 
 # ---- the compare script must still be able to switch a rule off

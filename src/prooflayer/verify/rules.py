@@ -1,9 +1,12 @@
-"""The rule-based support checker, version 4: does a quote back a statement?
+"""The rule-based support checker, version 5: does a quote back a statement?
 
 Deterministic checks decide whether a statement may be shown as supported. The guarantee is
 simple on purpose: a supported statement has a quote that exists character for character in
 the cited text (after spacing and typography are evened out), and every number, unit and
 formula of the statement appears in that quote or, for a formula, in the sentence around it.
+Since version 5 there is one more check: where the statement follows the quote word for word
+and exchanges exactly ONE word, that word may not be a name, and it may not be the word right
+after a number (see `exchanged_words`).
 
 WHERE THIS CODE COMES FROM. It was written for PatentFlow
 (`src/patentflow/pipeline/verification.py`) and moved here in build step 08. Everything from
@@ -22,7 +25,7 @@ statement without being content through `extra_label_words`.
 HOW TO CHANGE A RULE. Any change to a list, a pattern or a threshold in this file changes
 verdicts. It needs a `VERIFIER_VERSION` bump and old against new from
 `benchmarks/evalbench/compare_verifier.py` (CONTRACT rule 3). The numbers measured for version 4
-are in `docs/evalbench/CHECKER-V4.md`.
+are in `docs/evalbench/CHECKER-V4.md`, those for version 5 in `docs/evalbench/CHECKER-V5.md`.
 
 A warning about the constants: code elsewhere may import `CONTEXT_CHARS` or `FRAMING_WORDS`
 from here, but the functions below read THIS module's own names. Setting
@@ -33,6 +36,7 @@ does (`docs/prooflayer/DEBUGGING-NOTES.md`, note 2).
 
 from __future__ import annotations
 
+import difflib
 import re
 import unicodedata
 from collections.abc import Iterator
@@ -306,7 +310,11 @@ def formulas(text: str) -> list[str]:
 #    the same sentence, outside the quote, gives `partial` instead of `unsupported`; (D) a
 #    formula that is in the sentence around the quote passes, with a warning.
 #    Measured old against new in docs/evalbench/CHECKER-V4.md.
-VERIFIER_VERSION = 4
+# 5: (E) a name exchanged for another name in the same place gives `unsupported`; (F) so does a
+#    different word right after the same number, which is how a changed unit looks when the
+#    unit is not in `UNITS` (see `exchanged_words`). Nothing else changed.
+#    Measured old against new in docs/evalbench/CHECKER-V5.md.
+VERIFIER_VERSION = 5
 CONTEXT_CHARS = 600
 _SENTENCE_END = re.compile(r"[.!?]\s+")
 # Abbreviations that end in a full stop without ending a sentence. The text is already lower
@@ -374,6 +382,132 @@ def _term_in(term: str, haystack: str) -> bool:
     return len(stem) >= 4 and stem in haystack
 
 
+# ---------------------------------------------------------------------------------------
+# Version 5: one word exchanged for another.
+#
+# THE GAP THIS CLOSES. `terms_supported` passes when 8 in 10 of the statement's content words
+# are in the quote. That is right for a statement that sums a quote up in its own words. It is
+# blind to a statement that copies a long sentence and changes ONE word: "computed with DFT"
+# becomes "computed with GGA", and 13 of 14 words are still in the quote. `units_supported`
+# has the same gap for every unit outside its list of eleven: it cannot miss "kPa" in the
+# quote when it does not know that "MPa" in the statement is a unit.
+#
+# THE IDEA. Line the two texts up word by word, the way a diff tool lines up two versions of a
+# file (`difflib.SequenceMatcher`). The result is a list of steps: these words are equal, these
+# were added, these were dropped, these were replaced. Added and dropped words are what the
+# older rules already weigh. What is new here is the step "exactly one word replaced by
+# exactly one word, with the words around it unchanged". In that place the statement says
+# something else than the quote does, and two kinds of such a word are treated as a change of
+# content, not of wording:
+#
+#   (E) a NAME for another name   "DFT" -> "GGA", "BaZrS3" -> "SrZrS3", "GPT-4" -> "T5"
+#   (F) the word right AFTER THE SAME NUMBER   "12 kPa" -> "12 MPa", "30 minutes" ->
+#       "30 seconds", "95%" -> "95 ppm". That word says what the number counts. No list of
+#       units is needed: the position after a number is what makes it a unit.
+#
+# WHY "exchanged in the same place" and not simply "every name of the statement must be in the
+# quote". A statement often names its subject where the quote does not ("The NMC cathode kept
+# 180 mAh/g" for a quote that starts at "kept"). That name is ADDED, it replaces nothing, and
+# the rule for the sentence around the quote (version 2) decides about it. Only the line-up
+# can tell an added name from an exchanged one.
+#
+# WHAT IT DOES NOT DO. An ordinary word exchanged for another ("silicon" -> "germanium",
+# "increases" -> "decreases") is not looked at: by rules alone it cannot be told from a
+# synonym. Two words exchanged in a row are not looked at either. Both are written down as
+# limits in docs/evalbench/CHECKER-V5.md.
+
+# A word, for the line-up. Three shapes, tried in this order:
+#   1. it starts with a letter and may go on with letters, digits and inner "-", "+" or "/":
+#      DFT, BaZrS3, GPT-4, mAh/g, GGA+U, state-of-the-art
+#   2. a number: 12, 0.5, 1,000
+#   3. a degree sign with its letter ("°C", also printed "° C"), or a lone "°" or "%"
+# Everything else (commas, brackets, full stops) is left out. "95%" gives two words, "95" and
+# "%", and so does "95 ppm": glued or spaced, the unit is its own word after its number.
+_WORD = re.compile(r"[^\W\d_]\w*(?:[-+/]\w+)*|\d+(?:[.,]\d+)*|°\s?[CFK]\b|[°%]")
+
+
+class Exchange(NamedTuple):
+    """One word of the quote and the one word the statement has in its place."""
+
+    quote_word: str
+    statement_word: str
+    number_before: str  # the number both texts have right before the word, or "" if none
+
+
+def _words(text: str) -> list[str]:
+    """The words of a text in order, capitals kept (they are how a name is recognised)."""
+    t = unicodedata.normalize("NFKC", text)
+    t = t.replace("−", "-").replace("–", "-").replace("—", "-").replace("µ", "μ")
+    return _WORD.findall(t)
+
+
+def _key(word: str) -> str:
+    """What two words are compared by: no capitals, no hyphen, no space.
+
+    "PVdF" and "PVDF" are one name, and so are "GPT-4" and "GPT4", "° C" and "°C".
+    """
+    return re.sub(r"[\s\-_]", "", word).casefold()
+
+
+def _same_word(a: str, b: str) -> bool:
+    """Two keys that are one word in two spellings: "min" and "minutes", "CNT" and "CNTs".
+
+    The test: one begins with the other, and the shorter one has at least two characters.
+    One character is too little to go on: "m" begins "mm", "min" and "mol", and those are
+    four different units.
+    """
+    short, long = sorted((a, b), key=len)
+    return a == b or (len(short) >= 2 and long.startswith(short))
+
+
+def _is_name(word: str) -> bool:
+    """Is this word written like a name: a capital after its first letter, or a digit in it?
+
+    DFT, BaZrS3, GaN, pH, mAh/g, T5, Na2Ti3O7 are. "The", "Silicon" and "film" are not: a
+    capital at the front only says where a sentence starts. This is a test a rule can apply,
+    not a definition of what a name is. A name written like an ordinary word (Raman, Smith)
+    is not seen by it.
+    """
+    if not word[:1].isalpha():
+        return False
+    return any(ch.isupper() for ch in word[1:]) or any(ch.isdigit() for ch in word)
+
+
+def exchanged_words(statement: str, quote: str) -> list[Exchange]:
+    """Every place where the statement has ONE different word for ONE word of the quote.
+
+    Only two kinds are returned, because only these two are a change of content by rule:
+    a name for a name (`number_before` is ""), and any word for another right after the same
+    number (`number_before` holds that number).
+    """
+    q_words, s_words = _words(quote), _words(statement)
+    q_keys, s_keys = [_key(w) for w in q_words], [_key(w) for w in s_words]
+    # autojunk=False: by default the matcher ignores words that occur very often in a long
+    # text, to be fast. Here every word counts and the texts are short.
+    steps = difflib.SequenceMatcher(None, q_keys, s_keys, autojunk=False).get_opcodes()
+    out: list[Exchange] = []
+    for tag, q1, q2, s1, s2 in steps:
+        # A step is (what happened, from where to where in the quote, from where to where in
+        # the statement). Wanted: "replace", and one word on each side.
+        if tag != "replace" or q2 - q1 != 1 or s2 - s1 != 1:
+            continue
+        old, new = q_words[q1], s_words[s1]
+        if _same_word(q_keys[q1], s_keys[s1]):
+            continue  # two spellings of one word
+        if old[:1].isdigit() or new[:1].isdigit():
+            continue  # a changed number is the business of `numbers_supported`
+        before = q_words[q1 - 1] if q1 > 0 else ""
+        after_same_number = before[:1].isdigit() and s1 > 0 and s_keys[s1 - 1] == q_keys[q1 - 1]
+        # "from 5 to 10" against "between 5 and 10": the small words after a number are not
+        # units. LABEL_WORDS holds them (to, and, or, of, in, at, ...).
+        small = old.lower() in LABEL_WORDS or new.lower() in LABEL_WORDS
+        if after_same_number and not small:
+            out.append(Exchange(old, new, before))
+        elif _is_name(old) and _is_name(new):
+            out.append(Exchange(old, new, ""))
+    return out
+
+
 class RuleResult(NamedTuple):
     """What the rules say about ONE quote offered for ONE statement.
 
@@ -435,14 +569,26 @@ def check_support(
         )
     )
 
+    # Version 5: the places where the statement exchanges one word of the quote for another.
+    exchanges = exchanged_words(statement, quote)
+    swapped_units = [e for e in exchanges if e.number_before]
+    swapped_names = [e for e in exchanges if not e.number_before]
+
     missing_units = sorted(units(statement) - units(quote))
+    unit_problems = []
+    if missing_units:
+        unit_problems.append(f"not in quote: {', '.join(missing_units)}")
+    # Rule F. The list above knows eleven units. This finds a changed unit by where it stands.
+    unit_problems += [
+        f"after the number {e.number_before} the quote has {e.quote_word!r}, "
+        f"the statement has {e.statement_word!r}"
+        for e in swapped_units
+    ]
     checks.append(
         CheckResult(
             name="units_supported",
-            passed=not missing_units,
-            detail="all units found in quote"
-            if not missing_units
-            else f"not in quote: {', '.join(missing_units)}",
+            passed=not unit_problems,
+            detail="; ".join(unit_problems) if unit_problems else "all units found in quote",
         )
     )
 
@@ -536,7 +682,30 @@ def check_support(
         )
     )
 
-    if not quote_ok or missing_nums or missing_units or ratio < 0.5 or negation_added:
+    # Rule E (version 5). Last in the list so that the five older checks keep their places.
+    checks.append(
+        CheckResult(
+            name="names_supported",
+            passed=not swapped_names,
+            detail="; ".join(
+                f"the quote has {e.quote_word!r} where the statement has {e.statement_word!r}"
+                for e in swapped_names
+            )
+            if swapped_names
+            else "no name of the quote is exchanged for another",
+        )
+    )
+
+    # A changed unit or name is `unsupported`, like a changed number: the quote says something
+    # about one thing and the statement says it about another.
+    if (
+        not quote_ok
+        or missing_nums
+        or unit_problems
+        or swapped_names
+        or ratio < 0.5
+        or negation_added
+    ):
         status = SupportStatus.unsupported
     elif ratio < 0.8 or stmt_neg != quote_neg:
         status = SupportStatus.partial

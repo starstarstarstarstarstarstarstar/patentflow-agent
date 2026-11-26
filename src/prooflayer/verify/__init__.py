@@ -1,7 +1,7 @@
 """Verification: is the quote in the source, and does it back the statement?
 
-- `rules.py`: the rule-based checker, version 4, on plain strings (`check_support`). Moved
-  here from PatentFlow in build step 08; PatentFlow imports it back.
+- `rules.py`: the rule-based checker, version 5, on plain strings (`check_support`). Moved
+  here from PatentFlow in build step 08 as version 4; PatentFlow imports it back.
 - `locate.py`: where a found quote sits in the original text.
 - `rule_verifier.py`: `RuleVerifier`, the rules behind the `Verifier` interface. The default.
 - `judge.py`: `JudgeVerifier`, an OPTIONAL second opinion from a language model that may only

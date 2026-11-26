@@ -13,14 +13,15 @@ without trusting the model:
 
 The answer is one of four words. `supported`: the quote is there and carries the statement.
 `partial`: something is carried and something is not, a person should read it.
-`unsupported`: the quote is not there, or a number, unit or formula is not in it.
+`unsupported`: the quote is not there, or a number, unit or formula is not in it, or (since
+rules version 5) the statement puts another name or another unit in the place of the quote's.
 `invalid_citation`: the text the quote points at does not exist.
 
 ## The four files
 
 | File | What it holds |
 | --- | --- |
-| `rules.py` | The rule-based checker, version 4. `check_support(statement, quote, passage_text)` on plain strings. No model, no network, the same answer every time. |
+| `rules.py` | The rule-based checker, version 5 (version 4 when this page was first written; what changed is in the section "Version 5" below). `check_support(statement, quote, passage_text)` on plain strings. No model, no network, the same answer every time. |
 | `locate.py` | `find_quote(text, quote)`: where a found quote sits in the ORIGINAL text, so a reader can be shown the exact characters. |
 | `rule_verifier.py` | `RuleVerifier`: the rules behind the engine's `Verifier` interface (`Claim` in, checked `Claim` out). This is the default verifier. |
 | `judge.py` | `JudgeVerifier`: an OPTIONAL second opinion from a language model, and the prompt (`SYSTEM_INTRO`, `JudgeAnswer`) it shares with EvalBench's judge. Off unless an application builds one. |
@@ -57,6 +58,24 @@ Checked on 2026-11-26, before the move and after it:
 it agrees with the expert labels is in `docs/evalbench/LABEL-LOG.md` and
 `docs/evalbench/CHECKER-V4.md`, with their limits, and none of those figures moved.
 
+## Version 5 (2026-11-26, after the build)
+
+Everything above this line describes the move, which was made with rules version 4. The rules
+changed once since: version 5 adds two checks for a statement that copies its quote and
+exchanges one word. Rule E: a name for another name ("DFT" becomes "GGA"). Rule F: another
+word right after the same number ("12 kPa" becomes "12 MPa"), which is how a changed unit is
+found without a list of units. Both give `unsupported`. Every result carries one more check
+at the end, `names_supported`; a changed unit is reported in `units_supported`.
+
+On the 200 patent items no verdict and no warning moved from version 4 to version 5. The
+dump of all checks is a different file now (sha256 `6eac2b747dc8...`), for two reasons that
+`tests/test_verification_moved.py` spells out item by item: the new check is one more row on
+every item, and the unit check of two planted faults that failed before now says more. The
+frozen copy of version 4 (`benchmarks/evalbench/frozen/rules_v4.py`) still gives the old dump.
+
+Why the rules changed, what was measured on the papers and what it cost:
+`docs/evalbench/CHECKER-V5.md`.
+
 ## Generic over document type: what that means and what it does not
 
 `check_support` takes three strings and knows nothing about patents. `RuleVerifier` takes a
@@ -68,8 +87,9 @@ holds a few patent words ("publication", "patent"). On a text with no units and 
 those checks find nothing to compare and pass. An application adds its own label words:
 `RuleVerifier(extra_label_words=frozenset({"examiner", "applicant"}))`.
 
-NOT measured: the checker on any document type other than the 200 patent items. The papers
-dataset (build step 16) is the first chance to measure that.
+NOT measured when this was written: the checker on any document type other than the 200
+patent items. Since then it was run on fifteen papers, by construction only:
+`docs/prooflayer/EVAL.md` section 7 and `docs/evalbench/CHECKER-V5.md`.
 
 ## Placing a quote
 
@@ -120,7 +140,7 @@ What it is allowed to do is narrow:
 ```python
 from prooflayer.verify import JudgeVerifier, RuleVerifier
 
-verifier = JudgeVerifier(RuleVerifier(), client, guide_text)   # name: "rules/4+judge/1"
+verifier = JudgeVerifier(RuleVerifier(), client, guide_text)   # name: "rules/5+judge/1"
 ```
 
 `client` is anything with `model` and `complete(system, user, answer_model, max_tokens)`.
@@ -137,11 +157,13 @@ Qwen 3.5 9B). So the effect can be worked out without calling a model:
 .venv/bin/python benchmarks/evalbench/second_opinion_effect.py
 ```
 
-Output on 2026-11-26:
+Output on 2026-11-26, run again the same day under rules version 5. The first line of the
+block named version 4 when this page was first written; no other line changed, because no
+verdict on these 200 items moved between the two versions:
 
 ```
 The second-opinion judge: rules alone against rules + judge
-  checker version 4; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
+  checker version 5; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
 
                                                  rules alone                  rules + judge
   all 200 items: verdict `supported`             121                          104
