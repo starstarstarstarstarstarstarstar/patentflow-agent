@@ -216,3 +216,75 @@ In the engine the judge is narrow on purpose, since it failed its calibration (k
 system share a prompt. EvalBench's judge must not be used to grade a pipeline that runs the
 second opinion with the same model. And the measured effect of switching the judge on leans
 towards a loss (`docs/prooflayer/EVAL.md`, entry 2), which is why it is off by default.
+
+## 9. PDF parsing with PyMuPDF, and what its licence means (2026-11-26)
+
+**The problem.** The engine needs, for every piece of text in a PDF, the page and the box it
+sits in, and it needs tables as rows and cells. Without the box there is nothing to draw
+around a citation.
+
+**Simpler choice.** `pypdf` reads text from a PDF in pure Python, but it gives no boxes for
+blocks and has no table finder. `pdfplumber` gives both and is slower; it was the closest
+alternative.
+
+**Taken.** PyMuPDF (CONTRACT decision D3): `page.get_text("dict")` for blocks, lines, fonts
+and boxes, `page.find_tables()` for tables, `page.get_pixmap()` to draw a page for OCR. It is
+pinned to `pymupdf>=2.2,<3`, the only version the tests ran against, because what
+`find_tables` returns differs between versions (in 2.2 a ruling line 1 point thick becomes a
+column of empty cells, and cell boxes are clipped to the text).
+
+**What this costs.**
+
+- **Licence.** PyMuPDF is offered under the GNU AGPL 3.0 or a paid licence from Artifex.
+  Under the AGPL, whoever lets other people use a program that includes it over a network
+  must offer them the program's source. For this project (source meant to be public) that
+  is acceptable. A closed service built on the engine would need the paid licence or
+  another parser. All of PyMuPDF is behind one class (`PdfParser`), so a second parser can
+  be written against the same `Parser` interface.
+- **NOT VERIFIED:** pip installs `pymupdf-layout` and `pymupdf4llm` (both 2.2) as
+  dependencies of PyMuPDF 2.2. Their package metadata states no licence. The engine does
+  not import either. Their terms should be read before anything is published as a service.
+- The engine now trusts PyMuPDF's idea of a "block", which is not always a paragraph
+  (`docs/prooflayer/INGEST-LIMITS.md`).
+
+## 10. OCR with RapidOCR on ONNX Runtime, imported only when needed (2026-11-26)
+
+**The problem.** A scanned page is a picture. Its text has to be read from the picture or
+the page is lost.
+
+**Simpler choice.** No OCR: report the page as unreadable. That is in fact what happens when
+no engine is given, and the document's metadata says so. `tesseract` is the usual free
+engine, but it is a system program, not a pip package, and it is not installed here.
+
+**Taken.** `rapidocr-onnxruntime` (CONTRACT decision D3, Apache 2.0). Its models come inside
+the pip package, so nothing is downloaded at run time, and it runs on ONNX Runtime, which
+the project already uses for embeddings. It sits behind the `OcrEngine` interface and is
+imported inside `RapidOcrEngine._load()`, the first time a page needs it.
+
+**What this costs.** It pulls in `opencv-python`, `shapely` and `pyclipper` (about 100 MB
+installed). `opencv-python` needs a system graphics library that a bare server may lack; in
+that case the import fails, `ocr_unavailable_reason()` says why, and the one test that needs
+the real engine skips. pip picks version 1.2.3 on Python 3.13 and 1.4.4 on 3.11 and 3.12;
+only 1.2.3 was run. Accuracy on real scans has not been measured.
+
+## 11. The page text is built by the parser, and a line-end hyphen is removed only on evidence (2026-11-26)
+
+**The problem.** A PDF stores printed lines, not paragraphs. To get searchable text the
+lines of a block have to be joined, and a word broken at a line end ("effi-" / "cient") has
+to be mended or a search for "efficient" misses it. But some line-end hyphens belong to the
+word ("high-" / "entropy").
+
+**Simpler choices.** Keep every hyphen (never wrong about the page, bad for search: in one
+sample paper 86 of 121 line-end hyphens join into a word the paper spells elsewhere). Or remove every hyphen (what
+MuPDF's own dehyphenate flag does; it invents "highentropy").
+
+**Taken.** The hyphen is removed only when the joined word occurs somewhere else in the same
+document. Otherwise it stays. So the page text never holds a word the document does not
+itself spell. The counts go into `Document.metadata`.
+
+**What this costs.** The page text is not a byte-for-byte copy of the file: it is the
+parser's reading of it, and every offset points into that reading. This was already the rule
+(entry 4); the hyphen step makes it more visible. A parser change that alters joining is a
+new parser version (`pymupdf/2`), and stored chunks must be rebuilt. The effect on search
+quality has not been measured; that belongs to the step that first runs retrieval over PDFs
+(D10).

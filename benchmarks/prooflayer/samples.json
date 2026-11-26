@@ -1,0 +1,39 @@
+{
+  "note": "Three open-access papers used to see what the PDF parser gets wrong on real files. The PDFs are NOT in the repository: fetch_samples.py downloads them into data/samples/ (git-ignored). Licence, version, title and authors below were read from arXiv's own OAI-PMH record by that script; it reads them again on every run and refuses a paper whose licence is no longer the one written here.",
+  "required_licence": "http://creativecommons.org/licenses/by/4.0/",
+  "samples": [
+    {
+      "arxiv_id": "2409.16657",
+      "chosen_for": "single column, tables (the listing says 7 tables), chemistry of materials",
+      "licence": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "v2",
+      "title": "Post-Transition Metal Sn-Based Chalcogenide Perovskites: A Promising Lead-Free and Transition Metal Alternative for Stable, High-Performance Photovoltaics",
+      "authors": "Surajit Adhikari, Sankhasuvra Das, and Priya Johari",
+      "sha256": "e360e15973640067a8064651ce3ea1149123ca49d2891db8d1eb8c5d595c60e9",
+      "bytes": 17171241,
+      "source": "https://arxiv.org/pdf/2409.16657v2"
+    },
+    {
+      "arxiv_id": "2503.01022",
+      "chosen_for": "two columns, short workshop paper",
+      "licence": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "v1",
+      "title": "LLM-Fusion: A Novel Multimodal Fusion Model for Accelerated Material Discovery",
+      "authors": "Onur Boyar, Indra Priyadarsini, Seiji Takeda, Lisa Hamada",
+      "sha256": "7a6b796e99f364345e73eb35cd45607a8f10fb6dd38ceda8da19cc71ae443ba6",
+      "bytes": 371778,
+      "source": "https://arxiv.org/pdf/2503.01022v1"
+    },
+    {
+      "arxiv_id": "2410.22097",
+      "chosen_for": "single column, many formulas",
+      "licence": "http://creativecommons.org/licenses/by/4.0/",
+      "version": "v1",
+      "title": "Generalized arcsine laws for a sluggish random walker with subdiffusive growth",
+      "authors": "Giuseppe Del Vecchio Del Vecchio, Satya N. Majumdar",
+      "sha256": "097657b8b43dd6cc91ade854ae89989bb109c1662c5f439d49b42d25a00e24a9",
+      "bytes": 2301972,
+      "source": "https://arxiv.org/pdf/2410.22097v1"
+    }
+  ]
+}

@@ -26,10 +26,11 @@ built on it. EvalBench measures it from the outside.
 | Stable ids (`src/prooflayer/ids.py`) | BUILT. |
 | Import rule and dependency check (`tests/test_prooflayer_imports.py`) | BUILT. Shown to fail on planted violations. |
 | Verification (`src/prooflayer/verify/`) | BUILT in step 08. The rule-based checker, version 4, moved here from PatentFlow: the same verdict, checks and warnings on all 200 benchmark items before and after. `RuleVerifier` is the first real implementation of an interface. `JudgeVerifier` (a model's second opinion, `JudgeAnswer`) is optional, off by default, and has only been run with a scripted stand-in. Read `docs/prooflayer/VERIFY.md`. |
-| Everything in the module map below marked with step 09 or later | NOT BUILT. |
+| Ingest (`src/prooflayer/ingest/`) | BUILT in step 09. `PdfParser` (PyMuPDF: blocks in reading order with page and box, headings, tables as cells with boxes, OCR for a page without text through `RapidOcrEngine`), `PlainTextParser`, `PatentXmlParser`. 51 tests on PDFs made inside the tests. Three real papers were parsed and what came out wrong is listed in `docs/prooflayer/INGEST-LIMITS.md`: read it, there is no accuracy figure. |
+| Everything in the module map below marked with step 10 or later | NOT BUILT. |
 
-No real PDF has been parsed, no real search has been run, no model has been called by this
-package. Nothing in this document is a measured result; the measured ones are in
+Three real PDFs have been parsed (step 09) and judged by reading, not by a score. No real
+search has been run, no model has been called by this package. Nothing in this document is a measured result; the measured ones are in
 `docs/prooflayer/EVAL.md`.
 
 ## 2. Scope
@@ -204,8 +205,8 @@ by having the methods, without inheriting anything. The signatures below are the
 
 | Interface | Method | What it must do | Real implementation |
 | --- | --- | --- | --- |
-| `Parser` | `parse(data: bytes, *, source_name, collection="default") -> Document` | Bytes to pages, blocks, tables. `ValueError` for bytes it cannot read. | step 09: PyMuPDF, plain text, patent XML |
-| `OcrEngine` | `read(image_png: bytes) -> list[OcrLine]` | Lines in reading order, boxes in pixels | step 09: `rapidocr-onnxruntime` (D3) |
+| `Parser` | `parse(data: bytes, *, source_name, collection="default") -> Document` | Bytes to pages, blocks, tables. `ValueError` for bytes it cannot read. | BUILT, step 09: `PdfParser`, `PlainTextParser`, `PatentXmlParser` in `prooflayer/ingest/` |
+| `OcrEngine` | `read(image_png: bytes) -> list[OcrLine]` | Lines in reading order, boxes in pixels | BUILT, step 09: `RapidOcrEngine` (`rapidocr-onnxruntime`, D3) |
 | `Chunker` | `chunk(document) -> list[Chunk]` | Every chunk passes `chunk_problems` | step 10 |
 | `Embedder` | `embed(texts, *, role: "query" or "passage") -> ndarray`; `dimension` | Shape (n, dimension), float32, rows of length 1 | step 11: the ONNX model PatentFlow uses (D4) |
 | `KeywordIndex` | `add(chunks, *, collection)`, `search(query, *, top_k, where) -> list[IndexHit]`, `remove_document(id)` | BM25, best first | step 10 (SQLite FTS5, PostgreSQL full text) |
@@ -281,7 +282,7 @@ Three words are used:
 | `llm/__init__.py` (35) | Picks a model backend from settings | **STAYS** | Imports the client from the engine after step 12. |
 | `llm/mock.py` (335) | Rule-based fake model for patents | **STAYS** | Full of chemistry and patent wording. Engine tests use a scripted fake (D5). |
 | `llm/prompts.py` (209) | Patent prompts and their output schemas | **STAYS** | The pattern (a Pydantic model sent as `json_schema`) is reused in step 12. |
-| `providers/st96.py` (163) | Parser for patent XML (WIPO ST.96) | **WRAPPED**, step 09 or 15 | Stays. The engine's "patent XML path" must not import it; PatentFlow hands the engine the text it extracted. |
+| `providers/st96.py` (163) | Parser for patent XML (WIPO ST.96) | **WRAPPED**, step 09 or 15 | Stays. The engine's "patent XML path" must not import it. Step 09 built the engine's own reader of the same two XML shapes (`prooflayer/ingest/patent_xml.py`); step 15 decides whether PatentFlow sends XML to it or converts its own `PatentDocument`. |
 | `providers/uspto_bulk.py` (270) | Parser and local provider for USPTO bulk XML | **STAYS** | |
 | `providers/base.py` (31), `http.py` (157), `__init__.py` (48), `offline.py` (53), `pgpub_download.py` (192), `uspto_odp.py` (190) | Patent data sources | **STAY** | Where patents come from is the application's business. |
 | `prosecution/fetch.py` (233), `parse.py` (268), `run.py` (153), `__init__.py` (1) | File-wrapper documents of one application | **STAY** | |

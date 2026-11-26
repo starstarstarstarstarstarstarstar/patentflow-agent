@@ -27,7 +27,14 @@ artsearch = ["faiss-cpu>=1.8", "onnxruntime>=1.17", "tokenizers>=0.15", "numpy>=
 # What `src/prooflayer/` imports beyond the core list above. It grows one line at a time: a
 # package is added here by the step that first imports it, with a paragraph in docs/DECISIONS.md.
 # tests/test_prooflayer_imports.py fails when the engine imports something not listed.
-prooflayer = ["numpy>=1.26"]
+prooflayer = [
+  "numpy>=1.26",
+  # PDF text, boxes and tables (docs/DECISIONS.md entry 9). Pinned to the one major version the
+  # tests were run against: what `find_tables` returns changed between versions.
+  "pymupdf>=2.2,<3",
+  # OCR for pages without a text layer (entry 10). Imported only when a page needs it.
+  "rapidocr-onnxruntime>=1.2.3",
+]
 
 [project.scripts]
 patentflow = "patentflow.cli:main"

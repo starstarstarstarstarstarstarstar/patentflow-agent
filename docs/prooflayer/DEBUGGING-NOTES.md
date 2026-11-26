@@ -176,3 +176,99 @@ is that it shares nothing with the real module.
 **Exercise.** Why did the frozen copy of checker version 3
 (`benchmarks/evalbench/frozen/verification_v3.py`) never hit this, although it is run the
 same way? (Hint: search it for `@dataclass`. Where do the classes it returns come from?)
+
+## 4. Two PDFs made by the same code are not the same file (2026-11-26)
+
+**What went wrong, in plain words.** A test parsed a PDF twice and compared the two results.
+It built the PDF with `text_pdf()` once for each parse. The results differed, although the
+parser had done nothing wrong: the two PDFs were two different files. PyMuPDF writes a fresh
+random identifier (`/ID`) into every file it saves, so the bytes differ, so the checksum
+differs, so every id derived from the checksum differs.
+
+**Where.** `tests/test_prooflayer_ingest.py`,
+`test_title_falls_back_to_the_first_big_heading_and_ids_repeat`. The fault was in the test.
+
+**How it was reproduced.**
+
+```
+>>> a, b = text_pdf(), text_pdf()
+>>> len(a), len(b), a == b
+(1885, 1885, False)
+```
+
+**The failing test.** The one named above: `{'sha256': '9254...'} != {'sha256': '565a...'}`.
+
+**The fix.** Build the file once (`data = text_pdf()`) and parse those same bytes twice.
+
+**Verified.** The test passes; it still proves what it is for (same bytes in, same ids out).
+
+**Exercise.** `Document.document_id` is made from the checksum of the file's bytes. A user
+uploads the same report twice, once saved from their PDF viewer with "save as". Will the
+engine see one document or two? What would it take to see one?
+
+## 5. One block from the PDF library held text of both columns (2026-11-26)
+
+**What went wrong, in plain words.** On a two-column page the parser returned
+"Right one. ... Left one. ..." as a single paragraph. The reading-order code was never
+asked: PyMuPDF had already glued a line of the right column and a line of the left column
+into ONE block. It builds blocks from the order in which text is stored in the file, and in
+that file the two lines were stored one after the other at nearly the same height.
+
+**Where.** `src/prooflayer/ingest/pdf.py`, `_text_blocks`: it used each PyMuPDF block as it
+came. The reading-order rules in `layout.py` work on whole blocks, so they could not help.
+
+**How it was reproduced.** `tests/prooflayer_pdfs.py::two_column_pdf` writes the pieces of a
+two-column page into the file in a scrambled order. Printing what PyMuPDF returns:
+
+```
+BLOCK [72.0, 118.0, 517.9, 133.7]
+   LINE [320.0, 118.0, 517.9, 131.7] ['Right one. Pellets were pressed at 200 MPa.']
+   LINE [72.0, 120.0, 276.0, 133.7] ['Left one. The powder was milled for six hours.']
+```
+
+**The failing test.** `test_two_columns_come_out_in_reading_order` failed with
+`'Right one. Pellets were pressed at 200 MPa. Left one. The powder was milled for six hours.' != 'Left one. ...'`.
+
+**The fix, and the fix of the fix.** `layout.split_side_by_side` cuts a block before anything
+else looks at it. The first version cut wherever two lines of a block stood more than 8
+points apart sideways. The made-up test passed. Then three real papers were parsed and the
+rule turned out far too eager: it cut "II." from "COMPUTATIONAL METHODOLOGIES" in a heading,
+and formulas from their parts (49, 13 and 273 cuts on the three papers; headings stopped
+being found). The rule now cuts only when some lines end left of the middle of the page, the
+others start right of it, and none crosses the middle. Cuts on the same papers: 12, 0, 22.
+
+**Verified.** `test_a_block_that_runs_across_two_columns_is_cut_in_two`,
+`test_a_gap_that_is_not_at_the_middle_of_the_page_cuts_nothing`, and the two-column test,
+which also checks `metadata["blocks_cut_side_by_side"] == 1`.
+
+**The lesson.** A test on a file you made yourself shows that the code does what you meant.
+It does not show that what you meant is right for real files. Both kinds of check were
+needed here, and they disagreed.
+
+**Exercise.** A page has three columns. Which lines does `split_side_by_side` put together,
+and what does the reader get? (`docs/prooflayer/INGEST-LIMITS.md` says it is not handled;
+work out what "not handled" looks like.)
+
+## 6. A rule made looser for one page broke another (2026-11-26)
+
+**What went wrong, in plain words.** A page of references came back from PyMuPDF as two
+blocks, one per column. The two-column test asked for at least two blocks on each side, so
+the page was not seen as two-column. The rule was loosened to "at least one block on each
+side". A test written earlier in the same step then failed: a page with two lines on the left and one
+short thing on the right at the same height was now "two columns", and the short thing was
+read last.
+
+**Where.** `src/prooflayer/ingest/layout.py`, `is_two_column`.
+
+**How it was reproduced.** The test suite did it:
+`test_one_column_reads_top_to_bottom_and_a_shared_line_left_to_right` gave
+`['a', 'c', 'b'] == ['a', 'b', 'c']`.
+
+**The fix.** A side is a column when it has two blocks, or one block of 200 characters or
+more. The references page has 2,830 characters in one block; the short thing has one.
+
+**Verified.** Both tests pass: the old one and
+`test_two_columns_of_one_block_each_are_still_two_columns`.
+
+**Exercise.** The number 200 was chosen, not measured. Describe a page on which it gives the
+wrong answer in each direction.

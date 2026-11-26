@@ -28,3 +28,6 @@ id_ed25519*
 # session card: holds examining notes, must never be committed (EvalBench deny-list)
 CLAUDE.md
 CLAUDE.archive.md
+
+# sample PDFs fetched by benchmarks/prooflayer/fetch_samples.py (other people's papers, CC BY)
+data/samples/
