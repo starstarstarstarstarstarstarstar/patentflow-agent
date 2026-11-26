@@ -1,5 +1,14 @@
 # Draft questions: how to edit and freeze them
 
+> **2026-11-26: these 12 questions are now frozen, without item-by-item expert review.** The owner
+> ordered the freeze and did not read the questions one by one. In each question's `notes` the
+> sentence "DRAFT by AI, awaiting the owner's edits." was replaced by "Written by an AI. Frozen
+> 2026-11-26 on the owner's instruction without item-by-item expert review.", and
+> `../questions.jsonl` is a byte-for-byte copy of `questions.jsonl` in this folder. The text below
+> is the procedure as it was written for a reviewed freeze; it is kept for the next dataset
+> version. Do not edit either file now: a correction is a new dataset version. The record is in
+> `docs/evalbench/LABEL-LOG.md` ("Questions frozen without expert review").
+
 **Everything in this folder is a DRAFT written by an AI and awaits the owner's edits.** Nothing
 here is part of the dataset: `dataset.json` does not pin this folder, no retriever is run on these
 questions, and nothing here is a label.

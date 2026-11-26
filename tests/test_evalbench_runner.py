@@ -384,7 +384,11 @@ def test_real_run_shows_nulls_not_zeros_for_expert_scores(real_result):
     ):
         assert e[field] is None, field
     r = real_result["retrieval"]
-    assert (r["status"], r["questions"], r["retrievers"]) == ("no frozen questions", 0, None)
+    # Frozen questions, no relevance judgment: retrieval is unknown, which is not zero.
+    assert (r["status"], r["questions"]) == (AWAITING, 12)
+    assert r["reason"] == "no expert relevance judgment exists yet"
+    for name, block in r["retrievers"].items():
+        assert [q["recall"] for q in block["per_question"]] == [None] * 12, name
     assert real_result["required_fact_recall"]["recall"] is None
     assert no_nan_or_zero_scores(real_result) == []
 
@@ -402,7 +406,7 @@ def test_real_run_counts_items_and_keeps_ai_labels_apart(real_result):
     p = real_result["citation_verification"]["provisional_ai"]
     assert (p["provisional"], p["n"]) == (True, 40)
     assert set(p["by_origin_kind"]) == {"constructed"}
-    assert real_result["items"]["questions"] == {"frozen": 0, "drafts_not_scored": 12}
+    assert real_result["items"]["questions"] == {"frozen": 12, "drafts_not_scored": 0}
     assert real_result["dataset"]["version"] == "0.1.0"
 
 

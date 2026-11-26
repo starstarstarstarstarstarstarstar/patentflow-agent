@@ -219,13 +219,32 @@ def test_every_question_draws_on_at_least_two_documents(drafts):
         assert len(docs) >= 2, q.item_id
 
 
-def test_drafts_are_marked_and_not_part_of_the_release(drafts, tool):
-    assert tool.still_marked(drafts) == [q.item_id for q in drafts]
-    assert not (DATASET / "questions.jsonl").exists()  # nothing is frozen yet
-    assert "DRAFT" in (DATASET / "drafts" / "README.md").read_text(encoding="utf-8")
+# The sentence that replaced the DRAFT marker in every question on 2026-11-26.
+UNREVIEWED = "without item-by-item expert review"
+
+
+def test_the_questions_were_frozen_unreviewed_and_every_place_says_so(drafts, tool):
+    # 2026-11-26: the owner ordered the freeze and did not read the questions one by one.
+    # Deleting the DRAFT marker used to mean "the owner has read this one". It no longer can
+    # mean that here, so each question's notes must say what really happened instead.
+    assert tool.still_marked(drafts) == []
+    assert [q.item_id for q in drafts if UNREVIEWED not in q.notes] == []
+    assert [q.item_id for q in drafts if "Written by an AI" not in q.notes] == []
+    # The frozen file is the drafts file, byte for byte, and only the frozen file is pinned.
+    frozen = DATASET / "questions.jsonl"
+    assert frozen.read_bytes() == (DATASET / "drafts" / "questions.jsonl").read_bytes()
     pinned = load_manifest(DATASET).files
     assert not [name for name in pinned if name.startswith("drafts/")]
-    assert "questions.jsonl" not in pinned
+    assert pinned["questions.jsonl"].records == 12
+    # The three documents a reader would open must each carry the same plain statement.
+    for doc in (
+        DATASET / "drafts" / "README.md",
+        ROOT / "docs" / "evalbench" / "LABEL-LOG.md",
+        ROOT / "docs" / "evalbench" / "SPEC.md",
+    ):
+        text = " ".join(doc.read_text(encoding="utf-8").split()).lower()
+        assert UNREVIEWED in text, doc.name
+        assert "2026-11-26" in text, doc.name
 
 
 # ------------------------------------------------------------------ the guide draft

@@ -202,3 +202,30 @@ planned for this version.**
 - `evalbench run` on 2026-11-26, checker version 4: n = 72, accuracy 0.653 (Wilson 95%: 0.538
   to 0.752); for `supported`, precision 40 of 41 (0.874 to 0.996), recall 40 of 50 (0.670 to
   0.888). Measured against `expert` labels, with every limit above.
+
+## Questions frozen without expert review (2026-11-26)
+
+This is not a label, but it belongs in this log because it limits what any later figure means.
+
+- What happened: `evalbench freeze-questions --confirm` copied the 12 questions in
+  `datasets/patent-chem-v1/drafts/questions.jsonl` to `datasets/patent-chem-v1/questions.jsonl`
+  and pinned the file in `dataset.json`. 12 questions, 50 required facts.
+- On whose word: the owner's. The owner closed review and labelling for this version and ordered
+  the build to continue. The owner did not read the questions one by one.
+- Who wrote them: an AI, on 2026-11-25. It opened only the few documents each question cites,
+  and only in part.
+- What was checked: only what a program can check. Every quote is in the passage it names, every
+  key term and key value is in its quote, and no question uses patentability wording
+  (`question_drafts.py check`: 0 problems).
+- What was NOT checked by anyone: whether a statement is a fair reading of its quote; whether a
+  required fact is one a good answer must contain; whether the question is one a searcher would
+  ask; whether a better answer sits in a document that was never opened.
+- How the file says so: the freeze refuses a question whose `notes` contain the word DRAFT,
+  because deleting that word was meant to be the owner's sign-off for one question. The sentence
+  "DRAFT by AI, awaiting the owner's edits." was replaced in all 12 by "Written by an AI. Frozen
+  2026-11-26 on the owner's instruction without item-by-item expert review." Nothing else in the
+  file was changed (checked field by field before writing).
+- What this limits: required-fact coverage and pooled recall on these questions are figures
+  against AI-written, unreviewed questions. They are never `expert` figures and are never mixed
+  into the expert score above. A question found to be wrong later is corrected in a new dataset
+  version, not in place.

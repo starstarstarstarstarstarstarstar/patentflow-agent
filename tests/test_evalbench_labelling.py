@@ -609,10 +609,11 @@ def test_relevance_needs_frozen_questions_and_a_pool(tiny):
     assert deck.order == () and "no pool has been built" in deck.problems[0]
 
 
-def test_real_dataset_has_nothing_to_grade_because_questions_are_drafts():
+def test_real_dataset_has_nothing_to_grade_until_pools_are_built():
+    # The questions were frozen on 2026-11-26; a relevance deck also needs the pools.
     deck = lab.load_relevance_deck(DATASET)
     assert deck.order == ()
-    assert "no frozen questions" in deck.problems[0]
+    assert "no pool has been built" in deck.problems[0]
 
 
 def test_relevance_order_is_a_fixed_shuffle_and_the_view_is_blind(tiny):

@@ -62,6 +62,19 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   while a question still carries the word DRAFT in its notes, so each question needs the owner's
   own sign-off; while a quote is not in its passage; and if frozen questions already exist.
   Reason: a question nobody reviewed must not become part of the benchmark by accident.
+- 2026-11-26: the 12 questions were FROZEN WITHOUT item-by-item expert review, on the owner's
+  instruction (the owner closed all review and labelling work for this version and ordered the
+  build to continue). An AI wrote every question, every required fact, every statement and
+  every choice of quote; the only checks they passed are the mechanical ones of
+  `check_questions` (each quote is in its passage, key terms and values are in the quote, no
+  patentability wording). Nobody with expert knowledge has confirmed that a statement is a
+  fair reading of its quote, that a fact is one a good answer must contain, or that a question
+  is one a searcher would ask. The DRAFT marker in each question's `notes` was replaced by a
+  sentence saying exactly that, so the frozen file carries it. What follows from this: every
+  score built on these questions (required-fact coverage, pooled recall) is measured against
+  AI-written, unreviewed questions and must say so beside the figure; it is not an `expert`
+  figure. The sign-off rule of the line above was overridden once, by the owner, on purpose;
+  the freeze command still enforces it for any later dataset.
 - 2026-11-25: a required fact's key terms and key values must appear in its own evidence quote
   (`evalbench.questions.check_questions`). Reason: the matcher must never look for something
   the evidence does not say. No schema change.

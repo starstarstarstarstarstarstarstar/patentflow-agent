@@ -458,7 +458,7 @@ def test_overlap_and_coverage_words_by_hand():
     assert coverage_text(old).startswith("pool of unknown completeness") and not is_partial(old)
 
 
-def test_the_real_corpus_was_not_given_pools_or_plans_by_this_step():
+def test_the_real_questions_are_frozen_and_no_real_pool_or_plan_exists_yet():
     real = pf.Path(__file__).resolve().parents[1] / "datasets" / "patent-chem-v1"
-    assert not (real / "pools").exists() and not (real / "questions.jsonl").exists()
-    assert read_jsonl(real / "drafts" / "questions.jsonl", pf.QuestionItem)
+    assert not (real / "pools").exists()
+    assert len(read_jsonl(real / "questions.jsonl", pf.QuestionItem)) == 12

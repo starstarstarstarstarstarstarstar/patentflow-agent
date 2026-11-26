@@ -248,17 +248,18 @@ def test_a_relevance_label_outside_the_pool_is_a_problem(frozen):
 # ------------------------------------------------------------------ the real dataset is left alone
 
 
-def test_real_drafts_are_not_frozen_and_no_real_pool_exists(capsys):
-    # Today's state. When the owner freezes the questions, this test is the one to update.
-    # These two assertions come FIRST on purpose: if either fails, the commands below are
-    # never reached, so a test run can never build a pool in the real dataset.
-    assert not (REAL / "questions.jsonl").exists()
+def test_real_questions_are_frozen_and_a_second_freeze_is_refused(capsys):
+    # State since 2026-11-26: the 12 questions are frozen (without expert review, see
+    # docs/evalbench/LABEL-LOG.md). This test never runs build-pools on the real dataset:
+    # with frozen questions that command would write, and a test must not build a real pool.
+    assert (REAL / "questions.jsonl").is_file()
     assert not (REAL / "pools").exists()
-    before = sorted(str(p.relative_to(REAL)) for p in REAL.rglob("*"))
+    before = {p.relative_to(REAL): p.read_bytes() for p in REAL.rglob("*") if p.is_file()}
 
-    # No --confirm here, ever: without it the command cannot write, whatever the drafts say.
+    # Frozen questions are never replaced, with or without --confirm.
     assert cli.main(["freeze-questions", "--dataset", str(REAL)]) == 1
-    assert "still say DRAFT" in capsys.readouterr().out
-    assert cli.main(["build-pools", "--dataset", str(REAL)]) == 1
-    assert "REFUSED: the questions are not frozen" in capsys.readouterr().out
-    assert sorted(str(p.relative_to(REAL)) for p in REAL.rglob("*")) == before
+    assert "already exists" in capsys.readouterr().out
+    assert cli.main(["freeze-questions", "--dataset", str(REAL), "--confirm"]) == 1
+    assert "already exists" in capsys.readouterr().out
+    after = {p.relative_to(REAL): p.read_bytes() for p in REAL.rglob("*") if p.is_file()}
+    assert after == before

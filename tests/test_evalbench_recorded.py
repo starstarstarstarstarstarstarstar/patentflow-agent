@@ -321,13 +321,10 @@ def test_draft_questions_are_never_run(tmp_path):
     assert adapter.calls == 0
 
 
-def test_the_real_dataset_refuses_a_recorded_run_today():
-    """Its questions are drafts. If this fails because the owner has frozen them, good:
-    delete this test. Until then no model may run on the real dataset."""
-    adapter = Scripted()
-    with pytest.raises(RunError, match="no question has been frozen"):
-        run_recorded(REAL, adapter, repeats=3, quantisation="Q4_K_M")
-    assert adapter.calls == 0
+def test_no_recorded_result_sits_inside_the_real_dataset():
+    """The questions were frozen on 2026-11-26, so a recorded run on the real dataset is no
+    longer refused (the test that said so asked to be deleted at that point). What stays true:
+    a recorded result is written under var/, never into the dataset folder."""
     assert not list(REAL.rglob("*.recorded.json")), "no recorded result belongs in the dataset"
 
 
