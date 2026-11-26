@@ -201,8 +201,10 @@ the recorded runs. As rendered on 2026-11-26 (Chromium, headless):
 
 ## Limits
 
-1. No comparison of two recorded runs has been made on real data. One recorded run exists and
-   it was not finished when this was written; the repeats rule is tested on the tiny dataset.
+1. No comparison of two recorded runs has been made on real data. One recorded run exists
+   (`rec-20261126T075851Z-4cd51c`, finished with 3 of 3 repeats and in the registry; the
+   demonstration above was made while it had one); the repeats rule is tested on the tiny
+   dataset.
 2. Rule 3 needs `agrees_per_item` in both results. Results written before 2026-11-26 do not
    have it and fall back to rule 4.
 3. Precision and recall of the "supported" gate are read with rule 4, the cautious one.

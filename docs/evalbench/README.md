@@ -72,8 +72,9 @@ What the two files hold today, on the real dataset:
   drawn in its own dashed box titled PROVISIONAL (`RELEVANCE-JUDGE.md`).
 - The **recorded** section shows a run only when its result file is handed to the report
   (`evalbench report RESULT.json --recorded var/evalbench/recorded/run-1.recorded.json`). The
-  first full run with the real model was started on 2026-11-26; until its three repeats are
-  in, the page prints UNFINISHED above its numbers. A run on fewer than all questions prints
+  first full run with the real model finished on 2026-11-26 with its three repeats in
+  (`RECORDED-RUN-1.md`). A run whose repeats are not all in prints UNFINISHED above its
+  numbers. A run on fewer than all questions prints
   SUBSET, and every run on the present questions prints "AI-written, unreviewed questions".
 - The **comparison** section appears when two runs are named (`evalbench report RESULT.json
   --compare RUN_A RUN_B`). It shows both runs side by side, what differs in their settings,
@@ -259,8 +260,8 @@ Read these before quoting anything.
 **About the code**
 
 - The recorded tier (full runs with a model) met the real model on 2026-11-26: one question
-  end to end, twice. A full run of 12 questions and 3 repeats was started the same day; read
-  `RECORDED-RUN-1.md` for its numbers once that file exists. There is no resume: a run that
+  end to end, twice. A full run of 12 questions and 3 repeats finished the same day; read
+  `RECORDED-RUN-1.md` for its numbers and for what they may not be used for. There is no resume: a run that
   dies starts again from repeat 1 (the repeats already written stay in its file).
   Tokens are measured per question, not per stage.
 - Vector search and planned-terms search need files that exist only on the owner's machine. In
