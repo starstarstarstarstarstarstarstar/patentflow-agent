@@ -179,6 +179,40 @@ More: [what it is and how to run it](docs/evalbench/README.md) ·
 [decisions](docs/evalbench/SPEC.md) · [audit of PatentFlow](docs/AUDIT.md) ·
 [roadmap](docs/ROADMAP.md).
 
+### A second kind of document: scientific papers
+
+The benchmark and the engine are not tied to patents. [`datasets/papers-mini-v0`](datasets/papers-mini-v0/README.md)
+holds fifteen open-access arXiv papers (CC BY 4.0 or CC0, licence read from arXiv's own record
+for every paper), parsed by the engine's PDF parser, with 250 support items in 125 pairs: a
+statement that repeats its quote, and the same statement with one planted fault (a number, a
+unit, a name, a "not", an added condition). A script made them, so the right answer is known
+**by construction. No person and no model labelled anything.**
+
+On these items the rule-based checker passes 125 of 125 clean statements and rejects 79 of 125
+planted faults: every wrong number (24 of 24) and every flipped "not" (30 of 30), 25 of 30 added
+conditions, and **none of the 28 swapped names and none of the 13 swapped units**. Why, and why
+the patent controls did not show it: [`docs/prooflayer/EVAL.md`, section 7](docs/prooflayer/EVAL.md).
+What the parser gets wrong on papers (page headers inside sentences, reference lists with no
+heading, formulas): [`docs/prooflayer/INGEST-LIMITS.md`, section 6](docs/prooflayer/INGEST-LIMITS.md).
+
+### Financial filings: what a third kind of document would need (not built)
+
+Nothing below exists in this repository; it is the list of work, so nobody takes the paragraph
+for a feature. The source would be company filings on SEC EDGAR, which are public, but EDGAR's
+access rules ask each client to say who it is and to keep to a request limit, so that has to be
+read and decided before the first download. Filings are HTML with tagged numbers (inline XBRL),
+not PDF, so the engine would need an HTML parser that fills the same `Document` model, and most
+of the content is tables: a figure means nothing without its row label, its column header, the
+period ("2023" against "2022") and the scale line ("in millions"). The tags would give something
+neither patents nor papers have: for each number, a machine-readable value, unit, period and
+scale, so support items could be made by construction with faults that matter in finance (the
+right number from the wrong year, thousands for millions, a loss printed in brackets read as a
+gain). The checker would need all of that first. Today it compares numbers as printed, knows
+eleven units from battery chemistry, and has no idea of a period or a scale; and the papers
+dataset has already shown that it lets a swapped name through in a long sentence, which in a
+filing is the wrong company or the wrong line item. Until that is built and measured, no claim
+about financial documents is made here.
+
 ## What it guarantees
 
 - **No invented references.** Publication numbers, titles, assignees, inventors and text come

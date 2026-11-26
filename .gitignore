@@ -31,3 +31,6 @@ CLAUDE.archive.md
 
 # sample PDFs fetched by benchmarks/prooflayer/fetch_samples.py (other people's papers, CC BY)
 data/samples/
+
+# PDFs fetched by benchmarks/papers/fetch_papers.py (the text is in datasets/papers-mini-v0, the files are not)
+data/papers/

@@ -1,0 +1,250 @@
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0001", "pair_item": "pm0-0212", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the sample holds more than 500 units", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0002", "pair_item": "pm0-0247", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "0", "changed_to": "1", "fault_kind": "number", "item_id": "pm0-0003", "pair_item": "pm0-0021", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0004", "pair_item": "pm0-0089", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0005", "pair_item": "pm0-0012", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0006", "pair_item": "pm0-0082", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0007", "pair_item": "pm0-0009", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "MSE", "changed_to": "GPU", "fault_kind": "entity", "item_id": "pm0-0008", "pair_item": "pm0-0194", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0009", "pair_item": "pm0-0007", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0010", "pair_item": "pm0-0241", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0011", "pair_item": "pm0-0175", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the two groups are of equal size", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0012", "pair_item": "pm0-0005", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0013", "pair_item": "pm0-0179", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0014", "pair_item": "pm0-0092", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0015", "pair_item": "pm0-0060", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0016", "pair_item": "pm0-0117", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0017", "pair_item": "pm0-0038", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0018", "pair_item": "pm0-0131", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0019", "pair_item": "pm0-0024", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0020", "pair_item": "pm0-0055", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0021", "pair_item": "pm0-0003", "pair_kind": "number", "role": "clean"}
+{"changed_from": "was", "changed_to": "was not", "fault_kind": "negation", "item_id": "pm0-0022", "pair_item": "pm0-0066", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "MoE", "changed_to": "ICM", "fault_kind": "entity", "item_id": "pm0-0023", "pair_item": "pm0-0120", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "5", "changed_to": "6", "fault_kind": "number", "item_id": "pm0-0024", "pair_item": "pm0-0019", "pair_kind": "number", "role": "fault"}
+{"changed_from": "", "changed_to": "provided that the two groups are of equal size", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0025", "pair_item": "pm0-0041", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "P0F", "changed_to": "NB", "fault_kind": "entity", "item_id": "pm0-0026", "pair_item": "pm0-0096", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0027", "pair_item": "pm0-0222", "pair_kind": "number", "role": "clean"}
+{"changed_from": "eV", "changed_to": "meV", "fault_kind": "unit", "item_id": "pm0-0028", "pair_item": "pm0-0200", "pair_kind": "unit", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0029", "pair_item": "pm0-0069", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0030", "pair_item": "pm0-0218", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0031", "pair_item": "pm0-0111", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "will", "changed_to": "will not", "fault_kind": "negation", "item_id": "pm0-0032", "pair_item": "pm0-0068", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0033", "pair_item": "pm0-0093", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0034", "pair_item": "pm0-0071", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0035", "pair_item": "pm0-0074", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "", "changed_to": "only when the temperature is below 10 K", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0036", "pair_item": "pm0-0219", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "", "changed_to": "only for pressures above 3 GPa", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0037", "pair_item": "pm0-0209", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "", "changed_to": "provided that the two groups are of equal size", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0038", "pair_item": "pm0-0017", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "QSSA", "changed_to": "ODEs", "fault_kind": "entity", "item_id": "pm0-0039", "pair_item": "pm0-0125", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "WIC", "changed_to": "MacPherson", "fault_kind": "entity", "item_id": "pm0-0040", "pair_item": "pm0-0149", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0041", "pair_item": "pm0-0025", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0042", "pair_item": "pm0-0073", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0043", "pair_item": "pm0-0162", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0044", "pair_item": "pm0-0147", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "eV", "changed_to": "meV", "fault_kind": "unit", "item_id": "pm0-0045", "pair_item": "pm0-0160", "pair_kind": "unit", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0046", "pair_item": "pm0-0142", "pair_kind": "number", "role": "clean"}
+{"changed_from": "will", "changed_to": "will not", "fault_kind": "negation", "item_id": "pm0-0047", "pair_item": "pm0-0169", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0048", "pair_item": "pm0-0108", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "1", "changed_to": "2", "fault_kind": "number", "item_id": "pm0-0049", "pair_item": "pm0-0235", "pair_kind": "number", "role": "fault"}
+{"changed_from": "8", "changed_to": "9", "fault_kind": "number", "item_id": "pm0-0050", "pair_item": "pm0-0102", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0051", "pair_item": "pm0-0230", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0052", "pair_item": "pm0-0112", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0053", "pair_item": "pm0-0248", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0054", "pair_item": "pm0-0130", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0055", "pair_item": "pm0-0020", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "NHC", "changed_to": "OCD", "fault_kind": "entity", "item_id": "pm0-0056", "pair_item": "pm0-0159", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "", "changed_to": "provided that the sample holds more than 500 units", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0057", "pair_item": "pm0-0187", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0058", "pair_item": "pm0-0086", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "", "changed_to": "provided that the sample holds more than 500 units", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0059", "pair_item": "pm0-0103", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "can", "changed_to": "can not", "fault_kind": "negation", "item_id": "pm0-0060", "pair_item": "pm0-0015", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "LogP", "changed_to": "IES", "fault_kind": "entity", "item_id": "pm0-0061", "pair_item": "pm0-0137", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0062", "pair_item": "pm0-0226", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0063", "pair_item": "pm0-0245", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "was", "changed_to": "was not", "fault_kind": "negation", "item_id": "pm0-0064", "pair_item": "pm0-0116", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0065", "pair_item": "pm0-0077", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0066", "pair_item": "pm0-0022", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "", "changed_to": "only for pressures above 3 GPa", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0067", "pair_item": "pm0-0166", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0068", "pair_item": "pm0-0032", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "mm", "changed_to": "cm", "fault_kind": "unit", "item_id": "pm0-0069", "pair_item": "pm0-0029", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0070", "pair_item": "pm0-0182", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "are not", "changed_to": "are", "fault_kind": "negation", "item_id": "pm0-0071", "pair_item": "pm0-0034", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "GM", "changed_to": "PDF", "fault_kind": "entity", "item_id": "pm0-0072", "pair_item": "pm0-0132", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "can", "changed_to": "can not", "fault_kind": "negation", "item_id": "pm0-0073", "pair_item": "pm0-0042", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "", "changed_to": "only in the absence of an external field", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0074", "pair_item": "pm0-0035", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0075", "pair_item": "pm0-0214", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0076", "pair_item": "pm0-0087", "pair_kind": "number", "role": "clean"}
+{"changed_from": "0", "changed_to": "1", "fault_kind": "number", "item_id": "pm0-0077", "pair_item": "pm0-0065", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0078", "pair_item": "pm0-0161", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0079", "pair_item": "pm0-0201", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0080", "pair_item": "pm0-0188", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "", "changed_to": "only when the temperature is below 10 K", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0081", "pair_item": "pm0-0198", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "", "changed_to": "only in the absence of an external field", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0082", "pair_item": "pm0-0006", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "SNPs", "changed_to": "DMM", "fault_kind": "entity", "item_id": "pm0-0083", "pair_item": "pm0-0181", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0084", "pair_item": "pm0-0195", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0085", "pair_item": "pm0-0104", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0086", "pair_item": "pm0-0058", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "1", "changed_to": "2", "fault_kind": "number", "item_id": "pm0-0087", "pair_item": "pm0-0076", "pair_kind": "number", "role": "fault"}
+{"changed_from": "hours", "changed_to": "days", "fault_kind": "unit", "item_id": "pm0-0088", "pair_item": "pm0-0134", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0089", "pair_item": "pm0-0004", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "", "changed_to": "only in the absence of an external field", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0090", "pair_item": "pm0-0094", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0091", "pair_item": "pm0-0231", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "224", "changed_to": "225", "fault_kind": "number", "item_id": "pm0-0092", "pair_item": "pm0-0014", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0093", "pair_item": "pm0-0033", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0094", "pair_item": "pm0-0090", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0095", "pair_item": "pm0-0240", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0096", "pair_item": "pm0-0026", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0097", "pair_item": "pm0-0153", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0098", "pair_item": "pm0-0138", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0099", "pair_item": "pm0-0239", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0100", "pair_item": "pm0-0217", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "114", "changed_to": "115", "fault_kind": "number", "item_id": "pm0-0101", "pair_item": "pm0-0172", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0102", "pair_item": "pm0-0050", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0103", "pair_item": "pm0-0059", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "0.001", "changed_to": "0.002", "fault_kind": "number", "item_id": "pm0-0104", "pair_item": "pm0-0085", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0105", "pair_item": "pm0-0145", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0106", "pair_item": "pm0-0225", "pair_kind": "number", "role": "clean"}
+{"changed_from": "BSE", "changed_to": "DFPT", "fault_kind": "entity", "item_id": "pm0-0107", "pair_item": "pm0-0227", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "", "changed_to": "only when the temperature is below 10 K", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0108", "pair_item": "pm0-0048", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "DS", "changed_to": "BE", "fault_kind": "entity", "item_id": "pm0-0109", "pair_item": "pm0-0152", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0110", "pair_item": "pm0-0127", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0111", "pair_item": "pm0-0031", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "eV", "changed_to": "meV", "fault_kind": "unit", "item_id": "pm0-0112", "pair_item": "pm0-0052", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "", "changed_to": "only under periodic boundary conditions", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0113", "pair_item": "pm0-0157", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0114", "pair_item": "pm0-0183", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0115", "pair_item": "pm0-0196", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0116", "pair_item": "pm0-0064", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "LLMs", "changed_to": "CLIP", "fault_kind": "entity", "item_id": "pm0-0117", "pair_item": "pm0-0016", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "1", "changed_to": "2", "fault_kind": "number", "item_id": "pm0-0118", "pair_item": "pm0-0232", "pair_kind": "number", "role": "fault"}
+{"changed_from": "MacPherson", "changed_to": "WIC", "fault_kind": "entity", "item_id": "pm0-0119", "pair_item": "pm0-0243", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0120", "pair_item": "pm0-0023", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0121", "pair_item": "pm0-0140", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0122", "pair_item": "pm0-0213", "pair_kind": "number", "role": "clean"}
+{"changed_from": "", "changed_to": "only under periodic boundary conditions", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0123", "pair_item": "pm0-0189", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "400", "changed_to": "401", "fault_kind": "number", "item_id": "pm0-0124", "pair_item": "pm0-0168", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0125", "pair_item": "pm0-0039", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0126", "pair_item": "pm0-0236", "pair_kind": "number", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the two groups are of equal size", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0127", "pair_item": "pm0-0110", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0128", "pair_item": "pm0-0178", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "3.5", "changed_to": "3.6", "fault_kind": "number", "item_id": "pm0-0129", "pair_item": "pm0-0143", "pair_kind": "number", "role": "fault"}
+{"changed_from": "VAE", "changed_to": "SNPs", "fault_kind": "entity", "item_id": "pm0-0130", "pair_item": "pm0-0054", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0131", "pair_item": "pm0-0018", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0132", "pair_item": "pm0-0072", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "only for pressures above 3 GPa", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0133", "pair_item": "pm0-0197", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0134", "pair_item": "pm0-0088", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0135", "pair_item": "pm0-0154", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "2", "changed_to": "3", "fault_kind": "number", "item_id": "pm0-0136", "pair_item": "pm0-0148", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0137", "pair_item": "pm0-0061", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "only in the absence of an external field", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0138", "pair_item": "pm0-0098", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0139", "pair_item": "pm0-0190", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0140", "pair_item": "pm0-0121", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "", "changed_to": "only under periodic boundary conditions", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0141", "pair_item": "pm0-0203", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "31", "changed_to": "32", "fault_kind": "number", "item_id": "pm0-0142", "pair_item": "pm0-0046", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0143", "pair_item": "pm0-0129", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0144", "pair_item": "pm0-0238", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "only when the temperature is below 10 K", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0145", "pair_item": "pm0-0105", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0146", "pair_item": "pm0-0246", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "BE", "changed_to": "IOML", "fault_kind": "entity", "item_id": "pm0-0147", "pair_item": "pm0-0044", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0148", "pair_item": "pm0-0136", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0149", "pair_item": "pm0-0040", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "1", "changed_to": "2", "fault_kind": "number", "item_id": "pm0-0150", "pair_item": "pm0-0223", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0151", "pair_item": "pm0-0208", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0152", "pair_item": "pm0-0109", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0153", "pair_item": "pm0-0097", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "can", "changed_to": "can not", "fault_kind": "negation", "item_id": "pm0-0154", "pair_item": "pm0-0135", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "", "changed_to": "only for pressures above 3 GPa", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0155", "pair_item": "pm0-0193", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0156", "pair_item": "pm0-0224", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0157", "pair_item": "pm0-0113", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "CVD", "changed_to": "CMR", "fault_kind": "entity", "item_id": "pm0-0158", "pair_item": "pm0-0176", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0159", "pair_item": "pm0-0056", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0160", "pair_item": "pm0-0045", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "10", "changed_to": "11", "fault_kind": "number", "item_id": "pm0-0161", "pair_item": "pm0-0078", "pair_kind": "number", "role": "fault"}
+{"changed_from": "ResNet18", "changed_to": "AGG", "fault_kind": "entity", "item_id": "pm0-0162", "pair_item": "pm0-0043", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "", "changed_to": "only in the absence of an external field", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0163", "pair_item": "pm0-0191", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "10", "changed_to": "11", "fault_kind": "number", "item_id": "pm0-0164", "pair_item": "pm0-0216", "pair_kind": "number", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0165", "pair_item": "pm0-0207", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0166", "pair_item": "pm0-0067", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0167", "pair_item": "pm0-0177", "pair_kind": "unit", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0168", "pair_item": "pm0-0124", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0169", "pair_item": "pm0-0047", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0170", "pair_item": "pm0-0171", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the sample holds more than 500 units", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0171", "pair_item": "pm0-0170", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0172", "pair_item": "pm0-0101", "pair_kind": "number", "role": "clean"}
+{"changed_from": "ZSL", "changed_to": "VGG19", "fault_kind": "entity", "item_id": "pm0-0173", "pair_item": "pm0-0249", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0174", "pair_item": "pm0-0205", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "only under periodic boundary conditions", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0175", "pair_item": "pm0-0011", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0176", "pair_item": "pm0-0158", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0177", "pair_item": "pm0-0167", "pair_kind": "unit", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0178", "pair_item": "pm0-0128", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "P0F", "changed_to": "NB", "fault_kind": "entity", "item_id": "pm0-0179", "pair_item": "pm0-0013", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0180", "pair_item": "pm0-0211", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0181", "pair_item": "pm0-0083", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0182", "pair_item": "pm0-0070", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "1", "changed_to": "2", "fault_kind": "number", "item_id": "pm0-0183", "pair_item": "pm0-0114", "pair_kind": "number", "role": "fault"}
+{"changed_from": "", "changed_to": "only when the temperature is below 10 K", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0184", "pair_item": "pm0-0228", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0185", "pair_item": "pm0-0210", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0186", "pair_item": "pm0-0234", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0187", "pair_item": "pm0-0057", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0188", "pair_item": "pm0-0080", "pair_kind": "unit", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0189", "pair_item": "pm0-0123", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0190", "pair_item": "pm0-0139", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0191", "pair_item": "pm0-0163", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0192", "pair_item": "pm0-0233", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0193", "pair_item": "pm0-0155", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0194", "pair_item": "pm0-0008", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "can", "changed_to": "can not", "fault_kind": "negation", "item_id": "pm0-0195", "pair_item": "pm0-0084", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0196", "pair_item": "pm0-0115", "pair_kind": "unit", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0197", "pair_item": "pm0-0133", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0198", "pair_item": "pm0-0081", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0199", "pair_item": "pm0-0204", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0200", "pair_item": "pm0-0028", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "768", "changed_to": "769", "fault_kind": "number", "item_id": "pm0-0201", "pair_item": "pm0-0079", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0202", "pair_item": "pm0-0237", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0203", "pair_item": "pm0-0141", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the sample holds more than 500 units", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0204", "pair_item": "pm0-0199", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "SCNO", "changed_to": "SOFCs", "fault_kind": "entity", "item_id": "pm0-0205", "pair_item": "pm0-0174", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "0", "changed_to": "1", "fault_kind": "number", "item_id": "pm0-0206", "pair_item": "pm0-0215", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0207", "pair_item": "pm0-0165", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "will", "changed_to": "will not", "fault_kind": "negation", "item_id": "pm0-0208", "pair_item": "pm0-0151", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0209", "pair_item": "pm0-0037", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "LPMs", "changed_to": "GPT", "fault_kind": "entity", "item_id": "pm0-0210", "pair_item": "pm0-0185", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0211", "pair_item": "pm0-0180", "pair_kind": "negation", "role": "clean"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0212", "pair_item": "pm0-0001", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "2", "changed_to": "3", "fault_kind": "number", "item_id": "pm0-0213", "pair_item": "pm0-0122", "pair_kind": "number", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0214", "pair_item": "pm0-0075", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0215", "pair_item": "pm0-0206", "pair_kind": "number", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0216", "pair_item": "pm0-0164", "pair_kind": "number", "role": "clean"}
+{"changed_from": "CPs", "changed_to": "HPs", "fault_kind": "entity", "item_id": "pm0-0217", "pair_item": "pm0-0100", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "HE", "changed_to": "UK", "fault_kind": "entity", "item_id": "pm0-0218", "pair_item": "pm0-0030", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0219", "pair_item": "pm0-0036", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0220", "pair_item": "pm0-0221", "pair_kind": "unit", "role": "clean"}
+{"changed_from": "%", "changed_to": "ppm", "fault_kind": "unit", "item_id": "pm0-0221", "pair_item": "pm0-0220", "pair_kind": "unit", "role": "fault"}
+{"changed_from": "64.98", "changed_to": "64.99", "fault_kind": "number", "item_id": "pm0-0222", "pair_item": "pm0-0027", "pair_kind": "number", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0223", "pair_item": "pm0-0150", "pair_kind": "number", "role": "clean"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0224", "pair_item": "pm0-0156", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "10", "changed_to": "11", "fault_kind": "number", "item_id": "pm0-0225", "pair_item": "pm0-0106", "pair_kind": "number", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0226", "pair_item": "pm0-0062", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0227", "pair_item": "pm0-0107", "pair_kind": "entity", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0228", "pair_item": "pm0-0184", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0229", "pair_item": "pm0-0250", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "PDE", "changed_to": "ETS", "fault_kind": "entity", "item_id": "pm0-0230", "pair_item": "pm0-0051", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "PDF", "changed_to": "ODE", "fault_kind": "entity", "item_id": "pm0-0231", "pair_item": "pm0-0091", "pair_kind": "entity", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0232", "pair_item": "pm0-0118", "pair_kind": "number", "role": "clean"}
+{"changed_from": "SCNO", "changed_to": "SOFCs", "fault_kind": "entity", "item_id": "pm0-0233", "pair_item": "pm0-0192", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "are not", "changed_to": "are", "fault_kind": "negation", "item_id": "pm0-0234", "pair_item": "pm0-0186", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0235", "pair_item": "pm0-0049", "pair_kind": "number", "role": "clean"}
+{"changed_from": "11", "changed_to": "12", "fault_kind": "number", "item_id": "pm0-0236", "pair_item": "pm0-0126", "pair_kind": "number", "role": "fault"}
+{"changed_from": "", "changed_to": "only for pressures above 3 GPa", "condition_has_number": true, "fault_kind": "added_condition", "item_id": "pm0-0237", "pair_item": "pm0-0202", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "ICM", "changed_to": "SBM", "fault_kind": "entity", "item_id": "pm0-0238", "pair_item": "pm0-0144", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "OCD", "changed_to": "NHC", "fault_kind": "entity", "item_id": "pm0-0239", "pair_item": "pm0-0099", "pair_kind": "entity", "role": "fault"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0240", "pair_item": "pm0-0095", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0241", "pair_item": "pm0-0010", "pair_kind": "negation", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0242", "pair_item": "pm0-0244", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0243", "pair_item": "pm0-0119", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "only under periodic boundary conditions", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0244", "pair_item": "pm0-0242", "pair_kind": "added_condition", "role": "fault"}
+{"changed_from": "were", "changed_to": "were not", "fault_kind": "negation", "item_id": "pm0-0245", "pair_item": "pm0-0063", "pair_kind": "negation", "role": "fault"}
+{"changed_from": "are", "changed_to": "are not", "fault_kind": "negation", "item_id": "pm0-0246", "pair_item": "pm0-0146", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0247", "pair_item": "pm0-0002", "pair_kind": "added_condition", "role": "clean"}
+{"changed_from": "is", "changed_to": "is not", "fault_kind": "negation", "item_id": "pm0-0248", "pair_item": "pm0-0053", "pair_kind": "negation", "role": "fault"}
+{"changed_from": null, "changed_to": null, "fault_kind": null, "item_id": "pm0-0249", "pair_item": "pm0-0173", "pair_kind": "entity", "role": "clean"}
+{"changed_from": "", "changed_to": "provided that the two groups are of equal size", "condition_has_number": false, "fault_kind": "added_condition", "item_id": "pm0-0250", "pair_item": "pm0-0229", "pair_kind": "added_condition", "role": "fault"}

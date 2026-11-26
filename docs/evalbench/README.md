@@ -329,3 +329,23 @@ All six lines are met since the push of 2026-11-25.
 | `ui/evalbench_label.py` | the labelling page |
 | `benchmarks/evalbench/` | scripts run by hand: corpus build, the draw, question drafts, pool overlap, screenshots |
 | `tests/test_evalbench_*.py` | the tests; `tests/evalbench_dummy.py` is the dummy adapter and tiny dataset |
+
+## A second dataset: `papers-mini-v0` (support items by construction, no label)
+
+`datasets/papers-mini-v0` holds fifteen open-access arXiv papers and 250 support items made by a
+script: 125 statements that repeat their quote, and the same 125 with one planted fault of a
+known kind. Read `datasets/papers-mini-v0/README.md` before quoting anything from it. Three
+things in the harness changed so that a second dataset fits:
+
+- **Faults by kind.** A facts file may carry `planted_fault_kinds` (item id to kind). The
+  constructed controls of a result then also hold `by_fault_kind` and `clean_failed`. A facts
+  file without it gives exactly the block it gave before. The kinds must name every planted item
+  and no other, or the block is withheld with the reason.
+- **`evalbench.planted`** plants the faults: pure functions, no model, no random numbers.
+- **`evalbench validate`** no longer prints STALE for a recorded run that is about another
+  dataset. It counts those on its last line ("about another dataset: N"). A file named with
+  `--recorded` is still checked in full.
+
+The ProofLayer adapter can now judge a support item (`judge_support`), so the reproducible tier
+runs against the engine without PatentFlow in between. Results: `docs/prooflayer/EVAL.md`,
+section 7.

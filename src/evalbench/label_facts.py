@@ -53,6 +53,10 @@ class LabelFacts(BaseModel):
     # Constructed items, split by how they were written.
     clean_items: tuple[str, ...]
     planted_fault_items: tuple[str, ...]
+    # Optional: the KIND of fault each planted item carries ("number", "negation", ...). When
+    # given it must name every planted item and no other, and the result then also counts the
+    # controls kind by kind. A dataset whose faults were written by hand may leave it out.
+    planted_fault_kinds: dict[str, str] = Field(default_factory=dict)
     # The attention check uses only planted faults the labeller met ALONE (no AI consulted).
     # "read only": the statement differs from the quote and only reading finds it.
     # "announced": the labelling page itself says something is wrong (no passage at the address).
@@ -96,6 +100,27 @@ def _caught(item_ids: Sequence[str], labels: Mapping[str, str]) -> list[str]:
     return [i for i in item_ids if labels[i] != PASS]
 
 
+def by_fault_kind(kinds: Mapping[str, str], predicted: Mapping[str, str]) -> dict:
+    """Planted faults counted kind by kind: how many, how many rejected, which got through.
+
+    `verdicts` holds the system's own words for the items of that kind. "Rejected" means any
+    verdict other than "supported", the same rule as the total above it.
+    """
+    out: dict[str, dict] = {}
+    for kind in sorted(set(kinds.values())):
+        ids = sorted(i for i, k in kinds.items() if k == kind)
+        verdicts: dict[str, int] = {}
+        for item_id in ids:
+            verdicts[predicted[item_id]] = verdicts.get(predicted[item_id], 0) + 1
+        out[kind] = {
+            "total": len(ids),
+            "rejected": sum(predicted[i] != PASS for i in ids),
+            "passed": [i for i in ids if predicted[i] == PASS],
+            "verdicts": dict(sorted(verdicts.items())),
+        }
+    return out
+
+
 def beside_the_score(
     facts_path: Path | str | None,
     *,
@@ -135,6 +160,13 @@ def beside_the_score(
             "the label facts file does not split exactly the constructed items of this dataset "
             f"({len(clean | planted)} listed, {len(constructed)} constructed)"
         )
+    kinds = dict(facts.planted_fault_kinds)
+    if kinds and set(kinds) != planted:
+        return not_recorded(
+            "the label facts file gives a fault kind for "
+            f"{len(kinds)} items but lists {len(planted)} planted faults; a table by fault kind "
+            "would leave items out or count items that carry no fault"
+        )
     listed = (
         set(facts.attention_read_only_items)
         | set(facts.attention_announced_items)
@@ -164,19 +196,25 @@ def beside_the_score(
     read_only = met_alone(facts.attention_read_only_items)
     announced = met_alone(facts.attention_announced_items)
     caught_final = _caught(read_only, final)
+    controls: dict = {
+        "measured_against": BY_CONSTRUCTION,
+        "clean_total": len(clean),
+        "clean_passed": sum(predicted[i] == PASS for i in clean),
+        "planted_total": len(planted),
+        "planted_rejected": sum(predicted[i] != PASS for i in planted),
+        "planted_passed": sorted(i for i in planted if predicted[i] == PASS),
+    }
+    if kinds:
+        # Only when the facts file names the kinds: a result for a dataset without them keeps
+        # exactly the block it always had, so old result files and new ones compare cleanly.
+        controls["clean_failed"] = sorted(i for i in clean if predicted[i] != PASS)
+        controls["by_fault_kind"] = by_fault_kind(kinds, predicted)
     return {
         "status": "recorded",
         "reason": None,
         "source": facts.source,
         "written": facts.written,
-        "constructed_controls": {
-            "measured_against": BY_CONSTRUCTION,
-            "clean_total": len(clean),
-            "clean_passed": sum(predicted[i] == PASS for i in clean),
-            "planted_total": len(planted),
-            "planted_rejected": sum(predicted[i] != PASS for i in planted),
-            "planted_passed": sorted(i for i in planted if predicted[i] == PASS),
-        },
+        "constructed_controls": controls,
         "attention_check": {
             "measured_against": (
                 "by construction: planted faults the labeller met alone, without asking an AI"

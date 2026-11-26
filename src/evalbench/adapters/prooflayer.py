@@ -53,8 +53,9 @@ from evalbench.adapters.base import (
     QuestionRun,
     RankedDocs,
     RetrieverSkipped,
+    SupportVerdict,
 )
-from evalbench.schema import CorpusDocument, QuestionItem, SupportLabel
+from evalbench.schema import CorpusDocument, QuestionItem, SupportItem, SupportLabel
 from prooflayer.chunk import StructureChunker
 from prooflayer.generate import (
     DEFAULT_CONTEXT_CHARS,
@@ -64,7 +65,16 @@ from prooflayer.generate import (
     QuoteGenerator,
 )
 from prooflayer.ingest import PlainTextParser
-from prooflayer.models import AbstainReason, Answer, Chunk, Claim, RetrievalQuery, SearchFilter
+from prooflayer.models import (
+    AbstainReason,
+    Answer,
+    Chunk,
+    Claim,
+    Evidence,
+    RetrievalQuery,
+    SearchFilter,
+    SourceSpan,
+)
 from prooflayer.pipeline import answer_question
 from prooflayer.retrieve import (
     RRF_K,
@@ -460,6 +470,54 @@ class ProofLayerAdapter(Adapter):
             where=SearchFilter(collection=COLLECTION),
         )
         return answer, {}, None
+
+    # ------------------------------------------------------------------ (b) support
+    def judge_support(self, item: SupportItem) -> SupportVerdict:
+        """The engine's rule verifier on one support item. No model, no store, no corpus.
+
+        The item carries its own passage text, so the passage becomes ONE engine chunk and the
+        statement ONE unverified engine claim with its quote. This is the same `RuleVerifier`
+        the engine's pipeline runs on a model's claims, reached with nothing of PatentFlow in
+        between. (PatentFlow's adapter reaches the same rules through its bridge, so on one
+        item the two adapters are expected to agree; a difference would be a wiring bug.)
+        """
+        if not item.passage_text:
+            # None = nothing exists at the cited address. An empty text cannot be an engine
+            # chunk (a chunk holds at least one character) and cannot hold a quote either.
+            return SupportVerdict(
+                item_id=item.item_id,
+                label=SupportLabel.invalid_citation,
+                detail="failed: citation_exists",
+            )
+        chunk = Chunk(
+            chunk_id=item.passage_id,
+            document_id=item.doc_id,
+            ordinal=0,
+            text=item.passage_text,
+            # One span over the whole text. The page number is made up: a benchmark passage
+            # has no page, and the verdict does not depend on it.
+            spans=[
+                SourceSpan(
+                    document_id=item.doc_id,
+                    page_number=1,
+                    char_start=0,
+                    char_end=len(item.passage_text),
+                )
+            ],
+            chunker="evalbench_item",
+        )
+        claim = Claim(
+            claim_id=item.item_id,
+            statement=item.statement,
+            evidence=[Evidence(chunk_id=chunk.chunk_id, document_id=item.doc_id, quote=item.quote)],
+        )
+        checked = RuleVerifier().verify(claim, {chunk.chunk_id: chunk})
+        failed = [c.name for c in checked.checks if not c.passed]
+        return SupportVerdict(
+            item_id=item.item_id,
+            label=SupportLabel(checked.support.value),
+            detail=("failed: " + ", ".join(failed)) if failed else "all checks passed",
+        )
 
     def run_question(self, question: QuestionItem) -> QuestionRun:
         """The engine's pipeline on one question, over the dataset corpus."""

@@ -24,7 +24,7 @@ from pathlib import Path
 
 from evalbench.adapters import AdapterError, load_adapter
 from evalbench.compare import compare, format_markdown, format_table
-from evalbench.io import DatasetError
+from evalbench.io import DatasetError, load_manifest
 from evalbench.label_facts import DEFAULT_FACTS_FILE
 from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions, top_up_pools
 from evalbench.recorded import (
@@ -68,17 +68,30 @@ def cmd_validate(args: argparse.Namespace) -> int:
     if args.recorded_dir.is_dir():
         files += sorted(args.recorded_dir.glob("*.recorded.json"))
     stale = 0
+    elsewhere = 0
+    named = {Path(p) for p in (args.recorded or [])}
+    this_dataset = load_manifest(args.dataset).name if report.ok else None
     for path in files:
         result = load_result(path)
         if result["tier"] != "recorded":
             print(f"NOTE     {path}: a reproducible result, not checked for staleness")
+            continue
+        about = (result.get("dataset") or {}).get("name")
+        if path not in named and this_dataset is not None and about != this_dataset:
+            # The folder of recorded runs is shared by every dataset in the repository. A run
+            # about ANOTHER dataset is not out of date, it is about something else: count
+            # it and say nothing more. A file named with --recorded is still checked in full,
+            # because then somebody asked "does THIS file describe THIS dataset?".
+            elsewhere += 1
             continue
         reasons = stale_reasons(result, args.dataset)
         stale += bool(reasons)
         for reason in reasons:
             print(f"STALE    {path}: {reason}")
     if files:
-        print(f"recorded results checked: {len(files)}, stale: {stale}")
+        checked = len(files) - elsewhere
+        other = f", about another dataset: {elsewhere}" if elsewhere else ""
+        print(f"recorded results checked: {checked}, stale: {stale}{other}")
     return 0 if report.ok else 1
 
 

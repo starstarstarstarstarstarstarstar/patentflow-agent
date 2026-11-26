@@ -660,3 +660,108 @@ out lower, the default goes back to `off`. The run on all 12 questions with 3 re
 
 A result file is never overwritten: move the old `var/evalbench/recorded/step15-*.recorded.json`
 aside first. The recorded runs need the model and about 9 minutes each on this machine.
+
+## 7. A second kind of document: scientific papers (build step 16, 2026-11-26)
+
+**Every figure in this section is BY CONSTRUCTION. No person and no model judged an item.**
+A script made each statement from its quote, so which item is clean and which carries a fault
+is known without a label. This is not an expert figure and must not be quoted as accuracy.
+
+### What was run
+
+`datasets/papers-mini-v0`: fifteen arXiv papers (13 CC BY 4.0, 2 CC0 1.0), parsed by
+`PdfParser` and cut by `StructureChunker`, 945 passages. 250 support items in 125 pairs. The
+two items of a pair share a quote. The clean one states the quote word for word. The fault one
+states it with one planted change of a known kind. How the dataset is made and what it cannot
+show: `datasets/papers-mini-v0/README.md`.
+
+Three runs of `evalbench run`, no model: PatentFlow's adapter on its old path
+(`PATENTFLOW_ENGINE_RETRIEVAL=off`), PatentFlow's adapter on the engine, and the ProofLayer
+adapter, which got its own support judge in this step (the engine's `RuleVerifier` on an engine
+claim, nothing of PatentFlow in between). All three reach the same rule code (rules version 4),
+so three equal columns are the expected result. They check the wiring, not three checkers.
+
+### The table
+
+| | PatentFlow (old path) | PatentFlow (on the engine) | ProofLayer |
+|---|---|---|---|
+| clean items passed | 125 of 125 | 125 of 125 | 125 of 125 |
+| planted faults rejected | 79 of 125 | 79 of 125 | 79 of 125 |
+| &nbsp;&nbsp;number | 24 of 24 | 24 of 24 | 24 of 24 |
+| &nbsp;&nbsp;unit | 0 of 13 | 0 of 13 | 0 of 13 |
+| &nbsp;&nbsp;entity | 0 of 28 | 0 of 28 | 0 of 28 |
+| &nbsp;&nbsp;negation | 30 of 30 | 30 of 30 | 30 of 30 |
+| &nbsp;&nbsp;added_condition | 25 of 30 | 25 of 30 | 25 of 30 |
+
+The same 46 faults got through in all three runs. "Rejected" means any verdict other than
+`supported`. The verdicts on the planted faults (the same in all three):
+
+| fault kind | supported (the fault got through) | partial | unsupported |
+|---|---|---|---|
+| number | 0 | 0 | 24 |
+| unit | 13 | 0 | 0 |
+| entity | 28 | 0 | 0 |
+| negation | 0 | 2 | 28 |
+| added_condition | 5 | 10 | 15 |
+
+### Losses: two kinds of fault are not caught at all
+
+**Entity, 0 of 28.** A statement that swaps one name for another (DFT for GGA, the name of one
+model for another) is passed every time. The reason is in `check_support`
+(`src/prooflayer/verify/rules.py`): the check `terms_supported` passes when at least 8 in 10 of
+the statement's content words are in the quote. Counted on these items: a fault statement has
+5 to 27 content words (median 12.5) and the swap leaves at most 2 of them outside the quote; the
+lowest share seen was 0.800, which passes. The constructed statements of the patent dataset are
+labels with a median of 2.5 content words ("Material: hard carbon anode material"), where one
+wrong word is a large share. A hand-made probe outside the dataset agrees: the statement
+"Method: GGA" against a quote that says DFT is `unsupported`. **So the 18 of 20 planted faults
+rejected on the patent dataset says nothing about sentence-long statements. On those, a
+one-word swap passes.**
+
+**Unit, 0 of 13.** The check `units_supported` compares eleven units from battery chemistry
+(`UNITS` in the same file: nm, μm, °C, K, h, min, %, wt%, mAh/g, mol/L, m2/g) and asks only
+whether each unit OF THE STATEMENT is in the quote. The 13 items hold four swaps: % to ppm (8),
+eV to meV (3), hours to days (1), mm to cm (1). In each, the new unit is one the list does not
+know, so the statement has no unit the quote lacks. A hand-made probe outside the dataset, nm to
+μm, both in the list, is `unsupported`. Not in the dataset, so not counted: any swap between two
+units the checker knows.
+
+**Added condition, 25 of 30.** All 15 clauses that bring a number are rejected (the number is
+not in the quote). Of the 15 clauses with no number, 10 are rejected by the share of words and
+5 pass: in a long sentence, a clause of four or five words stays under the 2 in 10 allowance.
+
+### Wins
+
+- **Clean items, 125 of 125.** Reference numbers, flattened formulas and odd characters in the
+  text of a paper did not make the checker refuse a statement that repeats its quote. This is
+  the easiest test there is (dataset README, limit 1).
+- **Number 24 of 24 and negation 30 of 30.** The two checks that do not depend on a word list
+  from chemistry carried over to papers unchanged.
+
+### What this does not show
+
+- Not accuracy on papers. There is no label. A planted fault is the simplest wrong statement.
+- Nothing about a fair paraphrase: no clean item rewords its quote.
+- Nothing about parsing: a quote is copied from the parsed text, errors included.
+- Not that the checker is "63% effective". 79 of 125 depends on how many items of each kind the
+  script made. Read the rows, not the total.
+- Fifteen papers chosen by a rule, not at random.
+
+### What was decided
+
+The checker was NOT changed in this step. A fix made now would be shaped on the same 125 faults
+it would then be scored on. What a later step should do: split `papers-mini-v0` by paper, shape
+the rule on one half, report on the other, keep 20 of 20 and 18 of 20 on the patent controls
+and the expert figure, bump `VERIFIER_VERSION`. Candidates, none tried: every name with two
+capitals in the statement must be in the quote; a unit after a number is compared as written,
+not through a list.
+
+### Reproduce
+
+```bash
+D=datasets/papers-mini-v0; F=$D/construction_facts.json; R=var/evalbench/papers; mkdir -p $R
+PATENTFLOW_ENGINE_RETRIEVAL=off .venv/bin/evalbench run --dataset $D --label-facts $F --adapter patentflow --out $R/papers-patentflow-old-path.json
+PATENTFLOW_ENGINE_RETRIEVAL=on  .venv/bin/evalbench run --dataset $D --label-facts $F --adapter patentflow --out $R/papers-patentflow-on-engine.json
+.venv/bin/evalbench run --dataset $D --label-facts $F --adapter evalbench.adapters.prooflayer:ProofLayerAdapter --out $R/papers-prooflayer.json
+.venv/bin/python benchmarks/papers/papers_table.py $R/papers-patentflow-old-path.json $R/papers-patentflow-on-engine.json $R/papers-prooflayer.json
+```

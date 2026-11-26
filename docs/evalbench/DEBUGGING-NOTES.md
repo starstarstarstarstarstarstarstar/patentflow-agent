@@ -805,3 +805,43 @@ exactly zero on everything is a reason to check the plumbing before believing th
 **Exercise.** One chunk of 1,200 characters holds three benchmark passages. The model quotes
 a sentence from the second. Which id must the adapter hand over, and what would go wrong if
 it handed over the id of the first passage in the chunk?
+
+## 26. The "wrong number" fault was planted in a reference number (2026-11-26)
+
+**What happened, in plain English.** The script that plants faults for `datasets/papers-mini-v0`
+changes one number of a sentence. It was told to leave reference numbers alone, such as `[12]`.
+In the first build it turned `[11, 40, 47]` into `[11, 41, 47]`. That is not a fault in what the
+sentence says: the sentence says the same thing and points at a different paper. An item like
+that would have been counted as "a planted fault", and a checker that rejected it would have
+been praised for nothing.
+
+**The cause.** The rule was one regular expression with a "lookbehind": a test on the ONE
+character in front of the number. In front of 12 in `[12]` there is a bracket, so 12 was left
+alone. In front of 40 in `[11, 40, 47]` there is a space. A lookbehind cannot ask "am I
+somewhere inside a bracket?"; it can only look at a fixed number of characters.
+
+**Where.** `src/evalbench/planted.py`, function `plant_number`, the pattern `_NUMBER`.
+
+**How it was reproduced.** Not by a test at first: by READING the 24 number faults of the first
+build before any checker was run on them. Then by one line:
+`plant("number", "... adolescents [11, 40, 47] in most cases.")` returned a statement with 41.
+
+**The failing test.** `tests/test_evalbench_planted.py::
+test_number_fault_leaves_every_number_of_a_reference_list_alone`. Seen failing with
+`assert Planted(statement='... [11, 41, 47] in most cases.', ...) is None`.
+Three more tests in the same block failed for three more wrong faults found the same way:
+"GPT-4V" read as 4 volts, "202K video clips" read as 202 kelvin, and a table caption used as a
+sentence.
+
+**The fix.** The brackets are found first, as stretches of the sentence
+(`_SQUARE_BRACKETS = \[[^\]]*\]`), and a number that starts inside one is skipped. Verified:
+the four tests pass, the dataset was rebuilt (250 items, down from 254), and the number faults
+were read again: no reference number among them.
+
+**The lesson.** A generator of test items is an instrument, and an instrument is checked
+before it is used. Had the checker been run first, "24 of 24 number faults rejected" would have
+looked fine and held two items that were not faults.
+
+**Exercise.** `re.search(r"(?<!\[)\d+", "[7] and [8, 9]")` finds a number. Which one, and why
+that one and not 7? Then write the two lines that skip every number inside square brackets
+without a lookbehind.

@@ -1,0 +1,41 @@
+{
+  "description": "Fifteen open-access arXiv papers (CC BY 4.0 or CC0 1.0), parsed by the engine, with support items whose answer is known by construction. No human label.",
+  "files": {
+    "README.md": {
+      "records": null,
+      "sha256": "6731fcb9bdd26255e2e55c907939cb69bcfac65fd85d76d61a834552f8e97dc9"
+    },
+    "SOURCES.md": {
+      "records": null,
+      "sha256": "739a5410cd9b3edfd65a0c0e03301592ab5b5c9a81ee7c584dfe284c9929718e"
+    },
+    "build_info.json": {
+      "records": null,
+      "sha256": "8d34069b84ee942a5ad8a28f9886dd672614ec78eb1e2d3457a1718678c87fe5"
+    },
+    "construction.jsonl": {
+      "records": 250,
+      "sha256": "6988877aa9484c47ad1fac1d92ac4ddfaa52c61d5b8ae863aaa0f34917c9ca30"
+    },
+    "construction_facts.json": {
+      "records": null,
+      "sha256": "6c341c0801dd1bda1fa2c5ca5ca52431d267bbe79f6b7f4e0febbaf2f47e49b5"
+    },
+    "corpus.jsonl.gz": {
+      "records": 15,
+      "sha256": "d8630bbf181b10e0d0c0df07a3ded65c607afc8124ab9a73958e32644b9e38fa"
+    },
+    "sources.json": {
+      "records": null,
+      "sha256": "6327e3a56834041013a823073aedbc36d3f0cf50f739f78e4e5980e01eb1be3d"
+    },
+    "support_items.jsonl": {
+      "records": 250,
+      "sha256": "508d50cb6a3a478916779df361c7f9f09adbb9025fc381cce531ffd0445a7e1b"
+    }
+  },
+  "guide_version": "none",
+  "name": "papers-mini-v0",
+  "schema_version": 1,
+  "version": "0.1.0"
+}
