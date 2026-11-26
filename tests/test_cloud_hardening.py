@@ -366,7 +366,7 @@ def test_the_service_refuses_to_start_on_a_database_without_its_tables(postgres_
         create_app(CloudSettings(database_url=postgres_url))
 
 
-def test_create_admin_makes_an_admin_and_promotes_an_existing_account(cloud):
+def test_create_admin_makes_an_admin_who_can_sign_in(cloud):
     from prooflayer_cloud.__main__ import create_admin
 
     said = create_admin(cloud.settings, "Root@Example.org", PASSWORD)
@@ -374,13 +374,6 @@ def test_create_admin_makes_an_admin_and_promotes_an_existing_account(cloud):
     _, headers, body = cloud.sign_in("root@example.org")
     assert body["user"]["role"] == "admin"
     assert cloud.client().get("/v1/admin/users", headers=headers).status_code == 200
-
-    ada = cloud.sign_up("ada@example.org")
-    assert create_admin(cloud.settings, "ada@example.org", None).startswith("promoted")
-    assert {u["email"]: u["role"] for u in cloud.rows("users")}["ada@example.org"] == "admin"
-    cloud.sign_in("ada@example.org")  # her own password still works: it was not reset
-    assert ada["role"] == "user"
-
     with pytest.raises(ValidationError):  # the sign-up rules hold here too
         create_admin(cloud.settings, "weak@example.org", "short")
 

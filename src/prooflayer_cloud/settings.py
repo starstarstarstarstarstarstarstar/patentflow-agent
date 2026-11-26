@@ -48,9 +48,8 @@ class CloudSettings(BaseSettings):
     access_ttl_s: int = Field(15 * 60, ge=30, le=24 * 3600)
     refresh_ttl_s: int = Field(14 * 24 * 3600, ge=60, le=90 * 24 * 3600)
 
-    # A refresh token works once. A second use this soon after the first is refused without
-    # ending the session (two tabs refreshing together); later than this, the session ends.
-    refresh_reuse_grace_s: int = Field(10, ge=0, le=60)
+    # However often it is refreshed, a session ends this long after the sign-in (30 days).
+    session_max_age_s: int = Field(30 * 24 * 3600, ge=300)
 
     # argon2id cost. The defaults are the library's (64 MiB, 3 passes, 4 lanes). The lower
     # bounds are the smallest setting OWASP lists (19 MiB, 2 passes): nothing weaker can be set.

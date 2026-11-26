@@ -12,6 +12,7 @@ from datetime import datetime
 from typing import Annotated, Any, Literal
 
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -34,13 +35,17 @@ Id = Annotated[str, StringConstraints(pattern=ID_PATTERN)]
 # Lower-cased and trimmed before it is checked, so one person cannot hold two accounts that
 # differ only in capital letters. The pattern only asks for something@something.something:
 # whether the address really receives mail is not checked (no mail is sent by this service).
+# Printable ASCII only (`!-?A-~` is every such character except `@`): no zero byte or control
+# character reaches the database, lower-casing cannot make the text longer than the column,
+# and two addresses cannot differ only in look-alike letters of another alphabet. The price:
+# an address with letters outside ASCII is refused.
 Email = Annotated[
     str,
     StringConstraints(
         strip_whitespace=True,
         to_lower=True,
         max_length=EMAIL_MAX_CHARS,
-        pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
+        pattern=r"^[!-?A-~]+@[!-?A-~]+\.[!-?A-~]+$",
     ),
 ]
 
@@ -49,10 +54,32 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
 
+def storable(text: str, *, what: str) -> str:
+    """Refuse text that passes as a JSON string but cannot be stored or hashed.
+
+    PostgreSQL refuses a zero byte inside text, and half of a two-part character (a "lone
+    surrogate") cannot be turned into bytes at all. Both used to travel past validation and
+    fail deeper down as a 500. Tab and line breaks are ordinary in a question and stay.
+    """
+    for char in text:
+        code = ord(char)
+        if (code < 32 and char not in "\t\n\r") or code == 127 or 0xD800 <= code <= 0xDFFF:
+            raise ValueError(f"the {what} holds a character that cannot be stored")
+    return text
+
+
+def _storable_password(value: SecretStr) -> SecretStr:
+    storable(value.get_secret_value(), what="password")
+    return value
+
+
+Password = Annotated[SecretStr, AfterValidator(_storable_password)]
+
+
 class SignUpIn(StrictModel):
     email: Email
     # SecretStr: printing the model (in a log, in a traceback) shows ********, not the password.
-    password: SecretStr = Field(min_length=PASSWORD_MIN_CHARS, max_length=PASSWORD_MAX_CHARS)
+    password: Password = Field(min_length=PASSWORD_MIN_CHARS, max_length=PASSWORD_MAX_CHARS)
 
     @model_validator(mode="after")
     def _password_is_not_the_email(self) -> SignUpIn:
@@ -65,7 +92,7 @@ class SignInIn(StrictModel):
     email: Email
     # No minimum here on purpose: the rule for NEW passwords may change, and an old password
     # must still be able to sign in. The maximum stays (see PASSWORD_MAX_CHARS).
-    password: SecretStr = Field(min_length=1, max_length=PASSWORD_MAX_CHARS)
+    password: Password = Field(min_length=1, max_length=PASSWORD_MAX_CHARS)
 
 
 class UserOut(BaseModel):
@@ -96,7 +123,9 @@ class DocumentOut(BaseModel):
 
 class AskIn(StrictModel):
     question: Annotated[
-        str, StringConstraints(strip_whitespace=True, min_length=3, max_length=QUESTION_MAX_CHARS)
+        str,
+        StringConstraints(strip_whitespace=True, min_length=3, max_length=QUESTION_MAX_CHARS),
+        AfterValidator(lambda text: storable(text, what="question")),
     ]
     document_ids: list[Id] = Field(
         default_factory=list,

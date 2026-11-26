@@ -85,7 +85,9 @@ class CloudDb:
     def __init__(self, url: str) -> None:
         # pool_pre_ping: test a pooled connection before using it, so a database restart
         # costs one reconnect and not a failed request.
-        self._engine = sa.create_engine(url, pool_pre_ping=True)
+        # hide_parameters: when a statement fails, SQLAlchemy's error text (which ends up in
+        # the log) names the statement but NOT the values, which may be an email or a hash.
+        self._engine = sa.create_engine(url, pool_pre_ping=True, hide_parameters=True)
 
     def close(self) -> None:
         self._engine.dispose()
@@ -153,9 +155,21 @@ class CloudDb:
         now: datetime,
         access_ttl_s: int,
         refresh_ttl_s: int,
-    ) -> str:
+    ) -> str | None:
+        """Open a session and store its first pair. None when the account is switched off."""
         session_id = new_id()
         with self._engine.begin() as conn:
+            # Sign-in checked the account a moment ago, and an admin may have switched it off
+            # since. FOR SHARE holds the user row until this transaction ends, so the admin's
+            # change either came before (seen here: no session) or comes after (and then ends
+            # the session made here). A session can no longer slip in between the two.
+            active = conn.execute(
+                sa.select(t.users.c.is_active)
+                .where(t.users.c.user_id == user_id)
+                .with_for_update(read=True)
+            ).scalar()
+            if not active:
+                return None
             conn.execute(
                 sa.insert(t.sessions).values(session_id=session_id, user_id=user_id, created_at=now)
             )
@@ -205,18 +219,18 @@ class CloudDb:
         now: datetime,
         access_ttl_s: int,
         refresh_ttl_s: int,
-        reuse_grace_s: int,
+        session_max_age_s: int,
     ) -> Row:
         """Exchange a refresh token for a new pair. Returns the user row.
 
         A refresh token works ONCE. If one arrives a second time, somebody copied it: either
         the thief is using it now or the owner is and the thief already did. The server
         cannot tell which, so it ends the whole session and both have to sign in again.
+        There is no "a moment ago is fine" exception: an earlier version had one and it let
+        a thief who was first keep the session (docs/cloud/DEBUGGING-NOTES.md note 3).
 
-        One exception, `reuse_grace_s`: a second use within a few seconds of the first is
-        refused but does NOT end the session. Two tabs of one browser share one cookie and
-        can both refresh at the same moment; without the exception the slower tab would
-        sign its own user out. The second caller still gets nothing.
+        A session also has a maximum age. Without it, a session refreshed every few days
+        would never end, and neither would a stolen one.
         """
         tok, ses = t.session_tokens, t.sessions
         with self._engine.begin() as conn:
@@ -224,9 +238,9 @@ class CloudDb:
                 sa.select(
                     tok.c.session_id,
                     tok.c.expires_at,
-                    tok.c.used_at,
                     ses.c.revoked_at,
                     ses.c.user_id,
+                    ses.c.created_at,
                 )
                 .select_from(tok.join(ses))
                 .where(tok.c.token_hash == token_hash(refresh), tok.c.kind == "refresh")
@@ -237,15 +251,18 @@ class CloudDb:
                 raise RefreshRefused("session_ended")
             if found.expires_at <= now:
                 raise RefreshRefused("expired")
-            # The check and the mark are ONE statement ("set used_at where it is still
-            # empty"). Two requests with the same token arriving together cannot both get
-            # a row back: PostgreSQL lets one update win and the other finds nothing.
-            claimed = conn.execute(
-                sa.update(tok)
-                .where(tok.c.token_hash == token_hash(refresh), tok.c.used_at.is_(None))
-                .values(used_at=now)
-                .returning(tok.c.session_id)
-            ).first()
+            too_old = now - found.created_at > timedelta(seconds=session_max_age_s)
+            claimed = None
+            if not too_old:
+                # The check and the mark are ONE statement ("set used_at where it is still
+                # empty"). Two requests with the same token arriving together cannot both
+                # get a row back: PostgreSQL lets one update win and the other finds nothing.
+                claimed = conn.execute(
+                    sa.update(tok)
+                    .where(tok.c.token_hash == token_hash(refresh), tok.c.used_at.is_(None))
+                    .values(used_at=now)
+                    .returning(tok.c.session_id)
+                ).first()
             if claimed is not None:
                 # The access token that came with the old refresh token ends here too.
                 conn.execute(
@@ -268,16 +285,12 @@ class CloudDb:
                     # Raising inside `begin()` rolls the whole exchange back.
                     raise RefreshRefused("account_inactive")
                 return dict(user)
-            first_use = conn.execute(
-                sa.select(tok.c.used_at).where(tok.c.token_hash == token_hash(refresh))
-            ).scalar()
-        # Reached only for a second use. The `with` block above has ended, so ending the
-        # session is its own transaction and is not rolled back by the refusal below.
-        within_grace = reuse_grace_s > 0 and first_use is not None
-        if within_grace and now - first_use <= timedelta(seconds=reuse_grace_s):
-            raise RefreshRefused("used_a_moment_ago")
-        self.end_sessions(now, "refresh_reused", session_id=found.session_id)
-        raise RefreshRefused("reused")
+        # Reached for a second use or for a session past its maximum age. The `with` block
+        # above has ended, so ending the session is its own transaction and is not rolled
+        # back by the refusal below.
+        reason = "too_old" if too_old else "refresh_reused"
+        self.end_sessions(now, reason, session_id=found.session_id)
+        raise RefreshRefused(reason)
 
     def end_sessions(
         self,
@@ -329,8 +342,11 @@ class CloudDb:
         with self._engine.begin() as conn:
             count = conn.execute(statement).scalar_one()
             if count == 1:
-                # First request of a new window for this key: its older windows are over.
-                conn.execute(sa.delete(rc).where(rc.c.key == key, rc.c.window_start < window_start))
+                # First request of a new window for this key. Every limit uses the same
+                # window length, so ANY row of an earlier window is over, whatever its key.
+                # (Deleting only this key's old rows left a row behind for every made-up
+                # email that never came back.)
+                conn.execute(sa.delete(rc).where(rc.c.window_start < window_start))
         return count
 
     # ------------------------------------------- what a user owns (owner in SQL)

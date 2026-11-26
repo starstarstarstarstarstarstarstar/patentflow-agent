@@ -1,10 +1,11 @@
 """Command line of the web service.
 
     python -m prooflayer_cloud migrate               make or update the service's tables
-    python -m prooflayer_cloud create-admin EMAIL    make an admin (or promote an account)
+    python -m prooflayer_cloud create-admin EMAIL    make a NEW admin account
+    python -m prooflayer_cloud promote-admin EMAIL   give the admin role to an existing account
     python -m prooflayer_cloud serve                 run the server
 
-All three read `PROOFLAYER_CLOUD_DATABASE_URL`. `create-admin` reads the password from
+All four read `PROOFLAYER_CLOUD_DATABASE_URL`. `create-admin` reads the password from
 `PROOFLAYER_CLOUD_ADMIN_PASSWORD` or asks for it. It is never a command-line argument: those
 are visible to every user of the machine in the process list and stay in the shell history.
 """
@@ -13,9 +14,11 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import logging
 import os
 import sys
 from datetime import UTC, datetime
+from typing import Any
 
 from prooflayer_cloud.db import CloudDb, upgrade
 from prooflayer_cloud.schemas import SignUpIn
@@ -23,28 +26,93 @@ from prooflayer_cloud.security import Passwords
 from prooflayer_cloud.settings import CloudSettings
 
 
+def _hasher(settings: CloudSettings) -> Passwords:
+    return Passwords(
+        memory_kib=settings.argon2_memory_kib,
+        time_cost=settings.argon2_time_cost,
+        parallelism=settings.argon2_parallelism,
+    )
+
+
 def create_admin(settings: CloudSettings, email: str, password: str | None) -> str:
-    """Make `email` an admin. Returns one line saying what was done."""
+    """Make a NEW admin account. Returns one line saying what was done.
+
+    It never changes an account that exists. Sign-up is open and no email is confirmed, so
+    anybody can register the address the operator is about to type; an earlier version
+    "promoted the existing account" and kept ITS password, which handed the admin role to
+    whoever had registered first (docs/cloud/DEBUGGING-NOTES.md note 5).
+    """
     db = CloudDb(settings.database_url)
     try:
         existing = db.user_by_email(email.strip().lower())
+        if existing is not None and existing["role"] == "admin":
+            # So a start-up script can run this on every start.
+            return f"{existing['user_id']} is already an admin; nothing was changed"
         if existing is not None:
-            # The account keeps its own password: this command does not reset one.
-            db.admin_update_user(existing["user_id"], {"role": "admin", "is_active": True})
-            return f"promoted the existing account {existing['user_id']} to admin"
+            raise SystemExit(
+                "this email already has an account, made by whoever signed up with it; it was "
+                "NOT changed. If it is yours: python -m prooflayer_cloud promote-admin EMAIL"
+            )
         if password is None:
-            raise SystemExit("no account has that email, so a password is needed")
+            raise SystemExit("a password is needed: set PROOFLAYER_CLOUD_ADMIN_PASSWORD")
         checked = SignUpIn(email=email, password=password)  # the same rules as sign-up
-        hasher = Passwords(
-            memory_kib=settings.argon2_memory_kib,
-            time_cost=settings.argon2_time_cost,
-            parallelism=settings.argon2_parallelism,
+        made = db.create_user(
+            checked.email, _hasher(settings).hash(password), "admin", datetime.now(UTC)
         )
-        made = db.create_user(checked.email, hasher.hash(password), "admin", datetime.now(UTC))
-        assert made is not None
+        if made is None:
+            raise SystemExit("somebody signed up with this email just now; nothing was changed")
         return f"created the admin account {made['user_id']}"
     finally:
         db.close()
+
+
+def promote_admin(settings: CloudSettings, email: str) -> str:
+    """Give the role `admin` to an account that exists. Its password is not touched."""
+    db = CloudDb(settings.database_url)
+    try:
+        existing = db.user_by_email(email.strip().lower())
+        if existing is None:
+            raise SystemExit("no account has that email")
+        db.admin_update_user(existing["user_id"], {"role": "admin"})
+        return (
+            f"{existing['user_id']} is now an admin. It keeps its own password: whoever "
+            "knows that password is an admin from now on"
+        )
+    finally:
+        db.close()
+
+
+def configure_logging() -> None:
+    """Send the service's log lines, the audit lines among them, to the error stream.
+
+    uvicorn sets up its own loggers only. Without this, every line below WARNING that this
+    package writes (each sign-in, each admin read) was dropped without a trace.
+    """
+    package = logging.getLogger("prooflayer_cloud")
+    package.setLevel(logging.INFO)
+    if not package.handlers:  # calling it twice must not print every line twice
+        handler = logging.StreamHandler()
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
+        package.addHandler(handler)
+
+
+def server_config(app: Any, settings: CloudSettings) -> Any:
+    """How `serve` runs the application. A function of its own so a test can check it."""
+    import uvicorn
+
+    return uvicorn.Config(
+        app,
+        host=settings.host,
+        port=settings.port,
+        # Do not announce which server software answers.
+        server_header=False,
+        # uvicorn's default is to believe `X-Forwarded-For` from any caller on this machine
+        # and to put that value where the application reads the caller's address. Every
+        # per-address rate limit could then be reset by typing a new header. Off: the
+        # address is the real peer. A deployment behind a proxy (step 22) has to switch it
+        # on for that proxy's address only.
+        proxy_headers=False,
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -53,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("migrate")
     commands.add_parser("serve")
     commands.add_parser("create-admin").add_argument("email")
+    commands.add_parser("promote-admin").add_argument("email")
     args = parser.parse_args(argv)
     settings = CloudSettings()
 
@@ -63,15 +132,15 @@ def main(argv: list[str] | None = None) -> int:
         if password is None and sys.stdin.isatty():
             password = getpass.getpass("Password for the new admin: ")
         print(create_admin(settings, args.email, password))
+    elif args.command == "promote-admin":
+        print(promote_admin(settings, args.email))
     else:
         import uvicorn
 
         from prooflayer_cloud.app import create_app
 
-        # server_header=False: do not announce which server software answers.
-        uvicorn.run(
-            create_app(settings), host=settings.host, port=settings.port, server_header=False
-        )
+        configure_logging()
+        uvicorn.Server(server_config(create_app(settings), settings)).run()
     return 0
 
 

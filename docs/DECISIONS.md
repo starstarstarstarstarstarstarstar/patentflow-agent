@@ -680,8 +680,9 @@ secret), and takes nothing away.
 **Taken.** Both tokens are 32 random bytes with a prefix (`pla_`, `plr_`). The table holds
 their SHA-256 only. One query per request joins token, session and user and checks expiry,
 session not ended, account active (`CloudDb.principal_for`). The service holds no secret
-except the database URL. A refresh token works once; a second use ends the session, except
-within 10 seconds of the first (two tabs; `docs/cloud/DEBUGGING-NOTES.md` note 3).
+except the database URL. A refresh token works once; a second use ends the session, with
+no grace period (one was tried and removed: `docs/cloud/DEBUGGING-NOTES.md` note 3). A
+session ends 30 days after sign-in however often it is refreshed.
 
 **The refresh token travels in a cookie** (`HttpOnly`, `Secure`, `SameSite=strict`,
 `Path=/v1/auth`) and never in a response body, so a script injected into the front end cannot

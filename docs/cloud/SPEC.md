@@ -3,6 +3,9 @@
 Status: step 17 of the build queue. This page is the plan of record for `src/prooflayer_cloud/`.
 It says what is built, what is not, and who can do what (the threat model, section 5).
 Nothing here was reviewed by a person. The tests were written by the same AI that wrote the code.
+A second, independent AI read of the code found seven faults after the first commit. They are fixed and
+written up in `DEBUGGING-NOTES.md`, notes 5 to 11. That is not a security review by a person, and it does
+not show that no eighth fault exists.
 
 ## 1. What the owner asked for, and where each part lands
 
@@ -36,7 +39,7 @@ contract. "Built" means: code in the repository, tests run against the local Pos
 | `middleware.py` | Security headers, body size limit |
 | `errors.py` | The engine's error body plus response headers (401, 429) |
 | `app.py` | `create_app(settings, clock=)`: three route groups (public, signed, admin) |
-| `__main__.py` | `migrate`, `create-admin EMAIL`, `serve` |
+| `__main__.py` | `migrate`, `create-admin EMAIL`, `promote-admin EMAIL`, `serve`; logging and server settings |
 
 The service imports `prooflayer` (request id middleware, error body, column types). It imports
 neither `patentflow` nor `evalbench`; a test checks it.
@@ -82,7 +85,7 @@ Signed in (`Authorization: Bearer <access token>`), own things only:
 | `GET /v1/jobs` | The caller's jobs, paged |
 | `GET /v1/jobs/{job_id}` | One of them |
 
-Admin only (role `admin`), any owner, each single read written to the audit log:
+Admin only (role `admin`), any owner, every read (list or single row) written to the audit log:
 
 | Route | Does |
 |---|---|
@@ -109,15 +112,16 @@ ability to answer (model time is the scarce resource).
 | Who | What they can do | What stops them from doing more, and where it is checked |
 |---|---|---|
 | Anybody on the network | Sign up, sign in, read `/health` and `/openapi.json` | Every other route is in a router that requires a token (`app.py`, `signed` and `admin`). A test walks the route list and fails when a route outside the public list answers without one |
-| Somebody guessing passwords | 5 tries a minute per account and 20 per address (settings) | Counters in PostgreSQL (`db.py`, `hit`), counted before the password is looked at and also for emails with no account. A wrong password, an unknown email and a switched-off account get the same 401. An unknown email costs the same argon2 work (`security.py`, the decoy hash) |
+| Somebody guessing passwords | 5 tries a minute per account and 20 per address (settings) | Counters in PostgreSQL (`db.py`, `hit`), counted before the password is looked at and also for emails with no account. A wrong password, an unknown email and a switched-off account get the same 401. An unknown email costs the same argon2 work (`security.py`, the decoy hash). The address is the real peer of the connection: `serve` switches off uvicorn's default of believing `X-Forwarded-For` from callers on this machine (`__main__.py`, `server_config`) |
 | A signed-in user | Read and delete their own rows; ask questions, 20 a minute | `owner_id = caller` is in the SQL of every read and delete (`db.py`, `_owned`, `delete_document`, `documents_not_owned`). Somebody else's id and a missing id give the same 404. A test tries every item route as another user |
 | A signed-in user who wants to be admin | Nothing | Sign-up has no role field and refuses unknown fields. The role is read from the database on every request, never from the token. `/v1/admin` requires it at the router |
-| An admin | Read everything, change roles, switch accounts off | Cannot change their own account. Each single read of another user's row is logged with both ids |
+| An admin | Read everything, change roles, switch accounts off | Cannot change their own account. Every admin read is logged: a list with the admin's id, a single row with both ids. The lines are written because `serve` sets logging up (`configure_logging`); the app run another way must do that itself |
+| Somebody who registers the operator's email before the operator does | Hold an ordinary account under that address | `create-admin` never changes an existing account. `promote-admin` is a separate command and says that the account keeps its own password |
 | Another website open in the user's browser | Start requests to this API | CORS names one origin, never `*`. The refresh cookie is `SameSite=strict`. The two routes that act on the cookie alone refuse a foreign `Origin` header (`app.py`, `same_origin_or_no_browser`). The access token is not in a cookie, so a page of another site cannot send it |
 | A script injected into our own front end | Use the access token while the page is open (at most 15 minutes after the tab closes) | The refresh cookie is `HttpOnly`: the script cannot read it or take it elsewhere. The API itself returns JSON with `nosniff` and a content policy of `default-src 'none'` |
-| Somebody holding a stolen refresh token | One exchange, if they are first | A refresh token works once. A second use ends the whole session for both holders (`db.py`, `rotate`), except within 10 seconds of the first use, where it is only refused (two tabs refreshing together) |
+| Somebody holding a stolen refresh token | Use the session until the owner's browser next refreshes, and for as long as the owner stays away, up to 30 days | A refresh token works once. When the thief and the owner have both used the same token, the second use ends the whole session for both (`db.py`, `rotate`). There is no grace period. A session ends 30 days after sign-in however often it is refreshed (`session_max_age_s`) |
 | Somebody who reads the database or a backup | See emails, questions, document titles | Passwords are argon2id hashes. Tokens are stored as SHA-256 only, so nothing found there signs in |
-| Somebody sending huge or odd input | Get a 413 or 422 | Body limit 64 KiB, by stated size and by counted size (`middleware.py`). Strict models; ids must be 32 hex characters; lists and page sizes have upper limits. What was sent is not echoed back. SQL goes through bound parameters only |
+| Somebody sending huge or odd input | Get a 413 or 422 | Body limit 64 KiB, by stated size and by counted size (`middleware.py`). Strict models; ids must be 32 hex characters; lists and page sizes have upper limits. An email is printable ASCII; a zero byte or half a character in a password or a question is a 422, not a 500. The values that were sent are not echoed back (the NAME of an unknown field is). A database error in the log names the statement, not the values. SQL goes through bound parameters only |
 | A bug in a route | A 500 with the request id | The error text and the traceback go to the log, never to the caller |
 
 Not defended, on purpose or not yet. Each is a real limit:
@@ -128,10 +132,14 @@ Not defended, on purpose or not yet. Each is a real limit:
   of a password against lists of leaked passwords.
 - The per-account sign-in limit lets anybody delay one person's sign-in by guessing on their email.
 - The limits are fixed windows: up to twice the allowance can pass across the edge of two windows.
-- The address is the peer of the connection. Behind a proxy every caller has the proxy's address
-  until uvicorn is told which proxy to believe. Not set up, not tested.
+- `serve` does not believe `X-Forwarded-For`. Behind a proxy every caller therefore has the proxy's
+  address and shares one per-address allowance, until step 22 sets the proxy up. The app run another way
+  (plain `uvicorn`) gets uvicorn's default back, which believes that header from callers on this machine.
+- Two tabs of one browser that refresh in the same instant end their own session: the price of having
+  no grace period. The front end (step 19) has to refresh in one tab at a time.
 - The process speaks plain HTTP. TLS belongs to what stands in front of it (step 22).
-- Old rows in `sessions` are never deleted. Emails that differ only in look-alike letters are two accounts.
+- Old rows in `sessions` are never deleted. An email address with letters outside ASCII is refused.
+- `promote-admin` trusts the operator: whoever knows that account's password becomes an admin.
 - The engine's own tables have no owner. Keeping one user's passages out of another user's search is
   step 18's job (one engine collection per user). Not built, not tested.
 - No load test, no speed figure, no review by a person, no penetration test.

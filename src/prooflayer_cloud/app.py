@@ -131,9 +131,11 @@ def create_app(
     # ------------------------------------------------------------ helpers
 
     def address_of(request: Request) -> str:
-        # The address of whoever opened the connection. `X-Forwarded-For` is NOT read here:
-        # anybody can type that header. Behind a proxy, uvicorn is told which proxy to
-        # believe (`--forwarded-allow-ips`) and then fills this value in correctly.
+        # The address of whoever opened the connection. This function does not read
+        # `X-Forwarded-For` (anybody can type that header), but the SERVER in front of it
+        # may rewrite `request.client` from it: uvicorn does so by default for callers on
+        # this machine. `python -m prooflayer_cloud serve` switches that off
+        # (`__main__.server_config`); another way of running the app must do the same.
         return request.client.host if request.client else "unknown"
 
     def limit(name: str, key: str, allowed: int) -> None:
@@ -156,10 +158,12 @@ def create_app(
         access, refresh = new_token(ACCESS_PREFIX), new_token(REFRESH_PREFIX)
         ttl = (settings.access_ttl_s, settings.refresh_ttl_s)
         if rotate_from is None:
-            db.open_session(user["user_id"], access, refresh, clock(), *ttl)
+            if db.open_session(user["user_id"], access, refresh, clock(), *ttl) is None:
+                # Switched off between the password check and this line.
+                raise CloudError(401, "invalid_credentials", "The email or the password is wrong.")
         else:
             user = db.rotate(
-                rotate_from, access, refresh, clock(), *ttl, settings.refresh_reuse_grace_s
+                rotate_from, access, refresh, clock(), *ttl, settings.session_max_age_s
             )
         response.set_cookie(
             REFRESH_COOKIE,
@@ -307,13 +311,16 @@ def create_app(
         response: Response,
         credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
     ) -> None:
-        # Ends the session named by the refresh cookie or by the access token. Signing out
-        # twice, or with nothing valid, is still a 204: the caller IS signed out.
-        session_id = db.session_of_refresh(request.cookies.get(REFRESH_COOKIE, ""))
-        if session_id is None and credentials is not None:
+        # Ends the session of the refresh cookie AND the session of the access token. They
+        # are usually the same one. They differ when two accounts are open in two tabs of
+        # one browser (one cookie, two tokens); ending only the cookie's session would
+        # leave the caller's own token alive after "sign out".
+        # Signing out twice, or with nothing valid, is still a 204: the caller IS signed out.
+        ended = {db.session_of_refresh(request.cookies.get(REFRESH_COOKIE, ""))}
+        if credentials is not None:
             principal = db.principal_for(credentials.credentials, clock())
-            session_id = principal.session_id if principal else None
-        if session_id is not None:
+            ended.add(principal.session_id if principal else None)
+        for session_id in sorted(ended - {None}):
             db.end_sessions(clock(), "sign_out", session_id=session_id)
             audit.info("sign-out session=%s", session_id)
         response.delete_cookie(REFRESH_COOKIE, path=AUTH_PATH)
@@ -434,7 +441,10 @@ def create_app(
         return found
 
     @admin.get("/users", response_model=list[s.UserOut])
-    def admin_users(limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0) -> list[dict[str, Any]]:
+    def admin_users(
+        who: Admin, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
+    ) -> list[dict[str, Any]]:
+        audit.info("admin list admin=%s what=%s", who.user_id, "users")
         return db.admin_list_users(limit, offset)
 
     @admin.patch("/users/{user_id}", response_model=s.UserOut, responses=error_responses(404, 409))
@@ -458,8 +468,9 @@ def create_app(
 
     @admin.get("/documents", response_model=list[s.AdminDocumentOut])
     def admin_documents(
-        limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
+        who: Admin, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
     ) -> list[dict[str, Any]]:
+        audit.info("admin list admin=%s what=%s", who.user_id, "documents")
         return db.admin_list("document", limit, offset)
 
     @admin.get(
@@ -471,7 +482,10 @@ def create_app(
         return admin_item("document", document_id, who)
 
     @admin.get("/answers", response_model=list[s.AdminAnswerOut])
-    def admin_answers(limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0) -> list[dict[str, Any]]:
+    def admin_answers(
+        who: Admin, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
+    ) -> list[dict[str, Any]]:
+        audit.info("admin list admin=%s what=%s", who.user_id, "answers")
         return db.admin_list("answer", limit, offset)
 
     @admin.get(
@@ -481,7 +495,10 @@ def create_app(
         return admin_item("answer", answer_id, who)
 
     @admin.get("/jobs", response_model=list[s.AdminJobOut])
-    def admin_jobs(limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0) -> list[dict[str, Any]]:
+    def admin_jobs(
+        who: Admin, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
+    ) -> list[dict[str, Any]]:
+        audit.info("admin list admin=%s what=%s", who.user_id, "jobs")
         return db.admin_list("job", limit, offset)
 
     @admin.get("/jobs/{job_id}", response_model=s.AdminJobOut, responses=error_responses(404))

@@ -127,8 +127,7 @@ def test_a_refresh_token_used_twice_ends_the_whole_session(cloud):
     assert renewed.status_code == 200
     new_access, new_refresh = renewed.json()["access_token"], client.cookies[REFRESH_COOKIE]
 
-    cloud.clock.advance(cloud.settings.refresh_reuse_grace_s + 1)
-    second = refresh_with(cloud, stolen)  # ...then, later, the thief tries the copy
+    second = refresh_with(cloud, stolen)  # ...then the thief tries the copy
     assert second.status_code == 401
 
     # The server cannot know which of the two is the owner, so the session is over for both.
@@ -148,41 +147,12 @@ def test_two_refreshes_with_one_token_at_the_same_moment_give_one_new_pair(cloud
     with ThreadPoolExecutor(max_workers=6) as pool:
         statuses = sorted(pool.map(refresh, range(6)))
     assert statuses == [200, 401, 401, 401, 401, 401]
-    # Six tabs of one browser, not a theft: the session is still alive and holds exactly one
-    # live pair (one access token; one refresh token that has not been used).
-    (session,) = cloud.rows("sessions")
-    assert session["revoked_at"] is None
-    tokens = cloud.rows("session_tokens")
-    assert sorted((t["kind"], t["used_at"] is None) for t in tokens) == [
-        ("access", True),
-        ("refresh", False),
-        ("refresh", True),
-    ]
-
-
-def test_without_the_grace_the_slower_callers_end_the_session_of_the_fastest(make_cloud):
-    # What the grace is for, shown by switching it off: six requests at once, one wins, and
-    # the five "second uses" end the session the winner was just given.
-    cloud = make_cloud(refresh_reuse_grace_s=0)
-    _, client, _ = cloud.person("ada@example.org")
-    token = client.cookies[REFRESH_COOKIE]
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        statuses = sorted(pool.map(lambda _: refresh_with(cloud, token).status_code, range(6)))
-    assert statuses == [200, 401, 401, 401, 401, 401]
+    # Exactly one exchange happened. The five others were "second uses", and a second use
+    # ends the session: that is the price of catching a stolen token (two tabs of one
+    # browser refreshing in the same instant pay it too; the front end must refresh in one
+    # tab at a time).
     (session,) = cloud.rows("sessions")
     assert session["revoked_reason"] == "refresh_reused"
-
-
-def test_a_second_use_moments_later_is_refused_without_ending_the_session(cloud):
-    _, client, _ = cloud.person("ada@example.org")
-    old = client.cookies[REFRESH_COOKIE]
-    renewed = client.post("/v1/auth/refresh")
-    cloud.clock.advance(cloud.settings.refresh_reuse_grace_s)  # the last moment of the grace
-    assert refresh_with(cloud, old).status_code == 401  # the second caller gets nothing
-    assert client.get("/v1/me", headers=bearer(renewed.json()["access_token"])).status_code == 200
-    cloud.clock.advance(1)  # one second later the same act ends the session
-    assert refresh_with(cloud, old).status_code == 401
-    assert client.get("/v1/me", headers=bearer(renewed.json()["access_token"])).status_code == 401
 
 
 def test_a_refresh_token_stops_working_when_its_time_is_up(cloud):
