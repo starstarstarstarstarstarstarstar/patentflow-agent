@@ -25,6 +25,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from html import escape
 
+from evalbench.compare import name_of as compare_name
+from evalbench.compare import show_difference, show_side
 from evalbench.recorded import compare_identity, identity_of
 from evalbench.runner import AWAITING
 
@@ -85,6 +87,10 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .beside { border:2px solid var(--accent); border-radius:8px; padding:4px 16px 12px;
   margin:14px 0 18px; }
 .beside h3 { margin-top: 14px; }
+.reading { font-weight:600; white-space:nowrap; }
+.reading.outside { color: var(--accent); }
+.reading.inside, .reading.unknown { color: var(--muted); }
+section.comparison h4 { margin: 1.1rem 0 .3rem; font-size:.95rem; }
 .banner { border:2px solid var(--stale-line); background:var(--stale-bg); border-radius:8px;
   padding:12px 16px; font-weight:700; margin: 0 0 12px; }
 @media (max-width: 640px) { dl.facts { grid-template-columns: minmax(0, 1fr); gap:0; }
@@ -1132,6 +1138,107 @@ def section_recorded(recorded: Sequence[tuple[str, Mapping]], current: Mapping |
     return "".join(out)
 
 
+READING_CLASS = {
+    "outside the noise": "outside",
+    "changed": "outside",
+    "inside the noise": "inside",
+    "no difference": "inside",
+}
+
+
+def _one_comparison(comparison: Mapping) -> str:
+    a, b = comparison["a"], comparison["b"]
+    out = []
+    sides = []
+    for letter, side in (("A", a), ("B", b)):
+        ds = side["dataset"]
+        model = (side.get("model") or {}).get("name") or "no model"
+        commit = str(side.get("git_commit"))[:7] + (
+            " + uncommitted" if side.get("git_dirty") else ""
+        )
+        sides.append(
+            [
+                letter,
+                f"<code>{escape(compare_name(side))}</code>",
+                escape(side["tier"]),
+                escape(f"{ds['name']} {ds['version']}"),
+                escape(str(side["adapter"])),
+                escape(model),
+                f"<code>{escape(commit)}</code>",
+            ]
+        )
+    out.append(table(["", "Run", "Tier", "Dataset", "Adapter", "Model", "Code"], sides))
+    out += [f'<p class="stale">{escape(w)}</p>' for w in comparison["warnings"]]
+    differ = comparison["settings_that_differ"]
+    if differ:
+        out.append("<h4>What differs between A and B</h4>")
+        out.append(
+            table(
+                ["Setting", "A", "B"],
+                [
+                    [f"<code>{escape(d['what'])}</code>", escape(str(d["a"])), escape(str(d["b"]))]
+                    for d in differ
+                ],
+            )
+        )
+    else:
+        out.append("<p>Nothing differs in what the registry knows about A and B.</p>")
+    rows = []
+    for row in comparison["rows"]:
+        cls = READING_CLASS.get(row["reading"], "unknown")
+        label = escape(row["label"])
+        if row["note"]:
+            label += f'<br><span class="muted">{escape(row["note"])}</span>'
+        rows.append(
+            [
+                label,
+                escape(row["kind"]),
+                escape(show_side(row["a"])),
+                escape(show_side(row["b"])),
+                escape(show_difference(row)),
+                f'<span class="reading {cls}">{escape(row["reading"])}</span>',
+                f'<span class="muted">{escape(row["basis"] or "")}</span>',
+            ]
+        )
+    out.append("<h4>Side by side</h4>")
+    out.append(
+        table(
+            ["Measure", "Measured against", "A", "B", "B minus A", "Reading", "How it was read"],
+            rows,
+            numeric=(2, 3, 4),
+        )
+    )
+    return "".join(out)
+
+
+def section_comparison(comparisons: Sequence[Mapping]) -> str:
+    out = [
+        '<section id="comparison" class="comparison"><span class="tag">Two runs</span>',
+        "<h2>COMPARISON: two runs side by side</h2>",
+    ]
+    if not comparisons:
+        out.append(
+            '<p class="muted">No comparison was asked for. <code>evalbench report RESULT --compare '
+            "RUN_A RUN_B</code> adds one; <code>evalbench runs</code> lists the runs.</p></section>"
+        )
+        return "".join(out)
+    out.append(
+        "<p>Two numbers that differ are not yet two systems that differ. Each row shows the "
+        "figure of both runs with what it was measured against, and a reading of the "
+        "difference. In brackets: a 95% interval, or for a recorded run the lowest and the "
+        "highest repeat. <b>Inside the noise</b> means the difference is not shown to be real; "
+        "it does not mean the two are shown to be equal. With 3 repeats a side, ranges that do "
+        "not overlap still happen by chance 1 time in 10 when nothing changed. A provisional "
+        "figure stays provisional here: a comparison does not turn it into a result.</p>"
+    )
+    for n, comparison in enumerate(comparisons, start=1):
+        title = f"{compare_name(comparison['a'])} against {compare_name(comparison['b'])}"
+        out.append(f"<h3>Comparison {n}: <code>{escape(title)}</code></h3>")
+        out.append(_one_comparison(comparison))
+    out.append("</section>")
+    return "".join(out)
+
+
 def section_limitations(result: Mapping | None) -> str:
     items = [
         "One labeller. Every expert label is one person's judgment; the consistency retest "
@@ -1172,8 +1279,12 @@ def render(
     recorded: Sequence[tuple[str, Mapping]] = (),
     *,
     banner: str | None = None,
+    comparisons: Sequence[Mapping] = (),
 ) -> str:
     """The whole page. `recorded` is a list of (file name, recorded result).
+
+    `comparisons` are dictionaries made by `evalbench.compare.compare`; each becomes one
+    table in the comparison section.
 
     `banner` is for demonstration pages only: a loud line above everything, saying that the
     numbers below were made up. A real report passes none.
@@ -1192,6 +1303,7 @@ def render(
         section_retrieval_provisional(reproducible),
         section_judge(reproducible),
         section_recorded(recorded, ds if reproducible else None),
+        section_comparison(comparisons),
         section_limitations(reproducible),
     ]
     return (

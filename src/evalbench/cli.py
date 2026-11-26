@@ -4,6 +4,8 @@
     evalbench run                              the reproducible tier: writes one JSON result
     evalbench run --tier recorded --repeats 3  full runs with a model: manifest per repeat
     evalbench report RESULT.json               one self-contained HTML page from result files
+    evalbench runs                             the run registry: every run made so far
+    evalbench compare RUN_A RUN_B              two runs side by side, with a reading of the noise
     evalbench freeze-questions [--confirm]     turn the reviewed drafts into frozen questions
     evalbench build-pools                      build the judging pool of every frozen question
 
@@ -16,10 +18,12 @@ Exit codes: 0 = done, 1 = refused or problems found, 2 = could not even start.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from evalbench.adapters import AdapterError, load_adapter
+from evalbench.compare import compare, format_table
 from evalbench.io import DatasetError
 from evalbench.label_facts import DEFAULT_FACTS_FILE
 from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions
@@ -30,6 +34,7 @@ from evalbench.recorded import (
     run_recorded,
     stale_reasons,
 )
+from evalbench.registry import default_index, find, read_index, register
 from evalbench.report import render
 from evalbench.runner import AWAITING, RunError, run, validate, write_result
 
@@ -38,6 +43,7 @@ DEFAULT_ADAPTER = "patentflow"
 # Recorded results live under var/, which git ignores: a recorded run is evidence kept on the
 # machine that made it, and is committed only by a deliberate decision.
 RECORDED_DIR = Path("var/evalbench/recorded")
+DEFAULT_INDEX_TEXT = "var/evalbench/runs/index.jsonl, or the path in EVALBENCH_RUNS_INDEX"
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
@@ -79,6 +85,7 @@ def cmd_validate(args: argparse.Namespace) -> int:
 def cmd_run_recorded(args: argparse.Namespace) -> int:
     chosen = [q.strip() for q in args.questions.split(",") if q.strip()] if args.questions else None
     written: list[Path] = []
+    registered: list[str] = []
 
     def said(repeat: int, entry: dict) -> None:
         # One line per question, pushed out at once (flush): a run of hours is watched through
@@ -107,6 +114,9 @@ def cmd_run_recorded(args: argparse.Namespace) -> int:
             f"{result['repeats_requested']} repeats)",
             flush=True,
         )
+        # Registered after every repeat under the same id (the last line wins when the
+        # registry is read), so a run that dies in repeat 3 is still on the list, unfinished.
+        registered.append(register(result, written[0], args.registry)["id"])
 
     result = run_recorded(
         args.dataset,
@@ -146,6 +156,7 @@ def cmd_run_recorded(args: argparse.Namespace) -> int:
         print(f"cost      API charges per repeat (USD): {charges}")
     print(f"          computing cost: {summary['computing_cost']}")
     print(f"written   {written[0]}")
+    print(f"run id    {registered[-1]} (registry: {args.registry or default_index()})")
     return 0
 
 
@@ -162,7 +173,8 @@ def cmd_report(args: argparse.Namespace) -> int:
         main_result = None
     out = args.out or Path(args.result).with_suffix(".html")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render(main_result, recorded), encoding="utf-8")
+    comparisons = [_compare_refs(a, b, args.registry) for a, b in args.compare or []]
+    out.write_text(render(main_result, recorded, comparisons=comparisons), encoding="utf-8")
     print(f"written   {out}")
     return 0
 
@@ -236,6 +248,51 @@ def cmd_run(args: argparse.Namespace) -> int:
     else:
         print(f"retrieval PROVISIONAL AI: {prov['status']}")
     print(f"written   {path}")
+    # The registry line is what lets `evalbench compare` find this run again by its id.
+    entry = register(result, path, args.registry)
+    print(f"run id    {entry['id']} (registry: {args.registry or default_index()})")
+    return 0
+
+
+def _split_ref(ref: str) -> tuple[str, str | None]:
+    """'RUN@retriever' -> ('RUN', 'retriever'). A run alone -> ('RUN', None)."""
+    run_ref, _, retriever = ref.partition("@")
+    return run_ref, retriever or None
+
+
+def _compare_refs(ref_a: str, ref_b: str, index: Path | None) -> dict:
+    (run_a, retriever_a), (run_b, retriever_b) = _split_ref(ref_a), _split_ref(ref_b)
+    return compare(
+        find(run_a, index), find(run_b, index), retriever_a=retriever_a, retriever_b=retriever_b
+    )
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    comparison = _compare_refs(args.run_a, args.run_b, args.registry)
+    print(format_table(comparison))
+    if args.json:
+        args.json.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(comparison, indent=2, ensure_ascii=False, allow_nan=False)
+        args.json.write_text(text + "\n", encoding="utf-8")
+        print(f"written   {args.json}")
+    return 0
+
+
+def cmd_runs(args: argparse.Namespace) -> int:
+    index = args.registry or default_index()
+    for path in args.add or []:
+        entry = register(load_result(path), path, index)
+        print(f"added     {entry['id']}  <- {path}")
+    entries = read_index(index)
+    for e in entries:
+        model = (e.get("model") or {}).get("name") or "no model"
+        state = "" if e.get("complete", True) else f"  UNFINISHED ({e.get('repeats')} repeats)"
+        print(
+            f"{e['id']}  {e['tier']}  {e['dataset']['name']} {e['dataset']['version']}  "
+            f"adapter {e['adapter']}  {model}  commit {str(e.get('git_commit'))[:7]}"
+            f"{'+uncommitted' if e.get('git_dirty') else ''}{state}"
+        )
+    print(f"runs: {len(entries)} in {index}")
     return 0
 
 
@@ -272,6 +329,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="evalbench", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     sub = ap.add_subparsers(dest="command", required=True)
+    registry_help = f"the run registry (default: {DEFAULT_INDEX_TEXT})"
 
     def add(name: str, run_it, help_text: str) -> argparse.ArgumentParser:
         p = sub.add_parser(name, help=help_text)
@@ -300,6 +358,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--adapter", default=DEFAULT_ADAPTER)
     r.add_argument("--k", type=int, default=DEFAULT_K, help="K of pooled Recall@K")
     r.add_argument("--out", type=Path, help="where to write the JSON result")
+    r.add_argument("--registry", type=Path, help=registry_help)
     r.add_argument(
         "--label-facts",
         type=Path,
@@ -316,7 +375,27 @@ def build_parser() -> argparse.ArgumentParser:
     h.add_argument("result", type=Path, help="a result JSON written by `evalbench run`")
     h.add_argument("--recorded", action="append", type=Path, help="a recorded result to include")
     h.add_argument("--out", type=Path, help="where to write the HTML (default: next to RESULT)")
+    h.add_argument(
+        "--compare",
+        action="append",
+        nargs=2,
+        metavar=("RUN_A", "RUN_B"),
+        help="add a comparison of two runs to the page (repeatable; RUN as in `compare`)",
+    )
+    h.add_argument("--registry", type=Path, help=registry_help)
     h.set_defaults(run=cmd_report)
+
+    c = sub.add_parser("compare", help="two runs side by side, with a reading of the noise")
+    c.add_argument("run_a", help="a run id, the start of one, or a result file; RUN@retriever")
+    c.add_argument("run_b", help="the run it is compared with (B - A is the difference shown)")
+    c.add_argument("--json", type=Path, help="also write the comparison as JSON here")
+    c.add_argument("--registry", type=Path, help=registry_help)
+    c.set_defaults(run=cmd_compare)
+
+    n = sub.add_parser("runs", help="list the run registry")
+    n.add_argument("--add", action="append", type=Path, help="register this result file first")
+    n.add_argument("--registry", type=Path, help=registry_help)
+    n.set_defaults(run=cmd_runs)
 
     b = add(
         "build-pools", cmd_build_pools, "top K per retriever per frozen question, merged, shuffled"

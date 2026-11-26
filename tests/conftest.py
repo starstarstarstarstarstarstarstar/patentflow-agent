@@ -47,3 +47,16 @@ def completed_run(service):
     from patentflow.schemas import ResearchRequest
 
     return service.research(ResearchRequest(question=QUESTION))
+
+
+@pytest.fixture(autouse=True)
+def _runs_index_in_a_temp_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Every test gets its own, empty run registry.
+
+    `evalbench run` adds a line to the registry each time it is called. Without this, a test
+    that calls it would list its made-up runs in the real `var/evalbench/runs/index.jsonl`.
+    `autouse=True` means: applied to every test, without the test asking for it.
+    """
+    index = tmp_path / "runs" / "index.jsonl"
+    monkeypatch.setenv("EVALBENCH_RUNS_INDEX", str(index))
+    return index
