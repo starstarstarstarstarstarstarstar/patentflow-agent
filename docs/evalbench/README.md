@@ -70,7 +70,11 @@ What the two files hold today, on the real dataset:
 - The **provisional retrieval** section shows pooled Recall@10 per retriever against the
   grades of an LLM judge that cannot be calibrated (no expert relevance label exists). It is
   drawn in its own dashed box titled PROVISIONAL (`RELEVANCE-JUDGE.md`).
-- The **recorded** section is empty: no run with a language model has been recorded.
+- The **recorded** section shows a run only when its result file is handed to the report
+  (`evalbench report RESULT.json --recorded var/evalbench/recorded/run-1.recorded.json`). The
+  first full run with the real model was started on 2026-11-26; until its three repeats are
+  in, the page prints UNFINISHED above its numbers. A run on fewer than all questions prints
+  SUBSET, and every run on the present questions prints "AI-written, unreviewed questions".
 
 ![The expert section of the real report on 2026-11-26: the controls stand above the scores](img/report-real-expert-with-controls.png)
 
@@ -170,7 +174,7 @@ built. Steps 8 to 12 are open and not planned.
 | 9 | **At least seven days after step 4:** the blind retest. 12 of the 60 batch-1 items come back (one in five, fixed in advance). Pass "Retest". | the labelling page | Estimate: 15 to 25 minutes. |
 | 10 | Adjudicate the items where the first pass and the retest disagree. Pass "Adjudication". | the labelling page | Depends on how many disagree: unknown. |
 | 11 | Run and report again. The report now shows the retest agreement (Cohen's kappa is marked "too small to interpret" under 30 pairs, and 12 is under 30). | `.venv/bin/evalbench run`, `.venv/bin/evalbench report ...` | Seconds. |
-| 12 | Optional, once questions are frozen: one recorded run with the local model, three repeats. | `evalbench run --tier recorded --repeats 3 --quantisation <as loaded>` with the model loaded | Unknown: the recorded tier has never met a real model. |
+| 12 | Optional, once questions are frozen: one recorded run with the local model, three repeats. | `evalbench run --tier recorded --repeats 3 --quantisation <as loaded>` with the model loaded | About two hours on the owner's machine (one question took 216 s and 222 s in the smoke tests of 2026-11-26). Start it with `bash benchmarks/evalbench/start_recorded_run.sh`; write it up with `python -m evalbench.recorded_doc`. |
 
 More support items after batch 1 come in blocks of 20, each a stratified sample on its own, so
 labelling can stop after any block. 200 items is a target, not a requirement.
@@ -249,8 +253,11 @@ Read these before quoting anything.
 
 **About the code**
 
-- The recorded tier (full runs with a model) was tested with a mock and a scripted stand-in
-  only. Its token totals, timings and quantisation flag have never met a real model.
+- The recorded tier (full runs with a model) met the real model on 2026-11-26: one question
+  end to end, twice. A full run of 12 questions and 3 repeats was started the same day; read
+  `RECORDED-RUN-1.md` for its numbers once that file exists. There is no resume: a run that
+  dies starts again from repeat 1 (the repeats already written stay in its file).
+  Tokens are measured per question, not per stage.
 - Vector search and planned-terms search need files that exist only on the owner's machine. In
   CI they are skipped by design and tested with stand-ins; a pool built without them is called
   a "partial pool" everywhere it appears.

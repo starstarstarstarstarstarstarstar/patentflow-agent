@@ -181,6 +181,23 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - 2026-11-25: the recorded tier is not built. The adapter can run the full pipeline for one
   question (`run_question`), tested with the mock model only; the three repeats, the run
   manifest and the stale warning are still to do.
+- 2026-11-26: the recorded tier met the real model for the first time (Qwen 3.5 9B, Q4_K_M,
+  local). Choices made then, recorded here because they fix what a recorded file means:
+  - The result file is written after EVERY repeat, to the same path, with `"complete": false`
+    until the last repeat is in. An unfinished file is shown as UNFINISHED and is not written
+    up without `--allow-unfinished`. Reason: one question takes about 220 s, a full run about
+    two hours, and a run that dies must not take its finished repeats with it.
+  - Any error in one question fails that question only. An error the adapter did not raise
+    on purpose is recorded as `unexpected <kind>: ...` and its traceback goes to the log.
+  - `scope` says which questions were run. A run on a subset (`--questions`) is a smoke test:
+    the report prints SUBSET and `evalbench.recorded_doc` refuses to write it up.
+  - `scope.questions_unreviewed` counts the questions whose own notes say they were frozen
+    without item-by-item expert review; when it is not zero, every page and document that
+    prints required-fact recall prints "AI-written, unreviewed questions" beside it.
+  - Latency per stage comes from the system's own stage timings (`stage_latency_s`). A stage
+    tried twice counts twice. The stages need not add up to the total.
+  - The manifest of each repeat carries `settings`: the values the adapter says change what a
+    full run produces (documents read, passages a document, output tokens, timeouts).
 - 2026-11-25 (later the same day): the recorded tier and the HTML report were built
   (`evalbench.recorded`, `evalbench.report`; commands `evalbench run --tier recorded --repeats 3`
   and `evalbench report RESULT.json [--recorded FILE]`). Tested with the mock model and a

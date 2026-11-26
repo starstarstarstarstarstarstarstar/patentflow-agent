@@ -115,6 +115,17 @@ lower bound". No tool for that audit exists; the matcher already returns its nea
 Evidence: step reports state that the recorded tier "has never met a real model": it was
 tested with a mock and a scripted stand-in only.
 
+**Status 2026-11-26: STARTED, NOT FINISHED WHEN THIS WAS WRITTEN.** One question ran end to
+end with the real model twice (once through the adapter, once through the command line). What
+that showed was fixed first (`docs/evalbench/DEBUGGING-NOTES.md`, notes 19 to 21): the result
+is written after every repeat, an unforeseen error fails one question and not the run, latency
+per stage is recorded, the manifest carries the run settings. The full run (12 questions, 3
+repeats, Qwen 3.5 9B Q4_K_M) was started detached with
+`benchmarks/evalbench/start_recorded_run.sh`; it takes about two hours. Its account,
+`docs/evalbench/RECORDED-RUN-1.md`, is written by `python -m evalbench.recorded_doc` from the
+result file once all three repeats are in, and does not exist before that. Not built: pooled
+recall for the documents a full run read.
+
 | | |
 |---|---|
 | Features | Run `evalbench run --tier recorded --repeats 3` with the local model on the frozen questions; fix what breaks; compute pooled recall for the documents a full run read (not built). |
