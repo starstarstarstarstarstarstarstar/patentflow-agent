@@ -25,6 +25,10 @@
       "records": 15,
       "sha256": "d8630bbf181b10e0d0c0df07a3ded65c607afc8124ab9a73958e32644b9e38fa"
     },
+    "sampling/dev_papers_1.json": {
+      "records": null,
+      "sha256": "e1084510eec68e0815f018203cdb6f276ee86adb9c9493c54ff125df70afdf5c"
+    },
     "sources.json": {
       "records": null,
       "sha256": "6327e3a56834041013a823073aedbc36d3f0cf50f739f78e4e5980e01eb1be3d"

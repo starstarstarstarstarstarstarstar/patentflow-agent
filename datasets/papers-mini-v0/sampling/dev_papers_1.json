@@ -1,0 +1,27 @@
+{
+  "schema": "dev-papers/1",
+  "name": "dev_papers_1",
+  "date": "2026-11-26",
+  "why": "Checker version 5 (a rule for swapped names and swapped units) is shaped on the development papers only and scored once on the held-out papers. This file was committed before any held-out item was examined.",
+  "rule": "Sort the document ids as plain text and number them from 0. The even places are development, the odd places are held out. Nothing about an item, a statement or a checker result is read. The split is by paper: every item of a development paper is development data, every item of a held-out paper is held out.",
+  "written_by": "benchmarks/papers/split_papers.py",
+  "dev_doc_ids": [
+    "arxiv:2409.16657v2",
+    "arxiv:2503.00006v1",
+    "arxiv:2503.00016v1",
+    "arxiv:2503.00028v1",
+    "arxiv:2503.00052v1",
+    "arxiv:2503.00473v1",
+    "arxiv:2503.00776v1",
+    "arxiv:2503.01226v1"
+  ],
+  "held_out_doc_ids": [
+    "arxiv:2410.22097v1",
+    "arxiv:2503.00010v1",
+    "arxiv:2503.00017v1",
+    "arxiv:2503.00049v1",
+    "arxiv:2503.00197v1",
+    "arxiv:2503.00498v1",
+    "arxiv:2503.01022v1"
+  ]
+}
