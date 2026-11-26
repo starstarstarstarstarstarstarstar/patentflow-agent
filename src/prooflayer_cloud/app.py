@@ -30,7 +30,7 @@ from starlette.concurrency import run_in_threadpool
 import prooflayer_cloud
 from prooflayer.api.app import RequestIdMiddleware, read_limited
 from prooflayer.api.service import ACCEPTED_CONTENT, clean_source_name, detect_media_type
-from prooflayer.ids import sha256_hex
+from prooflayer.ids import document_id_for, sha256_hex
 from prooflayer_cloud import schemas as s
 from prooflayer_cloud.db import CloudDb, Principal, RefreshRefused, head_revision
 from prooflayer_cloud.errors import (
@@ -54,6 +54,7 @@ from prooflayer_cloud.security import (
 )
 from prooflayer_cloud.settings import OFFSET_MAX, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, CloudSettings
 from prooflayer_cloud.storage import remove_upload, save_upload
+from prooflayer_cloud.worker import collection_of
 
 # Who did what, for a person reading the log later. Never a password, never a token.
 audit = logging.getLogger("prooflayer_cloud.audit")
@@ -401,10 +402,16 @@ def create_app(
         gone = db.delete_document(me.user_id, document_id, clock())
         if gone is None:
             raise not_found("document")
-        if gone["engine_document_id"]:
-            engine_store().delete_document(gone["engine_document_id"])
-        if gone["sha256"]:
+        if gone["sha256"] and db.document_by_sha256(me.user_id, gone["sha256"]) is None:
+            # (Unless the same file was uploaded again in this very moment: then the file
+            # and the chunks are the new document's.) The engine's id is worked out from
+            # the owner and the bytes, not read from the record: a try that saved chunks and
+            # failed later leaves the record without an id and the chunks in place.
+            engine_id = document_id_for(collection_of(me.user_id), gone["sha256"])
+            engine_store().delete_document(engine_id)
             remove_upload(settings.upload_dir, me.user_id, gone["sha256"])
+        elif gone["engine_document_id"] and not gone["sha256"]:
+            engine_store().delete_document(gone["engine_document_id"])
         audit.info("document deleted user=%s document=%s", me.user_id, document_id)
 
     def store_upload(
@@ -569,7 +576,8 @@ def create_app(
     )
     def answer_claims(answer_id: IdPath, me: Signed) -> dict[str, Any]:
         found = finished_answer(me, answer_id)
-        return {"answer_id": answer_id, **found["body"], "question": found["question"]}
+        # The stored body carries the ENGINE's own answer id; the id of this route wins.
+        return {**found["body"], "answer_id": answer_id, "question": found["question"]}
 
     @signed.get(
         "/answers/{answer_id}/evidence",

@@ -48,7 +48,7 @@ from prooflayer.interfaces import Embedder
 from prooflayer.models import AbstainReason, SearchFilter
 from prooflayer.retrieve import ModelNotInstalled, OnnxEmbedder, text_to_embed
 from prooflayer_cloud.db import CloudDb, Row
-from prooflayer_cloud.model_client import CircuitBreaker, GuardedClient
+from prooflayer_cloud.model_client import CIRCUIT_OPEN, SERVER_KINDS, CircuitBreaker, GuardedClient
 from prooflayer_cloud.settings import CloudSettings
 from prooflayer_cloud.storage import upload_path
 
@@ -75,6 +75,23 @@ def collection_of(owner_id: str) -> str:
     owner's collection: a passage of another user cannot come back from it.
     """
     return f"user-{owner_id}"
+
+
+# What the OWNER is told when a model call failed. The error itself names the model server's
+# address and may quote its reply (which can hold a key the server echoed back): that goes to
+# the worker's log, never into a row a user can read.
+_PUBLIC = {
+    "transport": "The model server could not be reached.",
+    "timeout": "The model server did not answer in time.",
+    "other": "The model server refused the request. That is a fault in how the service is "
+    "set up, not in your question.",
+}
+# Model failures that are NOT an answer: the job is tried again instead of storing them.
+_NOT_AN_ANSWER = SERVER_KINDS | {CIRCUIT_OPEN, "other"}
+
+
+def public_message(error: LLMError) -> str:
+    return getattr(error, "public", None) or _PUBLIC.get(error.kind, "The model call failed.")
 
 
 def utc_now() -> datetime:
@@ -165,8 +182,16 @@ class Worker:
             message = str(error) if known else f"Internal error ({type(error).__name__})."
             self._failed(job, message, retry=True)
         else:
-            if not self.db.finish_job(job["job_id"], job["lock_token"], self.clock(), result):
-                self._lost(job)
+            try:
+                written = self.db.finish_job(job["job_id"], job["lock_token"], self.clock(), result)
+            except Exception:  # noqa: BLE001  (for example a deadlock with a delete)
+                # The work is done and could not be written. The job stays `running`; the
+                # sweeper queues it again and the next try redoes it. Crashing here instead
+                # would end `worker --once` with a traceback for one unlucky job.
+                log.exception("job %s: the result could not be written", job["job_id"])
+            else:
+                if not written:
+                    self._lost(job)
         finally:
             self._saved.pop(job["job_id"], None)
         return self.db.get_job(job["owner_id"], job["job_id"])
@@ -185,9 +210,11 @@ class Worker:
             self._lost(job)
             return
         log.info("job %s -> %s: %s", job["job_id"], after["status"], message)
-        if after["status"] == "failed":
-            # Failed for good: chunks saved by a try that broke later belong to nothing.
-            self._drop_saved(job)
+        # Chunks saved by a try that broke later are removed, also when the job will be tried
+        # again (the next try saves them again). Left in place, they would outlive a delete
+        # or a cancel made while the job waits: no worker is running it then, and the
+        # document's record does not name them yet.
+        self._drop_saved(job)
 
     def _lost(self, job: Row) -> None:
         """The job was taken away while this worker ran it. Its result is not written.
@@ -204,9 +231,21 @@ class Worker:
             self._drop_saved(job)
 
     def _drop_saved(self, job: Row) -> None:
-        engine_id = self._saved.pop(job["job_id"], None)
-        if engine_id is not None:
-            self.store.delete_document(engine_id)
+        saved = self._saved.pop(job["job_id"], None)
+        if saved is None:
+            return
+        engine_id, sha256 = saved
+        # The engine's id is made from the owner and the BYTES. So if the owner deleted the
+        # document and uploaded the same file again, the new document has the SAME engine
+        # id, and removing "what this job saved" would empty a document that is alive.
+        # Look first: the same bytes under another record, or under this one and finished,
+        # are somebody's chunks now. (Look, then delete: two steps, not one transaction.)
+        holder = self.db.document_by_sha256(job["owner_id"], sha256)
+        if holder is not None and (
+            holder["document_id"] != job["subject_id"] or holder["status"] == "done"
+        ):
+            return
+        self.store.delete_document(engine_id)
 
     def run_forever(self, stop: threading.Event) -> None:
         """Run jobs until `stop` is set. Sweeps for stuck jobs every `worker_sweep_every_s`."""
@@ -278,7 +317,7 @@ class Worker:
             raise PermanentJobError("No text was found in the file.")
 
         self._beat(job, "saving")
-        self._saved[job["job_id"]] = parsed.document_id
+        self._saved[job["job_id"]] = (parsed.document_id, document["sha256"])
         self.store.save_document(parsed, chunks)
 
         self._beat(job, "embedding")
@@ -332,7 +371,7 @@ class Worker:
         try:
             self.breaker.check()
         except LLMError as refused:
-            raise RetryableJobError(str(refused)) from refused
+            raise RetryableJobError(public_message(refused)) from refused
 
         self._beat(job, "answering")
         self._last_client = None
@@ -353,15 +392,20 @@ class Worker:
             max_extra_rounds=2,
         )
         client = self._last_client
-        failure = client.server_failure if client is not None else None
+        failure = client.last_error if client is not None else None
         if (
             failure is not None
+            and failure.kind in _NOT_AN_ANSWER
             and answer.abstained
-            and (answer.abstain_reason is AbstainReason.model_error)
+            and answer.abstain_reason is AbstainReason.model_error
         ):
-            # The engine reports a model failure as "no answer". For a stored answer that is
-            # wrong: the question was not answered with "I cannot tell", it was not answered.
-            raise RetryableJobError(str(failure))
+            # The engine reports every model failure as "no answer". For a stored answer that
+            # is wrong when the model was never heard: unreachable, timed out, or refusing
+            # the request (a wrong key). The question was not answered with "I cannot tell",
+            # it was not answered. (A reply that was not the JSON asked for IS stored: the
+            # model spoke, and asking again with the same input gives the same reply.)
+            log.warning("job %s: model call failed: %s", job["job_id"], failure)
+            raise RetryableJobError(public_message(failure))
 
         body = answer.model_dump(mode="json")
         # The engine knows its own document ids. The owner knows theirs. This map lets a

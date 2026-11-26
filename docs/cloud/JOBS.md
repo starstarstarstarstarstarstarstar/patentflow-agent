@@ -123,16 +123,22 @@ the next try is. Then ONE call is let through as a trial: success closes the bre
 for another round. Only failures that mean "the server is in trouble" count (cannot connect, timeout,
 HTTP 429 or 5xx). A reply that is not the JSON asked for means the server answered, and does not count.
 
+What the owner is told is one plain sentence by kind of failure ("The model server could not be
+reached."). The full error names the server's address and may quote its reply, so it goes to the
+worker's log only (`worker.py`, `public_message`).
+
 The engine turns a model failure into an answer that abstains. For a stored answer that would be wrong:
 "the model said it cannot tell" is a result, "the model could not be reached" is not. The worker tells
-the two apart and retries the second.
+the two apart and retries the second. A server that refuses the request (a wrong key, HTTP 4xx) is
+retried and then failed as well, never stored as an answer. A reply that is not the JSON asked for IS
+stored as an abstention: the model spoke, and the same input would get the same reply.
 
 ## 9. What was run, and what it shows
 
 All of it on this machine, against the local PostgreSQL container, in step 18.
 
-Tests (45 new test functions, 49 cases; `tests/test_cloud_queue.py`, `test_cloud_uploads.py`, `test_cloud_worker.py`,
-`test_cloud_model_client.py`). The database is real, the files are real, the engine really parses and
+Tests (52 new test functions, 56 cases; `tests/test_cloud_queue.py`, `test_cloud_uploads.py`, `test_cloud_worker.py`,
+`test_cloud_model_client.py`, `test_cloud_review18.py`). The database is real, the files are real, the engine really parses and
 searches. The embedding model and the language model are stand-ins.
 
 | Claim | Test | How it would fail |
@@ -145,9 +151,28 @@ searches. The embedding model and the language model are stand-ins.
 | Upload limits hold | Over the limit with and without a length header; the JSON limit still applies elsewhere; five kinds of wrong file; quota; rate; no token. After each refusal: no row, no file | With the type check and the quota check taken out, 6 tests fail |
 | One user's documents stay out of another's answers | Bob asks a question whose words fit Ada's paper: every retrieved passage is from Bob's | |
 
+An independent AI read of the code after the first commit (read-only, it ran nothing) reported 8
+faults. It could not break the claim, the token fence on job and subject rows, or the ownership checks.
+All 8 were real on reading; 7 were reproduced with a failing test first (`tests/test_cloud_review18.py`,
+7 failed before the fixes, 7 pass after):
+
+| Fault | State |
+|---|---|
+| A late worker's clean-up could empty the same file uploaded again (same engine id) | Fixed, test. The check is "look, then delete", two steps |
+| A model server refusing the request (wrong key) was stored as a finished "no answer" | Fixed, test |
+| The owner was shown the model server's address and reply text | Fixed, test |
+| An unexpected error in the breaker's trial call left the trial slot taken for good | Fixed, test |
+| A database error while writing a result crashed `worker --once` | Fixed, test. Delete now locks job then document, like the worker; that ordering has NO test (a deadlock needs two timed sessions) |
+| Chunks saved by a try that failed later outlived a delete made while the job waited | Fixed, test |
+| The claims route returned the engine's answer id | Fixed, test |
+| A duplicate upload racing a delete of the same file: a 500, and the new file removed | Changed (retry, and a look before the file is removed). NOT reproduced, no test |
+
+Written up in `DEBUGGING-NOTES.md`, notes 15 to 21. This is a second AI's read, not a review by a
+person, and it does not show that no ninth fault exists.
+
 A live tour with real processes (`bash benchmarks/cloud/jobs_tour.sh --model`): the web server, the
 worker, a real `kill -9`, a model port where nothing listens, then the local model (Qwen 3.5 9B in LM
-Studio). ONE run. The timings are single observations, not a benchmark, and the answer at the end was
+Studio). ONE run, made after the fixes above. The timings are single observations, not a benchmark, and the answer at the end was
 judged by nobody.
 
 ```
@@ -174,9 +199,9 @@ stored as: -rw------- 17171241 bytes  <owner id>/e360e15973640067a8064651ce3ea11
 the same file again     -> duplicate=True  document.document_id='<the same id>'
 
 == 6. the worker ingests it (real parser, real embedding model)
-2026-11-26 09:30:28,549 INFO prooflayer_cloud.worker job d9d5b817b48b4a71a289da364b5e6350 (ingest) try 1 of 3
+2026-11-26 09:48:08,566 INFO prooflayer_cloud.worker job 19b82815f3f64ceaac5124becc030783 (ingest) try 1 of 3
 ran 1 job(s); the queue now holds {'done': 1}
-worker --once took 11.21 s
+worker --once took 11.75 s
 document.status='done'  document.pages=17  document.chunks=84  document.vectors=84  job.status='done'  job.attempts=1
 
 == 7. a worker killed with kill -9 in the middle of a job, and the sweeper
@@ -188,17 +213,17 @@ sweep, limit 1 s:    swept 1 stuck job(s)
 after the sweep: status='queued'  attempts=1  error='The worker stopped while running this job (try 1 of 3). Queued again.'
 
 == 8. a model port where nothing listens: retries, then the circuit breaker
-2026-11-26 09:30:44,201 INFO prooflayer_cloud.worker job <id> -> queued: cannot reach the model server at http://127.0.0.1:8613/v1: [Errno 111] Connection refused (gave up after 1 tries)
-2026-11-26 09:30:44,259 INFO prooflayer_cloud.worker job <id> -> queued: cannot reach the model server at http://127.0.0.1:8613/v1: [Errno 111] Connection refused (gave up after 1 tries)
-2026-11-26 09:30:44,269 INFO prooflayer_cloud.worker job <id> -> queued: The model was not called: the last 2 calls to it failed, so it is taken for down (circuit breaker open). Next try in 60 s. The last failure was: cannot reach the model server at http://127.0.0.1:8613/v1: [Errno 111] Connection re
+2026-11-26 09:48:24,746 INFO prooflayer_cloud.worker job <id> -> queued: The model server could not be reached.
+2026-11-26 09:48:24,798 INFO prooflayer_cloud.worker job <id> -> queued: The model server could not be reached.
+2026-11-26 09:48:24,810 INFO prooflayer_cloud.worker job <id> -> queued: The model was not called: the last 2 calls to it failed, so it is taken for down (circuit breaker open). Next try in 60 s.
 ran 3 job(s); the queue now holds {'queued': 3, 'done': 1}
-worker --once took 1.53 s
+worker --once took 1.54 s
 the first question now: status='queued'  attempts=2  max_attempts=3
-status='queued'  error='cannot reach the model server at http://127.0.0.1:8613/v1: [Errno 111] Connection refused (gave up after 1 tries)'
+status='queued'  error='The model server could not be reached.'
 
 == 9. the real local model answers a new question (one run, judged by nobody)
 ran 4 job(s); the queue now holds {'done': 5}
-worker --once took 17.75 s
+worker --once took 18.24 s
 status='done'  attempts=1  error=None
 abstained=False  abstain_reason=None  support='partial'
 claims kept: 2, dropped: 2
@@ -213,7 +238,7 @@ evidence passages: 4, of them under my document id: 4
 ```
 
 Read it with care: in part 8 the third job never reached the model (the breaker was open), and the three
-jobs together took 1.53 s. In part 9 the worker ran 4 jobs because the three questions left queued by
+jobs together took 1.54 s. In part 9 the worker ran 4 jobs because the three questions left queued by
 part 8 had come due again; all four were answered by the real model.
 
 ## 10. Limits
@@ -227,6 +252,8 @@ part 8 had come due again; all four were answered by the real model.
   longer than 30 minutes is taken for dead.
 - Cancel does not interrupt work in progress. See `SPEC.md` section 5 for the rest of what is not
   defended (no sandbox for the parser, upload held in memory, the quota's race, no file download).
+- In agent mode a failed planning call that is followed by a working draft call can leave the
+  planner's error text in the stored answer's `warnings`. Not checked, not cleaned.
 - Jobs are never deleted. There is no dead-letter view beyond `GET /v1/admin/jobs`, and no way for an
   admin to retry or cancel another user's job.
 - CI has no PostgreSQL yet (step 22): every test on this page SKIPS there.

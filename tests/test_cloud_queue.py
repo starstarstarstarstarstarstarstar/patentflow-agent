@@ -192,7 +192,7 @@ def test_a_failing_job_is_tried_again_with_longer_waits_and_then_fails_cleanly(
         assert (after["status"], after["attempts"]) == ("queued", 1)
         assert after["run_after"] == asked_at + timedelta(seconds=10)
         seen = client.get(job_url, headers=headers).json()
-        assert "cannot reach the model server" in seen["error"]  # visible while it waits
+        assert "could not be reached" in seen["error"]  # visible while it waits
         assert seen["max_attempts"] == 3 and "lock_token" not in seen
 
         # Not due yet: the worker leaves it alone.
@@ -219,7 +219,7 @@ def test_a_failing_job_is_tried_again_with_longer_waits_and_then_fails_cleanly(
         assert jobs.worker.run_once() is None
         answer = client.get(f"/v1/answers/{asked['answer_id']}", headers=headers).json()
         assert answer["status"] == "failed" and answer["body"] is None
-        assert "cannot reach the model server" in answer["error"]
+        assert "could not be reached" in answer["error"]
         claims = client.get(f"/v1/answers/{asked['answer_id']}/claims", headers=headers)
         assert claims.status_code == 409 and claims.json()["error"]["code"] == "answer_not_ready"
         assert len(jobs.clients) == 3  # the model was tried exactly three times

@@ -222,3 +222,92 @@ It failed on both, and only reading the failure showed that it was failing for i
 reason. Had the old code been checked alone, a broken test would have been taken as proof.
 **Exercise.** A test fails with `KeyError` on a response body. What is the first thing to print?
 
+## Notes 15 to 21: what a second read found in step 18's first commit (2026-11-26)
+
+An independent AI read the committed code (fc87221) and ran nothing. Each fault below was then
+reproduced here with a test that failed before its fix, except where it says otherwise. All the tests
+are in `tests/test_cloud_review18.py`.
+
+## 15. A late worker's clean-up could empty a document that was alive
+
+**In plain words.** The engine makes a document's id from its owner and its BYTES. Delete a document
+and upload the same file again, and the new document has the same engine id as the old one. A worker
+still busy with the OLD document's job then finds "my job is gone", cleans up "what I saved", and
+removes the chunks the new document is made of. The new document says `done` and holds nothing.
+**Where.** `src/prooflayer_cloud/worker.py`, `_drop_saved` (line 233), called from `_lost`.
+**The failing test.** `test_a_late_worker_does_not_remove_the_chunks_of_the_same_file_uploaded_again`.
+**The fix.** The worker remembers the file's checksum beside the engine id and looks before it deletes:
+if the same bytes are held by another record of that owner, or by this record and finished, it leaves
+them. That is two steps and not one transaction, so a very narrow gap remains.
+**Exercise.** Two things share an id on purpose here. What must every "delete by id" then ask first?
+
+## 16. A wrong key was stored as "the model had no answer"
+
+**In plain words.** The engine reports EVERY model failure as an answer that abstains. The worker
+retried only "could not connect" and "timed out". A model server that refuses the request (HTTP 401
+for a wrong key) is neither, so the job ended `done` with a stored non-answer and was never tried again.
+**Where.** `src/prooflayer_cloud/worker.py`, `_ask`, the check after `self.engine.ask(...)` (line 398).
+**The failing test.** `test_a_model_server_that_refuses_the_request_is_not_stored_as_an_answer`.
+**The fix.** `GuardedClient` records the last model error of any kind (`last_error`); the worker
+treats unreachable, timed out, circuit open and refused as "not an answer": retry, then `failed`.
+**Exercise.** Which model failures would give the same result if tried again, and which would not?
+
+## 17. The owner was shown the model server's address
+
+**In plain words.** The job's `error` was the model client's own message, which names the server's
+URL and can quote 300 characters of its reply. A user has no use for either, and a reply to a wrong
+key can echo the key.
+**Where.** `src/prooflayer_cloud/worker.py`, `public_message` (line 93); `src/prooflayer_cloud/model_client.py`, `_refusal`.
+**The failing test.** `test_the_owner_is_not_shown_the_address_of_the_model_server`.
+**The fix.** One plain sentence per kind of failure for the owner; the full error to the log.
+**Exercise.** An error message has two readers. Who are they, and what does each need?
+
+## 18. One odd reply could jam the circuit breaker for good
+
+**In plain words.** After its wait the breaker lets ONE trial call through and notes "a trial is on its
+way". The note was cleared when the call succeeded or failed with a model error. If the call died of
+anything else (a bug while reading the reply), the note stayed, and every later call was refused with
+"Next try in 0 s" until the worker was restarted.
+**Where.** `src/prooflayer_cloud/model_client.py`, `GuardedClient.complete` (line 159), `CircuitBreaker.abandoned`.
+**The failing test.** `test_an_unexpected_error_in_the_trial_call_does_not_jam_the_breaker`.
+**The fix.** Any other exception gives the trial slot back and counts nothing.
+**Exercise.** A flag is set before a call and cleared after it. Name every way the "after" can be skipped.
+
+## 19. A database error while writing the result ended the worker
+
+**In plain words.** Deleting a document locked the document's row and then its job's row. The worker
+locks the job first and then the document. Two transactions taking the same two locks in opposite
+orders can each wait for the other; PostgreSQL then ends one of them with an error. If that was the
+worker's write of a finished job, the error left `run_once` through the one branch that had no handler.
+**Where.** `src/prooflayer_cloud/db.py`, `delete_document` (line 516); `src/prooflayer_cloud/worker.py`, `run_once`, the
+`else:` branch (line 191).
+**The failing test.** `test_a_database_error_while_writing_the_result_does_not_crash_the_worker`
+(the error is put in by hand; a real deadlock was NOT produced).
+**The fix.** Delete now takes the job first, like everybody else. The worker logs a failed write and
+leaves the job to the sweeper. The lock ORDER itself has no test.
+**Exercise.** Why does "everybody takes the locks in the same order" make a deadlock impossible?
+
+## 20. Chunks of a try that failed later outlived a delete
+
+**In plain words.** Try 1 saved the chunks and then failed while making vectors. The job waited for
+its next try. The owner deleted the document. No worker was running the job (nobody to clean up), and
+the record had no engine id yet (the route had nothing to delete by). The text stayed in the engine.
+**Where.** `src/prooflayer_cloud/worker.py`, `_failed` (line 199); `src/prooflayer_cloud/app.py`, `delete_document` (line 410).
+**The failing test.** `test_chunks_saved_by_a_try_that_failed_later_do_not_outlive_a_delete`.
+**The fix.** A failed try removes what it saved, also when it will be tried again. The delete route
+works the engine id out from the owner and the checksum instead of reading it from the record.
+**Exercise.** Which is safer to rely on when cleaning up: a note that something was made, or a way
+to work out its name from scratch?
+
+## 21. Two smaller ones
+
+**The claims route returned the engine's answer id.** `src/prooflayer_cloud/app.py`, `answer_claims`: the stored body was
+unpacked AFTER `answer_id`, so its own `answer_id` won. Test:
+`test_the_claims_route_names_the_services_answer_id_not_the_engines`. Fixed by the order.
+**A duplicate upload racing a delete of the same file.** `src/prooflayer_cloud/db.py`, `_create_upload`: the insert found a
+duplicate, the delete committed, the select found nothing and `.one()` raised (a 500); and the delete
+route removed the file the new upload had just written. Changed: the upload is tried again, and the
+delete looks for a new holder of the same bytes first. NOT reproduced and NOT tested: it needs two
+requests timed to the millisecond.
+**Exercise.** In `{"a": 1, **other}`, which value of `a` wins when `other` has one too?
+

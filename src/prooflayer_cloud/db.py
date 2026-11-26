@@ -431,7 +431,16 @@ class CloudDb:
             )
         return dict(row) if row else None
 
-    def create_upload(
+    def create_upload(self, owner_id: str, **file: Any) -> tuple[Row, Row | None, bool]:
+        """`_create_upload`, tried again when the duplicate it found vanished under it."""
+        for _ in range(3):
+            try:
+                return self._create_upload(owner_id, **file)
+            except _Vanished:
+                continue
+        raise RuntimeError("an upload kept racing a delete of the same file")
+
+    def _create_upload(
         self,
         owner_id: str,
         *,
@@ -477,15 +486,20 @@ class CloudDb:
                 job = self._add_job(conn, owner_id, "ingest", row["document_id"], now, max_attempts)
                 return dict(row), job, True
             # FOR UPDATE: two repeats of a failed upload must not both queue a new job.
-            existing = dict(
+            existing = (
                 conn.execute(
                     sa.select(docs)
                     .where(docs.c.owner_id == owner_id, docs.c.sha256 == sha256)
                     .with_for_update()
                 )
                 .mappings()
-                .one()
+                .first()
             )
+            if existing is None:
+                # The row that made the insert do nothing was deleted a moment later.
+                # `create_upload` tries the whole thing once more.
+                raise _Vanished
+            existing = dict(existing)
             if existing["status"] in ("failed", "cancelled"):
                 conn.execute(
                     sa.update(docs)
@@ -506,23 +520,22 @@ class CloudDb:
         result, when it comes, is refused (see `finish_job`) and the worker cleans up.
         """
         docs, j = t.user_documents, t.jobs
+        mine = sa.and_(docs.c.document_id == document_id, docs.c.owner_id == owner_id)
         with self._engine.begin() as conn:
-            gone = (
-                conn.execute(
-                    sa.delete(docs)
-                    .where(docs.c.document_id == document_id, docs.c.owner_id == owner_id)
-                    .returning(docs)
-                )
-                .mappings()
-                .first()
-            )
-            if gone is None:
+            # A plain look first (it locks nothing): is it theirs at all?
+            if conn.execute(sa.select(docs.c.document_id).where(mine)).first() is None:
                 return None
+            # Then the JOB before the DOCUMENT. Every write of the worker takes them in that
+            # order too (job row, then its subject). Two transactions that lock the same two
+            # rows in opposite orders can each end up waiting for the other: a deadlock.
             conn.execute(
                 sa.update(j)
                 .where(j.c.subject_id == document_id, j.c.status.in_(LIVE))
                 .values(status="cancelled", finished_at=now, updated_at=now, **_UNLOCKED)
             )
+            gone = conn.execute(sa.delete(docs).where(mine).returning(docs)).mappings().first()
+            if gone is None:
+                return None  # another request deleted it in between
         return dict(gone)
 
     def documents_not_owned(self, owner_id: str, document_ids: list[str]) -> list[str]:
@@ -856,6 +869,10 @@ _ADMIN_TABLES = {
     "answer": (t.user_answers, t.user_answers.c.answer_id),
     "job": (t.jobs, t.jobs.c.job_id),
 }
+
+
+class _Vanished(Exception):
+    """A duplicate document that was there for the insert and gone for the select."""
 
 
 # A job that is still to do or being done. Everything else is an end state.

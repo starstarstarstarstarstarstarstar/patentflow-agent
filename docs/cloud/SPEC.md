@@ -2,6 +2,7 @@
 
 Status: steps 17 and 18 of the build queue. This page is the plan of record for `src/prooflayer_cloud/`.
 Uploads, the job queue and the worker (step 18) have a page of their own: `JOBS.md`.
+A second AI read of step 18's code found eight more faults (`JOBS.md` section 9, notes 15 to 21).
 It says what is built, what is not, and who can do what (the threat model, section 5).
 Nothing here was reviewed by a person. The tests were written by the same AI that wrote the code.
 A second, independent AI read of the code found seven faults after the first commit. They are fixed and

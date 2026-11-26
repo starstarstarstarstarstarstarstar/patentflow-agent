@@ -69,13 +69,17 @@ class CircuitBreaker:
             return "open" if self._clock() - self._opened_at < self.reset_s else "half_open"
 
     def _refusal(self, wait_s: float) -> LLMError:
-        return LLMError(
+        public = (
             f"The model was not called: the last {self._failures} calls to it failed, so it is "
-            f"taken for down (circuit breaker open). Next try in {max(wait_s, 0):.0f} s. "
-            f"The last failure was: {self._last_error}",
-            retryable=True,
-            kind=CIRCUIT_OPEN,
+            f"taken for down (circuit breaker open). Next try in {max(wait_s, 0):.0f} s."
         )
+        refused = LLMError(
+            f"{public} The last failure was: {self._last_error}", retryable=True, kind=CIRCUIT_OPEN
+        )
+        # `public` is the part fit for a user. The last failure names the model server's
+        # address and may quote its reply: that belongs in the operator's log only.
+        refused.public = public
+        return refused
 
     def check(self) -> None:
         """Raise the refusal while the circuit is open. Changes nothing: for code that wants
@@ -103,6 +107,13 @@ class CircuitBreaker:
         with self._lock:
             self._failures, self._opened_at, self._trial_running = 0, None, False
 
+    def abandoned(self) -> None:
+        """A call ended in something that says nothing about the server (a bug on our side).
+        Count nothing, but give the trial slot back: otherwise a trial call that dies this
+        way would leave "a trial is on its way" set for the rest of the process's life."""
+        with self._lock:
+            self._trial_running = False
+
     def failed(self, error: Exception) -> None:
         with self._lock:
             was_trial, self._trial_running = self._trial_running, False
@@ -126,21 +137,27 @@ class GuardedClient:
         self.breaker = breaker
         self.model = inner.model
         self.server_failure: LLMError | None = None
+        # The last model error of any kind, the server's fault or not.
+        self.last_error: LLMError | None = None
 
     def complete(self, system: str, user: str, answer_model: Any, max_tokens: int = 1500) -> Any:
         try:
             self.breaker.before_call()
         except LLMError as refused:
-            self.server_failure = refused
+            self.server_failure = self.last_error = refused
             raise
         try:
             reply = self.inner.complete(system, user, answer_model, max_tokens)
         except LLMError as error:
+            self.last_error = error
             if error.kind in SERVER_KINDS:
                 self.breaker.failed(error)
                 self.server_failure = error
             else:
                 self.breaker.succeeded()  # the server answered; the reply was the problem
+            raise
+        except BaseException:
+            self.breaker.abandoned()
             raise
         self.breaker.succeeded()
         return reply

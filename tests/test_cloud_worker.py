@@ -245,7 +245,7 @@ def test_with_the_model_down_the_breaker_opens_and_later_jobs_fail_fast(cloud, j
     for _ in range(2):
         ask(jobs, client, headers, [model_down()])
         after = jobs.worker.run_once()
-        assert after["status"] == "queued" and "cannot reach the model server" in after["error"]
+        assert after["status"] == "queued" and "could not be reached" in after["error"]
     assert jobs.worker.breaker.state == "open" and len(jobs.clients) == 2
 
     # The third does not get as far as the model: no client is even made for it.
