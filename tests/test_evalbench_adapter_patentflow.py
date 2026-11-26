@@ -5,7 +5,9 @@ Expected values are worked out from PatentFlow's own rules (read `check_fact` in
 earlier steps measured independently (`sampling/support_draw.json`).
 """
 
+import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -44,7 +46,7 @@ def test_it_is_an_adapter_and_names_the_three_planned_retrievers(adapter):
     assert all(why.startswith("skipped: ") for why in adapter.retrievers_not_built().values())
     with pytest.raises(AdapterError, match="no retriever 'nonsense'"):
         adapter.retrieve(tiny_questions()[0], "nonsense", 10)
-    assert adapter.describe()["verifier_version"] == 3
+    assert adapter.describe()["verifier_version"] == 4
 
 
 def test_question_terms_by_hand():
@@ -115,10 +117,20 @@ def test_a_very_long_item_is_judged_not_rejected(adapter):
     assert adapter.judge_support(item).label.value in {"supported", "partial", "unsupported"}
 
 
+def load_checker_versions():
+    """`benchmarks/evalbench/checker_versions.py`, loaded from its file (it is not in a package)."""
+    path = REAL.parents[1] / "benchmarks" / "evalbench" / "checker_versions.py"
+    spec = importlib.util.spec_from_file_location("checker_versions", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made():
     """An independent check. Step 4 of the build drew 160 system outputs in four strata defined
     by the verifier: 80 accepted, 24 held as partial, 32 + 24 held as unsupported or invalid.
-    The adapter, judging each item from its own passage text, must find the same split."""
+    The checker of that day (version 3, kept as a frozen copy), judging each item from its own
+    passage text, must find the same split."""
     draw = json.loads((REAL / "sampling" / "support_draw.json").read_text("utf-8"))
     drawn = {s["name"]: s["drawn"] for s in draw["strata"]}
     assert drawn == {
@@ -127,16 +139,56 @@ def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made
         "held_quote_found": 32,
         "held_quote_missing": 24,
     }
+    assert draw["verifier_version"] == 3
+    versions = load_checker_versions()
+    version_3 = versions.frozen(3)
     judge = load_adapter("patentflow")
     judge.prepare([])
-    counts: dict[str, int] = {}
+    then: dict[str, int] = {}
+    now: dict[str, int] = {}
     for item in read_jsonl(REAL / "support_items.jsonl", SupportItem):
         if item.origin.kind == "system_output":
+            label = versions.judge(version_3, item).status.value
+            then[label] = then.get(label, 0) + 1
             label = judge.judge_support(item).label.value
-            counts[label] = counts.get(label, 0) + 1
-    assert counts.get("supported") == 80
-    assert counts.get("partial") == 24
-    assert counts.get("unsupported", 0) + counts.get("invalid_citation", 0) == 56
+            now[label] = now.get(label, 0) + 1
+    assert then.get("supported") == 80
+    assert then.get("partial") == 24
+    assert then.get("unsupported", 0) + then.get("invalid_citation", 0) == 56
+    # The same 160 items under the checker in use now (version 4). These three numbers are a
+    # change detector, not a score: 19 items moved to `supported` and 1 from `unsupported` to
+    # `partial` (docs/evalbench/CHECKER-V4.md). If the checker changes again they move again.
+    assert now.get("supported") == 99
+    assert now.get("partial") == 18
+    assert now.get("unsupported", 0) + now.get("invalid_citation", 0) == 43
+
+
+def test_the_script_helper_judges_an_item_exactly_as_the_adapter_does():
+    """`checker_versions.judge` rebuilds what `judge_support` builds. Give it the checker the
+    adapter uses and the two must agree on every real item."""
+    from patentflow.pipeline import verification
+
+    versions = load_checker_versions()
+    judge = load_adapter("patentflow")
+    judge.prepare([])
+    for item in read_jsonl(REAL / "support_items.jsonl", SupportItem):
+        assert (
+            versions.judge(verification, item).status.value == judge.judge_support(item).label.value
+        ), item.item_id
+
+
+def test_the_frozen_checker_is_the_file_git_has_for_version_3():
+    versions = load_checker_versions()
+    assert versions.frozen(3).VERIFIER_VERSION == 3
+    done = subprocess.run(
+        ["git", "show", "685a9c5:src/patentflow/pipeline/verification.py"],
+        cwd=REAL.parents[1],
+        capture_output=True,
+        text=True,
+    )
+    if done.returncode != 0:
+        pytest.skip("this clone does not hold commit 685a9c5 (a shallow clone has no history)")
+    assert done.stdout == versions.frozen_source(3)
 
 
 def test_searching_with_no_corpus_is_an_error_not_an_empty_answer():

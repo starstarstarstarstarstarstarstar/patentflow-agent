@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from collections.abc import Iterator
 
 from patentflow.schemas import (
     CheckResult,
@@ -98,6 +99,37 @@ LABEL_WORDS = {
 # the speaker and need not appear in the quote ("The examiner rejected claims 1-5 ...").
 PROSECUTION_LABEL_WORDS = frozenset(
     {"examiner", "applicant", "applicants", "office", "action", "uspto", "reply", "response"}
+)
+
+# Version 4: words that only frame a statement ("The alloy CONTAINS Mg in the RANGE of ...").
+# A quote written in symbols ("0.8% <=Mg<=1.5%") carries the element and the numbers and none
+# of these words, so they are left out when the statement's content words are counted.
+# The list is: the forms of contain, comprise, include and have, and "range(s)". Nothing else.
+# Kept OFF the list on purpose, because each one is content:
+# - weight, mass, mole, atomic, volume: the basis of a percentage;
+# - preferably: it changes how strong a claim is;
+# - every material, property and unit word.
+FRAMING_WORDS = frozenset(
+    {
+        "contain",
+        "contains",
+        "contained",
+        "containing",
+        "comprise",
+        "comprises",
+        "comprised",
+        "comprising",
+        "include",
+        "includes",
+        "included",
+        "including",
+        "have",
+        "has",
+        "had",
+        "having",
+        "range",
+        "ranges",
+    }
 )
 
 
@@ -254,28 +286,59 @@ def formulas(text: str) -> list[str]:
 # Version of the acceptance rule, recorded with benchmark results.
 # 1: at least 80% of the statement's content words must be in the quote.
 # 2: as 1, or the missing words are in the sentence around the quote (see `quote_context`).
-VERIFIER_VERSION = 3
-CONTEXT_CHARS = 300
+# 3: curly and straight quotation marks are the same character (see `normalize`).
+# 4: (B) a listed abbreviation no longer ends the sentence around the quote, and that sentence
+#    is followed for CONTEXT_CHARS = 600 characters instead of 300; (A) framing words
+#    are not counted as content (see `FRAMING_WORDS`); (C) a negation the statement copied from
+#    the same sentence, outside the quote, gives `partial` instead of `unsupported`; (D) a
+#    formula that is in the sentence around the quote passes, with a warning.
+#    Measured old against new in docs/evalbench/CHECKER-V4.md.
+VERIFIER_VERSION = 4
+CONTEXT_CHARS = 600
 _SENTENCE_END = re.compile(r"[.!?]\s+")
+# Abbreviations that end in a full stop without ending a sentence. The text is already lower
+# case here, which is why three of them are narrower than the bare letters:
+# - "al." counts only as "et al.": "the remainder being Al. The sheet ..." is a sentence end;
+# - "ca." and "no." count only before a digit ("ca. 50 nm", "No. 4"): "Mg or Ca. The ..." and
+#   "... or no. The ..." are sentence ends.
+# "c." and "f." are NOT here: "at 400 °C. The sheet ..." really ends a sentence.
+_ABBREVIATION = re.compile(r"(?<![a-z0-9])(wt|vol|e\.g|i\.e|figs?|approx|vs|et al|ca|no)$")
+_ONLY_BEFORE_A_DIGIT = frozenset({"ca", "no"})
+_NEGATION = re.compile(r"\b(not|no|without|free of)\b")
 _SYMBOL = re.compile(r"(?<![A-Za-z])([A-Z][a-z])(?![a-z])")
 # Two-letter element symbols that are also ordinary capitalised English words.
 _SYMBOL_WORDS = {"In", "As", "At", "Be", "He", "No", "Am"}
 
 
-def quote_context(passage_norm: str, quote_norm: str) -> str:
-    """The sentence(s) of the passage that hold the quote, at most CONTEXT_CHARS either side.
+def _sentence_ends(text: str, start: int, stop: int) -> Iterator[re.Match[str]]:
+    """Every real sentence end between `start` and `stop`: ". " but not after an abbreviation."""
+    for m in _SENTENCE_END.finditer(text, start, stop):
+        if text[m.start()] == ".":
+            # The few characters before the full stop: do they end in a listed abbreviation?
+            word = _ABBREVIATION.search(text[max(0, m.start() - 8) : m.start()])
+            if word and (
+                word.group(1) not in _ONLY_BEFORE_A_DIGIT or text[m.end() : m.end() + 1].isdigit()
+            ):
+                continue
+        yield m
 
-    Both arguments are already normalised. Sentences are cut at ". ", so an abbreviation
-    ("e.g. ", "Fig. 3") only makes the context shorter, which is the safe direction.
+
+def quote_context(passage_norm: str, quote_norm: str) -> str:
+    """The sentence of the passage that holds the quote, at most CONTEXT_CHARS either side.
+
+    Both arguments are already normalised. Sentences are cut at ". ", except after the short
+    list of abbreviations in `_ABBREVIATION`. An abbreviation that is not on the list
+    ("Technol. ") still cuts the sentence, which makes the context shorter. That is safe
+    against a wrong pass and can cause a wrong rejection.
     """
     i = passage_norm.find(quote_norm)
     if i < 0 or not quote_norm:
         return ""
     j = i + len(quote_norm)
     start = 0
-    for m in _SENTENCE_END.finditer(passage_norm, 0, i):
+    for m in _sentence_ends(passage_norm, 0, i):
         start = m.end()
-    m = _SENTENCE_END.search(passage_norm, max(j - 1, 0))
+    m = next(_sentence_ends(passage_norm, max(j - 1, 0), len(passage_norm)), None)
     end = m.start() + 1 if m else len(passage_norm)
     return passage_norm[max(start, i - CONTEXT_CHARS) : min(end, j + CONTEXT_CHARS)]
 
@@ -339,6 +402,10 @@ def check_fact(
         )
     )
 
+    # The sentence that holds the quote. Empty when the quote is not in the passage, so no rule
+    # below can take anything from the passage for a quote that was not found.
+    context = quote_context(p_norm, q_norm) if quote_ok else ""
+
     stmt_nums, quote_nums = numbers(statement), numbers(fact.quote)
     missing_nums = [n for n in stmt_nums if n not in quote_nums]
     checks.append(
@@ -362,7 +429,7 @@ def check_fact(
         )
     )
 
-    terms = content_terms(statement, extra_label_words)
+    terms = [t for t in content_terms(statement, extra_label_words) if t not in FRAMING_WORDS]
     found = [t for t in terms if _term_in(t, q_norm)]
     quote_ratio = len(found) / len(terms) if terms else 1.0
     ratio = quote_ratio
@@ -373,7 +440,6 @@ def check_fact(
         # ("aluminium alloy contains"). Those words may come from the sentence around the
         # quote, but only if the quote still anchors the statement (its numbers, or at least
         # half its words) and names every element symbol the statement names.
-        context = quote_context(p_norm, q_norm)
         in_context = [t for t in terms if t not in found and _term_in(t, context)]
         anchored = bool(stmt_nums) or quote_ratio >= 0.5
         stray_symbols = sorted(element_symbols(statement) - element_symbols(fact.quote))
@@ -399,34 +465,57 @@ def check_fact(
         )
 
     q_compact = q_norm.replace(" ", "")
-    bad_formulas = [f for f in formulas(statement) if f.lower() not in q_compact]
+    not_in_quote = [f for f in formulas(statement) if f.lower() not in q_compact]
+    # Version 4 (owner ruling 2026-11-25): the passage may supply a formula that is the subject
+    # of the sentence. The formula must be written in the sentence that holds the quote; a
+    # formula that is in neither is a changed formula and stays `unsupported`.
+    c_compact = context.replace(" ", "")
+    from_sentence = [f for f in not_in_quote if f.lower() in c_compact]
+    bad_formulas = [f for f in not_in_quote if f not in from_sentence]
+    if bad_formulas:
+        formula_detail = f"not in quote: {', '.join(bad_formulas)}"
+    elif from_sentence:
+        formula_detail = f"in the sentence around the quote: {', '.join(from_sentence)}"
+    else:
+        formula_detail = "all chemical formulas found in quote"
     checks.append(
-        CheckResult(
-            name="formulas_supported",
-            passed=not bad_formulas,
-            detail="all chemical formulas found in quote"
-            if not bad_formulas
-            else f"not in quote: {', '.join(bad_formulas)}",
-        )
+        CheckResult(name="formulas_supported", passed=not bad_formulas, detail=formula_detail)
     )
+    if from_sentence:
+        warnings.append(
+            "formula taken from the sentence around the quote, not from the quote itself; "
+            "read the passage"
+        )
     missing_nums += bad_formulas
 
-    stmt_neg = bool(re.search(r"\b(not|no|without|free of)\b", normalize(statement)))
-    quote_neg = bool(re.search(r"\b(not|no|without|free of)\b", q_norm))
-    negation_added = stmt_neg and not quote_neg
+    stmt_neg_words = set(_NEGATION.findall(normalize(statement)))
+    stmt_neg = bool(stmt_neg_words)
+    quote_neg = bool(_NEGATION.search(q_norm))
+    # Version 4: the statement has a negation and the quote has none. If every negation word of
+    # the statement is written in the sentence that holds the quote, the statement copied more
+    # of that sentence than the quote covers: `partial` at most. If one is not there, the
+    # statement added it: `unsupported`, as before. This is a keyword test. It does not know
+    # what the word negates, which is why the best verdict it allows is `partial`.
+    neg_from_sentence = (
+        stmt_neg
+        and not quote_neg
+        and bool(context)
+        and stmt_neg_words <= set(_NEGATION.findall(context))
+    )
+    negation_added = stmt_neg and not quote_neg and not neg_from_sentence
     if stmt_neg != quote_neg:
         warnings.append("negation differs between statement and quote; check the meaning")
+    if stmt_neg == quote_neg:
+        negation_detail = "same polarity"
+    elif neg_from_sentence:
+        negation_detail = "the statement's negation is in the sentence around the quote, not in it"
+    elif negation_added:
+        negation_detail = "statement negates something the quote does not"
+    else:
+        negation_detail = "quote has a negation the statement drops"
     checks.append(
         CheckResult(
-            name="negation_consistent",
-            passed=stmt_neg == quote_neg,
-            detail="same polarity"
-            if stmt_neg == quote_neg
-            else (
-                "statement negates something the quote does not"
-                if negation_added
-                else "quote has a negation the statement drops"
-            ),
+            name="negation_consistent", passed=stmt_neg == quote_neg, detail=negation_detail
         )
     )
 

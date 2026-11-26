@@ -1,0 +1,108 @@
+"""The checker as it was on the day a frozen file was made.
+
+Two files of the dataset were made from what the rule-based checker said at the time:
+
+- `sampling/support_draw.json`: the 160 system outputs were drawn in strata defined by the
+  checker's verdict (`draw_support_items.py`);
+- `sampling/recheck_1.json`: the recheck list holds the items whose label differed from the
+  checker's verdict (`build_recheck.py`).
+
+Both were made with checker version 3. When the checker changes, its verdicts change, and a
+script that asks the CURRENT checker can no longer rebuild those files. Redrawing is not an
+option: it would change the items and orphan every label. So the scripts ask the checker of the
+day instead, and that checker is kept here as a file:
+
+    frozen/verification_v3.py   an exact copy of src/patentflow/pipeline/verification.py as it
+                                was in git commit 685a9c5 (verifier version 3)
+
+The copy is never edited. `frozen()` checks its sha256 before running it and stops if one
+character differs. A copy in the repository, and not `git show <commit>`, because a shallow
+clone (what CI checks out) has no history, and a commit hash does not survive a rebase.
+
+The live checker is NOT loaded from here. The benchmark judges with
+`patentflow.pipeline.verification`, through the adapter.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import types
+from pathlib import Path
+
+from evalbench.schema import SupportItem
+from patentflow.schemas import ExtractedFact, FactCategory, Passage, PatentDocument
+
+HERE = Path(__file__).resolve().parent
+# version -> (file, sha256 of the file)
+FROZEN = {
+    3: (
+        HERE / "frozen" / "verification_v3.py",
+        "3c888ee1dae10477229d623661affbc70b5a382d4e9a5e0d0518e001b203e46d",
+    ),
+}
+
+
+def module_from_source(name: str, source: str) -> types.ModuleType:
+    """Run a copy of the checker's source as its own module object.
+
+    Two copies share nothing: changing a constant of one leaves the other alone.
+    """
+    module = types.ModuleType(name)
+    module.__file__ = name
+    exec(compile(source, name, "exec"), module.__dict__)  # noqa: S102 - our own file
+    return module
+
+
+def frozen_source(version: int) -> str:
+    if version not in FROZEN:
+        raise SystemExit(f"no frozen copy of checker version {version}")
+    path, wanted = FROZEN[version]
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != wanted:
+        raise SystemExit(f"{path} was edited: it must stay the exact copy it was frozen as")
+    return data.decode("utf-8")
+
+
+def frozen(version: int) -> types.ModuleType:
+    """The checker of that version, as a module with `check_fact` and `VERIFIER_VERSION`."""
+    module = module_from_source(f"checker_v{version}", frozen_source(version))
+    if version != module.VERIFIER_VERSION:
+        raise SystemExit(f"the frozen file for version {version} says {module.VERIFIER_VERSION}")
+    return module
+
+
+def judge(checker: types.ModuleType, item: SupportItem):
+    """One support item, judged by `checker.check_fact`. Returns PatentFlow's Verification.
+
+    The fact and the one-passage document are built exactly as
+    `evalbench.adapters.patentflow.PatentFlowAdapter.judge_support` builds them, so a verdict
+    from here is the verdict a benchmark run with that checker would give.
+    `tests/test_evalbench_adapter_patentflow.py` checks the two against each other.
+    """
+    documents: dict[str, PatentDocument] = {}
+    if item.passage_text is not None:
+        documents[item.doc_id] = PatentDocument(
+            publication_number=item.doc_id,
+            title="",
+            provider="evalbench_item",
+            passages=[
+                Passage(
+                    passage_id=item.passage_id,
+                    publication_number=item.doc_id,
+                    section="description",
+                    text=item.passage_text,
+                )
+            ],
+        )
+    fact = ExtractedFact.model_construct(
+        fact_id=item.item_id,
+        publication_number=item.doc_id,
+        passage_id=item.passage_id,
+        category=FactCategory.other,
+        statement=item.statement,
+        quote=item.quote,
+        value=None,
+        unit=None,
+        extractor="evalbench",
+    )
+    return checker.check_fact(fact, documents)

@@ -52,13 +52,19 @@ from evalbench import denylist, sampling
 from evalbench.io import load_manifest, sha256_file
 from evalbench.schema import LabelerKind, LabelPass, Origin, SupportItem, SupportLabelRecord
 from patentflow.artsearch.extract import doc_from_root, iter_raw_documents
-from patentflow.pipeline.verification import VERIFIER_VERSION, check_fact
 from patentflow.providers.uspto_bulk import split_concatenated
 from patentflow.schemas import ResearchRun, Verification
 
 # The sibling script holds the manifest and private-list helpers; reuse them, do not copy them.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_corpus as bc  # noqa: E402  (must come after the sys.path line above)
+import checker_versions  # noqa: E402
+
+# The draw was made on 2026-11-25 with checker version 3, and its strata are that checker's
+# verdicts. The checker has changed since. To rebuild the same draw this script asks the frozen
+# copy of version 3, never the current checker (see checker_versions.py for why).
+VERIFIER_VERSION = 3
+check_fact = checker_versions.frozen(VERIFIER_VERSION).check_fact
 
 # ----------------------------------------------------------------------------- the frozen recipe
 # Changing ANY value below makes a different draw. They were fixed on 2026-11-25, before any
@@ -253,7 +259,8 @@ def build_frame(runs: list[tuple[str, ResearchRun, str]]) -> Frame:
             item_id = system_item_id(
                 fact.publication_number, fact.passage_id, fact.statement, fact.quote
             )
-            # The verdict is recomputed with the CURRENT verifier (the stored one is version 1).
+            # The verdict is recomputed with checker version 3, the one in use when the draw
+            # was made (the verdict stored in the run is version 1).
             stratum = stratum_of(check_fact(fact, docs))
             if item_id in frame.items:
                 if frame.strata[item_id] != stratum:

@@ -13,7 +13,9 @@ The rule, in the order it is applied:
    "recheck:" are left out, so running this script again after the recheck gives the same list.
 2. Leave out the 16 items labelled after discussion with an AI (`EXCLUDED` below).
 3. Group (a): every remaining item whose label differs from the support verdict of the system
-   under test (the `patentflow` adapter's `judge_support`).
+   under test (the `patentflow` adapter's `judge_support`) AS IT WAS ON THE DAY: checker
+   version 3. The checker has changed since; this script asks the frozen copy of version 3
+   (`checker_versions.py`), so that it still rebuilds the list that was shown to the labeller.
 4. Group (b): of the remaining items where label and verdict agree, the first `AGREE_TAKEN` in
    hash order (`evalbench.sampling.hash_order`, seed `PICK_SEED`). They are there so that being
    on the list does not say which way an item went.
@@ -26,7 +28,7 @@ goes to a SEPARATE file that the labelling page never opens (the same split as
   .venv/bin/python benchmarks/evalbench/build_recheck.py           # write the two files
   .venv/bin/python benchmarks/evalbench/build_recheck.py --check   # write nothing, compare
 
-This script sits outside the `evalbench` package because it loads the PatentFlow adapter.
+This script sits outside the `evalbench` package because it runs PatentFlow's checker.
 After writing, re-pin the manifest: `.venv/bin/python benchmarks/evalbench/build_corpus.py manifest`.
 """
 
@@ -38,11 +40,14 @@ import sys
 from pathlib import Path
 
 from evalbench import labelling as lab
-from evalbench.adapters import load_adapter
 from evalbench.io import read_jsonl
 from evalbench.labels import resolve, value_of
 from evalbench.sampling import hash_order
 from evalbench.schema import LabelerKind, SupportItem, SupportLabelRecord
+
+# The sibling module holds the frozen checker; reuse it, do not copy it.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import checker_versions  # noqa: E402  (must come after the sys.path line above)
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATASET = ROOT / "datasets" / "patent-chem-v1"
@@ -51,6 +56,8 @@ NAME = "recheck_1"
 DATE = "2026-11-25"
 LABELER = "expert-1"
 ADAPTER = "patentflow"
+# The checker version the adapter used on the day the list was made.
+VERIFIER_VERSION = 3
 AGREE_TAKEN = 7
 PICK_SEED = "patent-chem-v1/recheck-1/pick"
 ORDER_SEED = "patent-chem-v1/recheck-1/order"
@@ -124,10 +131,9 @@ def build(dataset: Path) -> tuple[dict, dict]:
         raise SystemExit(f"excluded ids that are not in batch 1: {unknown}")
     remaining = [i for i in batch_1 if i in label and i not in EXCLUDED]
 
-    judge = load_adapter(ADAPTER)
-    judge.prepare([])
+    checker = checker_versions.frozen(VERIFIER_VERSION)
     items = {i.item_id: i for i in read_jsonl(dataset / "support_items.jsonl", SupportItem)}
-    verdict = {i: judge.judge_support(items[i]).label.value for i in remaining}
+    verdict = {i: checker_versions.judge(checker, items[i]).status.value for i in remaining}
 
     differs = [i for i in remaining if label[i] != verdict[i]]
     agrees = [i for i in remaining if label[i] == verdict[i]]
