@@ -3,8 +3,9 @@
     retrieve  ->  draft (the model writes claims with quotes)  ->  verify every claim
               ->  keep, mark or drop  ->  answer, or abstain and say why
 
-This is the BASELINE. Build step 13 adds an agent workflow (plan, retry, ...) and has to show,
-through EvalBench, that it does better than these forty lines before it replaces them.
+This is the BASELINE. `prooflayer.agent` is the same task as a graph that plans its searches and
+may search again. It is measured against these forty lines in `docs/prooflayer/EVAL.md`
+section 5 and does not replace them: it calls this module's `split_claims` and `compose_text`.
 
 The rule that shapes everything here: THE MODEL IS NOT TRUSTED. It proposes; the verifier
 decides. A quote is looked up in the stored chunk text. If it is not there, the claim cannot be

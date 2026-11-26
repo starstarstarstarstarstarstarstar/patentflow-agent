@@ -44,6 +44,9 @@ prooflayer = [
   "sqlalchemy>=2.0,<3",
   "alembic>=1.13",
   "psycopg[binary]>=3.1",
+  # The agent workflow (entry 20): the graph with a loop in it that `prooflayer.agent` builds.
+  # Imported only by `prooflayer.agent`; the plain pipeline does not need it. Only 1.2.24 was run.
+  "langgraph>=1.2,<2",
 ]
 
 [project.scripts]

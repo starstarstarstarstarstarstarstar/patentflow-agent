@@ -324,3 +324,171 @@ points to.
     PROOFLAYER_LLM_TIMEOUT_S=300 .venv/bin/evalbench run --dataset datasets/patent-chem-v1 --tier recorded --repeats 3 --quantisation Q4_K_M --adapter evalbench.adapters.prooflayer:ProofLayerAdapter --out var/evalbench/recorded/NAME.recorded.json
     ~/.lmstudio/bin/lms unload --all
     .venv/bin/evalbench compare rec-20261126T075851Z-4cd51c RUN_ID --markdown
+
+## 5. The agent workflow against the plain pipeline (build step 13, 2026-11-26)
+
+**Read this first.** The measure is again "required facts matched" of the 50 facts the 12
+questions ask for, and it is `provisional`: the matcher is a set of rules nobody has audited,
+and the questions and their required facts were written by an AI and frozen without expert
+review. Nothing here is an expert figure and nothing here is a headline. The agent matched
+more facts than the plain pipeline (9 against 5), on 3 of the 12 questions, at about 3.4
+times the time and 4 times the prompt tokens. It is still below PatentFlow's pipeline (15).
+Nobody judged whether any reported claim of either system is correct.
+
+### What was run
+
+- **A, the baseline: the engine's plain pipeline** (`prooflayer.pipeline.answer_question`):
+  one hybrid search, the 8 best chunks, one model call, at most 6 claims, the rule checker.
+  Run `rec-20261126T120338Z-30d084`, adapter `evalbench.adapters.prooflayer:ProofLayerAdapter`.
+  This is section 4's run B made again on this step's code, right after the agent run. It
+  gave the same counts as run B to the token (5 facts, 63 claims, 26,754 prompt tokens), so
+  this step's changes to the adapter did not move the baseline.
+- **B, the agent workflow** (`prooflayer.agent.run_agent`, `docs/prooflayer/AGENT.md`): the
+  model plans at most 2 search queries beside the question; each query gets its own 8 chunks
+  and its own draft of at most 6 claims; the same checker; when a claim of a round fails,
+  the model rewrites the query and new chunks are read, at most 2 extra rounds. Run
+  `rec-20261126T115026Z-045dbb`, adapter
+  `evalbench.adapters.prooflayer_agent:ProofLayerAgentAdapter`.
+- Both: local Qwen 3.5 9B (Q4_K_M) in LM Studio, temperature 0, 3 repeats of 12 questions,
+  the same retriever (`pl_hybrid`), generator prompt and checker rules (version 4), no failed
+  question, one after the other on the same machine within 20 minutes.
+- The decide rule of the agent (`AGENT.md`) was fixed before the first model run of this step
+  and not changed after. No setting of the agent was tried on these questions and then
+  changed.
+
+### The table
+
+Middle value of the 3 repeats, with the lowest and highest in brackets. Printed by
+`benchmarks/prooflayer/agent_table.py` from the two result files.
+
+| Measure | Measured against | A: plain pipeline | B: agent workflow |
+| --- | --- | --- | --- |
+| Required facts matched, of 50 (AI-written, unreviewed questions; matcher not audited) | provisional | 5 (5 to 5) = 0.100 | 9 (9 to 9) = 0.180 |
+| Claims drafted by the model | measured | 70 (70 to 70) | 230 (230 to 230) |
+| Claims reported (passed the checker) | measured | 63 (63 to 63) | 192 (192 to 192) |
+| Claims that failed the checker (drafted by the model, withheld from the answer) | measured | 7 (7 to 7) | 38 (38 to 38) |
+| Reported claims marked "only partly supported" | measured | 10 (10 to 10) | 34 (34 to 34) |
+| Questions with no answer (abstained) | measured | 0 | 0 |
+| Questions where the agent searched again | measured | does not apply | 10 of 12 |
+| Extra rounds run, all questions | measured | does not apply | 13 (of 24 allowed) |
+| Model calls | measured | 12 | 69 |
+| Time for all 12 questions | measured | 76.6 s (76.6 to 77.7) | 263.3 s (263.0 to 263.4) |
+| Prompt tokens | measured | 26,754 | 107,395 |
+| Completion tokens | measured | 9,235 | 29,692 |
+| API charges | measured | $0 (local) | $0 (local) |
+
+"Unsupported claims emitted" has two honest readings, and both are in the table. Claims the
+MODEL emitted that the checker refused: 7 of 70 drafted (plain) and 38 of 230 (agent). They
+are withheld by both systems and listed in `Answer.dropped`. Claims a SYSTEM reported as
+answer text with a verdict of `unsupported`: 0 for both, by construction, because neither
+reports a claim that failed. That zero is a property of the code, not a quality result: the
+checker agrees with an expert on 47 of 72 statements (`docs/prooflayer/VERIFY.md`), so some
+reported claims of both systems are certainly not supported in an expert's eyes. How many was
+not measured.
+
+Per question, facts matched in repeats 1, 2, 3:
+
+| Question | Facts asked | A: plain | B: agent |
+| --- | --- | --- | --- |
+| pcv1-q01 | 4 | 0, 0, 0 | 0, 0, 0 |
+| pcv1-q02 | 4 | 0, 0, 0 | 1, 1, 1 |
+| pcv1-q03 | 4 | 0, 0, 0 | 0, 0, 0 |
+| pcv1-q04 | 4 | 1, 1, 1 | 3, 3, 3 |
+| pcv1-q05 | 4 | 1, 1, 1 | 1, 1, 1 |
+| pcv1-q06 | 5 | 2, 2, 2 | 2, 2, 2 |
+| pcv1-q07 | 5 | 1, 1, 1 | 1, 1, 1 |
+| pcv1-q08 | 3 | 0, 0, 0 | 1, 1, 1 |
+| pcv1-q09 | 4 | 0, 0, 0 | 0, 0, 0 |
+| pcv1-q10 | 4 | 0, 0, 0 | 0, 0, 0 |
+| pcv1-q11 | 4 | 0, 0, 0 | 0, 0, 0 |
+| pcv1-q12 | 5 | 0, 0, 0 | 0, 0, 0 |
+
+### What the extra rounds added, counted without a model
+
+The agent differs from the baseline in two ways at once: it plans (several searches, one
+draft per search), and it may search again. `benchmarks/prooflayer/agent_retry_ablation.py`
+takes the two apart by replaying the 36 stored traces with `max_extra_rounds=0`: the recorded
+model replies, the real checker, EvalBench's own matcher, no model call.
+
+| | Facts matched, of 50 | Claims reported |
+| --- | --- | --- |
+| A: plain pipeline (measured) | 5 | 63 |
+| Agent, first pass only (replayed from the traces, each repeat) | 6 | 140 |
+| Agent, whole run (measured; the replay gives the same 9 in each repeat) | 9 | 192 |
+
+So the plan and the per-query drafts added 1 fact and 77 claims; the extra rounds added 3
+facts and 52 claims. The 13 extra rounds ran on 10 questions. They added a fact on 3 of them
+(q02, q04, q08: one extra round each, one more fact each) and nothing on the other 7 (10
+extra rounds).
+
+### What this shows
+
+- **More required facts, on this measure, on these questions.** 9 against 5, the same in all
+  three repeats. `evalbench compare` reads every row as "outside the noise".
+- **That reading is weaker than it sounds, and this is the important limit.** At temperature
+  0 with a fixed seed the three repeats are the same run three times (every count is
+  identical). They show that the result repeats on this machine. They do not show that it
+  would hold on other questions. Counted by question, the unit that matters: the agent is
+  better on 3 questions, the same on 9, worse on none. An exact sign test on 3 against 0
+  gives p = 0.25. Twelve AI-written questions cannot settle this.
+- **The cost, stated.** 3.4 times the time (263 s against 77 s for 12 questions), 4.0 times
+  the prompt tokens, 3.2 times the completion tokens, 69 model calls against 12. Four more
+  facts for 187 more seconds.
+- **Three times as many claims reported** (192 against 63, 16 a question). No measure here
+  rewards a short answer or punishes a long one. An answer of 16 sentences may be worse for a
+  reader than one of 5.
+- **The loop is mostly spent without a gain.** 10 of 13 extra rounds matched no further fact.
+- **Against PatentFlow's pipeline** (section 4, run A: 15 of 50, 2,008.7 s, 546,024 prompt
+  tokens, 1,110 claims): the agent matched 9 in about 1/8 of the time and 1/5 of the prompt
+  tokens. PatentFlow's pipeline still matches the most required facts of the three.
+
+### What it does not show
+
+- That the agent's answers are better. Nobody read the 192 claims. Only "does a reported claim
+  cite the passage a required fact is in, with its terms" was counted.
+- That the REWRITE is what helped. An extra round reads 8 chunks not read before, whatever the
+  new query is. The control was not run: a third arm that reads further down the list for the
+  same question with no rewrite. Until it is, "the rewritten query found the facts" is a
+  guess; "reading more passages in more model calls found the facts" fits the numbers as well.
+- That a failed claim is a good signal for "search again". The rule fired on 10 of 12
+  questions. A rule that fired at random might do as well. Not tested.
+- That the workflow needs LangGraph. A loop in plain Python would give the same numbers
+  (`docs/DECISIONS.md` entry 20).
+- Anything about the checker. Both systems use the same rules.
+
+### Limits
+
+- Both runs ran on uncommitted code (the registry says `git_dirty: true`): the code of build
+  step 13, committed right after the runs. Between the start of the agent run and the start
+  of the baseline run one refactor was made in the adapter (`cited_claims` moved out of
+  `run_question`, no change in what it computes). The baseline's counts equal section 4's
+  run B to the token, which is the check that it changed nothing.
+- While the agent run was going, a linter, one test run of under 1 second and one small
+  script ran on the same machine. The times were not corrected for that. The three repeats
+  of each run differ by under 1.5 seconds.
+- The 2 extra rounds, the 2 plan queries and the 8 chunks a search were picked before the
+  run and are the only values tried. They are not tuned, and they are not shown to be good.
+- The matcher's limits of section 4 hold here unchanged (a quote across two benchmark
+  passages matches nothing).
+- The traces behind the replay are in `var/evalbench/prooflayer/agent-traces/` (not in git:
+  they hold document text). Without them the ablation table cannot be made again; a new
+  recorded run writes new ones.
+- One model, one quantisation, one machine, one day.
+
+### What follows
+
+- Step 15 (PatentFlow on the engine) has two engine pipelines to choose from. On this record
+  neither reaches PatentFlow's own 15 of 50; the agent is the closer one and costs 3.4 times
+  the plain one.
+- The cheapest next experiment is the missing control: extra rounds with no rewrite. It needs
+  one new adapter setting and about 5 minutes of model time.
+
+### Reproduce
+
+    ~/.lmstudio/bin/lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
+    setsid nohup bash benchmarks/prooflayer/run_agent_comparison.sh > /dev/null 2>&1 < /dev/null &
+    tail -3 var/evalbench/recorded/prooflayer-agent-1.log     # until var/evalbench/recorded/agent-comparison.done exists
+    ~/.lmstudio/bin/lms unload --all
+    .venv/bin/python benchmarks/prooflayer/agent_table.py plain=var/evalbench/recorded/prooflayer-plain-2.recorded.json agent=var/evalbench/recorded/prooflayer-agent-1.recorded.json
+    .venv/bin/python benchmarks/prooflayer/agent_retry_ablation.py --result var/evalbench/recorded/prooflayer-agent-1.recorded.json
+    .venv/bin/python -m evalbench.cli compare rec-20261126T120338Z-30d084 rec-20261126T115026Z-045dbb --markdown

@@ -447,6 +447,9 @@ def run_recorded(
                     "claims": len(run.claims),
                     "claims_reported": len(reported_claims(run.claims)),
                     "retrieved_documents": len(run.retrieved_doc_ids),
+                    # What the adapter said about this question in its own words (for example
+                    # how many claims failed checking, how many model calls). Copied as it is.
+                    "details": dict(run.details),
                     "required_facts": asdict(fact_recall(matches)),
                     "fact_matches": [
                         {

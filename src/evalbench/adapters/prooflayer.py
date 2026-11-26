@@ -64,7 +64,7 @@ from prooflayer.generate import (
     QuoteGenerator,
 )
 from prooflayer.ingest import PlainTextParser
-from prooflayer.models import AbstainReason, Chunk, Claim, RetrievalQuery, SearchFilter
+from prooflayer.models import AbstainReason, Answer, Chunk, Claim, RetrievalQuery, SearchFilter
 from prooflayer.pipeline import answer_question
 from prooflayer.retrieve import (
     RRF_K,
@@ -429,15 +429,28 @@ class ProofLayerAdapter(Adapter):
             reported=reported,
         )
 
-    def run_question(self, question: QuestionItem) -> QuestionRun:
-        """The engine's plain pipeline on one question, over the dataset corpus."""
-        problem = self.retrievers_not_built().get(ANSWER_RETRIEVER)
-        if problem:
-            raise AdapterError(f"cannot answer: retriever '{ANSWER_RETRIEVER}' {problem}")
-        client = self._model_client()
-        retriever = self._retriever(ANSWER_RETRIEVER)
+    def cited_claims(self, answer: Answer) -> tuple[list[CitedClaim], list[CitedClaim]]:
+        """An engine answer's claims in the harness's shape: (reported, withheld).
 
-        started = time.perf_counter()
+        Public because a stored answer can be scored again without a model, for example an
+        agent run replayed from its trace (`benchmarks/prooflayer/agent_retry_ablation.py`).
+        """
+        self._ready()  # the map from engine document id to benchmark doc id is made there
+        chunks = {hit.chunk.chunk_id: hit.chunk for hit in answer.retrieved}
+        kept = [self._cited(c, chunks, reported=True) for c in answer.claims]
+        dropped = [self._cited(c, chunks, reported=False) for c in answer.dropped]
+        return kept, dropped
+
+    def _answer(
+        self, question: QuestionItem, client: Any, retriever: Any
+    ) -> tuple[Answer, dict[str, Any], dict[str, float] | None]:
+        """Produce the engine's answer to one question: the ONE place a variant differs.
+
+        Returns the answer, extra facts for the question's `details`, and the time per stage
+        (None = let `run_question` split it into model time and the rest). The agent adapter
+        (`evalbench.adapters.prooflayer_agent`) overrides this and nothing else of the run,
+        so both systems are turned into the harness's shapes by the same code.
+        """
         answer = answer_question(
             question.question,
             retriever=retriever,
@@ -446,6 +459,18 @@ class ProofLayerAdapter(Adapter):
             top_k=self._answer_top_k,
             where=SearchFilter(collection=COLLECTION),
         )
+        return answer, {}, None
+
+    def run_question(self, question: QuestionItem) -> QuestionRun:
+        """The engine's pipeline on one question, over the dataset corpus."""
+        problem = self.retrievers_not_built().get(ANSWER_RETRIEVER)
+        if problem:
+            raise AdapterError(f"cannot answer: retriever '{ANSWER_RETRIEVER}' {problem}")
+        client = self._model_client()
+        retriever = self._retriever(ANSWER_RETRIEVER)
+
+        started = time.perf_counter()
+        answer, extra_details, stages = self._answer(question, client, retriever)
         latency = time.perf_counter() - started
 
         if answer.abstain_reason is AbstainReason.model_error:
@@ -459,8 +484,7 @@ class ProofLayerAdapter(Adapter):
             if doc_id not in doc_ids:
                 doc_ids.append(doc_id)
         chunks = {hit.chunk.chunk_id: hit.chunk for hit in answer.retrieved}
-        kept = [self._cited(c, chunks, reported=True) for c in answer.claims]
-        dropped = [self._cited(c, chunks, reported=False) for c in answer.dropped]
+        kept, dropped = self.cited_claims(answer)
         # A kept claim still carrying a chunk id is one no benchmark passage was found for.
         unplaced = sum(1 for c in kept if c.passage_id in chunks)
         usage = answer.usage
@@ -471,7 +495,8 @@ class ProofLayerAdapter(Adapter):
             claims=(*kept, *dropped),
             retrieved_doc_ids=tuple(doc_ids),
             latency_s=latency,
-            stage_latency_s={
+            stage_latency_s=stages
+            or {
                 "generate": round(model_s, 3),
                 "retrieve_and_verify": round(max(0.0, latency - model_s), 3),
             },
@@ -488,6 +513,13 @@ class ProofLayerAdapter(Adapter):
                 # Kept claims whose quote sits in no single benchmark passage: they cannot
                 # match a required fact whatever they say.
                 "claims_without_benchmark_passage": unplaced,
+                # How the claims split, so "claims that failed checking" can be counted from
+                # the result file: kept as supported, kept and marked partial, withheld.
+                "claims_supported": sum(1 for c in answer.claims if c.support.value == "supported"),
+                "claims_partial": sum(1 for c in answer.claims if c.support.value == "partial"),
+                "claims_dropped": len(answer.dropped),
+                "model_calls": usage.model_calls if usage else 0,
+                **extra_details,
             },
         )
 

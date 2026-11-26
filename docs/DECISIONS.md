@@ -497,3 +497,55 @@ throws away real answers.
 **What this costs.** Whether keeping `partial` claims helps or hurts a reader has not been
 measured. The text is a list of sentences, not prose. `out_of_scope` rests on the model's
 word alone: nothing checks a refusal.
+
+## 20. The agent workflow is a LangGraph graph; the plain pipeline stays as the baseline (2026-11-26)
+
+**The problem.** The plain pipeline (entry 19) searches once and asks the model once. It
+cannot react to its own result: when the checker refuses a claim, the claim is dropped and
+that is the end. Build step 13 adds a workflow that plans its searches and may search again,
+at most 2 extra rounds. That is a small state machine with one loop in it, and a loop needs
+a bound, a record of each step, and tests for each way out.
+
+**What the plain pipeline already gives.** Everything that makes an answer trustworthy:
+retrieval, the draft with quotes, the rule checker, keep or mark or drop, the four reasons to
+abstain, the answer text joined by code. It is about forty lines, has no dependency beyond
+the engine, takes one model call, and is the easiest thing in the project to read and to
+debug. None of that is replaced. `prooflayer.agent` calls the same generator, the same
+checker and the pipeline's own `split_claims` and `compose_text`.
+
+**Simpler choice.** A `for` loop around the pipeline: about thirty more lines, no new
+package. For THIS graph (8 nodes, one branch) that loop would do the same work. This is said
+plainly: LangGraph is not needed to make the workflow run.
+
+**Taken: LangGraph** (`langgraph` 1.2.24). Installing it here brought 18 packages in all,
+among them `langchain-core` and `langsmith`. The six LangGraph and LangChain packages state
+MIT in their own metadata; the licences of the other twelve were NOT checked. Reasons, in
+order of weight:
+1. The owner's brief names it ("agentic workflows using LangGraph or a justified
+   alternative") and the queue fixed it as decision D6. A portfolio that claims the tool
+   should use the tool on a real task, with a baseline beside it that shows what it bought.
+2. The workflow is written as what it is: named nodes, edges, and ONE conditional edge after
+   `decide`. LangGraph draws the diagram in `docs/prooflayer/AGENT.md` from the graph, and a
+   test compares the drawn nodes with the documented ones.
+3. A step limit that the framework enforces (`recursion_limit`): a broken decide rule ends in
+   an error, not in an endless run against the model.
+4. Room for what later steps may need without a rewrite: checkpoints (stop, resume, wait for
+   a person), and streaming of node results to a front end. NOT used today.
+
+**What was kept out of LangGraph on purpose.**
+- No LangChain model wrapper, retriever or prompt class. The nodes call the engine's own
+  interfaces, so the graph is the only thing the framework owns.
+- The decide rule is a plain function (`decide_next`: five numbers in, a decision out) and is
+  tested without a graph.
+- The record of a run is the engine's own `AgentTrace` (Pydantic, JSON), written by one
+  wrapper around every node. It does not depend on LangGraph's checkpoint format, and
+  `prooflayer.agent.replay` runs a stored trace again without a model.
+- Only `prooflayer.agent` imports LangGraph. The plain pipeline, the stores and the API work
+  without it.
+
+**What this costs.** Eighteen more packages behind the `[prooflayer]` extra for a loop that
+thirty lines could write. The state is a `TypedDict`, which Python does not check at run time: a
+mistyped key shows up as a missing value, not as an error (the Pydantic models inside the
+state are still checked). LangGraph moves fast: only 1.2.24 was run, and the extra is pinned
+below 2. Whether the workflow is BETTER than the baseline is a separate question, answered
+with numbers in `docs/prooflayer/EVAL.md` section 5, including where it is not.

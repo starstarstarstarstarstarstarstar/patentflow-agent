@@ -178,7 +178,8 @@ pipeline LOST on recall. Read that section's first paragraph before quoting anyt
 - **Nothing here measures completeness.** A two-claim answer to a question that needs ten
   facts is `supported`.
 - **One model call, one look at 8 chunks.** No query rewriting, no second retrieval, no retry
-  with other passages. That is the agent workflow's job (step 13), and it has to show a gain.
+  with other passages. That is the agent workflow's job (`docs/prooflayer/AGENT.md`, built in
+  step 13); what it gained and what it cost is in `docs/prooflayer/EVAL.md` section 5.
 - **A passage that does not fit is left out.** Passages are shown best first up to 12,000
   characters; the rest are not shown, and the answer carries a warning that says how many.
 - **One quote per claim, from one chunk.** A fact spread over two places cannot be claimed.

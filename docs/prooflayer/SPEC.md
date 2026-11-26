@@ -31,7 +31,8 @@ built on it. EvalBench measures it from the outside.
 | Storage (`src/prooflayer/store/`) | BUILT in step 10. `SqliteStore` (FTS5, vectors as float32 bytes) and `PostgresStore` (tsvector + GIN, pgvector + HNSW, Alembic migration 0001), one shared test suite (38 tests; the PostgreSQL half skips with the reason when the container is down). Read `docs/prooflayer/STORE.md`: the two back ends rank keyword hits differently, and PostgreSQL's ranking is not BM25. |
 | Retrieval (`src/prooflayer/retrieve/`) | BUILT in step 11. `OnnxEmbedder` (bge-small-en-v1.5; PatentFlow's `QueryEncoder` is now a subclass of it), `KeywordRetriever`, `VectorRetriever`, `HybridRetriever` (reciprocal rank fusion), `OnnxCrossEncoderReranker` and `RerankingRetriever` (optional, off by default; `reranker_status()` says INSTALLED or NOT INSTALLED). Tests on hand-built corpora where the right ranking is known, on both databases. Measured through EvalBench on provisional AI grades only: `docs/prooflayer/EVAL.md` section 3. Read `docs/prooflayer/RETRIEVAL.md`. |
 | Generation and the plain pipeline (`src/prooflayer/generate/`, `src/prooflayer/pipeline.py`) | BUILT in step 12. `OpenAICompatibleClient` (the one model client of D5, fits the `ModelClient` shape: retries with backoff, a timeout, a clear error for a reply that does not parse), `QuoteGenerator` (the first real `Generator`; the model returns `DraftAnswer` with `DraftClaim`s: statement, passage number, quote) and `pipeline.answer_question` (retrieve, draft, verify each claim with the engine's verifier, keep or mark or drop, abstain with a reason). 23 tests with a scripted model and a pretend server. One live run with a local model on four questions, read by an AI and judged by nobody; one recorded EvalBench run, provisional (`docs/prooflayer/EVAL.md` section 4). Read `docs/prooflayer/GENERATE.md`. |
-| Everything in the module map below marked with step 13 or later | NOT BUILT. |
+| Agent workflow (`src/prooflayer/agent/`) | BUILT in step 13. `run_agent`: a LangGraph graph of 8 nodes (plan, retrieve, extract, verify, decide, rewrite, draft, abstain) around the plain pipeline's generator and checker; at most 2 extra rounds; every step recorded in an `AgentTrace` that `replay` runs again without a model. 24 tests with a scripted model, one per way out of the graph. One live look on one question; recorded EvalBench runs against the plain pipeline, provisional (`docs/prooflayer/EVAL.md` section 5). Read `docs/prooflayer/AGENT.md`. |
+| Everything in the module map below marked with step 14 or later | NOT BUILT. |
 
 Three real PDFs have been parsed (step 09) and judged by reading, not by a score. They were
 chunked and stored in both databases (step 10) and read back exactly. No search for a
@@ -79,6 +80,11 @@ src/prooflayer/
   agent/           the same task as a LangGraph graph                  step 13
   api/             FastAPI app for the engine alone                    step 14
 ```
+
+Built in step 13: `agent/` (`docs/prooflayer/AGENT.md`). Its working state (`AgentState`) and
+its record of a run (`Transition`, `AgentTrace`) live in `agent/state.py`, and its `Planner`
+protocol in `agent/planner.py`. They are not part of the data model of section 4 or the
+eleven interfaces of section 5: only the agent uses them. Only `agent/` imports LangGraph.
 
 Who may import whom (CONTRACT rule 4, enforced by `tests/test_prooflayer_imports.py`):
 

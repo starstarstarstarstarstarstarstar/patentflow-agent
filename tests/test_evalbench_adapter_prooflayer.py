@@ -31,10 +31,12 @@ from evalbench.adapters.prooflayer import (
     ProofLayerAdapter,
     document_text,
 )
+from evalbench.adapters.prooflayer_agent import ProofLayerAgentAdapter
 from evalbench.io import read_jsonl
 from evalbench.pools import PoolError, build_pools, freeze_questions, top_up_pools
 from evalbench.runner import validate
 from evalbench.schema import CorpusDocument, CorpusPassage, PoolEntry, QuestionItem
+from prooflayer.agent import AgentTrace
 from prooflayer.generate import LLMError
 from prooflayer.retrieve import ModelNotInstalled
 
@@ -356,5 +358,81 @@ def test_a_full_question_runs_the_pipeline_and_hands_over_kept_and_dropped_claim
 def test_a_model_failure_is_a_failed_question_not_an_empty_answer(tmp_path):
     down = LLMError("cannot reach the model server", kind="transport")
     made = adapter(tmp_path, client=PromptReadingClient(fail=down))
+    with pytest.raises(AdapterError, match="the model failed: transport"):
+        made.run_question(question("copper furnace"))
+
+
+# ---------------------------------------------------------------------------------------
+# (d) the same question through the AGENT workflow (build step 13)
+# ---------------------------------------------------------------------------------------
+
+
+class AgentReadingClient(PromptReadingClient):
+    """The pretend model above, plus the agent's two small calls: a plan and a rewrite."""
+
+    def __init__(self, *claims, fail=None):
+        super().__init__(*claims, fail=fail)
+        self.asked: list[str] = []
+
+    def complete(self, system, user, answer_model, max_tokens):
+        self.asked.append(answer_model.__name__)
+        if self._fail:
+            raise self._fail
+        if answer_model.__name__ == "PlanDraft":
+            self.calls += 1
+            return answer_model.model_validate({"queries": []})
+        if answer_model.__name__ == "RewriteDraft":
+            self.calls += 1
+            rewrites = self.asked.count("RewriteDraft")
+            return answer_model.model_validate({"query": f"zinc steel wire {rewrites}"})
+        return super().complete(system, user, answer_model, max_tokens)
+
+
+def test_the_agent_adapter_retries_and_hands_over_the_same_shapes(tmp_path):
+    client = AgentReadingClient(
+        ("Copper ore was heated in the furnace.", "Copper ore was heated in the furnace.", "ore"),
+        ("Copper ore was heated to 900 C.", "Copper ore was heated to 900 C.", "ore"),  # made up
+    )
+    made = ProofLayerAgentAdapter(
+        cache=tmp_path / "cache",
+        embedder=WordAxisEmbedder(),
+        client=client,
+        answer_top_k=1,  # one chunk a search, so every extra round reads a new document
+        trace_dir=tmp_path / "traces",
+    )
+    made.prepare(CORPUS)
+    run = made.run_question(question("copper ore furnace"))
+
+    reported = [c for c in run.claims if c.reported]
+    assert [(c.verdict.value, c.passage_id) for c in reported] == [("supported", "P1:p1")]
+    # The made-up claim failed in round 0, so the agent searched again, twice, and stopped.
+    assert run.details["rewrites"] == 2 and run.details["rounds"] == 3
+    assert run.details["ended_in"] == "draft"
+    assert run.details["claims_dropped"] == len(run.claims) - 1 >= 1
+    assert client.asked.count("RewriteDraft") == 2 and client.asked.count("PlanDraft") == 1
+    # The time is split by node of the graph, and the run left a trace that reads back.
+    assert {"plan", "retrieve", "extract", "verify", "decide", "rewrite"} <= set(
+        run.stage_latency_s
+    )
+    trace = AgentTrace.model_validate_json(
+        (tmp_path / "traces" / "q1.repeat1.trace.json").read_text(encoding="utf-8")
+    )
+    assert trace.path.count("rewrite") == 2
+    # It is a different experiment from the plain pipeline, and the manifest must say so.
+    plain = adapter(tmp_path, client=client)
+    assert made.run_settings()["pipeline"] != plain.run_settings()["pipeline"]
+    assert made.model_facts()["prompt_hash"] != plain.model_facts()["prompt_hash"]
+    assert made.run_settings()["max_extra_rounds"] == 2
+
+
+def test_the_agent_adapter_reports_a_model_that_is_down_as_a_failed_question(tmp_path):
+    down = LLMError("cannot reach the model server", kind="transport")
+    made = ProofLayerAgentAdapter(
+        cache=tmp_path / "cache",
+        embedder=WordAxisEmbedder(),
+        client=AgentReadingClient(fail=down),
+        trace_dir=None,
+    )
+    made.prepare(CORPUS)
     with pytest.raises(AdapterError, match="the model failed: transport"):
         made.run_question(question("copper furnace"))

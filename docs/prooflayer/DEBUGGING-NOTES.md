@@ -352,3 +352,40 @@ the code: a sentence end in the first half of the reach is deliberately not take
 
 **Exercise.** A failing test has two possible causes: the code or the test. What did the
 error message show here that pointed at the test and not at `split_text`?
+
+## 10. A scripted model reply broke a limit the real model can never break (2026-11-26)
+
+**What went wrong, in plain words.** A new test of the agent told the pretend planner to
+return three search queries. The planner's output model allows two. The test did not fail on
+its own assertion; it crashed inside the pretend model with a Pydantic `ValidationError`
+("List should have at most 2 items after validation, not 3").
+
+**Where.** `tests/test_prooflayer_agent.py`,
+`test_each_plan_query_gets_its_own_passages_and_its_own_draft`: the script
+`plans=[{"queries": [a, b, c]}]`. The limit is `PlanDraft.queries` in
+`src/prooflayer/agent/planner.py` (`Field(max_length=MAX_PLAN_QUERIES)`, which is 2).
+
+**Why the code was right and the test wrong.** With the real model the limit is sent along as
+`maxItems` in the JSON schema, and the server cannot produce a third item. The scripted model
+skips the server, so the same limit is enforced one step later, when the reply is turned into
+a `PlanDraft`. The limit did its job; the test asked for something the system forbids.
+
+**How it was reproduced.** `.venv/bin/pytest tests/test_prooflayer_agent.py -x`: the
+traceback ends in `ScriptedModel.complete` at `answer_model.model_validate(reply)`, not in an
+`assert` line of the test.
+
+**The fix.** The script returns two queries (one of them the question itself, to show that a
+repeat is dropped). No code changed.
+
+**What would happen with a real server that ignored the schema.** The engine's client turns a
+reply that does not fit the model into `LLMError(kind="output")`, the `plan` node catches
+that, searches with the question alone and writes a warning.
+`test_a_failed_plan_falls_back_to_the_question` holds this.
+
+**Verified.** 24 tests in the file pass. Two rules were also broken on purpose to see tests
+fail: the decide rule (`if made and not failed` cut to `if made`: 9 tests failed) and the
+"never read a chunk twice" filter in `retrieve` (1 test failed).
+
+**Exercise.** The traceback's last frame was in the test's helper class, not in
+`src/prooflayer/`. Before reading any engine code, what does that alone tell you about where
+the mistake probably is?
