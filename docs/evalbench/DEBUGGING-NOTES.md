@@ -733,3 +733,34 @@ the id is now `rec-20261126T075851Z-4cd51c`.
 **Exercise.** The tiny test passed for a reason that had nothing to do with the code under
 test. Find another test in this file whose result could depend on how fast it runs. What
 would you change in it so that it does not?
+
+## 24. A new command called a function its file had never imported (2026-11-26)
+
+**What went wrong, in plain words.** The new command `evalbench top-up-pools` crashed the
+moment it was used: `NameError: name 'top_up_pools' is not defined`. The function existed
+and worked. It lived in `evalbench/pools.py`, and `evalbench/cli.py` used its name without
+importing it. In Python a name from another file exists in this file only after an `import`
+line brings it in. Nothing checks that when the file is loaded: a function body is only
+looked at when it runs, so `import evalbench.cli` succeeded and every other command worked.
+
+**Where.** `src/evalbench/cli.py`, function `cmd_top_up_pools`, the line
+`done = top_up_pools(` (line 332), and the import at line 29, which listed `build_pools`
+and not `top_up_pools`.
+
+**How it was reproduced.** `tests/test_evalbench_adapter_prooflayer.py`, test
+`test_top_up_refuses_what_it_cannot_do_honestly`, calls the command the way a person would:
+`cli.main(["top-up-pools", ...])`. It failed with the NameError. The five tests that called
+the function directly passed, which is exactly why a test through the command was needed.
+
+**The fix.** `top_up_pools` was added to the import line.
+
+**Verified.** The same test passes; the command was then run on the real dataset (output in
+`docs/prooflayer/EVAL.md` section 3).
+
+**Why the linter did not catch it first.** It would have: `ruff check` reports an undefined
+name (rule F821). The test simply ran before the linter did. Either one is enough; neither
+was run before the first try.
+
+**Exercise.** Open a Python prompt and type `def f(): return g()`. No error. Now call `f()`.
+Why does the error come at the call and not at the `def`? What does that tell you about a
+command nobody has run yet?

@@ -488,3 +488,130 @@ def build_pools(
         # Pools are part of the frozen release, so the manifest pins them (labels are not).
         pin_files(dataset, [*written, POOLS_INDEX])
     return result
+
+
+# ---------------------------------------------------------------------------------------
+# Topping up: a later system nominates documents nobody has judged
+# ---------------------------------------------------------------------------------------
+
+
+@dataclass
+class TopUp:
+    # question id -> the documents added to its pool, in the order they were appended
+    added: dict[str, list[str]] = field(default_factory=dict)
+    # question id -> {retriever: how many documents it returned}
+    contributed: dict[str, dict[str, int]] = field(default_factory=dict)
+    # question id -> {retriever: why it did not answer this question}
+    skipped: dict[str, dict[str, str]] = field(default_factory=dict)
+    retrievers: list[str] = field(default_factory=list)
+
+
+def top_up_pools(
+    dataset: Path | str,
+    adapter: Adapter,
+    *,
+    retrievers: Sequence[str] | None = None,
+    k: int = DEFAULT_K,
+) -> TopUp:
+    """Add to each current pool the top-k documents of `adapter` that are not in it yet.
+
+    WHY this exists. SPEC decision 4: "a system that surfaces unjudged documents is not scored
+    against others until [they have been] judged". A new retriever's top 10 holds documents
+    the original three never proposed. They are unjudged, which means unknown. Before the new
+    retriever is compared with anything, those documents are put into the pool so a judge
+    can grade them.
+
+    What it never does: it never changes or removes an existing entry (judgments hang on
+    them), and it never rebuilds a pool. New entries are APPENDED, in hash order among
+    themselves, so their order says nothing about any retriever's rank. Each top-up is written
+    down in `pools/index.json` under the pool's `top_ups` list (adapter, retrievers and their
+    settings, k, the documents added). A document that was already in the pool keeps its old
+    line: the new retriever's nomination of it is counted in `contributed`, not written there.
+    """
+    dataset = Path(dataset)
+    if k < 1:
+        raise PoolError("k must be at least 1")
+    questions = frozen_questions(dataset)
+    not_built = adapter.retrievers_not_built()
+    names = list(retrievers) if retrievers else list(adapter.retrievers())
+    for name in names:
+        if name in not_built:
+            raise PoolError(f"retriever '{name}' is {not_built[name]}")
+        if name not in adapter.retrievers():
+            raise PoolError(f"adapter '{adapter.name}' has no retriever '{name}'")
+    if not names:
+        raise PoolError(f"adapter '{adapter.name}' offers no retriever")
+
+    index = read_index(dataset)
+    states = {q.item_id: pool_state(dataset, q, index) for q in questions}
+    not_current = [qid for qid, state in states.items() if state != "current"]
+    if not_current:
+        # A missing pool is built with `build-pools`; a stale one answers an old question.
+        raise PoolError(
+            f"only a current pool can be topped up; not current: {' '.join(not_current)}"
+        )
+
+    corpus = read_jsonl(dataset / CORPUS_FILE, CorpusDocument)
+    known = {d.doc_id for d in corpus}
+    # may_write=False: a top-up reads recorded side files, it never has a model plan new ones.
+    adapter.use_dataset(dataset, may_write=False)
+    adapter.prepare(corpus)
+
+    result = TopUp(retrievers=names)
+    new_entries: dict[str, list[PoolEntry]] = {}
+    for q in questions:
+        in_pool = {e.doc_id for e in load_pool(dataset, q.item_id)}
+        rankings: dict[str, Sequence[str]] = {}
+        skipped: dict[str, str] = {}
+        for name in names:
+            try:
+                ranked = adapter.retrieve(q, name, k)
+            except RetrieverSkipped as e:
+                skipped[name] = str(e)
+                continue
+            problems = check_ranking(ranked, known, k)
+            if problems:
+                raise PoolError("; ".join(problems))
+            rankings[name] = ranked.doc_ids
+        fresh = [e for e in merge_rankings(q.item_id, rankings) if e.doc_id not in in_pool]
+        new_entries[q.item_id] = fresh
+        result.added[q.item_id] = [e.doc_id for e in fresh]
+        result.contributed[q.item_id] = {name: len(docs) for name, docs in rankings.items()}
+        result.skipped[q.item_id] = skipped
+
+    # Every ranking passed its checks: only now write.
+    tagged = dict(index.get("pools", {}))
+    written: list[str] = []
+    for q in questions:
+        fresh = new_entries[q.item_id]
+        if not fresh:
+            continue
+        path = pool_path(dataset, q.item_id)
+        lines = [json.dumps(e.model_dump(mode="json"), sort_keys=True) for e in fresh]
+        # "a" = append: the bytes already in the file are not touched.
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n")
+        tag = dict(tagged[q.item_id])
+        tag["entries"] = tag["entries"] + len(fresh)
+        tag["top_ups"] = [
+            *tag.get("top_ups", []),
+            {
+                "adapter": adapter.name,
+                "k": k,
+                "retrievers": {
+                    name: adapter.retriever_config(name) for name in result.contributed[q.item_id]
+                },
+                "contributed": result.contributed[q.item_id],
+                "skipped": result.skipped[q.item_id],
+                "added": result.added[q.item_id],
+            },
+        ]
+        tagged[q.item_id] = tag
+        written.append(f"{POOLS_DIR}/{q.item_id}.jsonl")
+    if written:
+        index_out = {**index, "pools": tagged}
+        (dataset / POOLS_INDEX).write_text(
+            json.dumps(index_out, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        pin_files(dataset, [*written, POOLS_INDEX])
+    return result

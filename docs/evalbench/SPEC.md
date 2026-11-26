@@ -120,6 +120,16 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   already has relevance judgments cannot be rebuilt at all (the edited question needs a new id).
   Reason: a judgment is about one question text and one document. Adding nominations from a
   later retriever to an existing pool is not built yet.
+- 2026-11-26 (build step 11): topping up IS built now. `evalbench top-up-pools --adapter M:C`
+  appends to each current pool the top-K documents of a later system that are not in it yet.
+  It never changes or removes an existing entry and never rebuilds a pool; what it added is
+  written under `top_ups` in `pools/index.json` and the files are pinned again. It was used
+  once: the four ProofLayer retrievers added 70 documents (4, 7, 6, 0, 3, 7, 12, 10, 9, 3, 3,
+  6 for q01 to q12), 295 in all, and the provisional judge graded the 70 before any
+  comparison (`docs/prooflayer/EVAL.md` section 3). The dataset version did not change: no
+  question, corpus document or existing pool entry changed (`docs/DECISIONS.md` entry 17).
+  A document that was already pooled keeps its old line; that a later retriever also
+  proposed it is counted in `top_ups`, not written on that line.
 
 **5. Labelling.**
 

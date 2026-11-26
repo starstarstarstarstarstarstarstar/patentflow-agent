@@ -9,7 +9,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 21,
+      "entries": 25,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -38,7 +38,63 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210001295A1",
+            "US20210008499A1",
+            "US20210008526A1",
+            "US20210002137A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q02": {
       "adapter": "patentflow",
@@ -47,7 +103,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 23,
+      "entries": 30,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -76,7 +132,66 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210009445A1",
+            "US20210002135A1",
+            "US20210009427A1",
+            "US20210016226A1",
+            "US20210017026A1",
+            "US20210009417A1",
+            "US20210008504A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q03": {
       "adapter": "patentflow",
@@ -85,7 +200,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 22,
+      "entries": 28,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -114,7 +229,65 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210008535A1",
+            "US20210001317A1",
+            "US20210016261A1",
+            "US20210008530A1",
+            "US20210008531A1",
+            "US20210001318A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q04": {
       "adapter": "patentflow",
@@ -161,7 +334,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 15,
+      "entries": 18,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -190,7 +363,62 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210008525A1",
+            "US20210008507A1",
+            "US20210002137A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q06": {
       "adapter": "patentflow",
@@ -199,7 +427,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 17,
+      "entries": 24,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -228,7 +456,66 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210010143A1",
+            "US20210002777A1",
+            "US20210008499A1",
+            "US20210017656A1",
+            "US20210008530A1",
+            "US20210001272A1",
+            "US20210016261A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 5,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q07": {
       "adapter": "patentflow",
@@ -237,7 +524,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 17,
+      "entries": 29,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -266,7 +553,71 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210016216A1",
+            "US20210016251A1",
+            "US20210008529A1",
+            "US20210001320A1",
+            "US20210017656A1",
+            "US20210009414A1",
+            "US20210008486A1",
+            "US20210001319A1",
+            "US20210001321A1",
+            "US20210002155A1",
+            "US20210002143A1",
+            "US20210001270A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q08": {
       "adapter": "patentflow",
@@ -275,7 +626,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 21,
+      "entries": 31,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -304,7 +655,69 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210009415A1",
+            "US20210017028A1",
+            "US20210001313A1",
+            "US20210001321A1",
+            "US20210001320A1",
+            "US20210017046A1",
+            "US20210016258A1",
+            "US20210008537A1",
+            "US20210017654A1",
+            "US20210001319A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q09": {
       "adapter": "patentflow",
@@ -313,7 +726,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 16,
+      "entries": 25,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -342,7 +755,68 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210017061A1",
+            "US20210009449A1",
+            "US20210008470A1",
+            "US20210002157A1",
+            "US20210016251A1",
+            "US20210009443A1",
+            "US20210008537A1",
+            "US20210016199A1",
+            "US20210017046A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q10": {
       "adapter": "patentflow",
@@ -351,7 +825,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 16,
+      "entries": 19,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -380,7 +854,62 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210017052A1",
+            "US20210009451A1",
+            "US20210008538A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q11": {
       "adapter": "patentflow",
@@ -389,7 +918,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 17,
+      "entries": 20,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -418,7 +947,62 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210017658A1",
+            "US20210002147A1",
+            "US20210002144A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 9,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     },
     "pcv1-q12": {
       "adapter": "patentflow",
@@ -427,7 +1011,7 @@
         "keyword_question": 10,
         "vector_search": 10
       },
-      "entries": 22,
+      "entries": 28,
       "k": 10,
       "planned": [
         "keyword_question",
@@ -456,7 +1040,65 @@
         }
       },
       "seed": "pools/shuffle/1",
-      "skipped": {}
+      "skipped": {},
+      "top_ups": [
+        {
+          "adapter": "prooflayer",
+          "added": [
+            "US20210017654A1",
+            "US20210009413A1",
+            "US20210002135A1",
+            "US20210008535A1",
+            "US20210008527A1",
+            "US20210008496A1"
+          ],
+          "contributed": {
+            "pl_hybrid": 10,
+            "pl_hybrid_rerank": 10,
+            "pl_keyword": 10,
+            "pl_vector": 10
+          },
+          "k": 10,
+          "retrievers": {
+            "pl_hybrid": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "reciprocal rank fusion of pl_keyword and pl_vector",
+              "parser": "plaintext/1",
+              "rrf_k": 60
+            },
+            "pl_hybrid_rerank": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "pl_hybrid, then a cross-encoder reorders its first chunks",
+              "parser": "plaintext/1",
+              "rerank_depth": 100,
+              "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c44:onnx",
+              "rrf_k": 60
+            },
+            "pl_keyword": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "method": "any question word, SQLite FTS5 BM25 over heading and text",
+              "parser": "plaintext/1"
+            },
+            "pl_vector": {
+              "chunk_depth": 200,
+              "chunker": "structure/1:1200:150",
+              "document_score": "place of its best chunk",
+              "embedder": "BAAI/bge-small-en-v1.5@5c38ec7c405e:onnx:512",
+              "method": "cosine similarity, exact search",
+              "parser": "plaintext/1"
+            }
+          },
+          "skipped": {}
+        }
+      ]
     }
   },
   "schema": "evalbench.pools/1"

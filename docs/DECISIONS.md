@@ -382,3 +382,52 @@ a result for the other. The choice was made on a check by construction over thre
 with the query cut from the answer; it is a sanity check, not evidence about real questions.
 `ts_rank` knows nothing about how rare a word is. The retrieval step must run both back
 ends through EvalBench before either is called good (D10).
+
+## 16. One embedding model for PatentFlow and the engine; a small cross-encoder as optional reranker (2026-11-26)
+
+**The problem.** Search by meaning needs a model that turns text into vectors, and the engine
+needs a way to reorder a short list of found chunks by reading question and chunk together.
+PatentFlow already ran BAAI/bge-small-en-v1.5 from an ONNX file in
+`patentflow/artsearch/vectors.py`.
+
+**Simpler choice.** Leave PatentFlow's copy where it is and write a second one in the engine.
+Two copies of the same arithmetic drift apart, and then two parts of one product give
+different vectors for the same text.
+
+**Taken.** The code lives once, in `prooflayer/retrieve/embedder.py` (`OnnxEmbedder`).
+PatentFlow's `QueryEncoder` is a subclass that adds nothing but its old default argument. A
+test holds the old code, copied line for line, against the new on three texts: the largest
+difference in any number is at most 0.000001. The engine's extra gains `onnxruntime` and
+`tokenizers`, the two packages the `artsearch` extra already listed; both are imported only
+when a model object is made, so the rest of the engine works without them.
+
+The reranker is cross-encoder/ms-marco-MiniLM-L-6-v2 (about 90 MB, ONNX, runs on the
+processor), fetched once by `benchmarks/prooflayer/fetch_reranker.py`. It is OFF by default
+and nothing downloads it implicitly: `reranker_status()` prints `INSTALLED` or
+`NOT INSTALLED` with the reason. Sentence-transformers and PyTorch were not added: the two
+small packages run both models.
+
+**What this costs.** The reranker was trained on web search questions (MS MARCO), not on
+patents or papers. Whether it helps here is a measurement, and the measurement is in
+`docs/prooflayer/EVAL.md`. The model files come from Hugging Face and are not in the
+repository, so a clean clone has keyword search only until they are fetched; the tests of the
+real models skip with that reason.
+
+## 17. A later system's unjudged documents are appended to the pools, never merged in (2026-11-26)
+
+**The problem.** EvalBench SPEC decision 4: a system that surfaces unjudged documents is not
+scored against others until they are judged. The engine's retrievers return documents the
+three original retrievers never proposed. The pools are pinned files that judgments hang on.
+
+**Simpler choice.** Rebuild the pools from all seven retrievers. That reshuffles every pool
+and rewrites entries that already carry a judgment.
+
+**Taken.** `evalbench top-up-pools` appends the new documents to the end of each pool file,
+leaves every existing byte alone, writes what it did under `top_ups` in `pools/index.json`,
+and pins the files again. The dataset version is not changed: no question, no corpus document
+and no existing pool entry changed.
+
+**What this costs.** A document that was already pooled does not record that a later
+retriever also proposed it (only the count per retriever is kept). The appended documents
+were judged in a second sitting, after the first 225; the judge is the same model with the
+same prompt, but a person comparing the two sittings should know they were two.

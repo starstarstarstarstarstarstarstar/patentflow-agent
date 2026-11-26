@@ -17,42 +17,29 @@ from pathlib import Path
 
 import numpy as np
 
-QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
-DIM = 384
+from prooflayer.retrieve.embedder import DIMENSION, QUERY_PREFIX, OnnxEmbedder, model_dir
+
+# The query encoder itself lives in the engine now (`prooflayer.retrieve.embedder`): one
+# implementation of the model for PatentFlow and ProofLayer. The names below are kept so that
+# every caller of this module works as before; `tests/test_prooflayer_embedder.py` checks that
+# the vectors are the same numbers the old copy of the code produced.
+DIM = DIMENSION
+
+__all__ = ["DIM", "QUERY_PREFIX", "QueryEncoder", "VectorIndex", "build_index", "model_dir"]
 
 
-def model_dir() -> Path:
-    hub = Path.home() / ".cache/huggingface/hub/models--BAAI--bge-small-en-v1.5/snapshots"
-    snaps = sorted(hub.glob("*"))
-    if not snaps:
-        raise RuntimeError("BAAI/bge-small-en-v1.5 is not in the Hugging Face cache")
-    return snaps[-1]
+class QueryEncoder(OnnxEmbedder):
+    """The engine's embedder under PatentFlow's old name and call shape.
 
+    Old: `QueryEncoder(folder).encode(texts, query=True)`, one batch, cut at 512 tokens. The
+    only thing added here is the default `query=True`, which the engine's method does not have.
+    """
 
-class QueryEncoder:
     def __init__(self, mdir: Path | None = None):
-        import onnxruntime as ort
-        from tokenizers import Tokenizer
-
-        mdir = mdir or model_dir()
-        self.tok = Tokenizer.from_file(str(mdir / "tokenizer.json"))
-        self.tok.enable_truncation(512)
-        self.tok.enable_padding()
-        opts = ort.SessionOptions()
-        opts.log_severity_level = 3
-        self.sess = ort.InferenceSession(
-            str(mdir / "onnx/model.onnx"), opts, providers=["CPUExecutionProvider"]
-        )
+        super().__init__(mdir or model_dir())
 
     def encode(self, texts: list[str], *, query: bool = True) -> np.ndarray:
-        texts = [(QUERY_PREFIX + t) if query else t for t in texts]
-        enc = self.tok.encode_batch(texts)
-        ids = np.array([e.ids for e in enc], dtype=np.int64)
-        mask = np.array([e.attention_mask for e in enc], dtype=np.int64)
-        out = self.sess.run(
-            None, {"input_ids": ids, "attention_mask": mask, "token_type_ids": np.zeros_like(ids)}
-        )[0][:, 0]
-        return (out / np.linalg.norm(out, axis=1, keepdims=True)).astype(np.float32)
+        return super().encode(texts, query=query)
 
 
 def _shards(vec_dir: Path) -> list[tuple[Path, Path]]:

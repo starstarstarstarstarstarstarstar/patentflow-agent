@@ -34,6 +34,11 @@ prooflayer = [
   "pymupdf>=2.2,<3",
   # OCR for pages without a text layer (entry 10). Imported only when a page needs it.
   "rapidocr-onnxruntime>=1.2.3",
+  # The embedding model and the optional reranker (entry 16): the runtime that executes an ONNX
+  # model file, and the tokenizer that turns text into the numbers the model reads. Imported
+  # only when a model object is made. The same two the `artsearch` extra lists.
+  "onnxruntime>=1.17",
+  "tokenizers>=0.15",
   # Storage (entry 12): one description of the tables for SQLite and PostgreSQL, migrations
   # for PostgreSQL, and the PostgreSQL driver. Only 2.1.9, 1.20.1 and 3.3.9 were run.
   "sqlalchemy>=2.0,<3",

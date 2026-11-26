@@ -112,14 +112,24 @@ def cmd_publish(args: argparse.Namespace) -> int:
         print(f"{len(missing)} pairs have no judgment yet (first: {missing[0]}); not published")
         return 1
     out = dataset / PUBLISHED
-    if out.exists():
-        print(f"{out} exists already. A label file is append-only: it is not overwritten.")
-        return 1
-    # Sorted by question and document so the file is the same on every publish.
+    # A label file is append-only. If it exists (the pools were topped up after the first
+    # publish, see `evalbench top-up-pools`), only the pairs it does not hold yet are added,
+    # at the end; no line already in it is rewritten.
+    published = (
+        {(r.question_id, r.doc_id) for r in read_jsonl(out, RelevanceLabelRecord)}
+        if out.exists()
+        else set()
+    )
+    # Sorted by question and document so the added part is the same on every publish.
+    added = 0
     for pair in pairs:
-        if pair in by_pair:
+        if pair in by_pair and pair not in published:
             append_jsonl(out, by_pair[pair])
-    print(f"published {len(pairs) - len(missing)} records to {out}; {len(missing)} missing")
+            added += 1
+    print(
+        f"published {added} new records to {out} ({len(published)} were there already); "
+        f"{len(missing)} missing"
+    )
     return 0
 
 

@@ -14,3 +14,12 @@
 {"doc_id": "US20210001305A1", "nominations": [{"rank": 9, "retriever": "keyword_planned_terms"}, {"rank": 4, "retriever": "keyword_question"}], "question_id": "pcv1-q09", "schema_version": 1}
 {"doc_id": "US20210008522A1", "nominations": [{"rank": 3, "retriever": "keyword_planned_terms"}, {"rank": 1, "retriever": "keyword_question"}, {"rank": 4, "retriever": "vector_search"}], "question_id": "pcv1-q09", "schema_version": 1}
 {"doc_id": "US20210016220A1", "nominations": [{"rank": 7, "retriever": "keyword_question"}, {"rank": 5, "retriever": "vector_search"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210017061A1", "nominations": [{"rank": 5, "retriever": "pl_hybrid_rerank"}, {"rank": 10, "retriever": "pl_vector"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210009449A1", "nominations": [{"rank": 10, "retriever": "pl_keyword"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210008470A1", "nominations": [{"rank": 7, "retriever": "pl_hybrid"}, {"rank": 8, "retriever": "pl_keyword"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210002157A1", "nominations": [{"rank": 10, "retriever": "pl_hybrid"}, {"rank": 3, "retriever": "pl_hybrid_rerank"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210016251A1", "nominations": [{"rank": 7, "retriever": "pl_keyword"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210009443A1", "nominations": [{"rank": 10, "retriever": "pl_hybrid_rerank"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210008537A1", "nominations": [{"rank": 9, "retriever": "pl_hybrid"}, {"rank": 9, "retriever": "pl_hybrid_rerank"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210016199A1", "nominations": [{"rank": 5, "retriever": "pl_vector"}], "question_id": "pcv1-q09", "schema_version": 1}
+{"doc_id": "US20210017046A1", "nominations": [{"rank": 6, "retriever": "pl_hybrid_rerank"}, {"rank": 9, "retriever": "pl_keyword"}, {"rank": 8, "retriever": "pl_vector"}], "question_id": "pcv1-q09", "schema_version": 1}

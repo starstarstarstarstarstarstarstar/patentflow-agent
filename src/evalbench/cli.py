@@ -26,7 +26,7 @@ from evalbench.adapters import AdapterError, load_adapter
 from evalbench.compare import compare, format_markdown, format_table
 from evalbench.io import DatasetError
 from evalbench.label_facts import DEFAULT_FACTS_FILE
-from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions
+from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions, top_up_pools
 from evalbench.recorded import (
     DEFAULT_REPEATS,
     load_prices,
@@ -328,6 +328,23 @@ def cmd_build_pools(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_top_up_pools(args: argparse.Namespace) -> int:
+    done = top_up_pools(
+        args.dataset, load_adapter(args.adapter), retrievers=args.retriever or None, k=args.k
+    )
+    print(f"retrievers: {', '.join(done.retrievers)} (top {args.k} each)")
+    total = 0
+    for qid, added in done.added.items():
+        total += len(added)
+        print(f"{qid}: {len(added)} new document(s) appended, returned {done.contributed[qid]}")
+        for name, why in done.skipped[qid].items():
+            print(f"       SKIPPED {name}: {why}")
+    print(f"new (question, document) pairs waiting for a judgment: {total}")
+    if total:
+        print("Pools are pinned again in dataset.json. The new pairs are UNJUDGED until graded.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="evalbench", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -409,6 +426,14 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--k", type=int, default=DEFAULT_K, help="documents taken from each retriever")
     b.add_argument("--retriever", action="append", help="use only this retriever (repeatable)")
     b.add_argument("--rebuild-stale", action="store_true", help="rebuild pools of edited questions")
+    t = add(
+        "top-up-pools",
+        cmd_top_up_pools,
+        "append a later system's unjudged top K to the current pools (SPEC decision 4)",
+    )
+    t.add_argument("--adapter", required=True, help="module:Class of the later system")
+    t.add_argument("--k", type=int, default=DEFAULT_K, help="documents taken from each retriever")
+    t.add_argument("--retriever", action="append", help="use only this retriever (repeatable)")
     return ap
 
 

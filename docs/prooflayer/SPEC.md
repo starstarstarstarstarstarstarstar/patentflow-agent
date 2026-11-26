@@ -29,12 +29,14 @@ built on it. EvalBench measures it from the outside.
 | Ingest (`src/prooflayer/ingest/`) | BUILT in step 09. `PdfParser` (PyMuPDF: blocks in reading order with page and box, headings, tables as cells with boxes, OCR for a page without text through `RapidOcrEngine`), `PlainTextParser`, `PatentXmlParser`. 51 tests on PDFs made inside the tests. Three real papers were parsed and what came out wrong is listed in `docs/prooflayer/INGEST-LIMITS.md`: read it, there is no accuracy figure. |
 | Chunking (`src/prooflayer/chunk/`) | BUILT in step 10. `StructureChunker`: by heading and paragraph with a size limit and an overlap, tables as their own chunks with the header rows repeated. 33 tests. On the three real papers: 214 chunks, 0 whose text is not at its spans, 0 characters unaccounted for. Read `docs/prooflayer/CHUNKING.md`: the cuts have not been judged by anyone. |
 | Storage (`src/prooflayer/store/`) | BUILT in step 10. `SqliteStore` (FTS5, vectors as float32 bytes) and `PostgresStore` (tsvector + GIN, pgvector + HNSW, Alembic migration 0001), one shared test suite (38 tests; the PostgreSQL half skips with the reason when the container is down). Read `docs/prooflayer/STORE.md`: the two back ends rank keyword hits differently, and PostgreSQL's ranking is not BM25. |
-| Everything in the module map below marked with step 11 or later | NOT BUILT. |
+| Retrieval (`src/prooflayer/retrieve/`) | BUILT in step 11. `OnnxEmbedder` (bge-small-en-v1.5; PatentFlow's `QueryEncoder` is now a subclass of it), `KeywordRetriever`, `VectorRetriever`, `HybridRetriever` (reciprocal rank fusion), `OnnxCrossEncoderReranker` and `RerankingRetriever` (optional, off by default; `reranker_status()` says INSTALLED or NOT INSTALLED). Tests on hand-built corpora where the right ranking is known, on both databases. Measured through EvalBench on provisional AI grades only: `docs/prooflayer/EVAL.md` section 3. Read `docs/prooflayer/RETRIEVAL.md`. |
+| Everything in the module map below marked with step 12 or later | NOT BUILT. |
 
 Three real PDFs have been parsed (step 09) and judged by reading, not by a score. They were
-chunked and stored in both databases (step 10) and read back exactly. No search for a real
-question has been run (only phrases copied out of stored chunks, to see that the indexes
-work), no embedding has been made, no model has been called by this package. Nothing in this document is a measured result; the measured ones are in
+chunked and stored in both databases (step 10) and read back exactly. No search for a
+real question was run on them. Step 11 ran the four retrievers on the 325 patent documents of
+the benchmark corpus and its 12 questions (AI-written, unreviewed), graded by an AI judge
+only. Nothing in this document is a measured result; the measured ones are in
 `docs/prooflayer/EVAL.md`.
 
 ## 2. Scope

@@ -143,3 +143,19 @@ middle values.
 
 The published file is append-only and pinned. A second run would have to go into a new file
 and a new dataset version.
+
+## Update, build step 11 (2026-11-26): 70 more pairs, a second sitting
+
+The pools were topped up with the documents the four ProofLayer retrievers found that nobody
+had graded (`evalbench top-up-pools`). The same judge (same model, same prompt version 1)
+graded the 70 new pairs: 22 not relevant, 46 on topic only, 2 disclose what was asked. One
+document failed on the first pass (HTTP 400 from the model server while two requests were in
+flight) and was graded on a second start. The label file now holds 295 grades (80 / 160 / 55);
+the first 225 lines are unchanged and the 70 were appended.
+
+Everything above this heading describes the first sitting and its 225 pairs. The figures for
+the three PatentFlow retrievers on all 295 grades are 0.863, 0.778 and 0.842 (they were 0.871,
+0.788 and 0.852 on 225: two more grade-2 documents are known now, so the same hits are a
+smaller share). All of it is still provisional AI, still uncalibrated. The two sittings were
+not checked against each other. Table and limits: `docs/prooflayer/EVAL.md` section 3.
+

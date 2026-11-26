@@ -20,3 +20,9 @@
 {"doc_id": "US20210008524A1", "nominations": [{"rank": 7, "retriever": "keyword_planned_terms"}], "question_id": "pcv1-q12", "schema_version": 1}
 {"doc_id": "US20210010142A1", "nominations": [{"rank": 3, "retriever": "keyword_question"}, {"rank": 4, "retriever": "vector_search"}], "question_id": "pcv1-q12", "schema_version": 1}
 {"doc_id": "US20210002778A1", "nominations": [{"rank": 7, "retriever": "keyword_question"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210017654A1", "nominations": [{"rank": 9, "retriever": "pl_vector"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210009413A1", "nominations": [{"rank": 10, "retriever": "pl_hybrid"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210002135A1", "nominations": [{"rank": 5, "retriever": "pl_keyword"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210008535A1", "nominations": [{"rank": 9, "retriever": "pl_hybrid_rerank"}, {"rank": 10, "retriever": "pl_vector"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210008527A1", "nominations": [{"rank": 5, "retriever": "pl_hybrid_rerank"}], "question_id": "pcv1-q12", "schema_version": 1}
+{"doc_id": "US20210008496A1", "nominations": [{"rank": 9, "retriever": "pl_keyword"}], "question_id": "pcv1-q12", "schema_version": 1}

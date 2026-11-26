@@ -249,6 +249,7 @@ def test_a_relevance_label_outside_the_pool_is_a_problem(frozen):
 
 
 THREE = ["keyword_planned_terms", "keyword_question", "vector_search"]
+PL_FOUR = ["pl_hybrid", "pl_hybrid_rerank", "pl_keyword", "pl_vector"]
 
 
 def test_real_pools_are_full_pools_of_three_retrievers():
@@ -265,8 +266,21 @@ def test_real_pools_are_full_pools_of_three_retrievers():
         entries = read_jsonl(REAL / "pools" / f"{qid}.jsonl", PoolEntry)
         doc_ids = [e.doc_id for e in entries]
         assert len(doc_ids) == len(set(doc_ids)) == tag["entries"], qid
-        # Three top-10 lists merged: at least 10 documents (all agree), at most 30 (none do).
-        assert 10 <= len(doc_ids) <= 30, qid
+        # Documents appended later by `evalbench top-up-pools` (build step 11: the four
+        # ProofLayer retrievers) are written down in `top_ups` and sit at the END of the file.
+        added = [d for top_up in tag.get("top_ups", []) for d in top_up["added"]]
+        assert doc_ids[len(doc_ids) - len(added) :] == added, qid
+        for top_up in tag.get("top_ups", []):
+            assert top_up["adapter"] == "prooflayer" and top_up["k"] == 10, qid
+            assert sorted(top_up["retrievers"]) == PL_FOUR, qid
+        first = entries[: len(entries) - len(added)]
+        # The first build: three top-10 lists merged, so at least 10 documents (all agree)
+        # and at most 30 (none do), nominated by the three original retrievers only.
+        assert 10 <= len(first) <= 30, qid
+        assert {n.retriever for e in first for n in e.nominations} <= set(THREE), qid
+        # An appended document is one the first three had not proposed.
+        late = {n.retriever for e in entries[len(first) :] for n in e.nominations}
+        assert late <= set(PL_FOUR), qid
         # A retriever that ran may have found fewer than 10, never more, never none.
         assert all(1 <= n <= 10 for n in tag["contributed"].values()), qid
     report = validate(REAL)
