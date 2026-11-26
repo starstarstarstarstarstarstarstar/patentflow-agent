@@ -33,3 +33,16 @@ def stable_id(prefix: str, *parts: str | int) -> str:
         raise ValueError("an id needs at least one part to be made from")
     joined = _SEPARATOR.join(str(p) for p in parts)
     return f"{prefix}_{hashlib.sha256(joined.encode('utf-8')).hexdigest()[:ID_HEX_CHARS]}"
+
+
+def document_id_for(collection: str, digest: str) -> str:
+    """The id of a document: made from its collection and the SHA-256 of its bytes.
+
+    Why the collection is part of it (decided in step 10, `docs/DECISIONS.md` entry 13): in the
+    web service a collection belongs to one user. If the id were made from the bytes alone,
+    two users who upload the same PDF would get the SAME id, and the second upload would
+    replace the first user's row. With the collection in the id they are two documents.
+    The same file put twice into the same collection still gives the same id, which is what
+    makes ingest safe to repeat.
+    """
+    return stable_id("doc", collection, digest)

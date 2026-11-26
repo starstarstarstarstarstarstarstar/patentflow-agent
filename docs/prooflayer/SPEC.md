@@ -27,10 +27,14 @@ built on it. EvalBench measures it from the outside.
 | Import rule and dependency check (`tests/test_prooflayer_imports.py`) | BUILT. Shown to fail on planted violations. |
 | Verification (`src/prooflayer/verify/`) | BUILT in step 08. The rule-based checker, version 4, moved here from PatentFlow: the same verdict, checks and warnings on all 200 benchmark items before and after. `RuleVerifier` is the first real implementation of an interface. `JudgeVerifier` (a model's second opinion, `JudgeAnswer`) is optional, off by default, and has only been run with a scripted stand-in. Read `docs/prooflayer/VERIFY.md`. |
 | Ingest (`src/prooflayer/ingest/`) | BUILT in step 09. `PdfParser` (PyMuPDF: blocks in reading order with page and box, headings, tables as cells with boxes, OCR for a page without text through `RapidOcrEngine`), `PlainTextParser`, `PatentXmlParser`. 51 tests on PDFs made inside the tests. Three real papers were parsed and what came out wrong is listed in `docs/prooflayer/INGEST-LIMITS.md`: read it, there is no accuracy figure. |
-| Everything in the module map below marked with step 10 or later | NOT BUILT. |
+| Chunking (`src/prooflayer/chunk/`) | BUILT in step 10. `StructureChunker`: by heading and paragraph with a size limit and an overlap, tables as their own chunks with the header rows repeated. 33 tests. On the three real papers: 214 chunks, 0 whose text is not at its spans, 0 characters unaccounted for. Read `docs/prooflayer/CHUNKING.md`: the cuts have not been judged by anyone. |
+| Storage (`src/prooflayer/store/`) | BUILT in step 10. `SqliteStore` (FTS5, vectors as float32 bytes) and `PostgresStore` (tsvector + GIN, pgvector + HNSW, Alembic migration 0001), one shared test suite (38 tests; the PostgreSQL half skips with the reason when the container is down). Read `docs/prooflayer/STORE.md`: the two back ends rank keyword hits differently, and PostgreSQL's ranking is not BM25. |
+| Everything in the module map below marked with step 11 or later | NOT BUILT. |
 
-Three real PDFs have been parsed (step 09) and judged by reading, not by a score. No real
-search has been run, no model has been called by this package. Nothing in this document is a measured result; the measured ones are in
+Three real PDFs have been parsed (step 09) and judged by reading, not by a score. They were
+chunked and stored in both databases (step 10) and read back exactly. No search for a real
+question has been run (only phrases copied out of stored chunks, to see that the indexes
+work), no embedding has been made, no model has been called by this package. Nothing in this document is a measured result; the measured ones are in
 `docs/prooflayer/EVAL.md`.
 
 ## 2. Scope
@@ -182,10 +186,10 @@ question (`docs/evalbench/LABEL-LOG.md`), not a property of the data model.
 
 | Thing | Id made from |
 | --- | --- |
-| Document | `doc` + sha256 of the file's bytes (and the collection, if the same file may live in two collections: step 10 decides and writes it down) |
+| Document | `doc` + collection + sha256 of the file's bytes (`ids.document_id_for`). Step 10 decided: the same file in two collections is two documents (`docs/DECISIONS.md` entry 13) |
 | Block | `blk` + document id, page number, order |
 | Table | `tbl` + document id, page number, position on the page |
-| Chunk | `chk` + document id, chunker name with version, ordinal |
+| Chunk | `chk` + document id, chunker name with version and settings (`structure/1:1200:150`), ordinal |
 | Claim | `clm` + answer id, position |
 
 Same bytes in, same ids out. That is what makes ingest repeatable and lets two evaluation
@@ -207,21 +211,24 @@ by having the methods, without inheriting anything. The signatures below are the
 | --- | --- | --- | --- |
 | `Parser` | `parse(data: bytes, *, source_name, collection="default") -> Document` | Bytes to pages, blocks, tables. `ValueError` for bytes it cannot read. | BUILT, step 09: `PdfParser`, `PlainTextParser`, `PatentXmlParser` in `prooflayer/ingest/` |
 | `OcrEngine` | `read(image_png: bytes) -> list[OcrLine]` | Lines in reading order, boxes in pixels | BUILT, step 09: `RapidOcrEngine` (`rapidocr-onnxruntime`, D3) |
-| `Chunker` | `chunk(document) -> list[Chunk]` | Every chunk passes `chunk_problems` | step 10 |
+| `Chunker` | `chunk(document) -> list[Chunk]` | Every chunk passes `chunk_problems` | BUILT, step 10: `StructureChunker` in `prooflayer/chunk/` |
 | `Embedder` | `embed(texts, *, role: "query" or "passage") -> ndarray`; `dimension` | Shape (n, dimension), float32, rows of length 1 | step 11: the ONNX model PatentFlow uses (D4) |
-| `KeywordIndex` | `add(chunks, *, collection)`, `search(query, *, top_k, where) -> list[IndexHit]`, `remove_document(id)` | BM25, best first | step 10 (SQLite FTS5, PostgreSQL full text) |
-| `VectorIndex` | `add(chunks, vectors, *, collection)`, `search(vector, *, top_k, where)`, `remove_document(id)`; `dimension` | Cosine similarity, best first | step 10 (blobs in SQLite, pgvector) |
+| `KeywordIndex` | `add(chunks, *, collection)`, `search(query, *, top_k, where) -> list[IndexHit]`, `remove_document(id)` | BM25, best first | BUILT, step 10: `store.keyword_index` (SQLite FTS5 with BM25; PostgreSQL full text with `ts_rank`, which is NOT BM25: `docs/DECISIONS.md` entry 15) |
+| `VectorIndex` | `add(chunks, vectors, *, collection)`, `search(vector, *, top_k, where)`, `remove_document(id)`; `dimension` | Cosine similarity, best first | BUILT, step 10: `store.vector_index` (float32 bytes in SQLite, exact; pgvector with HNSW in PostgreSQL) |
 | `Retriever` | `retrieve(query: RetrievalQuery) -> list[RetrievedChunk]` | Best first, ranks 1, 2, 3, the retriever's name on every hit | step 11: keyword, vector, hybrid by reciprocal rank fusion |
 | `Reranker` | `rerank(query, hits, *, top_k=None) -> list[RetrievedChunk]` | May reorder; renumbers ranks | step 11: small ONNX cross-encoder, optional, off by default |
 | `Generator` | `generate(question, context) -> Answer` | A DRAFT: claims `unverified`, quotes not yet located. Abstains when the chunks do not answer. | step 12 |
 | `Verifier` | `verify(claim, chunks: Mapping[str, Chunk]) -> Claim` | New claim with `support`, `checks`, located evidence. An unknown chunk id is `invalid_citation`. | BUILT, step 08: `RuleVerifier` (the rule-based checker, version 4) and the optional `JudgeVerifier` |
-| `Store` | `save_document(document, chunks)`, `get_document`, `list_documents`, `delete_document`, `get_chunks`, `chunks_of`, `save_answer`, `get_answer`, `close` | Saving the same id again replaces; delete takes chunks along | step 10: SQLite and PostgreSQL (D2) |
+| `Store` | `save_document(document, chunks)`, `get_document`, `list_documents`, `delete_document`, `get_chunks`, `chunks_of`, `save_answer`, `get_answer`, `close` | Saving the same id again replaces; delete takes chunks along | BUILT, step 10: `SqliteStore`, `PostgresStore` (D2). Both also refuse a chunk whose text is not at its spans |
 
 Notes that matter when implementing:
 
-- **One object may be several interfaces.** The SQLite store is expected to be the `Store`,
-  the `KeywordIndex` and the `VectorIndex` in one class, because a document's rows and its
-  index entries have to be written in one transaction.
+- **One object may be several interfaces, but not these three.** Step 07 expected the SQLite
+  store to be the `Store`, the `KeywordIndex` and the `VectorIndex` in one class. Step 10
+  found that it cannot: both index interfaces have an `add` and a `search` with different
+  arguments. The store hands out `store.keyword_index` and `store.vector_index` instead;
+  they share its connection, and `save_document` writes rows and keyword entries in one
+  transaction (`docs/DECISIONS.md` entry 14).
 - **The generator is never trusted about positions.** It returns quotes. The verifier finds
   each quote in the stored chunk text and fills in the spans with `Chunk.locate`. A quote
   that is not found keeps empty spans and can never make a claim `supported` (the `Claim`

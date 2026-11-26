@@ -28,7 +28,7 @@ from typing import Any
 
 import pymupdf
 
-from prooflayer.ids import sha256_hex, stable_id
+from prooflayer.ids import document_id_for, sha256_hex, stable_id
 from prooflayer.ingest.layout import (
     RawBlock,
     body_font_size,
@@ -339,7 +339,7 @@ class PdfParser:
             pdf_title = " ".join((pdf.metadata or {}).get("title", "").split())
 
         digest = sha256_hex(data)
-        document_id = stable_id("doc", digest)
+        document_id = document_id_for(collection, digest)
         # The body size is taken over the WHOLE document: one page may be all references.
         body = body_font_size([b for raw in raw_pages for b in raw.blocks])
         known_words = words_of(

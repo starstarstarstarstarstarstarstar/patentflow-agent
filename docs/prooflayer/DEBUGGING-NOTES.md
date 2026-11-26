@@ -272,3 +272,83 @@ more. The references page has 2,830 characters in one block; the short thing has
 
 **Exercise.** The number 200 was chosen, not measured. Describe a page on which it gives the
 wrong answer in each direction.
+
+## 7. A rule that drops crumbs also dropped one-word headings (2026-11-26)
+
+**What went wrong, in plain words.** The chunker leaves out blocks of fewer than 4
+characters, because a formula in a PDF breaks into hundreds of one-symbol blocks. A heading
+such as "Aim" or "Use" has 3 characters. It was thrown away with the crumbs, so the
+paragraphs under it were filed under the heading before, or under none.
+
+**Where.** `src/prooflayer/chunk/structure.py`, function `skip_reason`, the line
+`if block.kind is not BlockKind.table and len(block.text.strip()) < MIN_BLOCK_CHARS`.
+"Not a table" let headings through to the length test.
+
+**How it was reproduced.** Two tests with made documents failed on the first run:
+`test_a_heading_of_the_same_or_a_higher_level_closes_the_ones_below` gave
+`[['One A', 'Detail'], ['One B']]` where `[['One', 'One A', 'Detail'], ['One', 'One B'],
+['Two']]` was worked out by hand ("One" and "Two" have 3 characters), and
+`test_no_overlap_is_carried_across_a_heading` gave `[[]]` for headings "A" and "B".
+
+**The failing test, kept.** `test_a_heading_of_one_short_word_is_still_a_heading`.
+
+**The fix.** The length test now applies to ordinary text only:
+`if block.kind is BlockKind.text and ...`. Headings and tables are never dropped for being
+short.
+
+**Verified.** The three tests pass. The three sample papers have no heading shorter than 4
+characters (counted: 0 of their 35 heading blocks), so the fix changes nothing there and is
+shown on made documents only.
+
+**Exercise.** The same rule still drops a TEXT block that says "Yes" or "No." Find a kind
+of document where that loses an answer, and say what the chunker could look at besides the
+length to tell a real short line from a crumb of a formula.
+
+## 8. A helper file next to the script could not be imported under `python -I` (2026-11-26)
+
+**What went wrong, in plain words.** `pg_rank_variants.py` imports helpers from
+`chunk_samples.py`, which sits in the same folder. It failed with
+`ModuleNotFoundError: No module named 'chunk_samples'`.
+
+**Where.** `benchmarks/prooflayer/pg_rank_variants.py`, the import near the top.
+
+**Cause.** Python normally puts the folder of the script it runs at the front of its import
+path. The flag `-I` ("isolated") switches that off. The scripts that read the sample PDFs
+are run with `-I` on purpose: those PDFs are other people's files, and without `-I` a file
+named like a standard module, planted next to them, could be imported instead of the real one.
+
+**How it was reproduced.** `.venv/bin/python -I benchmarks/prooflayer/pg_rank_variants.py
+data/samples/*/*.pdf` gave the error every time; the same command without `-I` did not.
+
+**The fix.** The script adds its own folder to the import path in one visible line:
+`sys.path.insert(0, str(Path(__file__).resolve().parent))`. That folder holds only this
+repository's code.
+
+**Verified.** The command above runs and prints the ranking table.
+
+**Exercise.** Run `python -I -c "import sys; print(sys.path[0])"` and the same without
+`-I`. What is the first entry in each case, and why is the second one a risk when the
+current folder holds files you downloaded?
+
+## 9. A test compared against the wrong string (2026-11-26)
+
+**What went wrong, in plain words.** A new assertion in
+`test_split_text_prefers_a_sentence_end_then_a_space_then_cuts_hard` cut a second example
+text with `split_text`, then sliced the FIRST example with the offsets that came back. The
+test failed although the code was right.
+
+**Where.** `tests/test_prooflayer_chunk.py`, in that test: `[text[a:b] for a, b in
+split_text('He said "no." ' + ...)]` used `text`, the variable of the example above it.
+
+**How it was reproduced.** The test run printed the first example's words where the second
+example's were expected.
+
+**The fix.** The second example got its own variable, `early`, and is sliced with its own
+offsets. In the same test the first hand-worked value was also wrong and was corrected, not
+the code: a sentence end in the first half of the reach is deliberately not taken as a cut.
+
+**Verified.** The test passes, and the rule it describes is written in the docstring of
+`split_text`.
+
+**Exercise.** A failing test has two possible causes: the code or the test. What did the
+error message show here that pointed at the test and not at `split_text`?

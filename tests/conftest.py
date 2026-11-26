@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from prooflayer_stores import postgres_url, prooflayer_store  # noqa: F401  (fixtures for the store tests)
 
 from patentflow.config import Settings
 from patentflow.retrieval.index import load_fixture_documents

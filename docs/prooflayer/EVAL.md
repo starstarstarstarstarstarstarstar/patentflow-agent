@@ -65,3 +65,19 @@ Result: every pair of intervals overlaps, so no difference is shown. The point e
 lean towards a loss (fewer good statements pass). Decision: the judge stays off by default.
 Full output and limits: `docs/prooflayer/VERIFY.md`. Reproduce:
 `.venv/bin/python benchmarks/evalbench/second_opinion_effect.py`.
+
+## Step 10: chunking and storage (no EvalBench run; said here so nobody looks for one)
+
+Step 10 added the chunker and the two stores. No pipeline uses them yet, so there is nothing
+EvalBench could score, and no row was added to the tables above. What step 10 did measure is
+of two other kinds, both in `docs/prooflayer/STORE.md` and `docs/prooflayer/CHUNKING.md`:
+
+- exact checks: 214 of 214 chunks of three real papers read back from both databases at
+  their spans; a second ingest changed no row count;
+- checks by construction: a phrase copied out of a chunk finds that chunk first 188 of 203
+  times on SQLite and 180 of 203 on PostgreSQL. The query is cut from the answer, so this
+  is not retrieval quality.
+
+Owed by the retrieval step (D10): chunk size and overlap (1200 and 150 are starting values),
+and SQLite's BM25 against PostgreSQL's `ts_rank`, each run through EvalBench against a named
+baseline.

@@ -34,6 +34,11 @@ prooflayer = [
   "pymupdf>=2.2,<3",
   # OCR for pages without a text layer (entry 10). Imported only when a page needs it.
   "rapidocr-onnxruntime>=1.2.3",
+  # Storage (entry 12): one description of the tables for SQLite and PostgreSQL, migrations
+  # for PostgreSQL, and the PostgreSQL driver. Only 2.1.9, 1.20.1 and 3.3.9 were run.
+  "sqlalchemy>=2.0,<3",
+  "alembic>=1.13",
+  "psycopg[binary]>=3.1",
 ]
 
 [project.scripts]

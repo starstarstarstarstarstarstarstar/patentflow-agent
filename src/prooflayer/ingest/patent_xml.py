@@ -20,7 +20,7 @@ import html.entities
 import re
 import xml.etree.ElementTree as ET
 
-from prooflayer.ids import sha256_hex, stable_id
+from prooflayer.ids import document_id_for, sha256_hex, stable_id
 from prooflayer.ingest.tables import (
     build_table,
     clean_cell,
@@ -141,7 +141,7 @@ class PatentXmlParser:
             raise ValueError(f"{source_name} is not well-formed XML: {error}") from error
 
         digest = sha256_hex(data)
-        document_id = stable_id("doc", digest)
+        document_id = document_id_for(collection, digest)
         drafts: list[BlockDraft] = []
         tables: list[tuple[str, list[list[str]], int]] = []  # table id, rows, header rows
 

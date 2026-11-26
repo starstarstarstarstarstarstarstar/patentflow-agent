@@ -288,3 +288,97 @@ parser's reading of it, and every offset points into that reading. This was alre
 new parser version (`pymupdf/2`), and stored chunks must be rebuilt. The effect on search
 quality has not been measured; that belongs to the step that first runs retrieval over PDFs
 (D10).
+
+## 12. Storage: SQLAlchemy Core for both databases, Alembic for PostgreSQL only (2026-11-26)
+
+**The problem.** Documents, chunks and answers have to be kept in SQLite (tests, local use)
+and in PostgreSQL (the service), and must behave the same in both (CONTRACT decision D2).
+
+**Simpler choices.** Python's own `sqlite3` module and hand-written SQL: no new package, but
+then PostgreSQL needs a second, separate implementation, and "they behave the same" rests on
+two code paths staying in step by hand. Or SQLite only: no service database at all.
+
+**Taken.** Three packages, added to the `[prooflayer]` extra:
+
+- `sqlalchemy` 2 (MIT). The tables are described once (`store/schema.py`) and the save, load,
+  replace and delete code is written once (`store/base.py`). Only the "Core" part is used:
+  tables and SQL statements. The ORM part (Python classes mapped to rows) is not, because
+  the data model already exists as Pydantic models and a second set of classes for the same
+  things would have to be kept in step with it.
+- `alembic` (MIT), for PostgreSQL migrations. A service database outlives the code that made
+  it, so changes of layout have to be recorded steps that can be replayed. Migration `0001`
+  is written by hand and spells every column out; a test compares it with `schema.py`.
+- `psycopg` 3 with its binary wheel (LGPL), the driver SQLAlchemy uses to talk to PostgreSQL.
+
+What differs between the databases (keyword index, vector column) is about 100 lines in each
+of `store/sqlite.py` and `store/postgres.py`.
+
+**Not taken.** The `pgvector` Python package. It only teaches SQLAlchemy the column type. A
+vector is sent as text (`[0.1,0.2,...]`) and cast in SQL instead; a test shows that nine
+significant digits bring every float32 back unchanged. One package fewer.
+
+**What this costs.** SQLite gets no migrations: a file of another layout version is refused
+and has to be rebuilt by ingesting again. Fine for a local file, and said in the error.
+The PostgreSQL half of the tests needs a running container; without it they skip with the
+reason. `psycopg[binary]` ships its own copy of libpq, which a production image may prefer
+to replace with the system library.
+
+## 13. A document id is made from the collection and the file's bytes (2026-11-26)
+
+**The problem.** The spec left open whether the same file in two collections is one document
+or two. With the id made from the bytes alone it is one, and the database's primary key
+means the second save REPLACES the first.
+
+**Simpler choice.** Keep bytes only. Good for de-duplication inside one collection.
+
+**Taken.** `ids.document_id_for(collection, digest)`: collection and sha256. In the web
+service a collection will belong to one user. With bytes-only ids, a second user uploading
+the same PDF would overwrite the first user's row, change its collection, and take the
+document out of the first user's searches. That is a data-loss and privacy fault that should
+not depend on anyone remembering to check. The three parsers now call the one function.
+The same file put twice into the same collection still gives the same id: that is what
+keeps ingest safe to repeat.
+
+**What this costs.** The same PDF in ten collections is stored ten times. Document ids made
+by step 09's parsers changed (nothing had stored one).
+
+## 14. The store hands out two index objects; it is not itself the indexes (2026-11-26)
+
+**The problem.** The spec of step 07 expected one class to fit `Store`, `KeywordIndex` and
+`VectorIndex` at once. Both index interfaces have methods named `add` and `search` with
+different arguments. A class cannot have two methods of one name.
+
+**Simpler choice.** Change the interfaces (rename to `add_keywords`, `add_vectors`). That
+ripples through the stand-ins and every later step for no gain.
+
+**Taken.** `store.keyword_index` and `store.vector_index`: two small objects that share the
+store's database connection. `save_document` writes the keyword entries in the same
+transaction as the rows, so the reason for wanting one class (rows and index entries change
+together) is kept. Vectors are added afterwards through `vector_index.add`, because working
+them out needs an embedding model the store knows nothing about. The interfaces did not
+change. `KeywordIndex.add` on a real store re-indexes chunks that are already stored and
+refuses chunks that are not.
+
+**What this costs.** A chunk can be in the store without a vector (between save and embed,
+or after a failed embedding run). A caller that needs both must check; `store.counts()`
+shows the two numbers side by side.
+
+## 15. PostgreSQL keyword ranking: `ts_rank`, chosen by a count, and it is not BM25 (2026-11-26)
+
+**The problem.** Decision D4 says keyword search is BM25. SQLite's FTS5 has BM25. PostgreSQL
+has no BM25 without an extension that is not in the standard image.
+
+**Simpler choice.** Take the usual recommendation, `ts_rank_cd`, and move on. That was done
+first. On 202 phrases copied out of stored chunks it brought the right chunk back first 98
+times (SQLite's BM25: 190).
+
+**Taken.** `ts_rank` with normalization 1: 180 of 202 first, 197 of 202 in the first 5
+(`benchmarks/prooflayer/pg_rank_variants.py`; table in `docs/prooflayer/STORE.md`). Both
+back ends search for "any of the query words". An extension with real BM25 was not added:
+it would mean a custom database image for a gain nobody has measured.
+
+**What this costs.** The two back ends rank differently, so a retrieval result on one is not
+a result for the other. The choice was made on a check by construction over three papers,
+with the query cut from the answer; it is a sanity check, not evidence about real questions.
+`ts_rank` knows nothing about how rare a word is. The retrieval step must run both back
+ends through EvalBench before either is called good (D10).
