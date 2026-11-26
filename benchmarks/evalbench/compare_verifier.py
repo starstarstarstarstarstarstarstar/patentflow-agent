@@ -4,11 +4,13 @@ Run it (from the repository root, no model, no network, a few seconds):
 
     .venv/bin/python benchmarks/evalbench/compare_verifier.py
 
-What it does. It loads two copies of PatentFlow's rule-based checker
-(`src/patentflow/pipeline/verification.py`): the OLD one as it was at a git commit (default
-685a9c5, verifier version 3) and the NEW one from the files on disk. Both judge every support
-item exactly the way the benchmark does (`evalbench.adapters.patentflow.judge_support`), and the
-script prints, old beside new:
+What it does. It loads two copies of the rule-based checker: the OLD one as it was at a git
+commit (default 685a9c5, verifier version 3, when the whole checker was the one file
+`src/patentflow/pipeline/verification.py`) and the NEW one from the files on disk. Since build
+step 08 the rules live in the engine, `src/prooflayer/verify/rules.py`; that is the file the
+NEW copy is made from, with PatentFlow's `check_fact_with` put around it. Both judge every
+support item exactly the way the benchmark does (`evalbench.adapters.patentflow.judge_support`),
+and the script prints, old beside new:
 
 1. the 40 constructed items, by construction: clean ones passed, planted faults rejected, and
    every item whose verdict changed. "Clean" and "planted" are read from
@@ -55,8 +57,11 @@ from evalbench.schema import SupportItem, SupportLabelRecord
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checker_versions import judge, module_from_source  # noqa: E402  (after the sys.path line)
 
+from patentflow.pipeline.verification import check_fact_with  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
-CHECKER = "src/patentflow/pipeline/verification.py"
+CHECKER = "src/patentflow/pipeline/verification.py"  # where the OLD checker is in git history
+RULES = "src/prooflayer/verify/rules.py"  # where the rules are now (build step 08)
 OLD_COMMIT = "685a9c5"
 DEV_DOCS = "sampling/dev_docs_1.json"
 WINDOWS = (300, 600, 1200)
@@ -83,7 +88,37 @@ def old_source(commit: str) -> str:
 
 
 def new_source() -> str:
-    return (ROOT / CHECKER).read_text(encoding="utf-8")
+    return (ROOT / RULES).read_text(encoding="utf-8")
+
+
+def live_checker(
+    source: str, name: str = "rules_new", **constants: object
+) -> types.SimpleNamespace:
+    """The new checker, built from a fresh copy of the engine's rule file.
+
+    `constants` are set on the COPY before it is used (`CONTEXT_CHARS=300`, ...). They must be
+    set there and nowhere else: the rule functions read the names of the module they were
+    defined in. Setting one on `patentflow.pipeline.verification` would change nothing, and
+    the script would go on printing figures as if the rule had been switched
+    (`docs/prooflayer/DEBUGGING-NOTES.md`, note 2).
+
+    What comes back has what `checker_versions.judge` and this script need from a checker:
+    `check_fact`, `VERIFIER_VERSION`, `CONTEXT_CHARS`.
+    """
+    rules = module_from_source(name, source)
+    unknown = sorted(set(constants) - set(rules.__dict__))
+    if unknown:
+        sys.exit(f"{RULES} has no constant named {unknown}: a switch would patch nothing")
+    rules.__dict__.update(constants)
+
+    def check_fact(fact, documents, statement=None, extra_label_words=frozenset()):
+        return check_fact_with(rules, fact, documents, statement, extra_label_words)
+
+    return types.SimpleNamespace(
+        check_fact=check_fact,
+        VERIFIER_VERSION=rules.VERIFIER_VERSION,
+        CONTEXT_CHARS=rules.CONTEXT_CHARS,
+    )
 
 
 def verdict(checker: types.ModuleType, item: SupportItem) -> str:
@@ -104,12 +139,12 @@ C_TRACE = "sentence around the quote"  # in the detail of the negation check
 D_TRACE = "formula taken from the sentence"  # the start of the warning
 
 
-def with_rules_off(source: str, names: tuple[str, ...]) -> types.ModuleType:
+def with_rules_off(source: str, names: tuple[str, ...]) -> types.SimpleNamespace:
     """A fresh copy of the new checker with the named rules switched back to the old behaviour."""
-    copy = module_from_source("checker_with_rules_off", source)
+    constants: dict[str, object] = {}
     for name in names:
-        copy.__dict__.update(SWITCHES[name])
-    return copy
+        constants.update(SWITCHES[name])
+    return live_checker(source, "rules_with_some_off", **constants)
 
 
 def fired(result) -> list[str]:
@@ -288,11 +323,11 @@ def compare(folder: Path, commit: str) -> None:
     data = Data(folder)
     source = new_source()
     old = module_from_source("checker_old", old_source(commit))
-    new = module_from_source("checker_new", source)
+    new = live_checker(source)
     where = f"file {commit}" if Path(commit).is_file() else f"git {commit}"
     print(f"Old checker: {where}, verifier version {old.VERIFIER_VERSION}")
     print(
-        f"New checker: {CHECKER} on disk (sha256 {hashlib.sha256(source.encode()).hexdigest()[:12]}),"
+        f"New checker: {RULES} on disk (sha256 {hashlib.sha256(source.encode()).hexdigest()[:12]}),"
         f" verifier version {new.VERIFIER_VERSION}, context window {new.CONTEXT_CHARS}"
     )
     print(f"Dataset: {folder.name}; a pass is the verdict `{PASS}`; intervals are Wilson 95%")
@@ -353,8 +388,7 @@ def windows(folder: Path) -> None:
     print("  " + " | ".join(header))
     before: dict[str, str] = {}
     for size in WINDOWS:
-        checker = module_from_source(f"checker_window_{size}", source)
-        checker.CONTEXT_CHARS = size
+        checker = live_checker(source, f"rules_window_{size}", CONTEXT_CHARS=size)
         c = constructed_counts(data, checker)
         unlabelled = [i for i in dev if i.item_id not in data.expert]
         cells = (

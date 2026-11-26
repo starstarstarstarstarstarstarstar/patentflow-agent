@@ -25,10 +25,12 @@ built on it. EvalBench measures it from the outside.
 | Interfaces (`src/prooflayer/interfaces.py`) | BUILT as descriptions only. Exercised with in-memory stand-ins in `tests/prooflayer_fakes.py` (11 tests in `tests/test_prooflayer_interfaces.py`), not with real parts. |
 | Stable ids (`src/prooflayer/ids.py`) | BUILT. |
 | Import rule and dependency check (`tests/test_prooflayer_imports.py`) | BUILT. Shown to fail on planted violations. |
-| Everything in the module map below marked with a step number | NOT BUILT. |
+| Verification (`src/prooflayer/verify/`) | BUILT in step 08. The rule-based checker, version 4, moved here from PatentFlow: the same verdict, checks and warnings on all 200 benchmark items before and after. `RuleVerifier` is the first real implementation of an interface. `JudgeVerifier` (a model's second opinion, `JudgeAnswer`) is optional, off by default, and has only been run with a scripted stand-in. Read `docs/prooflayer/VERIFY.md`. |
+| Everything in the module map below marked with step 09 or later | NOT BUILT. |
 
 No real PDF has been parsed, no real search has been run, no model has been called by this
-package. Nothing in this document is a measured result.
+package. Nothing in this document is a measured result; the measured ones are in
+`docs/prooflayer/EVAL.md`.
 
 ## 2. Scope
 
@@ -211,7 +213,7 @@ by having the methods, without inheriting anything. The signatures below are the
 | `Retriever` | `retrieve(query: RetrievalQuery) -> list[RetrievedChunk]` | Best first, ranks 1, 2, 3, the retriever's name on every hit | step 11: keyword, vector, hybrid by reciprocal rank fusion |
 | `Reranker` | `rerank(query, hits, *, top_k=None) -> list[RetrievedChunk]` | May reorder; renumbers ranks | step 11: small ONNX cross-encoder, optional, off by default |
 | `Generator` | `generate(question, context) -> Answer` | A DRAFT: claims `unverified`, quotes not yet located. Abstains when the chunks do not answer. | step 12 |
-| `Verifier` | `verify(claim, chunks: Mapping[str, Chunk]) -> Claim` | New claim with `support`, `checks`, located evidence. An unknown chunk id is `invalid_citation`. | step 08: the rule-based checker, version 4 |
+| `Verifier` | `verify(claim, chunks: Mapping[str, Chunk]) -> Claim` | New claim with `support`, `checks`, located evidence. An unknown chunk id is `invalid_citation`. | BUILT, step 08: `RuleVerifier` (the rule-based checker, version 4) and the optional `JudgeVerifier` |
 | `Store` | `save_document(document, chunks)`, `get_document`, `list_documents`, `delete_document`, `get_chunks`, `chunks_of`, `save_answer`, `get_answer`, `close` | Saving the same id again replaces; delete takes chunks along | step 10: SQLite and PostgreSQL (D2) |
 
 Notes that matter when implementing:
@@ -264,7 +266,7 @@ Three words are used:
 
 | File (lines) | What it does | Fate | Detail |
 | --- | --- | --- | --- |
-| `pipeline/verification.py` (584) | The rule-based support checker, version 4 | **MOVES**, step 08 | `check_fact` and its helpers (`normalize`, `numbers`, `units`, `formulas`, `quote_context`, `content_terms`, the word lists) go to `prooflayer/verify/`. `VERIFIER_VERSION`, `check_fact`, `apply_judge` stay importable from the old path. `find_conflicts` stays behind: it compares fact categories, which are a PatentFlow notion. Verdicts must not change on any of the 200 benchmark items. |
+| `pipeline/verification.py` (584) | The rule-based support checker, version 4 | **MOVED**, step 08 (`docs/prooflayer/VERIFY.md`) | `check_fact` and its helpers (`normalize`, `numbers`, `units`, `formulas`, `quote_context`, `content_terms`, the word lists) go to `prooflayer/verify/`. `VERIFIER_VERSION`, `check_fact`, `apply_judge` stay importable from the old path. `find_conflicts` stays behind: it compares fact categories, which are a PatentFlow notion. Verdicts must not change on any of the 200 benchmark items. |
 | `artsearch/vectors.py` (150) | Query encoder (ONNX, CPU) and a faiss index | **MOVES** in part, step 11 | `QueryEncoder`, `model_dir`, `QUERY_PREFIX`, `DIM` (about 35 lines) become the engine's `Embedder`. The engine cannot import PatentFlow, so "wrapped once in the engine" (D4) means the code lives in the engine and PatentFlow imports it back. `build_index` and the faiss `VectorIndex` class STAY: they serve the art-search index of whole weekly patent files, which is not an engine store. |
 | `llm/base.py` (159) | Model client base class, JSON repair, `LLMError` | **MOVES**, step 12 | `LLMError`, `LLMResponse`, `strip_thinking`, `extract_json_object`, `LLMClient` with its retry loop. |
 | `llm/openai_compat.py` (129) | OpenAI-compatible HTTP client, schema made safe for the local model's grammar | **MOVES**, step 12 | Becomes the one client of D5. `grammar_safe_schema` goes with it (it is the fix for a trap written in the CONTRACT: `maxLength` in a schema switches structured output off). |

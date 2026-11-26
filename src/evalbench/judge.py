@@ -29,6 +29,12 @@ THE PASS RULE WAS FIXED BEFORE THE JUDGE SAW ANY ITEM (2026-11-26, SPEC decision
 
   PASS = C1 holds in both groups, and C2 is met or not measurable. Anything else is FAIL.
   A failed judge is shown as failed, and its labels score nothing.
+
+WHERE THE PROMPT IS (since build step 08): the system text, the answer shape `JudgeAnswer` and
+the address check `quote_in_passage` live in the ProofLayer engine, which offers the same judge
+as an optional second opinion. They come in through `evalbench/adapters/prooflayer_judge.py`
+and are the same bytes as before (`tests/test_prooflayer_judge.py` pins their sha256). This
+file keeps what makes the judge a MEASUREMENT: the records, the calibration, the pass rule.
 """
 
 from __future__ import annotations
@@ -38,10 +44,14 @@ import re
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
-
+from evalbench.adapters import prooflayer_judge as _engine_judge
+from evalbench.adapters.prooflayer_judge import (
+    JUDGE_PROMPT_VERSION,
+    SYSTEM_INTRO,  # noqa: F401  (not used below; kept importable from here, as before)
+    JudgeAnswer,
+    quote_in_passage,
+)
 from evalbench.llm import ChatClient, LLMError
 from evalbench.metrics import cohen_kappa, confusion_matrix, wilson_interval
 from evalbench.schema import (
@@ -53,7 +63,6 @@ from evalbench.schema import (
     SupportLabelRecord,
 )
 
-JUDGE_PROMPT_VERSION = 1
 KAPPA_MIN = 0.70
 GAP_MAX = 0.10
 NO_ANSWER = "no_answer"  # the judge gave nothing usable for this item
@@ -62,30 +71,6 @@ BOOTSTRAP_SEED = 20261126
 SUPPORT_LABELS = [label.value for label in SupportLabel]
 MODEL_CALL = "model"
 ADDRESS_CHECK = "address_check"
-
-
-class JudgeAnswer(BaseModel):
-    """What the model must return. Field order matters: it writes `because` first, so it has
-    to say what it compared before it commits to a label.
-
-    No `maxLength` and no `pattern` anywhere: with local Qwen either one silently turns the
-    whole schema off (`evalbench.llm.answer_schema` refuses them).
-    """
-
-    model_config = ConfigDict(extra="forbid")
-
-    because: str
-    label: Literal["supported", "partial", "unsupported", "invalid_citation"]
-    reason: Literal[
-        "none",
-        "negation",
-        "background_art",
-        "wrong_entity",
-        "wrong_number",
-        "over_generalised",
-        "quote_not_in_passage",
-        "other",
-    ]
 
 
 @dataclass(frozen=True)
@@ -100,54 +85,20 @@ class Judgment:
 
 
 # ---------------------------------------------------------------------------------------
-# Step 1: is the quote in the passage? Done by code.
+# Step 1 (is the quote in the passage? done by code: `quote_in_passage`) and the text of
+# step 2 (`SYSTEM_INTRO`) are imported from the engine at the top of this file.
 # ---------------------------------------------------------------------------------------
-
-_QUOTE_MARKS = str.maketrans({"“": '"', "”": '"', "„": '"', "‘": "'", "’": "'", "`": "'"})
-
-
-def _even_out(text: str) -> str:
-    """Remove the differences the guide says do not count: spacing, line breaks, quote marks."""
-    return re.sub(r"\s+", " ", text.translate(_QUOTE_MARKS)).strip()
-
-
-def quote_in_passage(quote: str, passage_text: str | None) -> bool:
-    """Guide, question 1. A changed word, number or unit makes this False; spacing does not."""
-    if passage_text is None:
-        return False
-    return _even_out(quote) in _even_out(passage_text)
-
-
-# ---------------------------------------------------------------------------------------
-# Step 2: does the quote back the statement? Asked of the model.
-# ---------------------------------------------------------------------------------------
-
-SYSTEM_INTRO = (
-    "You are a careful labeller. You apply the labelling guide below to ONE support item and "
-    "answer in JSON. Follow the guide exactly; its owner rulings are binding. Judge only the "
-    "statement, the quote and the cited passage you are given.\n\n"
-    "The quote has already been checked by a program and IS in the cited passage, so question 1 "
-    "of the guide is settled: do not answer invalid_citation. Answer question 2.\n\n"
-    "Write `because` first: one short sentence (at most 30 words) naming what in the statement "
-    "the quote does or does not carry. Then `label`, then `reason`. A `supported` label takes "
-    "the reason `none`. Every other label takes exactly one reason: the first that applies in "
-    "the guide's table, top to bottom.\n\n"
-    "===== LABELLING GUIDE =====\n"
-)
 
 
 def build_messages(item: SupportItem, guide_text: str) -> tuple[str, str]:
-    """(system text, user text). The system text is the same for every item on purpose: the
-    server keeps the guide in its cache, so only the short item text is read each time."""
-    system = SYSTEM_INTRO + guide_text.strip() + "\n===== END OF GUIDE ====="
-    user = (
-        "Support item to label.\n\n"
-        f"CITED PASSAGE ({item.passage_id}):\n{item.passage_text}\n\n"
-        f"QUOTE:\n{item.quote}\n\n"
-        f"STATEMENT:\n{item.statement}\n\n"
-        "Does the quote, read where it stands in the passage, back the whole statement?"
+    """(system text, user text) for one support item. The words are the engine's."""
+    return _engine_judge.build_messages(
+        statement=item.statement,
+        quote=item.quote,
+        passage_id=item.passage_id,
+        passage_text=item.passage_text,
+        guide_text=guide_text,
     )
-    return system, user
 
 
 def _tidy(item_id: str, answer: JudgeAnswer) -> Judgment:

@@ -201,7 +201,7 @@ largest measured fault on the prosecution set.
 | | |
 |---|---|
 | Features | Stemming or a small alias table in the word check, as a new verifier version, measured on expert labels before and after. |
-| Files | `src/patentflow/pipeline/verification.py` (this changes PatentFlow's behaviour: a new verifier version, with `benchmarks/evalbench/compare_verifier.py` output). |
+| Files | `src/prooflayer/verify/rules.py`, where the rules live since build step 08 (this changes PatentFlow's behaviour: a new verifier version, with `benchmarks/evalbench/compare_verifier.py` output). |
 | Acceptance | On EvalBench expert labels: citation recall rises and citation precision does not fall by more than its interval; no planted fault that is rejected today is passed. Decided before the run, written down first. |
 | Tests | `tests/test_verification.py`, one case per rule, each seen to fail first. |
 
@@ -220,14 +220,20 @@ run exists).
 
 ## 2. ProofLayer: a document intelligence engine. ORDERED BY THE OWNER 2026-11-26
 
-**Status 2026-11-26: SPECIFIED, SKELETON ONLY.** `docs/prooflayer/SPEC.md` is the plan of
-record. `src/prooflayer/` holds the data model, the eleven interfaces and stable ids, with
-tests that use in-memory stand-ins. No parser, no store, no search, no model call and no API
-exists yet, and nothing has been measured. Each part gets its status line here when it is
+**Status 2026-11-26: SPECIFIED; DATA MODEL AND VERIFICATION BUILT.** `docs/prooflayer/SPEC.md`
+is the plan of record. `src/prooflayer/` holds the data model, the eleven interfaces, stable
+ids and the verification folder. No parser, no store, no search, no model call and no API
+exists yet. Each part gets its status line here when it is
 built and run.
 
 - Data model and interfaces: BUILT (build step 07). The interfaces have only been exercised
   with stand-ins; the first real implementation of each may change it.
+- Verification: BUILT (build step 08). The rule-based checker, version 4, moved from
+  PatentFlow into `src/prooflayer/verify/` with the same verdict, checks and warnings on all
+  200 benchmark items; PatentFlow imports it back. The LLM judge is there as an optional
+  second opinion that may only lower a verdict. It is off by default: it failed its
+  calibration, and switching it on leans towards a loss (computed from stored answers, no
+  model run). `docs/prooflayer/VERIFY.md`, `docs/prooflayer/EVAL.md`.
 
 The owner's definition, in the owner's words: PDF ingestion, parsing, and OCR when needed;
 layout-aware text extraction; tables and structured information extraction; document chunking

@@ -4,6 +4,11 @@ Written 2026-11-26. Every figure here comes from `evalbench run` on the real dat
 (`citation_verification.llm_judge` in the result file). A test fails if the verdict or a kappa
 in this file stops matching the run (`tests/test_evalbench_judge.py`).
 
+Since build step 08 the judge's prompt and answer shape live in the ProofLayer engine
+(`src/prooflayer/verify/judge.py`), which offers the same judge as an optional second opinion;
+EvalBench imports them through `src/evalbench/adapters/prooflayer_judge.py`. They are the
+same bytes as in the run described here (`tests/test_prooflayer_judge.py` pins their sha256).
+
 **Verdict: FAIL**, by the rule that was fixed before the judge saw any item. The judge's labels
 are stored as provisional AI labels and score nothing: no figure in any EvalBench report is
 computed with them.

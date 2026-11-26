@@ -120,6 +120,13 @@ Dataset: patent-chem-v1; a pass is the verdict `supported`; intervals are Wilson
   D formula from the sentence: fired on 0
 ```
 
+Since build step 08 (2026-11-26) the rules live in the ProofLayer engine,
+`src/prooflayer/verify/rules.py`, and `src/patentflow/pipeline/verification.py` imports them.
+No rule changed and the version is still 4. Run today, the command prints the same 50 lines
+except line 2, which now reads `New checker: src/prooflayer/verify/rules.py on disk (sha256
+...)`: it names the file the rules are read from. The proof that nothing else moved is in
+`docs/prooflayer/VERIFY.md`.
+
 In words:
 
 - **Constructed items.** Nothing moved. 20 of 20 clean items pass and 18 of 20 planted faults

@@ -73,3 +73,106 @@ char_start=4, char_end=10)`. Try three things and note which raise an error:
 (c) `span.model_copy(update={"char_end": 20})`. Then answer: why is (c) allowed, and what
 would have to exist for the model to know whether offset 20 is still inside the page?
 (Hint: look at what `Document.span_text` needs that a `SourceSpan` alone does not have.)
+
+---
+
+## 2. A constant changed on a module that only passes it on changes nothing (2026-11-26)
+
+**What went wrong, in plain words.** The support checker's rules moved from PatentFlow's file
+into the engine (`src/prooflayer/verify/rules.py`). PatentFlow's file kept the old names by
+importing them: `from prooflayer.verify.rules import CONTEXT_CHARS, FRAMING_WORDS, ...`.
+
+`benchmarks/evalbench/compare_verifier.py` finds out which rule a verdict depends on by
+switching one rule off: it runs a COPY of the checker's source as a module and overwrites a
+constant in the copy (`CONTEXT_CHARS = 300`, `FRAMING_WORDS = frozenset()`). After the move
+the copy was a copy of PatentFlow's file, which only holds a second NAME for each constant.
+Overwriting that name pointed it at a new value and left the engine's own name alone. The rule
+functions live in the engine and read the engine's names. So nothing was switched off.
+
+Nothing crashed. The script ended with exit code 0 and printed a full report in which every
+changed item was "not attributed" and the row for a 300-character window showed the figures
+of the 600-character window. A wrong table that looks like a right one is the worst kind of
+failure for a measuring script.
+
+**Where.** `benchmarks/evalbench/compare_verifier.py`: `new_source()` (which file is copied),
+`with_rules_off()` and `windows()` (where the constant is overwritten). The rule that makes it
+so is Python's: a function looks its global names up in the module it was DEFINED in, not in
+the module it was imported into.
+
+**How it was reproduced.** The moved code with the unchanged script, against the output saved
+before the move (the diff is shortened here):
+
+```
+$ .venv/bin/python benchmarks/evalbench/compare_verifier.py > after.txt; echo $?
+0
+$ diff before.txt after.txt
+<     sys-a849ef0ffdb6 (label supported): partial -> supported [B window]
+>     sys-a849ef0ffdb6 (label supported): partial -> supported [not attributed]
+<     A framing words: 1
+<     B abbreviations: 9
+<     B window: 8
+>     not attributed: 15
+$ .venv/bin/python benchmarks/evalbench/compare_verifier.py --windows | diff windows_before.txt -
+<   300 | 20 of 20 | 18 of 20 | 4 of 12 | 1 of 3 | 17 of 35
+>   300 | 20 of 20 | 18 of 20 | 5 of 12 | 1 of 3 | 22 of 35
+```
+
+**The failing tests.** `tests/test_verification_moved.py`:
+`test_switching_the_framing_words_off_moves_a_verdict` and
+`test_a_smaller_context_window_moves_a_verdict`. Each builds one made-up item whose verdict
+must move when the rule is switched off. Before this step no test ran the script's switches at
+all, which is why only a saved copy of the output could show the damage.
+
+**The fix.** The script now copies the ENGINE's file and sets the constant on that copy
+(`live_checker(source, CONTEXT_CHARS=300)`), then puts PatentFlow's `check_fact_with` around
+it. `live_checker` refuses a constant name the rule file does not have, so a renamed constant
+stops the script instead of silently switching nothing. The trap itself is kept visible by
+`test_a_constant_set_on_the_old_path_changes_nothing`.
+
+**Verified.** The 50 lines of output equal the output before the move except line 2 (the name
+and sha256 of the file read); `--windows` is identical.
+
+**Exercise.** In a Python shell: `from patentflow.pipeline import verification as v` and
+`from prooflayer.verify import rules as r`. Check `v.CONTEXT_CHARS is r.CONTEXT_CHARS`. Now set
+`v.CONTEXT_CHARS = 10` and look at `r.CONTEXT_CHARS`. Which of the two does
+`v.quote_context(...)` read, and why? (Hint: `v.quote_context.__module__`.)
+
+---
+
+## 3. `@dataclass` crashed in a module that is not registered (2026-11-26)
+
+**What went wrong, in plain words.** The first version of the engine's rule file returned its
+result as a `@dataclass`. Imported normally it worked. Run the way `compare_verifier.py` runs
+it, as a copy of the source that is executed into a fresh module object, it crashed while the
+file was still being read.
+
+The cause: the file starts with `from __future__ import annotations`, which keeps every type
+hint as a piece of text. To decide whether a field is a special one, `@dataclass` then looks
+the class's module up in `sys.modules`, the list of modules Python has imported. The copy was
+never put in that list, so the lookup returned `None` and the next line used it as a module.
+
+**Where.** `src/prooflayer/verify/rules.py`, class `RuleResult`. The crash itself is inside
+Python: `dataclasses.py`, `_is_type`, `ns = sys.modules.get(cls.__module__).__dict__`.
+
+**How it was reproduced.**
+
+```
+$ .venv/bin/python benchmarks/evalbench/compare_verifier.py
+  File "rules_new", line 377, in <module>
+  File "/usr/lib64/python3.13/dataclasses.py", line 757, in _is_type
+    ns = sys.modules.get(cls.__module__).__dict__
+AttributeError: 'NoneType' object has no attribute '__dict__'
+```
+
+**The failing tests.** The same two tests as note 2: they run a copy of the rule file.
+
+**The fix.** `RuleResult` is a `typing.NamedTuple`. It needs no lookup in `sys.modules`, it has
+named fields like a dataclass, and it cannot be changed after it is built. The other way out
+was to register every copy in `sys.modules`; that was not taken, because the point of a copy
+is that it shares nothing with the real module.
+
+**Verified.** `compare_verifier.py` runs again and its output matches (note 2).
+
+**Exercise.** Why did the frozen copy of checker version 3
+(`benchmarks/evalbench/frozen/verification_v3.py`) never hit this, although it is run the
+same way? (Hint: search it for `@dataclass`. Where do the classes it returns come from?)

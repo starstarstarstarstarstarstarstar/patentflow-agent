@@ -1,0 +1,182 @@
+"""The support checker moved into the engine (build step 08). Nothing a caller sees may change.
+
+Three promises are held here:
+
+1. every name `patentflow.pipeline.verification` used to define is still importable from it,
+   and it is the engine's object, not a second copy;
+2. the live checker says exactly what it said before the move about all 200 benchmark items:
+   the verdict, every check with its detail text, every warning;
+3. `benchmarks/evalbench/compare_verifier.py` can still switch a rule off. This is the one
+   thing the move could break without any verdict moving: see
+   `docs/prooflayer/DEBUGGING-NOTES.md`, note 2.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+from evalbench.io import read_jsonl
+from evalbench.schema import Origin, SupportItem
+from patentflow.pipeline import verification
+from prooflayer.verify import rules
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "benchmarks" / "evalbench"
+REAL = ROOT / "datasets" / "patent-chem-v1"
+
+# Everything the module defined at commit 62e1d23, the last one before the move. Typed out and
+# not read from git, because CI checks out a copy without history.
+RULE_NAMES = [
+    "_ABBREVIATION",
+    "_FORMULA",
+    "_NEGATION",
+    "_NUM",
+    "_ONLY_BEFORE_A_DIGIT",
+    "_PUBNO",
+    "_QUOTE_MARKS",
+    "_SENTENCE_END",
+    "_SYMBOL",
+    "_SYMBOL_WORDS",
+    "_WS",
+    "CONTEXT_CHARS",
+    "ELEMENTS",
+    "FRAMING_WORDS",
+    "LABEL_WORDS",
+    "UNITS",
+    "VERIFIER_VERSION",
+    "_sentence_ends",
+    "_term_in",
+    "content_terms",
+    "element_symbols",
+    "formulas",
+    "normalize",
+    "numbers",
+    "quote_context",
+    "units",
+]
+STAYED_IN_PATENTFLOW = [
+    "PROSECUTION_LABEL_WORDS",
+    "check_fact",
+    "apply_judge",
+    "find_conflicts",
+    "_range",
+]
+
+# sha256 of the dump made by `_dump()` below, taken BEFORE the move from the checker as it was
+# at commit 62e1d23. A change detector, not a score: when a rule changes on purpose, this
+# moves, and the new value goes in with the `VERIFIER_VERSION` bump.
+DUMP_BEFORE_THE_MOVE = "273941c2b2653313ab338c45675563248e65b64dba93fe0d27f5d24db8d8763b"
+
+
+def load_script(name: str):
+    """A file of `benchmarks/evalbench/`, loaded from its path (the folder is not a package)."""
+    sys.path.insert(0, str(SCRIPTS))  # the scripts import each other by bare name
+    try:
+        spec = importlib.util.spec_from_file_location(name, SCRIPTS / f"{name}.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    finally:
+        sys.path.remove(str(SCRIPTS))
+    return module
+
+
+def test_every_old_name_is_still_importable_from_the_old_path():
+    missing = [n for n in RULE_NAMES + STAYED_IN_PATENTFLOW if not hasattr(verification, n)]
+    assert missing == []
+
+
+def test_the_old_path_holds_the_engines_objects_not_copies():
+    # `is`, not `==`: one object under two names. Two equal copies would drift apart the first
+    # time somebody edits one of them.
+    different = [n for n in RULE_NAMES if getattr(verification, n) is not getattr(rules, n)]
+    assert different == []
+
+
+def test_the_rule_code_is_no_longer_written_in_the_patentflow_module():
+    source = (ROOT / "src" / "patentflow" / "pipeline" / "verification.py").read_text()
+    assert "def normalize" not in source and "def quote_context" not in source
+    assert "VERIFIER_VERSION = " not in source
+
+
+def _dump() -> str:
+    versions = load_script("checker_versions")
+    rows = []
+    for item in read_jsonl(REAL / "support_items.jsonl", SupportItem):
+        v = versions.judge(verification, item)
+        rows.append(
+            {
+                "id": item.item_id,
+                "status": v.status.value,
+                "checks": [[c.name, c.passed, c.detail] for c in v.checks],
+                "warnings": v.warnings,
+            }
+        )
+    return json.dumps(rows, ensure_ascii=False, indent=0, sort_keys=True)
+
+
+def test_all_200_items_get_the_same_verdict_checks_and_warnings_as_before_the_move():
+    assert hashlib.sha256(_dump().encode()).hexdigest() == DUMP_BEFORE_THE_MOVE
+
+
+# ---- the compare script must still be able to switch a rule off
+
+
+def _item(statement: str, quote: str, passage: str) -> SupportItem:
+    return SupportItem(
+        item_id="made-up-1",
+        doc_id="doc-1",
+        passage_id="doc-1:p1",
+        family_id="doc-1",
+        statement=statement,
+        quote=quote,
+        passage_text=passage,
+        origin=Origin(kind="system_output", source="test", produced_by="test"),
+    )
+
+
+def test_the_compare_script_reads_the_engine_file():
+    compare = load_script("compare_verifier")
+    assert "def check_support" in compare.new_source()
+
+
+def test_switching_the_framing_words_off_moves_a_verdict():
+    # Made-up text. "contains" and "range" only frame the statement, so version 4 does not
+    # count them. With that rule switched off they count, are found nowhere, and the statement
+    # falls from `supported` to `unsupported`.
+    compare = load_script("compare_verifier")
+    source = compare.new_source()
+    item = _item(
+        "The alloy contains Mg in the range of 0.8% to 1.5%.",
+        "0.8% <=Mg<=1.5%",
+        "The aluminium alloy sheet has 0.8% <=Mg<=1.5% by mass. It is rolled.",
+    )
+    assert compare.verdict(compare.live_checker(source), item) == "supported"
+    off = compare.with_rules_off(source, ("A framing words",))
+    assert compare.verdict(off, item) == "unsupported"
+
+
+def test_a_smaller_context_window_moves_a_verdict():
+    # "alloy" stands 400 characters before the quote, in the same sentence: inside a window of
+    # 600 characters, outside one of 300.
+    compare = load_script("compare_verifier")
+    source = compare.new_source()
+    item = _item(
+        "The alloy has Mg at 0.8% to 1.5%.",
+        "0.8% <=Mg<=1.5%",
+        "The alloy, " + "very " * 80 + "carefully cast, has 0.8% <=Mg<=1.5% by mass.",
+    )
+    assert compare.verdict(compare.live_checker(source), item) == "supported"
+    assert compare.verdict(compare.live_checker(source, CONTEXT_CHARS=300), item) == "unsupported"
+
+
+def test_a_constant_set_on_the_old_path_changes_nothing(monkeypatch):
+    # The trap written down in the module's docstring, shown: the engine's functions read the
+    # engine's own names. If this test ever fails, the trap is gone and the docstring is wrong.
+    passage = "The alloy, " + "very " * 80 + "carefully cast, has 0.8% <=Mg<=1.5% by mass."
+    before = verification.quote_context(passage.lower(), "0.8% <=mg<=1.5%")
+    monkeypatch.setattr(verification, "CONTEXT_CHARS", 10)
+    assert verification.quote_context(passage.lower(), "0.8% <=mg<=1.5%") == before

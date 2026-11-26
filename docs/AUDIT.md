@@ -158,7 +158,7 @@ Each of these has a narrow interface and could be lifted into another project.
 
 | Component | File | Why it travels |
 |---|---|---|
-| Quote-and-number verifier | `pipeline/verification.py` (`check_fact`, `normalize`, `numbers`, `units`, `formulas`) | pure functions over three strings; no patent knowledge except the unit and formula tables |
+| Quote-and-number verifier | `pipeline/verification.py` (`check_fact`, `normalize`, `numbers`, `units`, `formulas`); since build step 08 the rule code is in `src/prooflayer/verify/rules.py` and imported back | pure functions over three strings; no patent knowledge except the unit and formula tables |
 | OpenAI-compatible client with grammar-safe schema and JSON retry | `llm/openai_compat.py`, `llm/base.py` | solves the "local model ignores the schema" problem once |
 | Deterministic mock model | `llm/mock.py` | lets every pipeline test run offline |
 | FTS5 document and passage index | `retrieval/index.py` | 184 lines, standard library only |

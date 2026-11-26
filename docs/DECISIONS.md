@@ -164,3 +164,55 @@ verifier behind them: `supported` means "the named checker passed it". How often
 checker agrees with the expert labels is a measured figure with stated limits; it is in
 `docs/evalbench/LABEL-LOG.md` and is not repeated here without them. The model makes it
 impossible to skip the check; it does not make the check right.
+
+## 7. A claim with several quotes: the best single quote decides (2026-11-26)
+
+**The problem.** PatentFlow's facts carry one quote. The engine's `Claim` may carry several,
+and the rule-based checker has to say what that means before any generator produces one.
+
+**Simpler choice.** There are two simple rules. (a) Check each quote alone and take the best
+verdict. (b) Join all quotes and check the statement against the lot.
+
+**Taken.** (a), in `src/prooflayer/verify/rule_verifier.py`. Every figure measured for this
+checker is on one-quote items, and on those (a) is exactly the measured behaviour. (b) is a
+new, looser rule: a statement would pass with its number in one quote and its unit in
+another, taken from different sentences that may be about different things. Nobody has
+measured how often that is right.
+
+**What this costs.** A true statement that needs two separate quotes is `unsupported`. The
+generator (build step 12) therefore has to be told to give one quote that carries the whole
+statement, or to split the statement. If that turns out to reject too much, (b) is a checker
+change like any other: a version bump and old against new on the benchmark.
+
+## 8. One judge prompt, kept in the engine; the second opinion may only lower a verdict (2026-11-26)
+
+**The problem.** The owner asked for the EvalBench judge to be available in the engine as an
+optional second opinion. The engine may not import EvalBench, and EvalBench may import a
+system only inside `evalbench/adapters/`.
+
+**Simpler choice.** Copy the prompt into the engine. Two copies of one prompt drift apart,
+and a figure measured for one gets quoted for the other.
+
+**Taken.** The prompt, the answer shape and the address check live once, in
+`src/prooflayer/verify/judge.py`. EvalBench imports them in
+`src/evalbench/adapters/prooflayer_judge.py` and keeps what makes its judge a measurement:
+the label records, the calibration, the pass rule. The bytes sent to the model are pinned by
+sha256 in `tests/test_prooflayer_judge.py`, because the 200 published judge labels were made
+with them.
+
+In the engine the judge is narrow on purpose, since it failed its calibration (kappa 0.562,
+0.70 needed):
+
+- it is off unless an application builds a `JudgeVerifier`;
+- it is asked only about claims the rules call `supported`, and can only drop them to
+  `partial`. This is the rule PatentFlow's `apply_judge` already had;
+- no usable answer in two tries also means `partial`. The application asked for two opinions
+  and got one, and "held for a person" is the safe reading. The price: with the model server
+  down, every passing claim is held, which is loud and visible;
+- any exception from the model client counts as "no answer", and its text goes into the
+  claim's `model_judge` check. The engine cannot know which error class a client raises.
+
+**What this costs.** EvalBench now imports the engine for its judge, so the harness and one
+system share a prompt. EvalBench's judge must not be used to grade a pipeline that runs the
+second opinion with the same model. And the measured effect of switching the judge on leans
+towards a loss (`docs/prooflayer/EVAL.md`, entry 2), which is why it is off by default.
