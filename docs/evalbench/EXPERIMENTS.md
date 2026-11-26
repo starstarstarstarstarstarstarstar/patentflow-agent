@@ -24,7 +24,7 @@ tables are pasted from the command's own `--markdown` output, no number was type
 ## The registry
 
 `var/evalbench/runs/index.jsonl`, one JSON line per run, appended by every `evalbench run`
-(both tiers). The fields: `id`, `tier`, `created_at`, `dataset` (name, version, sha256 of the
+(both tiers). The fields: `id`, `tier`, `started_at`, `created_at`, `dataset` (name, version, sha256 of the
 manifest), `adapter`, `config`, `model` (or `model_note` saying that no model was called),
 `git_commit`, `git_dirty`, `complete`, `repeats`, `is_result`, `result_path`,
 `result_sha256`, `registered_at`. It holds no score: the result file is the evidence.
