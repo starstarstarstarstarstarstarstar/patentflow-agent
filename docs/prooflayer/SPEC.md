@@ -21,8 +21,8 @@ built on it. EvalBench measures it from the outside.
 
 | Part | State on 2026-11-26 |
 | --- | --- |
-| Data model (`src/prooflayer/models.py`) | BUILT. 72 tests. |
-| Interfaces (`src/prooflayer/interfaces.py`) | BUILT as descriptions only. Exercised with in-memory stand-ins in `tests/prooflayer_fakes.py`, not with real parts. |
+| Data model (`src/prooflayer/models.py`) | BUILT. 56 tests in `tests/test_prooflayer_models.py`. |
+| Interfaces (`src/prooflayer/interfaces.py`) | BUILT as descriptions only. Exercised with in-memory stand-ins in `tests/prooflayer_fakes.py` (11 tests in `tests/test_prooflayer_interfaces.py`), not with real parts. |
 | Stable ids (`src/prooflayer/ids.py`) | BUILT. |
 | Import rule and dependency check (`tests/test_prooflayer_imports.py`) | BUILT. Shown to fail on planted violations. |
 | Everything in the module map below marked with a step number | NOT BUILT. |
