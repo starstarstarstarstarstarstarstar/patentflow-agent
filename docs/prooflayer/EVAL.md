@@ -22,6 +22,22 @@ Baseline: the checker at commit 62e1d23 (version 4, before the move).
 | The 160 system outputs: supported / partial / unsupported or invalid | 99 / 18 / 43 | 99 / 18 / 43 |
 | `compare_verifier.py` output (50 lines) | as printed in `docs/evalbench/CHECKER-V4.md` | 49 lines identical; line 2 names the new file and its sha256 |
 
+The same through EvalBench (`evalbench compare A B --markdown`, support rows; the retrieval
+rows do not touch the checker and read `no difference` or `not comparable`).
+A = `rep-20261126T084524Z-99e037` (commit 9d53cf3, before the move),
+B = `rep-20261126T093203Z-4472c9` (commit 6a09a39, after it):
+
+| Measure | Measured against | A | B | B - A | Reading |
+|---|---|---|---|---|---|
+| Support verdicts: accuracy against expert labels | expert | 0.653 = 47 of 72 (0.538 to 0.752) | 0.653 = 47 of 72 (0.538 to 0.752) | +0.000 | no difference |
+| Support verdicts, 'supported' precision: of the items it calls supported, how many the expert does | expert | 0.976 = 40 of 41 (0.874 to 0.996) | 0.976 = 40 of 41 (0.874 to 0.996) | +0.000 | no difference |
+| Support verdicts, 'supported' recall: of the items the expert calls supported, how many it lets through | expert | 0.800 = 40 of 50 (0.670 to 0.888) | 0.800 = 40 of 50 (0.670 to 0.888) | +0.000 | no difference |
+| Constructed controls: clean items passed | by construction | 20 of 20 | 20 of 20 | +0 | no difference |
+| Constructed controls: planted faults rejected | by construction | 18 of 20 | 18 of 20 | +0 | no difference |
+| Support verdicts: accuracy against AI-written labels (a change detector only, never a result) | provisional AI | 0.925 = 37 of 40 (0.801 to 0.974) | 0.925 = 37 of 40 (0.801 to 0.974) | +0.000 | no difference |
+
+Item by item on the 72 expert-labelled items: only A agrees with the label on 0, only B on 0.
+
 Result: no verdict moved. Not a win and not a loss; the expert figures in
 `docs/evalbench/LABEL-LOG.md` stand as they were.
 
