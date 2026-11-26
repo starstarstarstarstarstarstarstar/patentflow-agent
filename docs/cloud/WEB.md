@@ -60,6 +60,7 @@ There is no linter beyond the type checker.
 | `/ask` | The question form, and earlier questions | "Loading your documents" | "There is nothing to ask yet" with a link to upload | A red box with "Try again" |
 | `/answers/{id}` | The claims, the withheld claims, the evidence inspector | "Working on it: (stage)" | "No answer was given" with the reason | The job's error, or a red box |
 | `/evaluation`, `/evaluation/runs/{run id}`, `/evaluation/compare?a=&b=` | Administrators only: the evaluation dashboard (`DASHBOARD.md`) | "Loading the evaluation runs" | The service's words ("No folder is configured...") | A red box; for anybody else "The evaluation pages are for administrators" |
+| `/usage` | Administrators only: cost and latency per user and day, and the latest requests, jobs and model calls (`OBSERVABILITY.md`) | "Loading" | "Nothing was recorded in this period." | A red box; for anybody else "The cost and latency page is for administrators." |
 
 Status comes from polling: once a second the page asks `GET /v1/documents/{id}/status` for each
 document that is not finished, and `GET /v1/jobs/{id}` plus `GET /v1/answers/{id}` for a question

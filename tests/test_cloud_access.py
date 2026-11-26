@@ -117,7 +117,8 @@ def test_a_user_gets_nothing_of_another_user_on_any_route(cloud):
         nothing = bob_client.request(method, fill(path), headers=bob_headers)
         assert theirs.status_code == 404, f"{method} {path} answered {theirs.status_code}"
         # "Somebody else's" and "does not exist" are the same answer, word for word.
-        strip = lambda r: {**r.json()["error"], "request_id": ""}  # noqa: E731
+        # (The two ids that name the REQUEST differ by design and are left out.)
+        strip = lambda r: {**r.json()["error"], "request_id": "", "trace_id": ""}  # noqa: E731
         assert strip(theirs) == strip(nothing)
     assert counts(cloud) == before  # Bob's DELETE removed nothing
 

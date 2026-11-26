@@ -1012,6 +1012,18 @@
             "description": "The same value as the `X-Request-ID` header",
             "title": "Request Id",
             "type": "string"
+          },
+          "trace_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The trace of this request, when the application traces requests",
+            "title": "Trace Id"
           }
         },
         "required": [
@@ -2702,6 +2714,354 @@
         "title": "UploadOut",
         "type": "object"
       },
+      "UsageDayOut": {
+        "description": "One user's use on one day (UTC). `user_id` is null for requests made without signing in.",
+        "properties": {
+          "api_charges_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A decimal as text. null when some call has no price, or no call was made",
+            "title": "Api Charges Usd"
+          },
+          "charges": {
+            "description": "The charges in words; show these, not a bare number",
+            "title": "Charges",
+            "type": "string"
+          },
+          "day": {
+            "description": "The UTC date, YYYY-MM-DD",
+            "title": "Day",
+            "type": "string"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null: not signed in, or the account was removed",
+            "title": "Email"
+          },
+          "gpu_seconds": {
+            "description": "See `definitions.gpu_seconds`",
+            "title": "Gpu Seconds",
+            "type": "number"
+          },
+          "job_p50_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job P50 S"
+          },
+          "job_p95_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job P95 S"
+          },
+          "jobs": {
+            "description": "Tries of background jobs; a job tried twice counts twice",
+            "title": "Jobs",
+            "type": "integer"
+          },
+          "local_cpu_seconds": {
+            "title": "Local Cpu Seconds",
+            "type": "number"
+          },
+          "model_calls": {
+            "title": "Model Calls",
+            "type": "integer"
+          },
+          "request_p50_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null when the day has no request",
+            "title": "Request P50 S"
+          },
+          "request_p95_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request P95 S"
+          },
+          "requests": {
+            "title": "Requests",
+            "type": "integer"
+          },
+          "retries": {
+            "description": "Extra requests to the model server after a failed one",
+            "title": "Retries",
+            "type": "integer"
+          },
+          "tokens_in": {
+            "title": "Tokens In",
+            "type": "integer"
+          },
+          "tokens_out": {
+            "title": "Tokens Out",
+            "type": "integer"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "day",
+          "user_id",
+          "email",
+          "requests",
+          "request_p50_s",
+          "request_p95_s",
+          "jobs",
+          "job_p50_s",
+          "job_p95_s",
+          "model_calls",
+          "tokens_in",
+          "tokens_out",
+          "retries",
+          "gpu_seconds",
+          "local_cpu_seconds",
+          "api_charges_usd",
+          "charges"
+        ],
+        "title": "UsageDayOut",
+        "type": "object"
+      },
+      "UsageOut": {
+        "properties": {
+          "by_day": {
+            "items": {
+              "$ref": "#/components/schemas/UsageDayOut"
+            },
+            "title": "By Day",
+            "type": "array"
+          },
+          "days": {
+            "title": "Days",
+            "type": "integer"
+          },
+          "definitions": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Definitions",
+            "type": "object"
+          },
+          "prices_version": {
+            "title": "Prices Version",
+            "type": "string"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/UsageSpanOut"
+            },
+            "title": "Recent",
+            "type": "array"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "since",
+          "prices_version",
+          "definitions",
+          "by_day",
+          "recent"
+        ],
+        "title": "UsageOut",
+        "type": "object"
+      },
+      "UsageSpanOut": {
+        "description": "One row of the table: one request, one try of a job, or one model call.",
+        "properties": {
+          "charges": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Words; null for a row that is not a model call",
+            "title": "Charges"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Id"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "model_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Seconds"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "retries": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retries"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "number"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "tokens_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokens In"
+          },
+          "tokens_out": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokens Out"
+          },
+          "trace_id": {
+            "title": "Trace Id",
+            "type": "string"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "started_at",
+          "kind",
+          "name",
+          "status",
+          "user_id",
+          "email",
+          "seconds",
+          "trace_id",
+          "job_id",
+          "model",
+          "tokens_in",
+          "tokens_out",
+          "retries",
+          "model_seconds",
+          "charges"
+        ],
+        "title": "UsageSpanOut",
+        "type": "object"
+      },
       "UserOut": {
         "properties": {
           "created_at": {
@@ -2783,7 +3143,7 @@
     }
   },
   "info": {
-    "description": "ProofLayer Cloud: accounts, ownership and jobs around the ProofLayer engine.\n\nSign in at `POST /v1/auth/sign-in`, then send `Authorization: Bearer <access token>`.\nEvery error has one body: `{\"error\": {\"code\", \"message\", \"details\", \"request_id\"}}`.\n",
+    "description": "ProofLayer Cloud: accounts, ownership and jobs around the ProofLayer engine.\n\nSign in at `POST /v1/auth/sign-in`, then send `Authorization: Bearer <access token>`.\nEvery error has one body: `{\"error\": {\"code\", \"message\", \"details\", \"request_id\", \"trace_id\"}}`.\n",
     "title": "ProofLayer Cloud API",
     "version": "0.1.0"
   },
@@ -3621,6 +3981,92 @@
           }
         ],
         "summary": "Admin Job",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/usage": {
+      "get": {
+        "operationId": "usage_v1_admin_usage_get",
+        "parameters": [
+          {
+            "description": "How many UTC days back",
+            "in": "query",
+            "name": "days",
+            "required": false,
+            "schema": {
+              "default": 7,
+              "description": "How many UTC days back",
+              "maximum": 90,
+              "minimum": 1,
+              "title": "Days",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "How many latest rows",
+            "in": "query",
+            "name": "recent",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "How many latest rows",
+              "maximum": 200,
+              "minimum": 0,
+              "title": "Recent",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not signed in, or the token ran out"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Signed in, but not allowed"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "A field failed validation"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Usage",
         "tags": [
           "admin"
         ]

@@ -13,12 +13,25 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
+from prooflayer import tracing
 from prooflayer.interfaces import Embedder, KeywordIndex, Retriever, Store, VectorIndex
 from prooflayer.models import IndexHit, RetrievalQuery, RetrievedChunk
 
 # The usual constant of reciprocal rank fusion, from the paper that introduced it (Cormack,
 # Clarke and Buettcher 2009). It was not tuned here.
 RRF_K = 60
+
+
+def _retrieve_span(name: str, query: RetrievalQuery):  # noqa: ANN202  (a context manager)
+    """One span per `retrieve` call: which retriever, how many chunks were asked for.
+
+    The question's text is NOT put on the span: a trace is read by operators, and a question
+    can quote a private document. A hybrid retriever shows as one span with one span of each
+    of its parts inside it, so a reader sees which part took the time.
+    """
+    return tracing.span(
+        tracing.SPAN_RETRIEVE, **{tracing.ATTR_RETRIEVER: name, tracing.ATTR_TOP_K: query.top_k}
+    )
 
 
 def _hits_to_chunks(store: Store, hits: Sequence[IndexHit], retriever: str) -> list[RetrievedChunk]:
@@ -48,8 +61,10 @@ class KeywordRetriever:
         self.store, self.index, self.name = store, index, name
 
     def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
-        hits = self.index.search(query.text, top_k=query.top_k, where=query.where)
-        return _hits_to_chunks(self.store, hits, self.name)
+        with _retrieve_span(self.name, query) as current:
+            hits = self.index.search(query.text, top_k=query.top_k, where=query.where)
+            current.set_attribute(tracing.ATTR_RESULTS, len(hits))
+            return _hits_to_chunks(self.store, hits, self.name)
 
 
 class VectorRetriever:
@@ -67,9 +82,11 @@ class VectorRetriever:
         self.store, self.index, self.embedder, self.name = store, index, embedder, name
 
     def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
-        vector = self.embedder.embed([query.text], role="query")[0]
-        hits = self.index.search(vector, top_k=query.top_k, where=query.where)
-        return _hits_to_chunks(self.store, hits, self.name)
+        with _retrieve_span(self.name, query) as current:
+            vector = self.embedder.embed([query.text], role="query")[0]
+            hits = self.index.search(vector, top_k=query.top_k, where=query.where)
+            current.set_attribute(tracing.ATTR_RESULTS, len(hits))
+            return _hits_to_chunks(self.store, hits, self.name)
 
 
 def reciprocal_rank_fusion(
@@ -123,21 +140,24 @@ class HybridRetriever:
         self.retrievers, self.depth, self.rrf_k, self.name = list(retrievers), depth, rrf_k, name
 
     def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
-        deep = query.model_copy(update={"top_k": max(self.depth, query.top_k)})
-        lists = {r.name: r.retrieve(deep) for r in self.retrievers}
-        chunks = {hit.chunk.chunk_id: hit.chunk for hits in lists.values() for hit in hits}
-        fused = reciprocal_rank_fusion(
-            {name: [h.chunk.chunk_id for h in hits] for name, hits in lists.items()},
-            k=self.rrf_k,
-        )
-        return [
-            RetrievedChunk(
-                chunk=chunks[chunk_id],
-                score=score,
-                rank=rank,
-                retriever=self.name,
-                # Each part's share of the fused score, so a reader can see who found the chunk.
-                component_scores=parts,
+        with _retrieve_span(self.name, query) as current:
+            deep = query.model_copy(update={"top_k": max(self.depth, query.top_k)})
+            lists = {r.name: r.retrieve(deep) for r in self.retrievers}
+            chunks = {hit.chunk.chunk_id: hit.chunk for hits in lists.values() for hit in hits}
+            fused = reciprocal_rank_fusion(
+                {name: [h.chunk.chunk_id for h in hits] for name, hits in lists.items()},
+                k=self.rrf_k,
             )
-            for rank, (chunk_id, score, parts) in enumerate(fused[: query.top_k], start=1)
-        ]
+            merged = [
+                RetrievedChunk(
+                    chunk=chunks[chunk_id],
+                    score=score,
+                    rank=rank,
+                    retriever=self.name,
+                    # Each part's share of the fused score, so a reader can see who found the chunk.
+                    component_scores=parts,
+                )
+                for rank, (chunk_id, score, parts) in enumerate(fused[: query.top_k], start=1)
+            ]
+            current.set_attribute(tracing.ATTR_RESULTS, len(merged))
+            return merged

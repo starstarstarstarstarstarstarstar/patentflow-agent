@@ -33,6 +33,7 @@ from prooflayer.api.service import ACCEPTED_CONTENT, clean_source_name, detect_m
 from prooflayer.ids import document_id_for, sha256_hex
 from prooflayer_cloud import dashboard as d
 from prooflayer_cloud import schemas as s
+from prooflayer_cloud import usage as u
 from prooflayer_cloud.db import CloudDb, Principal, RefreshRefused, head_revision
 from prooflayer_cloud.errors import (
     CloudError,
@@ -55,6 +56,7 @@ from prooflayer_cloud.security import (
 )
 from prooflayer_cloud.settings import OFFSET_MAX, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, CloudSettings
 from prooflayer_cloud.storage import remove_upload, save_upload
+from prooflayer_cloud.telemetry import TRACE_HEADER, TraceMiddleware, note_job
 from prooflayer_cloud.worker import collection_of
 
 # Who did what, for a person reading the log later. Never a password, never a token.
@@ -70,7 +72,7 @@ TITLE_MAX_CHARS = 300
 DESCRIPTION = """ProofLayer Cloud: accounts, ownership and jobs around the ProofLayer engine.
 
 Sign in at `POST /v1/auth/sign-in`, then send `Authorization: Bearer <access token>`.
-Every error has one body: `{"error": {"code", "message", "details", "request_id"}}`.
+Every error has one body: `{"error": {"code", "message", "details", "request_id", "trace_id"}}`.
 """
 
 IdPath = Annotated[str, Path(pattern=s.ID_PATTERN, description="32 hexadecimal characters")]
@@ -112,6 +114,10 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         yield
+        # Set by `serve`: sends the spans still waiting (the usage rows among them) while the
+        # database is still open.
+        if app.state.before_db_close is not None:
+            app.state.before_db_close()
         if app.state.engine_store is not None:
             app.state.engine_store.close()
         db.close()
@@ -123,11 +129,20 @@ def create_app(
         lifespan=lifespan,
         docs_url="/docs" if settings.docs_enabled else None,
         redoc_url="/redoc" if settings.docs_enabled else None,
+        # This FastAPI version traces requests by itself as soon as the process has tracing
+        # set up. Its span is switched OFF here, because it believes two headers any caller
+        # can send: `traceparent` (the request is hung under a trace id the caller chose)
+        # and `baggage` (values the caller wrote travel into our spans, and "who is the
+        # owner" travels that way inside a job). `TraceMiddleware` below opens the one span
+        # of a request from an empty context instead. `docs/cloud/DEBUGGING-NOTES.md` note 28.
+        telemetry={"tracing": False},
     )
     app.state.db = db
     app.state.settings = settings
     app.state.engine_store = None
+    app.state.before_db_close = None
     eval_folder = d.EvalFolder(settings.eval_dir)
+    prices = u.Prices(settings.prices_file)  # read once; a broken price file stops the start
     engine_store_lock = threading.Lock()
 
     def engine_store() -> Any:
@@ -156,13 +171,16 @@ def create_app(
         allow_credentials=True,  # the refresh cookie
         allow_methods=["GET", "POST", "PATCH", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
-        expose_headers=["X-Request-ID", "Retry-After"],
+        expose_headers=["X-Request-ID", TRACE_HEADER, "Retry-After"],
         max_age=600,
     )
     app.add_middleware(
         SecurityHeadersMiddleware, https=settings.cookie_secure, docs_enabled=settings.docs_enabled
     )
     app.add_middleware(RequestIdMiddleware)
+    # Outermost of all: the trace covers everything the request passes through, and its id is
+    # known to every layer inside (the body limit's own error body among them).
+    app.add_middleware(TraceMiddleware)
     install_error_handlers(app, security_headers(https=settings.cookie_secure))
 
     # ------------------------------------------------------------ helpers
@@ -461,6 +479,7 @@ def create_app(
             len(data),
             created,
         )
+        note_job(job["job_id"] if job else None)
         return {
             "document": document,
             "job_id": job["job_id"] if job else None,
@@ -582,6 +601,7 @@ def create_app(
             clock(),
             settings.job_max_attempts,
         )
+        note_job(job["job_id"])
         return s.AskAccepted(
             answer_id=answer["answer_id"], job_id=job["job_id"], status=job["status"]
         )
@@ -772,6 +792,17 @@ def create_app(
     ) -> d.ComparisonOut:
         audit.info("admin read admin=%s eval_compare=%s,%s", who.user_id, a, b)
         return d.compare_runs(eval_folder, a, b, retriever_a, retriever_b)
+
+    # Cost and latency, from the table the tracing writes (`usage.py`).
+
+    @admin.get("/usage", response_model=u.UsageOut)
+    def usage(
+        who: Admin,
+        days: Annotated[int, Query(ge=1, le=90, description="How many UTC days back")] = 7,
+        recent: Annotated[int, Query(ge=0, le=200, description="How many latest rows")] = 50,
+    ) -> u.UsageOut:
+        audit.info("admin read admin=%s what=%s", who.user_id, "usage")
+        return u.usage_report(db, prices, now=clock(), days=days, recent=recent)
 
     app.include_router(public)
     app.include_router(signed)

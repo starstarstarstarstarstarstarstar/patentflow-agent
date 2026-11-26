@@ -1,0 +1,16 @@
+{
+  "version": "2026-11-26",
+  "currency": "USD",
+  "how_to_read": [
+    "One entry per model name, exactly as the model server is asked for it.",
+    "where = local: the model runs on the operator's own machine. No provider sends a bill, so the charge is $0 in API charges. That is NOT the total cost: the machine and the electricity are not priced here. The seconds each call held the model server are measured and shown beside the $0. device says what the server computes on (gpu or cpu); it is what the operator wrote here, the service does not check it.",
+    "A local entry is believed only when the model server's address is this machine (see local_hosts). The same model name on another host counts as a model with no price.",
+    "where = api: a provider bills by the token. Give usd_per_million_input_tokens and usd_per_million_output_tokens as text (so no rounding happens on the way in), plus source (where the price was read) and checked (the date it was read).",
+    "A model that is not listed has NO price. Its calls are shown as 'unknown', never as $0.",
+    "No API model is listed today: this project has called none, and a price nobody looked up is not written down."
+  ],
+  "local_hosts": ["127.0.0.1", "localhost", "::1"],
+  "models": {
+    "qwen/qwen3.5-9b": {"where": "local", "device": "gpu"}
+  }
+}

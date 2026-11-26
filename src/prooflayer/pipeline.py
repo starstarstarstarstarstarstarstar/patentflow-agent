@@ -39,6 +39,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
+from prooflayer import tracing
 from prooflayer.interfaces import Generator, Retriever, Store, Verifier
 from prooflayer.models import (
     AbstainReason,
@@ -101,6 +102,21 @@ def compose_text(kept: Sequence[Claim]) -> str:
     return " ".join(sentences)
 
 
+def verify_claims(verifier: Verifier, claims: Sequence[Claim], chunks: dict) -> list[Claim]:
+    """Check every claim against the passages, inside ONE span.
+
+    One span for the batch and not one per claim: the rule checker takes well under a
+    millisecond a claim, and fifty tiny spans would bury the model calls in a trace. The span
+    says how many claims went in and how many came out with each verdict.
+    """
+    with tracing.span(tracing.SPAN_VERIFY, **{tracing.ATTR_CLAIMS: len(claims)}) as current:
+        checked = [verifier.verify(claim, chunks) for claim in claims]
+        for verdict in sorted({c.support.value for c in checked}):
+            count = len([c for c in checked if c.support.value == verdict])
+            current.set_attribute(f"prooflayer.verdict.{verdict}", count)
+        return checked
+
+
 def answer_question(
     question: str,
     *,
@@ -136,7 +152,7 @@ def answer_question(
     # 3. Verify. The verifier may only look at the passages that were retrieved: a quote
     #    "from" any other chunk is an invalid citation.
     chunks = {hit.chunk.chunk_id: hit.chunk for hit in hits}
-    checked = [verifier.verify(claim, chunks) for claim in draft.claims]
+    checked = verify_claims(verifier, draft.claims, chunks)
 
     # 4. Keep, mark or drop.
     kept, dropped = split_claims(checked, keep_partial=keep_partial)

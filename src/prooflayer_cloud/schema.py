@@ -187,4 +187,51 @@ rate_counters = sa.Table(
     sa.Column("count", sa.Integer, nullable=False),
 )
 
+usage_spans = sa.Table(
+    "usage_spans",
+    metadata,
+    # ---- cost and latency (migration c0003) ----
+    # One row per finished span of three kinds: an HTTP request, one try of a job, one model
+    # call. The two ids are the span's own, as every trace viewer shows them, so a row can be
+    # looked up in the traces, and writing the same span twice changes nothing.
+    sa.Column("trace_id", sa.String(32), primary_key=True),
+    sa.Column("span_id", sa.String(16), primary_key=True),
+    sa.Column("kind", sa.String(10), nullable=False),
+    # request: "GET /v1/documents/{document_id}" (the route, never the id). job: "job ask".
+    # llm_call: the model's name.
+    sa.Column("name", sa.String(200), nullable=False),
+    # request: the HTTP status. job: how the try ended. llm_call: "ok" or the kind of failure.
+    sa.Column("status", sa.String(20), nullable=False),
+    # Whose work it was. Empty for a request made without signing in. ON DELETE SET NULL and
+    # not CASCADE: removing an account must not remove what its use cost.
+    sa.Column(
+        "owner_id",
+        sa.String(ID_LENGTH),
+        sa.ForeignKey("users.user_id", ondelete="SET NULL"),
+        nullable=True,
+    ),
+    # No foreign key: a job's row may be deleted with its document; the cost stays.
+    sa.Column("job_id", sa.String(ID_LENGTH), nullable=True),
+    sa.Column("started_at", UtcDateTime, nullable=False),
+    sa.Column("seconds", sa.Float, nullable=False),
+    # ---- filled for a model call only ----
+    sa.Column("model", sa.String(200), nullable=True),
+    # local-gpu, local-cpu, api, or unknown (no price for it).
+    sa.Column("model_where", sa.String(12), nullable=True),
+    sa.Column("tokens_in", sa.Integer, nullable=True),
+    sa.Column("tokens_out", sa.Integer, nullable=True),
+    sa.Column("retries", sa.Integer, nullable=True),
+    # Seconds inside the HTTP requests to the model server (without the waits between tries).
+    sa.Column("model_seconds", sa.Float, nullable=True),
+    # NUMERIC, not a float: money is added up over many rows. Empty = the price is not known,
+    # which is not the same as 0.
+    sa.Column("api_cost_usd", sa.Numeric(14, 6), nullable=True),
+    sa.Column("price_note", sa.Text, nullable=True),
+    # Which price file was in force when the row was written.
+    sa.Column("prices_version", sa.String(40), nullable=False),
+    sa.CheckConstraint("kind IN ('request', 'job', 'llm_call')", name="usage_spans_kind_known"),
+    sa.Index("usage_spans_by_day", "started_at"),
+    sa.Index("usage_spans_by_owner", "owner_id", "started_at"),
+)
+
 TABLE_NAMES = frozenset(table.name for table in metadata.sorted_tables)

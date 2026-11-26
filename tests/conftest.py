@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from cloud_fixtures import cloud, cloud_url, make_cloud  # noqa: F401  (fixtures for the web service tests)
 from prooflayer_stores import postgres_url, prooflayer_store  # noqa: F401  (fixtures for the store tests)
+from tracing_fixtures import spans, tracing_for_the_whole_run  # noqa: F401  (spans kept in memory)
 
 from patentflow.config import Settings
 from patentflow.retrieval.index import load_fixture_documents

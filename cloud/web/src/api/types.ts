@@ -34,5 +34,10 @@ export type Figure = Schemas["FigureOut"];
 export type Limits = Schemas["LimitsOut"];
 export type RetrievalBlock = Schemas["RetrievalBlockOut"];
 
+// Cost and latency (administrators only).
+export type Usage = Schemas["UsageOut"];
+export type UsageDay = Schemas["UsageDayOut"];
+export type UsageSpan = Schemas["UsageSpanOut"];
+
 /** A job or a document in one of these states will not change by itself any more. */
 export const ENDED = new Set(["done", "failed", "cancelled"]);

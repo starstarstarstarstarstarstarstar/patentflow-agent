@@ -37,6 +37,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
+from prooflayer import tracing
 from prooflayer.api.schemas import SearchMode, Workflow
 from prooflayer.api.service import EngineService
 from prooflayer.api.settings import ApiSettings
@@ -47,6 +48,7 @@ from prooflayer.ingest import parse_bytes
 from prooflayer.interfaces import Embedder
 from prooflayer.models import AbstainReason, SearchFilter
 from prooflayer.retrieve import ModelNotInstalled, OnnxEmbedder, text_to_embed
+from prooflayer_cloud import telemetry
 from prooflayer_cloud.db import CloudDb, Row
 from prooflayer_cloud.model_client import CIRCUIT_OPEN, SERVER_KINDS, CircuitBreaker, GuardedClient
 from prooflayer_cloud.settings import CloudSettings
@@ -156,6 +158,14 @@ class Worker:
         job = self.db.claim_job(self.name, self.clock())
         if job is None:
             return None
+        # One trace per try of a job. Everything below (the stages of an ingest, the search,
+        # every model call) becomes a span inside it, and each span is marked with the owner.
+        with telemetry.job_trace(job) as span:
+            after = self._run_claimed(job)
+            telemetry.end_job(span, after["status"] if after else "gone")
+        return after
+
+    def _run_claimed(self, job: Row) -> Row | None:
         log.info(
             "job %s (%s) try %s of %s",
             job["job_id"],
@@ -306,28 +316,36 @@ class Worker:
         self._beat(job, "parsing")
         collection = collection_of(owner_id)
         try:
-            parsed = parse_bytes(data, source_name=document["source_name"], collection=collection)
+            with tracing.span("ingest.parse", **{"prooflayer.bytes": len(data)}) as current:
+                parsed = parse_bytes(
+                    data, source_name=document["source_name"], collection=collection
+                )
+                current.set_attribute("prooflayer.pages", len(parsed.pages))
         except ValueError as error:
             raise PermanentJobError(f"The file could not be read as a document: {error}") from error
         parsed = parsed.model_copy(update={"title": document["title"]})
 
         self._beat(job, "chunking")
-        chunks = self.engine.chunker.chunk(parsed)
+        with tracing.span("ingest.chunk") as current:
+            chunks = self.engine.chunker.chunk(parsed)
+            current.set_attribute("prooflayer.chunks", len(chunks))
         if not chunks:
             raise PermanentJobError("No text was found in the file.")
 
         self._beat(job, "saving")
         self._saved[job["job_id"]] = (parsed.document_id, document["sha256"])
-        self.store.save_document(parsed, chunks)
+        with tracing.span("ingest.save", **{"prooflayer.chunks": len(chunks)}):
+            self.store.save_document(parsed, chunks)
 
         self._beat(job, "embedding")
         vectors = 0
         embedder = self.embedder()
         if embedder is not None:
             texts = [text_to_embed(c.heading_path, c.text) for c in chunks]
-            self.store.vector_index.add(
-                chunks, embedder.embed(texts, role="passage"), collection=collection
-            )
+            with tracing.span("ingest.embed", **{"prooflayer.chunks": len(chunks)}):
+                self.store.vector_index.add(
+                    chunks, embedder.embed(texts, role="passage"), collection=collection
+                )
             vectors = len(chunks)
         self._beat(job, "finishing")
         return {
@@ -375,22 +393,27 @@ class Worker:
 
         self._beat(job, "answering")
         self._last_client = None
-        answer, seconds = self.engine.ask(
-            asked["question"],
-            workflow=Workflow(request.get("mode", "pipeline")),
-            # Vectors exist only when the embedding model does. Keyword search always works.
-            search_mode=SearchMode.hybrid if self.embedder() is not None else SearchMode.keyword,
-            top_k=self.settings.ask_top_k,
-            # BOTH limits, always: the owner's collection, and inside it exactly the engine
-            # documents that the owner's records point to. So chunks left behind by a
-            # half-finished delete are never read either.
-            where=SearchFilter(
-                collection=collection_of(owner_id),
-                document_ids=[d["engine_document_id"] for d in ready],
-            ),
-            keep_partial=True,
-            max_extra_rounds=2,
-        )
+        with tracing.span(
+            tracing.SPAN_ANSWER, **{"prooflayer.workflow": request.get("mode", "pipeline")}
+        ):
+            answer, seconds = self.engine.ask(
+                asked["question"],
+                workflow=Workflow(request.get("mode", "pipeline")),
+                # Vectors exist only when the embedding model does. Keyword search always works.
+                search_mode=SearchMode.hybrid
+                if self.embedder() is not None
+                else SearchMode.keyword,
+                top_k=self.settings.ask_top_k,
+                # BOTH limits, always: the owner's collection, and inside it exactly the engine
+                # documents that the owner's records point to. So chunks left behind by a
+                # half-finished delete are never read either.
+                where=SearchFilter(
+                    collection=collection_of(owner_id),
+                    document_ids=[d["engine_document_id"] for d in ready],
+                ),
+                keep_partial=True,
+                max_extra_rounds=2,
+            )
         client = self._last_client
         failure = client.last_error if client is not None else None
         if (

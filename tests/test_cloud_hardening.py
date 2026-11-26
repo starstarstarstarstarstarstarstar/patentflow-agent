@@ -278,8 +278,10 @@ def test_every_kind_of_answer_carries_the_security_headers_and_a_request_id(clou
         assert len(answer.headers["x-request-id"]) >= 8
         if status >= 400:
             error = answer.json()["error"]  # the one error body, on every failure
-            assert set(error) == {"code", "message", "details", "request_id"}
+            assert set(error) == {"code", "message", "details", "request_id", "trace_id"}
             assert error["request_id"] == answer.headers["x-request-id"]
+            # Step 21: the trace of the request, the same value in the body and the header.
+            assert error["trace_id"] == answer.headers["x-trace-id"]
     assert answers[500].json()["error"]["code"] == "internal_error"
     assert "secret detail" not in answers[500].text  # a bug's text stays in the log
 
@@ -287,7 +289,7 @@ def test_every_kind_of_answer_carries_the_security_headers_and_a_request_id(clou
 def test_a_request_id_sent_by_the_caller_is_kept(cloud):
     answer = cloud.client().get("/health", headers={"X-Request-ID": "trace-1234"})
     assert answer.status_code == 200 and answer.headers["x-request-id"] == "trace-1234"
-    assert answer.json()["migration"] == "c0002"
+    assert answer.json()["migration"] == "c0003"
 
 
 def test_hsts_is_not_sent_when_the_service_is_set_up_for_plain_http(make_cloud):

@@ -33,6 +33,7 @@ import type {
   Job,
   Token,
   Upload,
+  Usage,
   User,
 } from "./types";
 
@@ -66,6 +67,7 @@ export const ROUTES = {
   evalRuns: ["get", "/v1/admin/eval/runs"],
   evalRun: ["get", "/v1/admin/eval/runs/{run_id}"],
   evalCompare: ["get", "/v1/admin/eval/compare"],
+  usage: ["get", "/v1/admin/usage"],
 } as const satisfies Record<string, Route>;
 
 export class ApiError extends Error {
@@ -266,6 +268,17 @@ export class ApiClient {
 
   evalCompare(a: string, b: string): Promise<EvalComparison> {
     return this.call<EvalComparison>(ROUTES.evalCompare, { query: { a, b } });
+  }
+
+  // ------------------------------------------- cost and latency (admins only)
+
+  /**
+   * What was recorded per user and day, and the latest rows. `days` is how far back the
+   * per-day table goes (the service takes 1 to 90). Left out, the service uses its own
+   * default, so the default is written down in one place only.
+   */
+  usage(days?: number): Promise<Usage> {
+    return this.call<Usage>(ROUTES.usage, { query: { days } });
   }
 
   // ---------------------------------------------------------------- internals

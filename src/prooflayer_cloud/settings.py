@@ -112,6 +112,18 @@ class CloudSettings(BaseSettings):
     # set: the dashboard says so in words and shows nothing. The service only READS it.
     eval_dir: Path | None = None
 
+    # ---- tracing, cost and latency ----
+    # Print every finished span as one JSON line on the error stream. On by default: with
+    # nothing else configured, this is where the traces are.
+    trace_console: bool = True
+    # The full address of an OpenTelemetry collector for traces, for example
+    # `http://127.0.0.1:4318/v1/traces`. Empty: nothing is sent. (OpenTelemetry's own
+    # `OTEL_EXPORTER_OTLP_ENDPOINT` is honoured too. Langfuse is switched on by ITS two
+    # variables, `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`, see `telemetry.py`.)
+    otlp_endpoint: str = ""
+    # The price file. Not set: the tracked `prices.json` beside the code.
+    prices_file: Path | None = None
+
     @property
     def upload_dir(self) -> Path:
         return self.data_dir / "uploads"

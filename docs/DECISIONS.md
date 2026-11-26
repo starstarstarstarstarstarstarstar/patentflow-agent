@@ -851,3 +851,47 @@ layout of a result file must be followed in `evalbench.compare`, as before, and 
 **What would change the decision.** If the service were ever shipped without the evaluation
 code, the three routes would move to a small service of their own, or EvalBench would write a
 "what to show" file beside each result and the service would read only that.
+
+## 31. Tracing: the OpenTelemetry API in the engine, the SDK in the service, the usage table fed by an exporter (2026-11-26)
+
+**The problem.** When an answer is slow, wrong or expensive, somebody has to see where the time
+and the tokens went: the search, each model call with its retries, the checking. And the
+operator has to see what each user's use cost per day, without the service claiming a cost it
+does not know.
+
+**The simpler choice.** Time each step with `time.perf_counter()` and write a log line, and add
+up the tokens in the worker. That gives numbers, but no nesting (which model call belonged to
+which job), no shared id between a request, its log lines and its job, and nothing a standard
+trace viewer can read. The engine's model client already kept running totals (`calls`,
+`prompt_tokens`); they say what a client used in its life, not what one call used.
+
+**Taken.** Three packages. `opentelemetry-api` in the engine (`[prooflayer]` extra): the engine
+describes its work as spans (`prooflayer/tracing.py`) and does nothing else; with no SDK set up,
+a span is a few function calls and records nothing, so a script that imports the engine gets no
+output it did not ask for. `opentelemetry-sdk` and `opentelemetry-exporter-otlp-proto-http` in
+the service (`[cloud]` extra): `prooflayer_cloud/telemetry.py` decides where finished spans go.
+The console always (one JSON line a span), an OpenTelemetry collector when an endpoint is set,
+Langfuse when its two keys are set (it takes the same OTLP over HTTP, so it needs no package of
+its own and no account unless the operator has one). The cost and latency table is fed the same
+way: `UsageExporter` is one more exporter, which writes three kinds of span to PostgreSQL.
+
+**Why an exporter for the table, and not a line in the worker.** The numbers on the admin
+screen are then the numbers in the trace, from one measurement. A second count in the worker
+would be a second place where they can differ.
+
+**Three choices inside it.** (1) The table holds one row per span (`usage_spans`), and "per user
+and per day" is one `GROUP BY` query, so the percentiles are worked out from the rows and a
+later question ("per model", "per route") needs no new table. (2) A price comes only from the
+tracked file `prices.json`. Local inference is shown as "$0 in API charges" with the measured
+seconds beside it, never as the total cost. A model that is not in the file is "unknown", never
+$0. No API model is listed: this project has called none, and a price nobody looked up is not
+written down. (3) The prompt, the reply and the question are never put on a span: a trace is
+read by operators and may leave the machine, and those texts can hold a user's document.
+
+**The price.** 8 packages installed for the two in the `[cloud]` extra (the SDK, the exporter,
+`protobuf`, `googleapis-common-protos` and four OpenTelemetry helpers); only 1.45.2 was run. Where
+spans go can be set once per process, so the tests set it for the whole test run
+(`tests/tracing_fixtures.py`) and `create_app` does not set it at all: `serve` and `worker` do.
+One row is written per request, in batches by a background thread; the health check is left out.
+Langfuse was NOT run: its address and sign-in are from its documentation, and a test only checks
+that the exporter is built with them.

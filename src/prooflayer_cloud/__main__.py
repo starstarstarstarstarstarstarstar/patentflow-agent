@@ -90,12 +90,20 @@ def configure_logging() -> None:
     uvicorn sets up its own loggers only. Without this, every line below WARNING that this
     package writes (each sign-in, each admin read) was dropped without a trace.
     """
-    package = logging.getLogger("prooflayer_cloud")
-    package.setLevel(logging.INFO)
-    if not package.handlers:  # calling it twice must not print every line twice
-        handler = logging.StreamHandler()
-        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s"))
-        package.addHandler(handler)
+    from prooflayer_cloud.telemetry import JsonLogFormatter
+
+    # Three families of loggers get the same handler: this service, the engine it calls, and
+    # uvicorn (start-up and error lines). Each line is one JSON object with the trace id.
+    for name in ("prooflayer_cloud", "prooflayer", "uvicorn"):
+        package = logging.getLogger(name)
+        package.setLevel(logging.INFO)
+        if not package.handlers:  # calling it twice must not print every line twice
+            handler = logging.StreamHandler()
+            handler.setFormatter(JsonLogFormatter())
+            package.addHandler(handler)
+            # Without this a line would be printed a second time by a handler on the root
+            # logger, if some other code put one there.
+            package.propagate = False
 
 
 def server_config(app: Any, settings: CloudSettings) -> Any:
@@ -114,6 +122,11 @@ def server_config(app: Any, settings: CloudSettings) -> Any:
         # address is the real peer. A deployment behind a proxy (step 22) has to switch it
         # on for that proxy's address only.
         proxy_headers=False,
+        # uvicorn's own log set-up is left out, so its lines go through OUR handler and come
+        # out as JSON like the rest. Its access log is off: `TraceMiddleware` writes one
+        # line per request itself, from inside the trace, so that line has the trace id.
+        log_config=None,
+        access_log=False,
     )
 
 
@@ -122,10 +135,17 @@ def run_worker(settings: CloudSettings, *, once: bool) -> str:
     import signal
     import threading
 
+    from prooflayer_cloud import telemetry
+    from prooflayer_cloud.usage import Prices, UsageExporter
     from prooflayer_cloud.worker import Worker
 
     configure_logging()
     db = CloudDb(settings.database_url)
+    provider = telemetry.install(
+        settings,
+        "prooflayer-cloud-worker",
+        usage=UsageExporter(db, Prices(settings.prices_file)),
+    )
     worker = Worker(db, settings)
     try:
         if once:
@@ -144,6 +164,9 @@ def run_worker(settings: CloudSettings, *, once: bool) -> str:
         return "the worker stopped"
     finally:
         worker.close()
+        # BEFORE the database is closed: the spans still waiting in the background thread
+        # are written to the usage table by this call.
+        provider.shutdown()
         db.close()
 
 
@@ -180,10 +203,25 @@ def main(argv: list[str] | None = None) -> int:
     else:
         import uvicorn
 
+        from prooflayer_cloud import telemetry
         from prooflayer_cloud.app import create_app
+        from prooflayer_cloud.usage import Prices, UsageExporter
 
         configure_logging()
-        uvicorn.Server(server_config(create_app(settings), settings)).run()
+        app = create_app(settings)
+        # The usage rows are written through the application's own database connections.
+        provider = telemetry.install(
+            settings,
+            "prooflayer-cloud-api",
+            usage=UsageExporter(app.state.db, Prices(settings.prices_file)),
+        )
+        # Flushed when the server stops, BEFORE the application closes its database (see the
+        # application's `lifespan`); `shutdown` twice is harmless.
+        app.state.before_db_close = provider.shutdown
+        try:
+            uvicorn.Server(server_config(app, settings)).run()
+        finally:
+            provider.shutdown()
     return 0
 
 

@@ -63,7 +63,7 @@ from prooflayer.models import (
     SearchFilter,
     Usage,
 )
-from prooflayer.pipeline import DEFAULT_TOP_K, compose_text, split_claims
+from prooflayer.pipeline import DEFAULT_TOP_K, compose_text, split_claims, verify_claims
 
 MAX_EXTRA_ROUNDS = 2
 # The most chunks one search may be asked for (`RetrievalQuery.top_k` allows 200).
@@ -249,7 +249,7 @@ def build_graph(
             # The verifier may only look at the passages THIS draft was written from: a
             # quote "from" any other chunk is an invalid citation, as in the plain pipeline.
             chunks = {hit.chunk.chunk_id: hit.chunk for hit in batch.hits}
-            checked = [verifier.verify(claim, chunks) for claim in batch.draft.claims]
+            checked = verify_claims(verifier, batch.draft.claims, chunks)
             passed, failed = split_claims(checked, keep_partial=keep_partial)
             round_kept += passed
             round_dropped += failed

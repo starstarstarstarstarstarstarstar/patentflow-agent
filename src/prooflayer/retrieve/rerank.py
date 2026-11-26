@@ -21,6 +21,7 @@ from typing import Any
 
 import numpy as np
 
+from prooflayer import tracing
 from prooflayer.interfaces import Reranker, Retriever
 from prooflayer.models import RetrievalQuery, RetrievedChunk
 from prooflayer.retrieve.embedder import ModelNotInstalled, hf_snapshot, text_to_embed
@@ -138,6 +139,19 @@ class RerankingRetriever:
 
     def retrieve(self, query: RetrievalQuery) -> list[RetrievedChunk]:
         deep = query.model_copy(update={"top_k": max(self.depth, query.top_k)})
-        found = self.reranker.rerank(query.text, self.first.retrieve(deep), top_k=query.top_k)
-        # The reranker names its own output; this retriever's name is the one promised to callers.
-        return [hit.model_copy(update={"retriever": self.name}) for hit in found]
+        with tracing.span(
+            tracing.SPAN_RETRIEVE,
+            **{tracing.ATTR_RETRIEVER: self.name, tracing.ATTR_TOP_K: query.top_k},
+        ) as outer:
+            candidates = self.first.retrieve(deep)
+            # The reranker is its own span inside the retrieve span: reading every candidate
+            # with a second model is the slow part, and a trace should show it apart.
+            with tracing.span(
+                tracing.SPAN_RERANK,
+                **{"prooflayer.candidates": len(candidates), tracing.ATTR_TOP_K: query.top_k},
+            ):
+                found = self.reranker.rerank(query.text, candidates, top_k=query.top_k)
+            outer.set_attribute(tracing.ATTR_RESULTS, len(found))
+            # The reranker names its own output; this retriever's name is the one promised to
+            # callers.
+            return [hit.model_copy(update={"retriever": self.name}) for hit in found]

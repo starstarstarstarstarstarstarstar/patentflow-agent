@@ -174,6 +174,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Usage */
+        get: operations["usage_v1_admin_usage_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/users": {
         parameters: {
             query?: never;
@@ -966,6 +983,11 @@ export interface components {
              * @default
              */
             request_id: string;
+            /**
+             * Trace Id
+             * @description The trace of this request, when the application traces requests
+             */
+            trace_id?: string | null;
         };
         /** EvidenceOut */
         EvidenceOut: {
@@ -1534,6 +1556,132 @@ export interface components {
              * @description The ingest job to poll
              */
             job_id: string | null;
+        };
+        /**
+         * UsageDayOut
+         * @description One user's use on one day (UTC). `user_id` is null for requests made without signing in.
+         */
+        UsageDayOut: {
+            /**
+             * Api Charges Usd
+             * @description A decimal as text. null when some call has no price, or no call was made
+             */
+            api_charges_usd: string | null;
+            /**
+             * Charges
+             * @description The charges in words; show these, not a bare number
+             */
+            charges: string;
+            /**
+             * Day
+             * @description The UTC date, YYYY-MM-DD
+             */
+            day: string;
+            /**
+             * Email
+             * @description null: not signed in, or the account was removed
+             */
+            email: string | null;
+            /**
+             * Gpu Seconds
+             * @description See `definitions.gpu_seconds`
+             */
+            gpu_seconds: number;
+            /** Job P50 S */
+            job_p50_s: number | null;
+            /** Job P95 S */
+            job_p95_s: number | null;
+            /**
+             * Jobs
+             * @description Tries of background jobs; a job tried twice counts twice
+             */
+            jobs: number;
+            /** Local Cpu Seconds */
+            local_cpu_seconds: number;
+            /** Model Calls */
+            model_calls: number;
+            /**
+             * Request P50 S
+             * @description null when the day has no request
+             */
+            request_p50_s: number | null;
+            /** Request P95 S */
+            request_p95_s: number | null;
+            /** Requests */
+            requests: number;
+            /**
+             * Retries
+             * @description Extra requests to the model server after a failed one
+             */
+            retries: number;
+            /** Tokens In */
+            tokens_in: number;
+            /** Tokens Out */
+            tokens_out: number;
+            /** User Id */
+            user_id: string | null;
+        };
+        /** UsageOut */
+        UsageOut: {
+            /** By Day */
+            by_day: components["schemas"]["UsageDayOut"][];
+            /** Days */
+            days: number;
+            /** Definitions */
+            definitions: {
+                [key: string]: string;
+            };
+            /** Prices Version */
+            prices_version: string;
+            /** Recent */
+            recent: components["schemas"]["UsageSpanOut"][];
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+        };
+        /**
+         * UsageSpanOut
+         * @description One row of the table: one request, one try of a job, or one model call.
+         */
+        UsageSpanOut: {
+            /**
+             * Charges
+             * @description Words; null for a row that is not a model call
+             */
+            charges: string | null;
+            /** Email */
+            email: string | null;
+            /** Job Id */
+            job_id: string | null;
+            /** Kind */
+            kind: string;
+            /** Model */
+            model: string | null;
+            /** Model Seconds */
+            model_seconds: number | null;
+            /** Name */
+            name: string;
+            /** Retries */
+            retries: number | null;
+            /** Seconds */
+            seconds: number;
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Status */
+            status: string;
+            /** Tokens In */
+            tokens_in: number | null;
+            /** Tokens Out */
+            tokens_out: number | null;
+            /** Trace Id */
+            trace_id: string;
+            /** User Id */
+            user_id: string | null;
         };
         /** UserOut */
         UserOut: {
@@ -2112,6 +2260,58 @@ export interface operations {
             };
             /** @description Nothing of yours has that id */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field failed validation */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    usage_v1_admin_usage_get: {
+        parameters: {
+            query?: {
+                /** @description How many UTC days back */
+                days?: number;
+                /** @description How many latest rows */
+                recent?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UsageOut"];
+                };
+            };
+            /** @description Not signed in, or the token ran out */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Signed in, but not allowed */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

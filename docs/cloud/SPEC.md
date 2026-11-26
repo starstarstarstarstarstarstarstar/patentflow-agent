@@ -24,7 +24,7 @@ contract. "Built" means: code in the repository, tests run against the local Pos
 | Background task processing, retries | D7 | 18 | Built: a queue table, a worker process, retries, a sweeper, cancel. `JOBS.md` |
 | React and TypeScript front end, evidence inspection | D1 | 19 | Not built |
 | Evaluation dashboard | D10 | 20 | Built: three admin routes and a screen. `DASHBOARD.md` |
-| Logging, tracing, cost and latency | D9 | 21 | Not built. Audit lines go to the Python log as plain text |
+| Logging, tracing, cost and latency | D9 | 21 | Built: one trace per request and per job, JSON logs with the trace id, the `usage_spans` table, one admin route and a screen. `OBSERVABILITY.md` |
 | Docker, CI/CD, deployment files | D1 | 22 | Not built. CI has no PostgreSQL, so these tests SKIP there |
 | pgvector | D2 | 18 | The worker writes vectors at ingest and searches them (hybrid) when the embedding model is installed |
 
@@ -63,6 +63,7 @@ result files with EvalBench's own reader (`docs/DECISIONS.md` entry 30; until st
 | `user_answers` | a question and, later, its answer | `owner_id`; `body` is the engine's answer as JSON (claims, evidence, what was retrieved); `error` when the job failed |
 | `jobs` | background work, and the queue | `owner_id`; `run_after`, `attempts`, `max_attempts`, `lock_token`, `heartbeat_at`, `stage` (migration `c0002`) |
 | `rate_counters` | requests of one key in one window | the key of an email holds its hash, not the address |
+| `usage_spans` | one finished span: a request, one try of a job, or a model call | the span's `trace_id` and `span_id`; `owner_id` (set to empty when the account is removed); `seconds`; for a model call the tokens, retries, `model_seconds`, `api_cost_usd` (empty = no price known) (migration `c0003`) |
 
 Deleting a user deletes what they own (`ON DELETE CASCADE`). Ids are 32 random hexadecimal characters.
 
@@ -114,6 +115,7 @@ Admin only (role `admin`), any owner, every read (list or single row) written to
 | `GET /v1/admin/eval/runs` | The evaluation dashboard: the runs EvalBench registered, by dataset. Reads files, not the database (`DASHBOARD.md`) |
 | `GET /v1/admin/eval/runs/{run_id}` | One run: the expert score with its limits, the controls, the provisional sections, retrieval, time and cost |
 | `GET /v1/admin/eval/compare` | Two runs side by side (`?a=&b=`), as `evalbench compare` reads them |
+| `GET /v1/admin/usage` | Cost and latency per user and UTC day, and the latest requests, jobs and model calls (`?days=&recent=`; `OBSERVABILITY.md`) |
 
 An admin who calls `GET /v1/documents/{id}` with another user's id gets 404 like anybody else. Reading
 across users happens only under `/v1/admin`, where it is logged.

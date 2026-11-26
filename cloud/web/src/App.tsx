@@ -8,6 +8,7 @@ import { DocumentScreen } from "./screens/DocumentScreen";
 import { DocumentsScreen } from "./screens/DocumentsScreen";
 import { EvaluationCompareScreen, EvaluationRunScreen, EvaluationScreen } from "./screens/EvaluationScreen";
 import { SignInScreen } from "./screens/SignInScreen";
+import { UsageScreen } from "./screens/UsageScreen";
 import { Empty, ErrorNote, Loading } from "./ui";
 
 const ID = "[0-9a-f]{32}";
@@ -40,6 +41,12 @@ function evaluationScreenFor(path: string, query: URLSearchParams, isAdmin: bool
 function screenFor(path: string, query: URLSearchParams, isAdmin: boolean) {
   if (path === "/evaluation" || path.startsWith("/evaluation/")) {
     return evaluationScreenFor(path, query, isAdmin);
+  }
+  if (path === "/usage") {
+    // Same reason as the evaluation pages: the service answers 403 to anybody else, so the
+    // page says who it is for and does not ask at all.
+    if (!isAdmin) return <Empty title="The cost and latency page is for administrators." />;
+    return <UsageScreen />;
   }
   if (path === "/" || path === "/documents") return <DocumentsScreen />;
   if (path === "/ask") return <AskScreen />;
@@ -125,6 +132,11 @@ export function App() {
                 Evaluation
               </Link>
             )}
+            {isAdmin && (
+              <Link to="/usage" className={path === "/usage" ? "current" : undefined}>
+                Cost and latency
+              </Link>
+            )}
           </nav>
         )}
         {signedIn && (
@@ -136,7 +148,8 @@ export function App() {
           </div>
         )}
       </header>
-      <main id="main" tabIndex={-1} ref={main}>
+      {/* The cost and latency tables have 12 and 14 columns: that one page gets more width. */}
+      <main id="main" tabIndex={-1} ref={main} className={path === "/usage" ? "wide" : undefined}>
         {content}
       </main>
     </>

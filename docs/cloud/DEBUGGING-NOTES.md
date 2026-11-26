@@ -429,3 +429,43 @@ this project where the two must not be confused.
 - `evalbench run` without `--label-facts` still finds the facts file (it has a default path). The
   tour's "run without limits" therefore had limits, and the picture named "withheld" showed a
   score. The tour now makes that run through the library, `run(dataset, adapter)`.
+
+## 28. Two spans for one request, and a trace id chosen by the caller (2026-11-26, found by a test)
+
+**What happened, in plain words.** The service got its own request span in step 21
+(`TraceMiddleware`). The first test that looked for "the span of this request" found two spans
+with the same name. The second one came from FastAPI itself: this FastAPI version (0.163.2)
+traces every request on its own as soon as the process has tracing set up. Nobody had asked
+for it. Reading its code showed something worse than a double span. It starts its span from
+whatever the caller sent in two headers: `traceparent` ("continue this trace") and `baggage`
+("carry these values along"). So any caller could (a) hang its requests under a trace id of
+its choosing, and (b) put values into our spans. Inside a job, "who is the owner" travels as
+baggage and is copied onto every span, and the usage table charges a model call to the owner
+on its span. The web process makes no model call today, so nothing was charged wrongly; the
+door was open all the same.
+
+**Where.** `.venv/.../fastapi/applications.py`, `FastAPI.__call__` (it wraps the whole
+application in `NativeTelemetry` when a tracer provider is configured) and
+`fastapi/telemetry/_asgi.py`, `NativeTelemetry.__call__`, the line
+`parent = propagate.extract(Headers(scope=scope), ...)`. On our side:
+`src/prooflayer_cloud/app.py`, `create_app`, the `FastAPI(...)` call.
+
+**How it was reproduced.** `tests/test_cloud_telemetry.py`,
+`test_two_requests_are_two_traces_and_what_a_caller_sends_is_not_followed`: one request with
+`traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-...` and `baggage: prooflayer.owner_id=somebody-else`.
+Before the fix the test failed with the caller's id among the trace ids of the finished spans:
+`assert '4bf92f35...' not in {'3bece193...', '4bf92f35...', 'b124f89d...', 'bd0e14e4...'}`
+(four trace ids for two requests).
+
+**The fix.** `FastAPI(..., telemetry={"tracing": False})`. The one span of a request is ours,
+started with `context=Context()`: an empty context, so it has no parent and carries nothing the
+caller sent. After the fix the test passes: two requests, two spans, two trace ids, no owner on
+either. What is lost: FastAPI's small spans for dependencies, the endpoint and serialization.
+
+**What to take from it.** A library can start doing something new when ANOTHER package is
+configured. The test that caught it did not look for this fault; it counted spans and the count
+was wrong. "Exactly one" is a stronger check than "at least one".
+
+**Exercise.** In `create_app`, remove `telemetry={"tracing": False}` and run
+`.venv/bin/pytest tests/test_cloud_telemetry.py -k two_requests`. Read the four trace ids in the
+failure. Which two belong to our middleware, and why does the caller's id appear only once?

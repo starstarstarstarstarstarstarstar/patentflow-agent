@@ -659,3 +659,61 @@ table.figures tbody th {
   table-layout: fixed;
   overflow-wrap: anywhere;
 }
+
+/* ---- cost and latency ---- */
+
+/* Two tables of 14 and 12 columns do not fit the usual page width. */
+main.wide {
+  max-width: 1500px;
+}
+
+/* The service's explanations: a title and a paragraph each, kept to a line length that reads. */
+.definitions {
+  margin: 0 0 20px;
+}
+
+.definitions dt {
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.definitions dd {
+  margin: 0;
+  max-width: 100ch;
+  color: var(--muted);
+}
+
+/* Many columns: smaller text and less padding, so the row stays on the screen. */
+table.dense {
+  font-size: 0.875rem;
+}
+
+table.dense th,
+table.dense td {
+  padding: 6px 8px;
+}
+
+/* An email or a route name has no space to break at. Let it break anywhere, so the columns
+   that must stay on one line (the time, the trace id) keep their room. */
+.breakable {
+  overflow-wrap: anywhere;
+}
+
+/* "Break anywhere" alone let the browser squeeze an email down to a few letters a line while
+   the charges column kept spare room. A floor keeps a usual address or route name whole. */
+.breakable.who {
+  min-width: 11rem;
+}
+
+.breakable.name {
+  min-width: 9rem;
+}
+
+select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #8a94a0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+}

@@ -86,17 +86,16 @@ class BodyLimitMiddleware:
         message = f"The request body is larger than {limit} bytes."
         declared = dict(scope["headers"]).get(b"content-length", b"").decode("latin-1")
         if declared.isdigit() and int(declared) > limit:
-            request_id = scope.get("state", {}).get("request_id", "")
-            body = json.dumps(
-                {
-                    "error": {
-                        "code": "body_too_large",
-                        "message": message,
-                        "details": [],
-                        "request_id": request_id,
-                    }
-                }
-            ).encode()
+            state = scope.get("state", {})
+            error = {
+                "code": "body_too_large",
+                "message": message,
+                "details": [],
+                "request_id": state.get("request_id", ""),
+            }
+            if state.get("trace_id"):
+                error["trace_id"] = state["trace_id"]
+            body = json.dumps({"error": error}).encode()
             await send(
                 {
                     "type": "http.response.start",

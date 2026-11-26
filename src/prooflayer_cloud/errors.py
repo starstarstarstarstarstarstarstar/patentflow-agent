@@ -84,11 +84,16 @@ def install_error_handlers(app: FastAPI, extra_headers: dict[str, str]) -> None:
         # internals. This answer is sent from OUTSIDE the middleware (that is how Starlette
         # treats an unhandled error), so the headers the middleware would add are put on here.
         request_id = getattr(request.state, "request_id", "")
-        log.exception("unhandled error, request %s", request_id)
+        # This handler runs after the request's span has ended, so the log line would have no
+        # trace id of its own: it is handed over by name.
+        trace_id = getattr(request.state, "trace_id", "")
+        log.exception("unhandled error, request %s", request_id, extra={"trace_id": trace_id})
         response = error_response(
             request, 500, "internal_error", "The server failed while handling the request."
         )
         response.headers.update({**extra_headers, "X-Request-ID": request_id})
+        if trace_id:
+            response.headers["X-Trace-ID"] = trace_id
         return response
 
 

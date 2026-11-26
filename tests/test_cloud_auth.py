@@ -80,7 +80,8 @@ def test_a_wrong_password_and_an_unknown_email_get_the_same_answer(cloud):
         "/v1/auth/sign-in", json={"email": "bob@example.org", "password": PASSWORD}
     )
     assert wrong.status_code == unknown.status_code == 401
-    strip = lambda r: {**r.json()["error"], "request_id": ""}  # noqa: E731
+    # The two ids that name the REQUEST (not its outcome) differ by design and are left out.
+    strip = lambda r: {**r.json()["error"], "request_id": "", "trace_id": ""}  # noqa: E731
     assert strip(wrong) == strip(unknown)
     assert strip(wrong)["code"] == "invalid_credentials"
     assert cloud.rows("sessions") == []

@@ -34,6 +34,8 @@ from typing import Any, Protocol, TypeVar, runtime_checkable
 import httpx
 from pydantic import BaseModel, ValidationError
 
+from prooflayer import tracing
+
 M = TypeVar("M", bound=BaseModel)
 
 DEFAULT_BASE_URL = "http://127.0.0.1:1234/v1"  # LM Studio's local server
@@ -211,6 +213,8 @@ class OpenAICompatibleClient:
         self.retries = 0  # extra requests made because one failed
         self.prompt_tokens = 0
         self.completion_tokens = 0
+        # Seconds spent inside HTTP requests to the model server, all calls and tries added up.
+        self.request_seconds = 0.0
 
     def close(self) -> None:
         self._http.close()
@@ -227,9 +231,11 @@ class OpenAICompatibleClient:
         for attempt in range(self.max_retries + 1):
             if attempt:
                 self._wait_before_retry(attempt - 1)
+            sent = time.perf_counter()
             try:
                 response = self._http.post(url, json=body)
             except httpx.TimeoutException:
+                self.request_seconds += time.perf_counter() - sent
                 # Must come before TransportError: a timeout IS a transport error in httpx,
                 # and the caller should be told which of the two it was.
                 last = LLMError(
@@ -239,10 +245,12 @@ class OpenAICompatibleClient:
                 )
                 continue
             except httpx.TransportError as e:
+                self.request_seconds += time.perf_counter() - sent
                 last = LLMError(
                     f"cannot reach the model server at {self.base_url}: {e}", kind="transport"
                 )
                 continue
+            self.request_seconds += time.perf_counter() - sent
             if response.status_code == 429 or response.status_code >= 500:
                 last = LLMError(
                     f"the model server answered HTTP {response.status_code}: "
@@ -272,7 +280,39 @@ class OpenAICompatibleClient:
         raise LLMError(f"{last} (gave up after {tries} tries)", kind=last.kind)
 
     def complete(self, system: str, user: str, answer_model: type[M], max_tokens: int = 1500) -> M:
-        """Ask once and return the reply as an `answer_model` object, or raise `LLMError`."""
+        """Ask once and return the reply as an `answer_model` object, or raise `LLMError`.
+
+        The call is one span (`prooflayer.llm.call`): which model, tokens in and out, how many
+        retries, seconds inside the HTTP requests, and how it ended. The numbers are the
+        DIFFERENCE of this client's running totals before and after, so they are this call's
+        own even when the client has served other calls. Neither the prompt nor the reply is
+        put on the span: they can hold a user's private document.
+        """
+        before = (self.prompt_tokens, self.completion_tokens, self.retries, self.request_seconds)
+        with tracing.span(
+            tracing.SPAN_LLM_CALL,
+            **{
+                tracing.ATTR_OPERATION: "chat",
+                tracing.ATTR_MODEL: self.model,
+                tracing.ATTR_SERVER: httpx.URL(self.base_url).host,
+            },
+        ) as current:
+            outcome = "ok"
+            try:
+                return self._complete(system, user, answer_model, max_tokens)
+            except LLMError as error:
+                outcome = error.kind
+                raise
+            finally:
+                current.set_attribute(tracing.ATTR_TOKENS_IN, self.prompt_tokens - before[0])
+                current.set_attribute(tracing.ATTR_TOKENS_OUT, self.completion_tokens - before[1])
+                current.set_attribute(tracing.ATTR_RETRIES, self.retries - before[2])
+                current.set_attribute(
+                    tracing.ATTR_REQUEST_SECONDS, round(self.request_seconds - before[3], 6)
+                )
+                current.set_attribute(tracing.ATTR_OUTCOME, outcome)
+
+    def _complete(self, system: str, user: str, answer_model: type[M], max_tokens: int) -> M:
         body = {
             "model": self.model,
             "messages": [

@@ -385,7 +385,8 @@ src/prooflayer_cloud/   web service: sign-in, roles, ownership, rate limits, upl
                        worker (docs/cloud/SPEC.md, docs/cloud/JOBS.md)
 cloud/web/              the front end: React + TypeScript, typed against the service's OpenAPI schema;
                        sign in, upload, ask, evidence inspector (docs/cloud/WEB.md); for an admin,
-                       the evaluation dashboard (docs/cloud/DASHBOARD.md)
+                       the evaluation dashboard (docs/cloud/DASHBOARD.md) and the cost and latency
+                       screen (docs/cloud/OBSERVABILITY.md)
 examples/outputs/      offline demo, a real landscape report, a real prosecution report
 ```
 

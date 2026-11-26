@@ -855,6 +855,85 @@ class CloudDb:
             )
         return dict(row) if row else None
 
+    # ------------------------------------------------ cost and latency
+
+    def record_usage(self, rows: list[Row]) -> None:
+        """Write rows of `usage_spans`. A span written before (same two ids) is left alone.
+
+        `ON CONFLICT DO NOTHING` is what makes a second delivery harmless: an exporter that is
+        not sure its last batch arrived sends it again.
+        """
+        columns = [c.name for c in t.usage_spans.columns]
+        full = [{name: row.get(name) for name in columns} for row in rows]
+        for row in full:
+            row["name"] = str(row["name"])[:200]
+            row["model"] = row["model"][:200] if row["model"] else row["model"]
+            row["status"] = str(row["status"])[:20]
+        with self._engine.begin() as conn:
+            conn.execute(pg_insert(t.usage_spans).on_conflict_do_nothing(), full)
+
+    def admin_usage_by_day(self, since: datetime) -> list[Row]:
+        """One row per UTC day and user: counts, latency percentiles, tokens, charges.
+
+        All of it is ONE `GROUP BY` query; PostgreSQL does the adding up. `FILTER (WHERE ...)`
+        lets one pass over the rows count requests, jobs and model calls side by side.
+        """
+        u = t.usage_spans
+        day = sa.cast(sa.func.timezone("UTC", u.c.started_at), sa.Date).label("day")
+        is_call = u.c.kind == "llm_call"
+
+        def count_of(*conditions: Any) -> Any:
+            return sa.func.count().filter(*conditions)
+
+        def percentile(share: float, kind: str) -> Any:
+            # `percentile_cont` skips empty values, so "only rows of this kind" is said by
+            # making every other row's value empty.
+            only = sa.case((u.c.kind == kind, u.c.seconds))
+            return sa.func.percentile_cont(share).within_group(only)
+
+        def seconds_where(where: str) -> Any:
+            return sa.func.sum(u.c.model_seconds).filter(u.c.model_where == where)
+
+        query = (
+            sa.select(
+                day,
+                u.c.owner_id,
+                t.users.c.email,
+                count_of(u.c.kind == "request").label("requests"),
+                percentile(0.5, "request").label("request_p50_s"),
+                percentile(0.95, "request").label("request_p95_s"),
+                count_of(u.c.kind == "job").label("jobs"),
+                percentile(0.5, "job").label("job_p50_s"),
+                percentile(0.95, "job").label("job_p95_s"),
+                count_of(is_call).label("model_calls"),
+                count_of(is_call, u.c.model_where == "api").label("api_calls"),
+                count_of(is_call, u.c.model_where == "unknown").label("unpriced_calls"),
+                sa.func.sum(u.c.tokens_in).label("tokens_in"),
+                sa.func.sum(u.c.tokens_out).label("tokens_out"),
+                sa.func.sum(u.c.retries).label("retries"),
+                seconds_where("local-gpu").label("gpu_seconds"),
+                seconds_where("local-cpu").label("local_cpu_seconds"),
+                sa.func.sum(u.c.api_cost_usd).label("api_cost_usd"),
+            )
+            .select_from(u.outerjoin(t.users, t.users.c.user_id == u.c.owner_id))
+            .where(u.c.started_at >= since)
+            .group_by(day, u.c.owner_id, t.users.c.email)
+            .order_by(day.desc(), t.users.c.email.nulls_last(), u.c.owner_id)
+        )
+        with self._engine.connect() as conn:
+            return [dict(r) for r in conn.execute(query).mappings()]
+
+    def admin_usage_recent(self, limit: int) -> list[Row]:
+        u = t.usage_spans
+        query = (
+            sa.select(u, t.users.c.email)
+            .select_from(u.outerjoin(t.users, t.users.c.user_id == u.c.owner_id))
+            .order_by(u.c.started_at.desc(), u.c.span_id)
+            .limit(limit)
+        )
+        with self._engine.connect() as conn:
+            return [dict(r) for r in conn.execute(query).mappings()]
+
     def admin_get(self, what: str, item_id: str) -> Row | None:
         table, column = _ADMIN_TABLES[what]
         return self._get(table, column, item_id, None)

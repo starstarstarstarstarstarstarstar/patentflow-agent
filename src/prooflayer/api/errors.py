@@ -34,6 +34,11 @@ class ErrorInfo(BaseModel):
     message: str = Field(description="One sentence for a person")
     details: list[ErrorDetail] = Field(default_factory=list)
     request_id: str = Field("", description="The same value as the `X-Request-ID` header")
+    # Left out of the body (not sent as an empty text) when the application runs without
+    # tracing, so an application that never set tracing up answers exactly as before.
+    trace_id: str | None = Field(
+        None, description="The trace of this request, when the application traces requests"
+    )
 
 
 class ErrorBody(BaseModel):
@@ -74,9 +79,10 @@ def error_response(
             message=message,
             details=details or [],
             request_id=getattr(request.state, "request_id", ""),
+            trace_id=getattr(request.state, "trace_id", "") or None,
         )
     )
-    return JSONResponse(body.model_dump(mode="json"), status_code=status)
+    return JSONResponse(body.model_dump(mode="json", exclude_none=True), status_code=status)
 
 
 # Starlette raises its own errors for an unknown path or a wrong method. They get the same
