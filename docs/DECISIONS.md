@@ -431,3 +431,69 @@ and no existing pool entry changed.
 retriever also proposed it (only the count per retriever is kept). The appended documents
 were judged in later sittings, after the first 225; the judge is the same model with the
 same prompt, but a person comparing the sittings should know they were separate.
+
+## 18. The model client: the helpers moved to the engine, PatentFlow's client class stays for now (2026-11-26)
+
+**The problem.** D5 wants one OpenAI-compatible client. PatentFlow already has one
+(`patentflow.llm.openai_compat.OpenAICompatibleClient`), and the engine may not import
+PatentFlow. The ProofLayer spec said the whole of `llm/base.py` and `llm/openai_compat.py`
+would move in step 12.
+
+**Simpler choice.** Write a second client in the engine and leave PatentFlow alone. That
+leaves two copies of the JSON repair, of the "thinking" filter and of the schema fix, and a
+bug fixed in one would stay in the other.
+
+**The full move, and why not now.** PatentFlow's client is a class tree: `LLMClient` with
+`complete_json` (which retries a bad reply with the error added to the prompt), the HTTP
+client and `MockLLM` under it, and the whole pipeline calling `complete_json`. The engine's
+client has another shape, the one `JudgeVerifier` already expects:
+`complete(system, user, answer_model, max_tokens)` returns an object. Replacing PatentFlow's
+class changes how every PatentFlow model call retries, which can change what a run produces.
+That needs a recorded run before and after, and it belongs to step 15 (PatentFlow on the
+engine, measured).
+
+**Taken.** The parts with no behaviour of their own moved: `LLMError`, `LLMResponse`,
+`strip_thinking`, `extract_json_object`, `grammar_safe_schema` are now in
+`prooflayer/generate/client.py`, and PatentFlow imports them back under the old names.
+`tests/test_llm.py` passes unchanged. The engine got its own `OpenAICompatibleClient`.
+So today there is one copy of every helper and two client classes.
+
+**Two choices inside the engine's client.**
+- A reply that does not parse is NOT retried. The request goes out with temperature 0 and a
+  fixed seed, so the same request gets the same reply (met in step 03). PatentFlow's loop
+  changes the prompt before it retries; the engine's client raises a clear error instead and
+  leaves the decision to the caller. Fewer hidden model calls, and a failure is visible.
+- It strips the same four schema keywords PatentFlow strips (`maxLength`, `minLength`,
+  `pattern`, `format`) instead of refusing them as EvalBench's client does. The engine's own
+  output models carry none; stripping keeps a caller's model usable.
+
+**What this costs.** Two client classes until step 15. `LLMError.kind` gained `"timeout"`;
+PatentFlow's own class still reports a timeout as `"transport"`.
+
+## 19. What the plain pipeline keeps, marks, drops and refuses (2026-11-26)
+
+**The problem.** After checking, a claim is `supported`, `partial`, `unsupported` or
+`invalid_citation`. Something has to decide which of them reach the reader, and what "I
+cannot answer" means.
+
+**Simpler choice.** Keep only `supported`. On the 72 expert labels the checker calls 10 of
+50 expert-supported statements something less (`docs/prooflayer/VERIFY.md`), so that rule
+throws away real answers.
+
+**Taken.**
+- `supported`: kept. `partial`: kept and MARKED in the text, and the answer's own support
+  becomes `partial` (the `Answer` model already forces an answer to be as weak as its weakest
+  claim). `keep_partial=False` drops them. `unsupported` and `invalid_citation`: dropped into
+  `Answer.dropped` with the failed checks.
+- The answer text is joined by code from the kept statements. The model does not write it.
+- Abstain reasons, one meaning each: `no_evidence` = nothing retrieved, the model is not
+  called; `out_of_scope` = the model read the passages and said they do not answer;
+  `insufficient_support` = claims were made and none survived; `model_error` = the model
+  failed.
+- A model failure becomes an answer that abstains, not an exception. In EvalBench the adapter
+  turns that back into a FAILED question, so a server that was down is never scored as "the
+  system found nothing".
+
+**What this costs.** Whether keeping `partial` claims helps or hurts a reader has not been
+measured. The text is a list of sentences, not prose. `out_of_scope` rests on the model's
+word alone: nothing checks a refusal.

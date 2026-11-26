@@ -1,6 +1,6 @@
-"""Adapter: the ProofLayer engine's retrievers as a system under test.
+"""Adapter: the ProofLayer engine as a system under test.
 
-It answers one of the harness's three questions, (a) "which documents do you rank highest for
+It answers two of the harness's three questions. (a) "Which documents do you rank highest for
 this question?", with four retrievers of the engine:
 
     pl_keyword         word search (SQLite FTS5, BM25) over the engine's chunks
@@ -8,8 +8,13 @@ this question?", with four retrievers of the engine:
     pl_hybrid          the two merged by reciprocal rank fusion
     pl_hybrid_rerank   the hybrid list reordered by a small cross-encoder
 
-It has no support judge and cannot run a full question yet: the harness reports both as
-"not built" for this adapter and scores retrieval only.
+(c) "Answer the whole question: your cited claims, and what it cost" (`run_question`, added in
+build step 12): the engine's plain pipeline, `prooflayer.pipeline.answer_question`, with the
+hybrid retriever, the model named by the `PROOFLAYER_LLM_*` variables and the rule checker.
+A claim the checker kept is `reported`; a claim it dropped is handed over too, marked not
+reported, so the harness can see what was withheld.
+
+It has no support judge of its own for (b): the harness reports that as "not built".
 
 How a benchmark document becomes engine data. A corpus document is a title and a list of
 passages. They are written out as plain text (title first, a blank line between passages),
@@ -27,22 +32,40 @@ model). Change any of them and a new folder is built; a stale store cannot be pi
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 import sqlalchemy as sa
 
 from evalbench import dense
-from evalbench.adapters.base import Adapter, AdapterError, RankedDocs, RetrieverSkipped
-from evalbench.schema import CorpusDocument, QuestionItem
+from evalbench.adapters.base import (
+    Adapter,
+    AdapterError,
+    CitedClaim,
+    QuestionRun,
+    RankedDocs,
+    RetrieverSkipped,
+)
+from evalbench.schema import CorpusDocument, QuestionItem, SupportLabel
 from prooflayer.chunk import StructureChunker
+from prooflayer.generate import (
+    DEFAULT_CONTEXT_CHARS,
+    MAX_CLAIMS,
+    SYSTEM_PROMPT,
+    OpenAICompatibleClient,
+    QuoteGenerator,
+)
 from prooflayer.ingest import PlainTextParser
-from prooflayer.models import RetrievalQuery, SearchFilter
+from prooflayer.models import AbstainReason, Chunk, Claim, RetrievalQuery, SearchFilter
+from prooflayer.pipeline import answer_question
 from prooflayer.retrieve import (
     RRF_K,
     HybridRetriever,
@@ -56,6 +79,8 @@ from prooflayer.retrieve import (
     text_to_embed,
 )
 from prooflayer.store import SqliteStore
+from prooflayer.verify import VERIFIER_VERSION, RuleVerifier
+from prooflayer.verify.locate import find_quote
 
 PL_KEYWORD = "pl_keyword"
 PL_VECTOR = "pl_vector"
@@ -73,6 +98,10 @@ CHUNK_DEPTH = 200
 # How many chunks the cross-encoder reads per question. Each is one model call on the
 # processor, so this is the knob that trades time for depth.
 RERANK_DEPTH = 100
+# A full question is answered with the hybrid retriever (the best mean in step 11, on
+# provisional AI grades, and not told apart from the others) and this many chunks.
+ANSWER_RETRIEVER = PL_HYBRID
+ANSWER_TOP_K = 8
 
 
 def document_text(doc: CorpusDocument) -> str:
@@ -93,9 +122,20 @@ class ProofLayerAdapter(Adapter):
         max_chars: int = 1200,
         overlap_chars: int = 150,
         progress: bool = False,
+        client: Any | None = None,
+        answer_top_k: int = ANSWER_TOP_K,
+        answer_context_chars: int = DEFAULT_CONTEXT_CHARS,
     ) -> None:
         # `embedder` and `reranker` are for tests (tiny fakes). Left as None, the real models
         # are loaded the first time a retriever needs them, if their files are on the machine.
+        # `client` is the language model for `run_question`; None = the engine's own client,
+        # made from the PROOFLAYER_LLM_* variables the first time it is needed.
+        self._client = client
+        # How many chunks are retrieved for a question, and how many characters of them the
+        # model is shown at most. Two runs with different values are different experiments;
+        # both numbers go into the manifest of a recorded run (`run_settings`).
+        self._answer_top_k = answer_top_k
+        self._answer_context_chars = answer_context_chars
         self._cache = Path(cache)
         self._embedder = embedder
         self._reranker = reranker
@@ -105,6 +145,8 @@ class ProofLayerAdapter(Adapter):
         self._corpus: Sequence[CorpusDocument] = ()
         self._store: SqliteStore | None = None
         self._doc_of: dict[str, str] = {}  # engine document id -> benchmark doc id
+        # benchmark doc id -> its passages as (passage id, text with spaces squeezed)
+        self._passages: dict[str, list[tuple[str, str]]] = {}
         self.chunks = 0
         self.store_built = False
 
@@ -183,6 +225,7 @@ class ProofLayerAdapter(Adapter):
     def prepare(self, corpus: Sequence[CorpusDocument]) -> None:
         # Nothing is built here: a run that never searches should not pay for it.
         self._corpus = corpus
+        self._passages = {}
         if self._store is not None:
             self._store.close()
         self._store = None
@@ -293,6 +336,160 @@ class ProofLayerAdapter(Adapter):
             if len(doc_ids) == k:
                 break
         return RankedDocs(question_id=question.item_id, retriever=retriever, doc_ids=tuple(doc_ids))
+
+    # ------------------------------------------------------------------ (c) a full question
+    def _model_client(self) -> Any:
+        if self._client is None:
+            self._client = OpenAICompatibleClient()
+        return self._client
+
+    def _generator(self, client: Any) -> QuoteGenerator:
+        return QuoteGenerator(client, max_context_chars=self._answer_context_chars)
+
+    def model_facts(self) -> dict[str, str | int | float | bool | None]:
+        client = self._model_client()
+        real = isinstance(client, OpenAICompatibleClient)
+        host = urlparse(getattr(client, "base_url", "")).hostname or ""
+        return {
+            "model": client.model,
+            "backend": getattr(client, "name", type(client).__name__),
+            "temperature": getattr(client, "temperature", None),
+            "verifier_version": VERIFIER_VERSION,
+            "prompt_hash": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest(),
+            # "Local" is decided from the address. No API charge is not the same as no cost.
+            "runs_locally": host in {"localhost", "127.0.0.1", "::1"} if real else True,
+            # A scripted stand-in tests the plumbing. Its output is never a result.
+            "is_result": real,
+        }
+
+    def run_settings(self) -> dict[str, str | int | float | bool | None]:
+        client = self._model_client()
+        generator = self._generator(client)
+        return {
+            "pipeline": "prooflayer.pipeline.answer_question (plain functions, one model call)",
+            "retriever": ANSWER_RETRIEVER,
+            "top_k_chunks": self._answer_top_k,
+            "chunker": self._chunker.name,
+            "generator": generator.name,
+            "max_claims": MAX_CLAIMS,
+            "max_context_chars": generator.max_context_chars,
+            "llm_max_tokens": generator.max_tokens,
+            "llm_timeout_s": getattr(client, "timeout_s", None),
+            "llm_max_retries": getattr(client, "max_retries", None),
+            "keep_partial": True,
+        }
+
+    def _benchmark_passage(self, doc_id: str, quote: str, chunk: Chunk | None) -> str | None:
+        """The id of the BENCHMARK passage a quote sits in, or None if it sits in no single one.
+
+        The harness matches a claim to a required fact by passage id ("same document, same
+        passage"). The engine does not know those ids: it cut the document into its own
+        chunks, and one chunk can hold several benchmark passages. So the quote is looked up
+        in the document's passages. Spaces and line breaks are squeezed on both sides because
+        the parser may have changed them. None is returned for a quote out of the title, or
+        one that runs across two passages; the claim then cannot match any required fact,
+        and the run counts how often that happened.
+        """
+        if not self._passages:
+            self._passages = {
+                d.doc_id: [(p.passage_id, " ".join(p.text.split())) for p in d.passages]
+                for d in self._corpus
+            }
+        exact = quote
+        if chunk is not None:
+            # The checker accepts a quote that differs from the source in small ways (a
+            # different dash, say). Take the source's own characters, not the model's.
+            place = find_quote(chunk.text, quote)
+            if place is not None:
+                exact = chunk.text[place[0] : place[1]]
+        needle = " ".join(exact.split())
+        for passage_id, text in self._passages.get(doc_id, []):
+            if needle and needle in text:
+                return passage_id
+        return None
+
+    def _cited(self, claim: Claim, chunks: dict[str, Chunk], *, reported: bool) -> CitedClaim:
+        # The harness's shape holds one quote per claim; the engine's generator gives one.
+        evidence = claim.evidence[0] if claim.evidence else None
+        # A citation of a passage that was never shown has no benchmark document.
+        doc_id = self._doc_of.get(evidence.document_id, "") if evidence else ""
+        passage_id = None
+        if evidence and doc_id:
+            passage_id = self._benchmark_passage(
+                doc_id, evidence.quote, chunks.get(evidence.chunk_id)
+            )
+        return CitedClaim(
+            statement=claim.statement,
+            quote=evidence.quote if evidence else "",
+            doc_id=doc_id,
+            # No benchmark passage found: hand over the engine's chunk id, which matches no
+            # required fact. That is the honest outcome, and it is counted in `details`.
+            passage_id=passage_id or (evidence.chunk_id if evidence else ""),
+            verdict=SupportLabel(claim.support.value),
+            reported=reported,
+        )
+
+    def run_question(self, question: QuestionItem) -> QuestionRun:
+        """The engine's plain pipeline on one question, over the dataset corpus."""
+        problem = self.retrievers_not_built().get(ANSWER_RETRIEVER)
+        if problem:
+            raise AdapterError(f"cannot answer: retriever '{ANSWER_RETRIEVER}' {problem}")
+        client = self._model_client()
+        retriever = self._retriever(ANSWER_RETRIEVER)
+
+        started = time.perf_counter()
+        answer = answer_question(
+            question.question,
+            retriever=retriever,
+            generator=self._generator(client),
+            verifier=RuleVerifier(),
+            top_k=self._answer_top_k,
+            where=SearchFilter(collection=COLLECTION),
+        )
+        latency = time.perf_counter() - started
+
+        if answer.abstain_reason is AbstainReason.model_error:
+            # The model failed. That is a failed question, not "the system found nothing":
+            # scoring it as an empty answer would hide the failure inside a recall figure.
+            raise AdapterError(f"the model failed: {answer.abstain_detail}")
+
+        doc_ids: list[str] = []
+        for hit in answer.retrieved:
+            doc_id = self._doc_of[hit.chunk.document_id]
+            if doc_id not in doc_ids:
+                doc_ids.append(doc_id)
+        chunks = {hit.chunk.chunk_id: hit.chunk for hit in answer.retrieved}
+        kept = [self._cited(c, chunks, reported=True) for c in answer.claims]
+        dropped = [self._cited(c, chunks, reported=False) for c in answer.dropped]
+        # A kept claim still carrying a chunk id is one no benchmark passage was found for.
+        unplaced = sum(1 for c in kept if c.passage_id in chunks)
+        usage = answer.usage
+        model_s = usage.latency_s if usage else 0.0
+        measured = self.model_facts()["is_result"]
+        return QuestionRun(
+            question_id=question.item_id,
+            claims=(*kept, *dropped),
+            retrieved_doc_ids=tuple(doc_ids),
+            latency_s=latency,
+            stage_latency_s={
+                "generate": round(model_s, 3),
+                "retrieve_and_verify": round(max(0.0, latency - model_s), 3),
+            },
+            # A stand-in's token counts are made up, so they are reported as not measured.
+            prompt_tokens=usage.prompt_tokens if usage and measured else None,
+            completion_tokens=usage.completion_tokens if usage and measured else None,
+            model=client.model,
+            details={
+                "status": "completed",
+                "abstained": answer.abstained,
+                "abstain_reason": answer.abstain_reason.value if answer.abstain_reason else None,
+                "answer_support": answer.support.value,
+                "chunks_read": len(answer.retrieved),
+                # Kept claims whose quote sits in no single benchmark passage: they cannot
+                # match a required fact whatever they say.
+                "claims_without_benchmark_passage": unplaced,
+            },
+        )
 
 
 # ---------------------------------------------------------------------------------------

@@ -7,27 +7,10 @@ import time
 import httpx
 
 from patentflow.llm.base import LLMClient, LLMError, LLMResponse, strip_thinking
+from prooflayer.generate.client import grammar_safe_schema
 
-# JSON-schema keywords LM Studio's grammar cannot express. Sending any of them makes it drop
-# the constraint silently (Qwen 3.5 then "thinks" until max_tokens; checked 2026-11-18).
-# Pydantic still enforces them when the reply is validated.
-_UNSUPPORTED_SCHEMA_KEYS = frozenset({"maxLength", "minLength", "pattern", "format"})
-
-
-def grammar_safe_schema(node):
-    """Copy of a JSON schema without keywords the server's grammar cannot express."""
-    if isinstance(node, dict):
-        out = {}
-        for k, v in node.items():
-            if k in ("properties", "$defs") and isinstance(v, dict):
-                # keys here are field/definition NAMES, not keywords: keep them all
-                out[k] = {name: grammar_safe_schema(sub) for name, sub in v.items()}
-            elif k not in _UNSUPPORTED_SCHEMA_KEYS:
-                out[k] = grammar_safe_schema(v)
-        return out
-    if isinstance(node, list):
-        return [grammar_safe_schema(v) for v in node]
-    return node
+# `grammar_safe_schema` (the copy of a JSON schema without the keywords LM Studio's grammar
+# cannot express) moved to the engine in build step 12 and is imported back above.
 
 
 class OpenAICompatibleClient(LLMClient):

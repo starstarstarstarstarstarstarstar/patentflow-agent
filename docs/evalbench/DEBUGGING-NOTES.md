@@ -764,3 +764,44 @@ was run before the first try.
 **Exercise.** Open a Python prompt and type `def f(): return g()`. No error. Now call `f()`.
 Why does the error come at the call and not at the `def`? What does that tell you about a
 command nobody has run yet?
+
+## 25. Every question scored 0 because the adapter spoke of chunks and the matcher of passages (2026-11-26)
+
+**Cause, in plain English.** A recorded run counts how many of a question's required facts
+the system's answer contains. Rule 1 of the matcher: the claim must cite one of the fact's
+evidence passages, "same document, same passage". The benchmark names a passage like
+`US20210001279A1:[0074]`. The ProofLayer engine does not know those names. It cut each
+document into its own chunks and names them like `chk_90443b4ba056a0b2`. The new
+`run_question` handed the chunk id over in the field `passage_id`. A chunk id can never equal
+a benchmark passage id, so no claim could match any fact, whatever it said. The run printed
+`recall 0.000` for eleven questions in a row. Nothing crashed. A wrong zero looks exactly
+like a bad system.
+
+**Where.** `src/evalbench/adapters/prooflayer.py`, method `ProofLayerAdapter._cited`, the
+line `passage_id=evidence.chunk_id`.
+
+**How it was reproduced.** The first recorded run of the engine's pipeline: 11 of 11
+finished questions at recall 0.000, while the live output of the same pipeline showed claims
+quoting the very documents the facts cite. Two runs that cannot both be right. The matcher's
+first docstring line said what it compares. The run was stopped by its process number; no
+result file had been written.
+
+**The failing test.** `tests/test_evalbench_adapter_prooflayer.py::
+test_a_full_question_runs_the_pipeline_and_hands_over_kept_and_dropped_claims`, the line
+`assert kept.passage_id == "P1:p1"`. Seen failing with
+`AssertionError: assert 'chk_90443b4ba056a0b2' == 'P1:p1'`.
+
+**The fix.** `ProofLayerAdapter._benchmark_passage`: the quote (in the source's own
+characters, found again in the chunk) is looked up in the passages of the benchmark
+document, with spaces and line breaks squeezed on both sides. The passage that holds it
+gives the id. A quote from the title, or one that runs across two passages, sits in no single
+passage: the claim keeps its chunk id, can match nothing, and the run counts it under
+`claims_without_benchmark_passage` so the loss is visible. Verified: the test passes, and the
+same run then showed matches (0.250, 0.250, 0.400, 0.200 on questions 4 to 7).
+
+**The lesson.** Two systems that both say "passage" may mean different things. And a score of
+exactly zero on everything is a reason to check the plumbing before believing the score.
+
+**Exercise.** One chunk of 1,200 characters holds three benchmark passages. The model quotes
+a sentence from the second. Which id must the adapter hand over, and what would go wrong if
+it handed over the id of the first passage in the chunk?

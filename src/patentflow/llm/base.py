@@ -2,90 +2,28 @@
 
 from __future__ import annotations
 
-import json
 import logging
-import re
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
 from typing import TypeVar
 
 from pydantic import BaseModel, ValidationError
+
+from prooflayer.generate.client import (
+    LLMError,
+    LLMResponse,
+    extract_json_object,
+    strip_thinking,
+)
 
 log = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 
-class LLMError(RuntimeError):
-    """A model call failed.
-
-    `kind` says why, so a caller can react: "output" (the reply was not usable JSON),
-    "context" (the prompt did not fit the model's context window), "transport" (the server is
-    down or overloaded) or "other". Only "output" and "context" are worth retrying with a
-    smaller input.
-    """
-
-    def __init__(self, message: str, *, retryable: bool = True, kind: str = "other"):
-        super().__init__(message)
-        self.retryable = retryable
-        self.kind = kind
-
-
-@dataclass
-class LLMResponse:
-    text: str
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
-
-
-_THINK_TAGS = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
-_FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
-
-
-def strip_thinking(text: str) -> str:
-    """Remove reasoning text some local models put in `content`.
-
-    Handles <think>...</think> blocks, an unterminated <think> preamble, and plain-text
-    "Thinking Process:" preambles (Qwen 3.x in LM Studio writes these even with /no_think).
-    """
-    text = _THINK_TAGS.sub("", text)
-    if "</think>" in text.lower():
-        text = re.split(r"</think>", text, flags=re.IGNORECASE)[-1]
-    return text.strip()
-
-
-def extract_json_object(text: str) -> dict:
-    """Return the last complete top-level JSON object in `text` (answers follow reasoning)."""
-    text = strip_thinking(text)
-    candidates: list[str] = [m.strip() for m in _FENCE.findall(text)]
-    # Scan for balanced {...} spans, respecting strings.
-    depth, start, in_str, esc = 0, None, False, False
-    for i, ch in enumerate(text):
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == '"':
-                in_str = False
-            continue
-        if ch == '"':
-            in_str = True
-        elif ch == "{":
-            if depth == 0:
-                start = i
-            depth += 1
-        elif ch == "}" and depth:
-            depth -= 1
-            if depth == 0 and start is not None:
-                candidates.append(text[start : i + 1])
-    for cand in reversed(candidates):
-        try:
-            obj = json.loads(cand)
-        except json.JSONDecodeError:
-            continue
-        if isinstance(obj, dict):
-            return obj
-    raise LLMError("model output contained no JSON object")
+# `LLMError`, `LLMResponse`, `strip_thinking` and `extract_json_object` were written here and
+# MOVED to the engine in build step 12 (`prooflayer/generate/client.py`), so that the engine's
+# own model client and this one share one copy. They are imported back under their old names:
+# `from patentflow.llm.base import LLMError` still works and is the very same class, so an
+# `except LLMError` here also catches an error raised by the engine's client.
 
 
 class LLMClient(ABC):
@@ -157,3 +95,12 @@ class LLMClient(ABC):
 
     def describe(self) -> dict:
         return {"backend": self.name, "model": self.model}
+
+
+__all__ = [
+    "LLMClient",
+    "LLMError",
+    "LLMResponse",
+    "extract_json_object",
+    "strip_thinking",
+]

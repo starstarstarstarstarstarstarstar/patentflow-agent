@@ -221,3 +221,106 @@ in the Hugging Face cache and, for the fourth retriever, the reranker
 as not built and nothing stands in for them. The PostgreSQL adapter makes its own database,
 `prooflayer_evalbench`, in the local container; another server: set
 `EVALBENCH_PROOFLAYER_PG_URL`.
+
+## 4. Answers: the engine's plain pipeline against PatentFlow's pipeline (build step 12, 2026-11-26)
+
+**Read this first.** The measure is "required facts matched": how many of the 50 facts the 12
+questions ask for appear in a system's reported claims. It is `provisional`. The matcher is a
+set of rules nobody has audited, and the questions and their required facts were written by
+an AI and frozen without expert review. Nothing here is an expert figure and nothing here is
+a headline. The engine lost this comparison on recall, and that is written first.
+
+### What was run
+
+- **A, the baseline: PatentFlow's pipeline**, the recorded run of step 05
+  (`rec-20261126T075851Z-4cd51c`, `docs/evalbench/RECORDED-RUN-1.md`). It plans search terms,
+  reads up to 10 documents and 15 passages of each, extracts facts document by document with
+  many model calls, checks them, and writes a summary.
+- **B, the engine's plain pipeline** (`prooflayer.pipeline.answer_question`,
+  `docs/prooflayer/GENERATE.md`): hybrid retrieval, the 8 best chunks, ONE model call that
+  returns at most 6 claims with quotes, the rule checker, drop what fails. Run
+  `rec-20261126T112148Z-befa30`, adapter `evalbench.adapters.prooflayer:ProofLayerAdapter`.
+- **C, the same with 24 chunks** shown to the model (30,000 characters at most). Run
+  `rec-20261126T112702Z-dfb4b1`, adapter `benchmarks/prooflayer/plain_k24_adapter.py`.
+- All three: local Qwen 3.5 9B (Q4_K_M) in LM Studio, temperature 0, 3 repeats of 12
+  questions, the same checker rules (version 4), no failed question.
+
+### The table
+
+Middle value of the 3 repeats, with the lowest and highest in brackets.
+
+| Measure | Measured against | A: PatentFlow | B: engine, 8 chunks | C: engine, 24 chunks |
+| --- | --- | --- | --- | --- |
+| Required facts matched, of 50 (AI-written, unreviewed questions; matcher not audited) | provisional | 15 (15 to 15) = 0.300 | 5 (5 to 5) = 0.100 | 5 (4 to 6) = 0.100 |
+| Claims reported | measured | 1,110 (1,104 to 1,113) | 63 (63 to 63) | 56 (53 to 58) |
+| Time for all 12 questions | measured | 2,008.7 s | 77.0 s | 89.4 s |
+| Prompt tokens | measured | 546,024 | 26,754 | 73,547 |
+| Completion tokens | measured | 248,537 | 9,235 | 9,483 |
+| API charges | measured | $0 (local) | $0 (local) | $0 (local) |
+
+`evalbench compare` reads B against A as "outside the noise" on every row (recall -0.200),
+and C against B as "inside the noise" on recall (-0.000) and on completion tokens. With 3
+repeats a side, ranges that do not overlap happen by chance 1 time in 10 when nothing
+changed.
+
+### What this shows
+
+- **A loss on recall.** PatentFlow's pipeline matched 15 of the 50 required facts, the
+  engine's plain pipeline 5. Reading three times as many chunks did not change that.
+- **A large difference in cost.** The plain pipeline used about 1/26 of the time and about
+  1/20 of the prompt tokens of PatentFlow's pipeline, and reported 63 claims where
+  PatentFlow reported 1,110.
+- **Where the loss is NOT: the number of chunks.** Counted without any model
+  (`benchmarks/prooflayer/evidence_in_context.py`, by construction, on the questions' own
+  evidence quotes): the evidence quote of a required fact was inside one of the chunks
+  shown for 12 of 50 facts with 8 chunks, 19 with 16, 23 with 24, 27 with 40, 34 with 80.
+  With 24 chunks the model had the evidence for 23 facts in front of it and its claims
+  matched 4 to 6.
+- **Where the loss probably is (a reading, not a measurement):** one model call that may
+  return 6 claims, answering a broad question with general sentences. In the live run of
+  step 12 the kept claims were mostly the opening sentences of a patent, not its numbers.
+  PatentFlow asks the model about each document on its own and collects everything.
+
+### What it does not show
+
+- That PatentFlow's answers are better for a reader. 1,110 claims for 12 questions is not an
+  answer anybody reads; no measure here rewards being short or punishes noise. Nobody judged
+  whether the unmatched claims of either system are right, wrong or beside the point.
+- That either system is good. 15 of 50 and 5 of 50 are both low, on a measure that is itself
+  unproven.
+- Anything about the checker. Both systems use the same rules.
+- A fair like for like. The two systems read different amounts of text by design. This is
+  "a small cheap pipeline against a large expensive one", and the table says what each cost.
+
+### Limits
+
+- The matcher needs a claim to cite the same benchmark PASSAGE as the fact's evidence. The
+  engine cites chunks, so the adapter finds the benchmark passage that holds the quote
+  (`docs/evalbench/DEBUGGING-NOTES.md` note 25, a bug of this step: before the fix every
+  question scored 0 by construction). A quote that runs across two passages can match
+  nothing; how often that happened in these runs was not written into the result file.
+- Runs B and C ran on uncommitted code (the registry says `git_dirty: true`): the code of
+  build step 12, committed right after the runs. Run B was made before the adapter got its
+  setting for the number of characters shown; that setting's default is the value run B used.
+- `evalbench compare` warns "NOT THE SAME DATASET FILES" for A against B and C. The manifest
+  changed when step 11 appended documents to the retrieval pools. The questions, their
+  required facts and the corpus did not change.
+- Run B gave the same counts in all three repeats (temperature 0, fixed seed). Run C did
+  not (6, 4, 5), with the same settings and a longer prompt. Why was not looked into.
+- The number of chunks was tried on the same 12 questions it is scored on. A setting picked
+  that way would be tuned to the test. None was picked: the engine's default stays 8.
+- One model, one quantisation, one machine, one day.
+
+### What follows for step 13
+
+The agent workflow has to beat run B on required facts at a cost that is written down, and
+the number to reach is A's 15 of 50. More chunks alone is ruled out by run C. Asking the
+model about one document or one sub-question at a time is the untested idea this section
+points to.
+
+### Reproduce
+
+    ~/.lmstudio/bin/lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
+    PROOFLAYER_LLM_TIMEOUT_S=300 .venv/bin/evalbench run --dataset datasets/patent-chem-v1 --tier recorded --repeats 3 --quantisation Q4_K_M --adapter evalbench.adapters.prooflayer:ProofLayerAdapter --out var/evalbench/recorded/NAME.recorded.json
+    ~/.lmstudio/bin/lms unload --all
+    .venv/bin/evalbench compare rec-20261126T075851Z-4cd51c RUN_ID --markdown

@@ -17,6 +17,7 @@ from evalbench.adapters import prooflayer as adapter_module
 from evalbench.adapters.base import (
     Adapter,
     AdapterError,
+    QuestionRun,
     RankedDocs,
     RetrieverSkipped,
     check_ranking,
@@ -34,6 +35,7 @@ from evalbench.io import read_jsonl
 from evalbench.pools import PoolError, build_pools, freeze_questions, top_up_pools
 from evalbench.runner import validate
 from evalbench.schema import CorpusDocument, CorpusPassage, PoolEntry, QuestionItem
+from prooflayer.generate import LLMError
 from prooflayer.retrieve import ModelNotInstalled
 
 
@@ -298,3 +300,61 @@ def test_postgres_adapter_says_why_when_the_database_is_not_there():
     with pytest.raises(RetrieverSkipped, match="PostgreSQL is not reachable at 127.0.0.1:1"):
         system.retrieve(question("membrane"), PL_KEYWORD_PG, 10)
     assert "deploy/dev/pg.sh up" in system.retrievers_not_built()[PL_KEYWORD_PG]
+
+
+# ---------------------------------------------------------------------------------------
+# (c) a full question: the engine's plain pipeline behind `run_question` (build step 12)
+# ---------------------------------------------------------------------------------------
+
+
+class PromptReadingClient:
+    """A pretend model that READS the prompt: for each (statement, quote, words) it cites the
+    numbered passage that holds `words`. So the test does not depend on the ranking."""
+
+    model = "scripted"
+
+    def __init__(self, *claims: tuple[str, str, str], fail: Exception | None = None):
+        self._claims, self._fail = claims, fail
+        self.calls = self.prompt_tokens = self.completion_tokens = 0
+
+    def complete(self, system, user, answer_model, max_tokens):
+        if self._fail:
+            raise self._fail
+        self.calls += 1
+        blocks = user.split("\n[")[1:]  # each block starts "3] ..." then the passage text
+        number_of = {block: int(block.split("]")[0]) for block in blocks}
+        drafted = []
+        for statement, quote, words in self._claims:
+            passage = next((n for block, n in number_of.items() if words in block), 1)
+            drafted.append({"statement": statement, "passage": passage, "quote": quote})
+        return answer_model.model_validate({"answerable": True, "reason": "", "claims": drafted})
+
+
+def test_a_full_question_runs_the_pipeline_and_hands_over_kept_and_dropped_claims(tmp_path):
+    client = PromptReadingClient(
+        ("Copper ore was heated in the furnace.", "Copper ore was heated in the furnace.", "ore"),
+        ("Copper ore was heated to 900 C.", "Copper ore was heated to 900 C.", "ore"),  # made up
+    )
+    made = adapter(tmp_path, client=client)
+    run = made.run_question(question("copper furnace"))
+    assert isinstance(run, QuestionRun)
+    kept, dropped = run.claims
+    assert (kept.reported, kept.verdict.value, kept.doc_id) == (True, "supported", "P1")
+    # The harness matches a claim to a required fact by the BENCHMARK's passage id. The engine
+    # knows chunks, not benchmark passages, so the adapter has to translate (DEBUGGING-NOTES).
+    assert kept.passage_id == "P1:p1"
+    assert run.details["claims_without_benchmark_passage"] == 0
+    assert (dropped.reported, dropped.verdict.value) == (False, "unsupported")
+    assert "P1" in run.retrieved_doc_ids
+    assert run.details["abstained"] is False and run.details["answer_support"] == "supported"
+    # A stand-in is never a result, and its token counts are not passed off as measured.
+    assert made.model_facts()["is_result"] is False
+    assert run.prompt_tokens is None and run.completion_tokens is None
+    assert made.run_settings()["retriever"] == PL_HYBRID
+
+
+def test_a_model_failure_is_a_failed_question_not_an_empty_answer(tmp_path):
+    down = LLMError("cannot reach the model server", kind="transport")
+    made = adapter(tmp_path, client=PromptReadingClient(fail=down))
+    with pytest.raises(AdapterError, match="the model failed: transport"):
+        made.run_question(question("copper furnace"))
