@@ -122,6 +122,38 @@ class ErrorReason(str, Enum):
     other = "other"  # must come with a note
 
 
+def reason_mismatch(label: SupportLabel, reason: ErrorReason | None) -> str | None:
+    """Does this reason belong to this label? None = yes; otherwise one sentence saying why not.
+
+    The labelling guide pairs them like this:
+      * `invalid_citation` means "the quote is not at the cited address", and its one reason
+        is `quote_not_in_passage`.
+      * `quote_not_in_passage` therefore goes with `invalid_citation` and with nothing else:
+        if the quote IS in the passage, the label is `partial` or `unsupported` and the
+        reason says what is wrong with the statement.
+
+    This is a function and not a rule of `SupportLabelRecord` on purpose. Label files are
+    append-only, and a few records made before 2026-11-26 carry a pair that does not fit. A
+    rule inside the record would make those files unreadable. So the rule is applied where
+    a record is MADE (`labelling.make_record`) and where a file is CHECKED (`runner`), and
+    old lines stay readable.
+    """
+    if reason is None:
+        return None  # "supported" has no reason; an AI label may leave it out
+    wrong_place = ErrorReason.quote_not_in_passage
+    if label is SupportLabel.invalid_citation and reason is not wrong_place:
+        return (
+            f"the label 'invalid_citation' takes the reason '{wrong_place.value}' only, "
+            f"not '{reason.value}'"
+        )
+    if reason is wrong_place and label is not SupportLabel.invalid_citation:
+        return (
+            f"the reason '{wrong_place.value}' belongs to the label 'invalid_citation' only, "
+            f"not to '{label.value}'"
+        )
+    return None
+
+
 # --------------------------------------------------------------------------------------
 # Question items: did the system find the right documents and the facts that matter?
 # --------------------------------------------------------------------------------------

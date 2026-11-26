@@ -206,19 +206,28 @@ def support_keys(session, task, label_pass, n, recheck=False) -> None:
         st.markdown(f"**You chose `{label}`. Now the reason (one key):**")
         # Two rows of four: in one row of eight the names were cut off ("wrong_nu...").
         slots = [*st.columns(4), *st.columns(4)]
+        # Only the reasons that belong to the chosen label can be pressed. The others stay
+        # on screen, greyed out, so every key keeps its place. (The session refuses a pair
+        # that does not fit as well: this is the first of two locks, not the only one.)
+        fitting = lab.reasons_for(pending["label"])
         for slot, (key, reason) in zip(slots, lab.REASON_KEYS.items()):
             slot.button(
                 reason.value,
                 key=f"reason-{reason.value}-{n}",
-                shortcut=key,
+                shortcut=key if reason in fitting else None,
                 on_click=choose_reason,
                 args=(session, task.target, reason, label_pass, recheck),
                 width="stretch",
+                disabled=reason not in fitting,
             )
         slots[-1].button(
             "back", key=f"back-{n}", shortcut=lab.BACK_KEY, on_click=back, width="stretch"
         )
-        st.caption("`other` needs a note: type it in the note box first.")
+        st.caption(
+            "`other` needs a note: type it in the note box first. Greyed-out reasons do not "
+            "belong to this label: `invalid_citation` goes with `quote_not_in_passage` and "
+            "the other way round."
+        )
         return
     cols = st.columns(len(lab.SUPPORT_KEYS))
     for col, (key, label) in zip(cols, lab.SUPPORT_KEYS.items()):

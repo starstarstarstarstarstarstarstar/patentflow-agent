@@ -337,3 +337,36 @@ def add_expert_labels(folder: Path) -> None:
 def add_relevance_labels(folder: Path) -> None:
     for rid, qid, doc, grade in RELEVANCE_LABELS:
         append_jsonl(folder / "labels" / "relevance.jsonl", relevance_label(rid, qid, doc, grade))
+
+
+def tiny_label_facts(folder: Path, **changes) -> Path:
+    """A label facts file for the tiny dataset, written beside it. Returns its path.
+
+    By construction (made up for the tests): s1 is clean, s2 and s4 carry a planted fault.
+    s2 is found only by reading, s4 is announced by the page. The label of s3 is "AI-led".
+
+    HAND-WORKED from the table at the top of this file:
+        clean passed by the dummy            s1 supported                      = 1 of 1
+        planted faults rejected by the dummy s2 supported (passed), s4 unsupported = 1 of 2
+        read-only faults the labeller caught s2 labelled partial               = 1 of 1
+        announced faults caught              s4 labelled invalid_citation      = 1 of 1
+        AI-led labels                        s3, of the 5 labelled items       = 1 of 5
+    """
+    facts = {
+        "schema": "evalbench.label_facts/1",
+        "dataset_name": "tiny",
+        "dataset_version": "0.1.0",
+        "source": "tests/evalbench_dummy.py",
+        "written": "2026-01-01",
+        "clean_items": ["s1"],
+        "planted_fault_items": ["s2", "s4"],
+        "attention_read_only_items": ["s2"],
+        "attention_announced_items": ["s4"],
+        "attention_not_counted": {},
+        "ai_led_items": ["s3"],
+        "limits": "Made-up labels on a seven-item dataset: these figures test the code only.",
+    }
+    facts.update(changes)
+    path = folder.parent / f"{folder.name}-label-facts.json"
+    path.write_text(json.dumps(facts, indent=2), encoding="utf-8")
+    return path

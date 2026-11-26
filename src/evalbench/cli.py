@@ -21,6 +21,7 @@ from pathlib import Path
 
 from evalbench.adapters import AdapterError, load_adapter
 from evalbench.io import DatasetError
+from evalbench.label_facts import DEFAULT_FACTS_FILE
 from evalbench.pools import DEFAULT_K, PoolError, build_pools, freeze_questions
 from evalbench.recorded import (
     DEFAULT_REPEATS,
@@ -122,7 +123,7 @@ def cmd_report(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     if args.tier == "recorded":
         return cmd_run_recorded(args)
-    result = run(args.dataset, load_adapter(args.adapter), k=args.k)
+    result = run(args.dataset, load_adapter(args.adapter), k=args.k, label_facts=args.label_facts)
     ds = result["dataset"]
     out = args.out or Path("var/evalbench") / f"{ds['name']}-{ds['version']}.reproducible.json"
     path = write_result(result, out)
@@ -133,6 +134,24 @@ def cmd_run(args: argparse.Namespace) -> int:
     # The expert line comes first and says plainly when there is nothing to report.
     if cv["expert"]["n"]:
         print(f"expert    n={cv['expert']['n']} accuracy={cv['expert']['accuracy']:.3f}")
+        # The expert line never stands alone: the next line says what the checker does on
+        # planted faults (no human label needed) and what is known about the labels.
+        beside = cv["expert"]["beside_the_score"]
+        if beside["status"] == "recorded":
+            c, a = beside["constructed_controls"], beside["attention_check"]
+            print(
+                f"controls  clean passed {c['clean_passed']} of {c['clean_total']}, planted "
+                f"faults rejected {c['planted_rejected']} of {c['planted_total']} (by construction)"
+            )
+            print(
+                f"labeller  caught {a['read_only_caught_final']} of {a['read_only_total']} "
+                f"planted faults found only by reading ({a['read_only_caught_first_pass']} in "
+                f"the first pass); AI-led labels {beside['ai_led_labels']['count']} of "
+                f"{beside['ai_led_labels']['of_labelled_items']}"
+            )
+        else:
+            print(f"controls  not recorded: {beside['reason']}")
+            print("          expert figures will not be shown in the report without them")
     else:
         print(f"expert    {AWAITING}: no score")
     if cv["provisional_ai"]["n"]:
@@ -202,6 +221,12 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--adapter", default=DEFAULT_ADAPTER)
     r.add_argument("--k", type=int, default=DEFAULT_K, help="K of pooled Recall@K")
     r.add_argument("--out", type=Path, help="where to write the JSON result")
+    r.add_argument(
+        "--label-facts",
+        type=Path,
+        default=DEFAULT_FACTS_FILE,
+        help="which constructed items carry a planted fault and which labels were AI-led",
+    )
 
     f = add(
         "freeze-questions", cmd_freeze, "copy the reviewed drafts to questions.jsonl and pin them"

@@ -5,8 +5,8 @@
 
 `build` writes two pages into WORKDIR (which must be outside the repository):
 
-  real.html   the real dataset as it is today: no expert label, so every cell reads
-              "awaiting expert labels".
+  real.html   the real dataset as it is today, with its expert labels and the controls the
+              report prints beside every expert figure.
   demo.html   the TINY TEST DATASET (4 documents, 7 items) with MADE-UP expert labels, made-up
               retests, made-up relevance grades, one scripted "recorded run" and one stale
               scripted run. Nothing in it is a measurement of anything. It exists to show
@@ -35,19 +35,23 @@ def build(work: Path) -> None:
         add_relevance_labels,
         build_tiny_dataset,
         support_label,
+        tiny_label_facts,
     )
     from test_evalbench_recorded import PRICES, Scripted, bump_version
     from test_evalbench_report import RETESTS
 
     from evalbench.adapters import load_adapter
     from evalbench.io import append_jsonl
+    from evalbench.label_facts import DEFAULT_FACTS_FILE
     from evalbench.pools import build_pools, freeze_questions
     from evalbench.recorded import run_recorded
     from evalbench.report import render
     from evalbench.runner import run, write_result
 
     work.mkdir(parents=True, exist_ok=True)
-    real = run(REAL, load_adapter("patentflow"))
+    # With the label facts file: without it the page would withhold every expert figure
+    # (an expert figure is only printed with the controls beside it).
+    real = run(REAL, load_adapter("patentflow"), label_facts=ROOT / DEFAULT_FACTS_FILE)
     write_result(real, work / "real.json")
     (work / "real.html").write_text(render(real), encoding="utf-8")
 
@@ -71,7 +75,14 @@ def build(work: Path) -> None:
             for key in repeat["manifest"]["hardware"]:
                 repeat["manifest"]["hardware"][key] = "(left out of the demonstration page)"
     page = render(
-        run(demo, DummyAdapter(), k=2),
+        # The facts file names the dataset version it is about. The version was bumped to
+        # 0.2.0 above, and a facts file for 0.1.0 would (rightly) be refused.
+        run(
+            demo,
+            DummyAdapter(),
+            k=2,
+            label_facts=tiny_label_facts(demo, dataset_version="0.2.0"),
+        ),
         [("scripted-mock.recorded.json", current), ("scripted-older.recorded.json", old)],
         banner=(
             "DEMONSTRATION PAGE. Every label, grade and run on this page was MADE UP, on a "

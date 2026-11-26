@@ -48,6 +48,7 @@ from evalbench_dummy import (
     build_tiny_dataset,
     copy_without_expert_labels,
     support_label,
+    tiny_label_facts,
 )
 from test_evalbench_recorded import PRICES, Scripted, bump_version
 
@@ -69,6 +70,16 @@ RETESTS = [
     ("t3", "s3", "supported", None),
     ("t4", "s4", "invalid_citation", "quote_not_in_passage"),
 ]
+
+
+def scored(folder: Path) -> dict:
+    """A run of the tiny dataset WITH its label facts file.
+
+    Since 2026-11-26 the page prints an expert figure only when the result carries the
+    constructed controls and the labeller attention check (tests/test_evalbench_beside_score.py).
+    The tests below that read expert figures off the page therefore run with the facts file.
+    """
+    return run(folder, DummyAdapter(), k=2, label_facts=tiny_label_facts(folder))
 
 
 def section(html: str, name: str) -> str:
@@ -186,7 +197,7 @@ def test_the_page_loads_nothing_from_the_network(real_html, tiny):
 
 
 def test_expert_section_shows_the_hand_worked_scores(tiny):
-    expert = section(render(run(tiny, DummyAdapter(), k=2)), "expert")
+    expert = section(render(scored(tiny)), "expert")
     assert AWAITING not in expert
     for figure in ("60.0%", "66.7%", "100.0%", "95% interval"):
         assert figure in expert
@@ -199,7 +210,7 @@ def test_expert_section_shows_the_hand_worked_scores(tiny):
 
 
 def test_retest_block_shows_kappa_and_the_too_small_flag(tiny_retested):
-    expert = section(render(run(tiny_retested, DummyAdapter(), k=2)), "expert")
+    expert = section(render(scored(tiny_retested)), "expert")
     assert "0.64" in expert and "75.0%" in expert  # kappa 7/11, raw agreement 3/4
     assert "Too small to interpret" in expert and "4 pairs" in expert
     assert "1 item(s) are left out" in expert
@@ -257,7 +268,7 @@ def test_a_mock_run_shows_no_score_and_a_local_run_two_cost_lines(tiny):
 
 
 def test_cli_report_writes_one_file_and_sorts_results_by_tier(tiny, tmp_path, capsys):
-    result = write_result(run(tiny, DummyAdapter(), k=2), tmp_path / "r.json")
+    result = write_result(scored(tiny), tmp_path / "r.json")
     recorded = write_result(
         run_recorded(tiny, Scripted(), repeats=3, quantisation="Q4_K_M", prices=PRICES),
         tmp_path / "r.recorded.json",

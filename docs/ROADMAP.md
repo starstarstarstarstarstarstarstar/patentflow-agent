@@ -1,6 +1,17 @@
 # Roadmap: EvalBench, ProofLayer, ProofLayer Cloud
 
-Date: 2026-11-25. This is a plan. **No code for anything below has been written.**
+First written 2026-11-25 as a plan with no code behind it. Status marks added 2026-11-26.
+
+## What changed on 2026-11-26
+
+1. **The owner ordered ProofLayer and ProofLayer Cloud built.** The first version of this
+   roadmap called both a PROPOSAL, used working definitions written by an AI, and put a demand
+   test (C1) in front of any hosted service. The owner has replaced all three: the definitions
+   are now the owner's own (sections 2 and 3), and both are to be built without waiting for a
+   demand test. The purpose is a portfolio a hiring manager can inspect, not a business.
+2. **Some EvalBench milestones are done**, some in part. Each one below carries a status line
+   that says what exists and where the evidence is.
+3. **Public release has two gates, not three** (see the end of section 1).
 
 ## How to read this
 
@@ -9,55 +20,62 @@ Every milestone is marked one of two ways.
 - **EVIDENCE-BACKED**: the need is shown by something that exists in this repository today (a
   measured number, a recorded gap, a decision in `docs/evalbench/SPEC.md`). The evidence is
   named.
-- **PROPOSAL**: a reasoned idea with no evidence yet that it is needed or wanted. It should not
-  be built until the stated evidence exists.
+- **PROPOSAL**: a reasoned idea with no evidence yet that it is needed or wanted.
 
-Two honest warnings before the list:
+A status line says DONE, DONE IN PART or NOT BUILT, with the date and the file to read. A
+milestone with no status line has not been started.
 
-1. **"ProofLayer" and "ProofLayer Cloud" have no written definition anywhere in this
-   repository.** `SPEC.md` names them only as things outside the first version. The working
-   definitions below were written by an AI to make a plan possible. The owner should correct
-   them before relying on anything in sections 2 and 3.
-2. **Nothing here has a customer.** The project's stated purpose is learning. Sections 2 and 3
-   say what evidence would change that; until it exists they are exercises, not a business plan.
-
-Priority order across all three: **E1, E2, E3, E5, E4, E6, P1, P2, P3, E7, C1, C2.** The
-order follows one rule: do the step that produces evidence before the step that depends on it
-(E4 audits claims that only E5 produces, so E5 comes first).
+One warning stands as written on 2026-11-25: **nothing here has a customer.** Sections 2 and 3
+are built as engineering evidence. No figure in this repository is a claim about demand.
 
 ---
 
-## 1. EvalBench (remaining)
+## 1. EvalBench
 
-Stage A, the harness, is complete (`docs/evalbench/README.md`, "Stage A check"). What remains:
+Stage A, the harness, is complete (`docs/evalbench/README.md`, "Stage A check").
 
 ### E1. Stage B: the first expert-verified numbers. EVIDENCE-BACKED
 
-Evidence: `evalbench run` reports `expert_verified: 0`; every result cell reads "awaiting
-expert labels". Every later milestone needs these labels.
+**Status 2026-11-26: DONE IN PART, and closed for this version.** 72 support items carry an
+expert label (one labeller, guide 1.0). The labels have known faults: 16 follow an AI's answer,
+3 are known to be wrong, and the labeller caught 0 of 6 planted faults that only reading finds
+in the first pass (3 of 6 after a second look). Read `docs/evalbench/LABEL-LOG.md`. The report
+prints those facts beside every expert figure and prints no expert figure without them
+(`tests/test_evalbench_beside_score.py`). NOT DONE and not planned: frozen questions, pools,
+relevance judgments, the seven-day retest (the owner replaced it with a same-day second look
+at 20 items, which is a correction pass and not a consistency measure). The owner has closed
+labelling: nothing below may wait for another label.
+
+What that does to the milestones below: E4, E5 (its retrieval part), E6 and E7 were written to
+depend on frozen questions, judged pools or many more expert labels. None of those will come
+from the owner. Where one of them is built anyway, it is measured `by construction` (planted
+faults) or against `provisional AI` judgments, it says so beside every figure, and it is never
+called expert-verified. The "Depends on" lines are kept as first written.
 
 | | |
 |---|---|
 | Features | None to build. The owner settles the guide, labels 60 support items, freezes questions, builds pools, judges relevance, does the retest after seven days. The exact steps are in `docs/evalbench/README.md`. |
 | Files | Written by the labelling page: `datasets/patent-chem-v1/labels/support.jsonl`, `labels/relevance.jsonl`. Edited by the owner: `GUIDE.md`, `dataset.json`, `drafts/questions.jsonl`. |
-| Depends on | Nothing. It can start today. |
-| Acceptance | `evalbench validate` reports 0 problems; the result's expert section has scores with intervals for at least 40 items; the retest section shows at least 12 pairs; the report's provisional box is still separate. |
-| Tests | None new. The existing tests already cover every path with made-up labels on a test dataset. |
-| Owner learns | Writing a labelling guide that survives contact with real items; why a judgment needs a frozen guide; reading a confusion matrix and a confidence interval about one's own work. |
+| Acceptance (as first written) | `evalbench validate` reports 0 problems; the result's expert section has scores with intervals for at least 40 items; the retest section shows at least 12 pairs; the report's provisional box is still separate. |
+| Met | 0 problems; scores with intervals for 72 items; the provisional box is separate. Not met: the retest pairs (0). |
 
-### E2. Push the branch; CI green on three Python versions. EVIDENCE-BACKED
+### E1a. The report is honest by itself. EVIDENCE-BACKED
 
-Evidence: the one Stage A line marked NOT MET. The CI steps exist and pass locally on Python
-3.13, but the workflow itself has never run them.
+**Status 2026-11-26: DONE.** Evidence for the need: `LABEL-LOG.md` proposal 2 ("report the
+planted-fault items as an attention check beside every expert score") and proposal 3 ("the
+page should refuse a reason that does not belong to the label").
 
 | | |
 |---|---|
-| Features | None. A push and, if a version fails, the fix. |
-| Files | `.github/workflows/tests.yml` |
-| Depends on | The owner's decision to push (the repository is private; pushing is not a public release). |
-| Acceptance | One CI run, green, on 3.11, 3.12 and 3.13, with the three EvalBench steps in its log. |
-| Tests | The workflow is the test. |
-| Owner learns | Reading a CI log; why "works on my machine" and "works on a clean machine" differ. |
+| Features | `evalbench run` works out the constructed controls, the labeller attention check and the count of AI-led labels and writes them into the result; `evalbench report` prints them above the expert scores with one sentence of limits, and withholds every expert figure when they are missing. The labelling page and `evalbench validate` refuse a reason that does not belong to the label for new records; older records are listed in a note. |
+| Files | `src/evalbench/label_facts.py`, `docs/evalbench/label-log-facts.json`, `src/evalbench/report.py`, `src/evalbench/runner.py`, `src/evalbench/schema.py` (`reason_mismatch`), `src/evalbench/labelling.py`, `ui/evalbench_label.py` |
+| Tests | `tests/test_evalbench_beside_score.py`, `tests/test_evalbench_reason_rule.py`, three tests at the end of `tests/test_evalbench_labelling.py`. |
+
+### E2. Push the branch; CI green on three Python versions. EVIDENCE-BACKED
+
+**Status 2026-11-25: DONE.** Branch `evalbench-mvp` was pushed to the private repository at
+commit 318de0e; the CI run finished with success on Python 3.11, 3.12 and 3.13 (checked with
+`gh run list` on 2026-11-26). Later branches are local until the owner asks for a push.
 
 ### E3. Intervals that match how the items were drawn. EVIDENCE-BACKED
 
@@ -132,108 +150,103 @@ mean anything; this waits for more labelled blocks.
 | Tests | Split is by document (no document on both sides); the judge is never the model being graded. |
 | Owner learns | Held-out evaluation; agreement statistics; why a judge needs its own validation. |
 
-### Public release. Not a milestone, three closed gates
+### Public release. Not a milestone, two closed gates
 
-A public release needs all of: the ethics office's answer; the two UNVERIFIED points in
+A public release needs both of: the two UNVERIFIED points in
 `datasets/patent-chem-v1/REDISTRIBUTION.md` settled (and the 40 constructed items' source
-snippets checked); a deny-list scan of the full git history on the day. None is open today.
-
----
-
-## 2. ProofLayer. PROPOSAL throughout
-
-**Working definition (to be confirmed by the owner):** the claim-checking part of PatentFlow,
-lifted out as a small library that works on any document type. Input: a statement, a quote, a
-passage. Output: a verdict (supported, partial, unsupported, invalid citation) and the reason
-for each check. No model is needed to run it.
-
-Why it might be worth having: `docs/AUDIT.md` section 7 finds the verifier is already a set of
-pure functions with a version number. Why it might not: the only evidence about its quality
-is on AI-written labels.
+snippets checked); a deny-list scan of the full git history on the day. Neither is open today.
+A third gate in the first version of this roadmap was dropped by the owner on 2026-11-26
+(`docs/evalbench/README.md`, "Before any public release"). One more technical point: the
+history of the private repository holds lines that must not be public, so a release is a
+fresh copy with squashed history, not this repository made visible.
 
 ### P1. Know how good the verifier is, and fix its largest measured fault. EVIDENCE-BACKED
 
-This is the one ProofLayer item with evidence behind it. The README records that the word
-check has no stemming and attributes 101 of 135 held-back facts in the unseen prosecution set
-to it.
+(Moved here from the old ProofLayer section: it is about the checker PatentFlow already has.)
+
+**Status 2026-11-25: DONE IN PART.** `docs/evalbench/FAILURE-ANALYSIS-1.md` read the ten real
+outputs the labeller accepts and the checker rejects. Checker version 4 changed four rules,
+each from a failing test on made-up text, and was measured against version 3
+(`docs/evalbench/CHECKER-V4.md`, `benchmarks/evalbench/compare_verifier.py`). **Version 4 is
+not shown to be better:** every disagreement it was built on sits in the seven development
+documents, so the held-out documents cannot show a gain (13 of 13 before and after). NOT
+BUILT: stemming or an alias table in the word check, which the README still names as the
+largest measured fault on the prosecution set.
 
 | | |
 |---|---|
 | Features | Stemming or a small alias table in the word check, as a new verifier version, measured on expert labels before and after. |
-| Files | `src/patentflow/pipeline/verification.py` (this changes PatentFlow's behaviour: a new verifier version, re-scored with `benchmarks/rescore.py`). |
-| Depends on | E1. Without expert labels the change cannot be judged, only counted. |
-| Acceptance | On EvalBench expert labels: citation recall rises and citation precision does not fall by more than its interval. Decided before the run, written down first. |
+| Files | `src/patentflow/pipeline/verification.py` (this changes PatentFlow's behaviour: a new verifier version, with `benchmarks/evalbench/compare_verifier.py` output). |
+| Acceptance | On EvalBench expert labels: citation recall rises and citation precision does not fall by more than its interval; no planted fault that is rejected today is passed. Decided before the run, written down first. |
 | Tests | `tests/test_verification.py`, one case per rule, each seen to fail first. |
-| Owner learns | Changing a rule under measurement instead of by feel; the precision and recall trade. |
-
-### P2. A second document type through the adapter. PROPOSAL
-
-The claim "another document type needs one adapter" is shown only for a dummy today.
-
-| | |
-|---|---|
-| Features | A small second dataset from a different kind of public document, and its adapter. |
-| Files | new `datasets/<name>/`, new adapter module outside `src/evalbench/` |
-| Depends on | E1 (to know the first one works end to end). A source whose redistribution terms are clear. |
-| Acceptance | `evalbench validate` and `evalbench run` work on the new dataset with **zero** changes under `src/evalbench/`. If a change is needed, the adapter contract was wrong, and that is the finding. |
-| Tests | The boundary test, extended to the new adapter. |
-| Owner learns | Designing an interface by using it twice; what was accidentally patent-specific. |
-
-### P3. The library itself. PROPOSAL
-
-Build only if P1 shows the verifier is good enough on expert labels to be worth reusing, and P2
-shows it works outside patents.
-
-| | |
-|---|---|
-| Features | A package with one public function (`verify(statement, quote, passage)`), the unit and formula tables as replaceable data, a version number in every verdict. |
-| Files | new package beside `src/patentflow/`; PatentFlow then imports it. |
-| Depends on | P1, P2. |
-| Acceptance | PatentFlow's stored runs re-score to exactly the same verdicts through the library (`benchmarks/rescore.py`, no fact changes). |
-| Tests | The existing verification tests, moved; a test that the package imports nothing from PatentFlow. |
-| Owner learns | Packaging; a stable public interface; semantic versioning of behaviour. |
 
 ---
 
-## 3. ProofLayer Cloud. PROPOSAL throughout, and the weakest part of this plan
+## 2. ProofLayer: a document intelligence engine. ORDERED BY THE OWNER 2026-11-26
 
-**Working definition (to be confirmed by the owner):** ProofLayer offered as a hosted service.
+**Status 2026-11-26: NOT BUILT.** No code exists under `src/prooflayer/` at this commit. Each
+part gets its status line here when it is built and run.
 
-**The honest position.** There is no evidence anyone wants this. The project cannot rely on
-paid distribution or outbound sales, so a hosted service starts cold: nobody will find it. The
-audit also lists what a hosted service would need and PatentFlow does not have: authentication,
-a job queue, an upgrade path for stored data (`docs/AUDIT.md` sections 5 and 6). And any
-commercial step depends on the ethics office's answer, which is not in hand.
+The owner's definition, in the owner's words: PDF ingestion, parsing, and OCR when needed;
+layout-aware text extraction; tables and structured information extraction; document chunking
+with preserved source locations; semantic search and embeddings; hybrid BM25 and vector
+search; reranking; retrieval-augmented generation; agentic workflows using LangGraph or a
+justified alternative; structured outputs with Pydantic; exact source citations and supporting
+passages; evidence verification and uncertainty handling; FastAPI endpoints; database
+persistence; modular architecture.
 
-### C1. A demand test before any build. PROPOSAL
+Two rules the owner set for it:
 
-| | |
-|---|---|
-| Features | None. Publish the benchmark and the library (after the three release gates) and watch for real use: outside issues, outside adapters, a request for hosting. |
-| Files | none |
-| Depends on | The three public-release gates; P3. |
-| Acceptance | Written down before publishing: what counts as demand (for example, three unrelated outside users who run it on their own documents) and by what date. If the mark is missed, C2 is not built. |
-| Tests | none |
-| Owner learns | Telling interest from demand; setting a stop rule before seeing the data. |
+- "Use PatentFlow as the first real application running on ProofLayer."
+- "All major improvements must be evaluated through EvalBench, with baseline comparisons."
+  Every such comparison says what it was measured against: `expert` (the 72 labels, with
+  their limits), `by construction` (planted faults), or `provisional AI` (a model's judgment,
+  never a headline).
 
-### C2. The hosted service. PROPOSAL, blocked on C1
+Where it will live: `src/prooflayer/` (the engine, importing neither `patentflow` nor
+`evalbench`), docs under `docs/prooflayer/`, each dependency explained in `docs/DECISIONS.md`
+when it is added.
 
-| | |
-|---|---|
-| Features | An authenticated HTTP endpoint around `verify`; request limits; a queue for batches; stored results with a schema version and migrations. |
-| Files | a new service package; nothing in `src/evalbench/` |
-| Depends on | C1's mark being met; the ethics answer covering commercial activity. |
-| Acceptance | To be written when C1 passes. Writing it now would be inventing requirements for users who do not exist. |
-| Tests | To be written with the acceptance criteria. |
-| Owner learns | Authentication, queues, migrations, operating a service: the gaps the audit names. |
+## 3. ProofLayer Cloud: the engine as a service. ORDERED BY THE OWNER 2026-11-26
+
+**Status 2026-11-26: NOT BUILT.** No code exists under `src/prooflayer_cloud/` or `cloud/`.
+
+The owner's definition, in the owner's words: React and TypeScript frontend; secure
+authentication and authorization; document upload and analysis; evidence inspection interface;
+evaluation dashboard; background task processing; API error handling and retries; PostgreSQL
+and pgvector; Docker; CI/CD with GitHub Actions; cloud deployment; application logging and
+observability; OpenTelemetry or Langfuse tracing; cost and latency monitoring; rate limits,
+input validation, and security controls; automated unit, integration, and end-to-end tests.
+"Choose technologies based on real engineering requirements. Avoid unnecessary infrastructure
+or complexity."
+
+Limits that hold while it is built: everything runs on the owner's machine; no paid or
+recurring service, no sign-up, no public deployment. Deployment files are written and checked
+offline, and the docs will say "not deployed" until something is. A local model is reported as
+"$0 in API charges", never as "$0 in total cost".
+
+**The honest position, kept from the first version.** There is no evidence anyone wants a
+hosted service, and the project cannot rely on paid distribution or outbound sales. Building
+it shows engineering; it does not show demand. The first version's demand test is not a gate
+any more, but its question stays open and unanswered.
+
+### Superseded on 2026-11-26
+
+From the first version of this roadmap, replaced by the owner's order above:
+
+- The working definition "the claim-checking part of PatentFlow, lifted out as a small
+  library". The checker stays in PatentFlow; ProofLayer is the wider engine.
+- P2 (a second document type through the adapter) and P3 (the library): not built. The
+  owner's brief asks that EvalBench be designed to take scientific papers and financial
+  documents later; that is the same need as P2 and is still open.
+- C1 (a demand test before any build) and C2 (the hosted service, blocked on C1).
 
 ---
 
 ## What would change this plan
 
-- Expert labels show the verifier is much worse than the provisional figures suggest: P1 becomes
-  the main work and P3, C1 and C2 stop.
-- The retest shows the owner disagrees with themselves often: the guide is revised and
-  labelling restarts under a new guide version before anything else.
-- The ethics office says no to publication: E1 to E6 and P1 still stand as private learning;
-  P2 onward and all of section 3 stop.
+- An EvalBench comparison shows an engine change makes results worse: the change is reported
+  as a loss and is not adopted.
+- The owner corrects a definition in section 2 or 3: the section is rewritten to it.
+- The redistribution check fails for the corpus: the dataset stays private and a public
+  release needs a different corpus.

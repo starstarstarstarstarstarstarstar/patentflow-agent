@@ -13,10 +13,22 @@ The scarce part is the expert's judgment. The harness exists to carry that judgm
 reproducibly. It is not a general evaluation framework and does not compete with Ragas,
 DeepEval, Inspect or promptfoo.
 
-> **Status on 2026-11-25: Stage A (the harness) is complete. No expert label exists yet.**
-> There is therefore **no EvalBench performance number**. Every performance cell in every
-> result and report reads "awaiting expert labels". The 40 AI-written labels in
-> `provisional/` are a change detector for the code, not a measurement.
+> **Status on 2026-11-26: Stage A (the harness) is complete. 72 support items carry an expert
+> label, from one labeller, with known faults in the labels.** Read
+> [LABEL-LOG.md](LABEL-LOG.md) before quoting any figure. `evalbench run` on 2026-11-26
+> (checker version 4): n = 72, accuracy 0.653 (Wilson 95%: 0.538 to 0.752); for `supported`,
+> precision 40 of 41 (0.874 to 0.996) and recall 40 of 50 (0.670 to 0.888), measured against
+> `expert` labels. Beside it, by construction and with no human label: the checker passes 20
+> of 20 clean constructed items and rejects 18 of 20 planted faults. The labeller caught 0 of 6
+> planted faults that only reading finds in the first pass and 3 of 6 after a second look, and
+> 16 of the 72 labels follow an answer the labeller asked an AI for. **This is a pilot reading,
+> not a validated accuracy.** No question is frozen, no pool is built, no relevance judgment
+> and no retest exists: every retrieval cell reads "awaiting expert labels". The 40 AI-written
+> labels in `provisional/` are a change detector for the code, not a measurement.
+>
+> The report prints an expert figure only together with those controls. A result that does
+> not carry them (`evalbench run --label-facts`, default
+> [label-log-facts.json](label-log-facts.json)) shows no expert figure at all.
 
 The plan of record, with every decision and its reason, is [SPEC.md](SPEC.md).
 
@@ -41,14 +53,25 @@ not start. `evalbench --help` lists the commands; every command takes `--dataset
 
 What the two files hold today, on the real dataset:
 
-- The **expert** section has status "awaiting expert labels" and every score is empty (JSON
-  `null`, never 0).
+- The **expert** section scores the checker against the 72 expert labels, and prints first
+  what must be read beside that score: the constructed controls, the labeller attention check,
+  the count of AI-led labels and one sentence of limits. A score that does not exist is JSON
+  `null`, never 0.
 - The **provisional** section scores PatentFlow's verifier against the 40 AI-written labels.
   It is drawn in its own dashed box titled "NOT A RESULT".
 - **Retrieval** is not scored: no question is frozen.
 - The **recorded** section is empty: no run with a language model has been recorded.
 
-![The report on the real dataset today: every expert cell awaits labels](img/report-real-empty.png)
+![The expert section of the real report on 2026-11-26: the controls stand above the scores](img/report-real-expert-with-controls.png)
+
+The picture above is the expert section as `evalbench report` writes it today. The same result
+without its controls shows no figure at all:
+
+![The same section when the result carries no controls: every figure is withheld](img/report-expert-withheld.png)
+
+The whole page as it was on 2026-11-25, before any expert label existed:
+
+![The report on the real dataset before any label: every expert cell awaits labels](img/report-real-empty.png)
 
 The page below shows what the report looks like once numbers exist. It was built from a
 4-document TEST dataset with MADE-UP labels and carries a banner saying so. Nothing in it is a
@@ -106,8 +129,8 @@ purpose: a judgment given under a guide that later changes cannot be compared wi
 
 Screenshots whose file name contains `demo` (`label-retest-demo.png`,
 `label-adjudication-demo.png`, `label-relevance-demo-draft-question.png`) show made-up state on
-a temporary copy of the dataset, because the real dataset has no label, no frozen question and
-no pool to show. `label-relevance-empty.png` is what the relevance task shows on the real
+a temporary copy of the dataset, because the real dataset has no retest, no frozen question
+and no pool to show. `label-relevance-empty.png` is what the relevance task shows on the real
 dataset today.
 
 ## Stage B: what the owner does, in order
@@ -116,12 +139,13 @@ Stage B is the first expert-verified benchmark. None of it can be done by an AI:
 below is either the expert's judgment or the expert's sign-off.
 
 "Measured" means somebody ran it and the time is in a step report or a README of this
-repository. "Estimate" means **nobody has timed it**: no expert has labelled a single item yet,
-so every labelling time is a guess to plan an evening by, not a fact.
+repository. "Estimate" means **nobody timed it** when the table was written. Steps 2 to 5 have
+since been done (72 items, see [LABEL-LOG.md](LABEL-LOG.md)); labelling is closed for this
+version, and steps 6 to 12 are open and not planned.
 
 | # | Step | Command or file | Time |
 |---|---|---|---|
-| 1 | Send the ethics question to the agency's ethics office. The draft is outside the repository, in the owner's documents folder, with placeholders to fill in. The answer is a gate for a public release, not for labelling, so send it first and carry on. | (outside the repository) | Estimate: 30 minutes to edit and send. The wait for an answer is unknown. |
+| 1 | Nothing to do. This step was removed on 2026-11-26 (see "Before any public release" below). The other steps keep their numbers so that references to them still hold. | none | None. |
 | 2 | **DONE 2026-11-25.** The owner settled the guide's five open questions; they are recorded in it as "Owner ruling" lines and the guide is version `1.0`. It stays fixed while labels are collected. | `datasets/patent-chem-v1/GUIDE.md`, `dataset.json` | Estimate: 1 hour. |
 | 3 | Re-pin the changed files, check, commit. | `.venv/bin/python benchmarks/evalbench/build_corpus.py manifest` then `.venv/bin/evalbench validate` | Seconds. |
 | 4 | Label batch 1 of the support items: 60 items (the 40 constructed items and the first block of 20 drawn from stored runs). Task "Support", pass "First pass". | the labelling page, above | Estimate: 1 to 2 hours (1 to 2 minutes an item). |
@@ -175,7 +199,9 @@ Read these before quoting anything.
 
 **About the numbers**
 
-- No expert label exists. There is no performance number.
+- 72 expert labels exist, from one labeller. 16 follow an AI's answer and 3 are known to be
+  wrong (planted unit swaps accepted twice). The figures on them are a pilot reading; the
+  limits are in [LABEL-LOG.md](LABEL-LOG.md) and are printed in the report beside the score.
 - The 40 provisional labels were written by an AI, and two of the verifier's checks were added
   after looking at those same 40 items. Scores against them (precision 0.909, recall 1.000,
   accuracy 0.925) are provisional, pending expert verification, and optimistic by construction.
@@ -224,9 +250,11 @@ Read these before quoting anything.
 - No LLM judge, no second model, no experiment tracker, no PDF or OCR input: out of scope
   (SPEC, "Not in the MVP").
 
-**Before any public release, three gates are still closed** (SPEC decision 8): the
-redistribution check, the ethics office's answer, and a deny-list scan of the full git history
-on the day of release. The repository is private and this branch has not been pushed.
+**Before any public release, two gates are still closed** (SPEC decision 8): the
+redistribution check and a deny-list scan of the full git history on the day of release. A
+third gate, a question to the owner's agency ethics office, was dropped by the owner on
+2026-11-26: this is a personal project on public data, and that question is no longer a gate
+or a step anywhere in these documents. The repository is private.
 
 ## Stage A check (SPEC decision 9, line by line)
 
@@ -243,13 +271,12 @@ fixed and the clone was made again; the table describes the second clone.
 |---|---|---|
 | A clean clone runs `evalbench run` with no credentials and no GPU | MET | In the clone: `evalbench validate` exit 0, `evalbench run` exit 0. No model was loaded and no key was set. |
 | ...and writes valid JSON and HTML reports | MET | The JSON parses and names schema `evalbench.result/1`; `evalbench report` wrote one HTML file. The page itself was rendered in a browser and looked at (the two pictures above). |
-| CI passes schema, checksum, metric and integration tests | NOT MET as written | The steps are in `.github/workflows/tests.yml` and every one of them passed in the second clean clone on Python 3.13. But the branch has never been pushed, so **CI itself has not run it**, and Python 3.11 and 3.12 were not tried locally. |
+| CI passes schema, checksum, metric and integration tests | MET on 2026-11-25 | The branch `evalbench-mvp` was pushed to the private repository at commit 318de0e and the CI run finished with success on Python 3.11, 3.12 and 3.13 (checked again with `gh run list` on 2026-11-26). When this table was first written the line was NOT MET: the steps had only run locally on 3.13. |
 | The labelling page works and saves progress | MET | 24 tests, plus a browser script that presses the real keys, closes the page and reopens it (`label-resumed.png`). |
 | No unverified number appears as a headline result | MET | Result and report keep AI-label scores in a separate, flagged section; README, PROGRESS.md, TRANSFER-CHECK.md and VERIFIER-V3.md now call the old figure provisional; the CI step is named a change detector. |
 | PatentFlow's behaviour is unchanged | MET | `git diff 83b46c3 HEAD -- src/patentflow` is empty; the eight PatentFlow test files are unchanged and pass. |
 
-The one NOT MET line closes when the owner pushes the branch and CI goes green on all three
-Python versions.
+All six lines are met since the push of 2026-11-25.
 
 ## Where things are
 

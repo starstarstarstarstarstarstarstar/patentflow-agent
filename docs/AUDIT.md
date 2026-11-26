@@ -74,10 +74,13 @@ picks passages inside each document. The landscape pipeline has no vector search
 re-ranker. Vector search exists only in the separate art-search tool (`artsearch/vectors.py`,
 `artsearch/search.py`) and, since this branch, in EvalBench's pool builder.
 
-**Verification** (`check_fact`, 147 lines, verifier version 3). Rules, no model:
+**Verification** (`check_fact`, verifier version 4 since 2026-11-25; this audit first described
+version 3, and what changed and what it cost is in
+[evalbench/CHECKER-V4.md](evalbench/CHECKER-V4.md)). Rules, no model:
 the quote must occur in the cited passage; every number, unit and chemical formula of the
 statement must be in the quote; the statement's other words must be in the quote or the
-sentence around it; negation must agree. Verdicts: supported, partial, unsupported,
+sentence around it; negation must agree. In version 4 a formula that is the subject of the
+statement may also come from the sentence around the quote. Verdicts: supported, partial, unsupported,
 invalid_citation.
 
 **What the verifier cannot do**, by its own documentation (`docs/architecture.md`): catch an

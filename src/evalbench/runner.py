@@ -36,6 +36,7 @@ from evalbench.io import (
     sha256_file,
     verify_manifest,
 )
+from evalbench.label_facts import beside_the_score
 from evalbench.labelling import (
     QUESTIONS_FILE,
     RELEVANCE_LABELS_FILE,
@@ -75,6 +76,7 @@ from evalbench.schema import (
     SupportItem,
     SupportLabel,
     SupportLabelRecord,
+    reason_mismatch,
 )
 
 RESULT_SCHEMA = "evalbench.result/1"
@@ -85,6 +87,11 @@ PROVISIONAL_SUPPORT_FILE = "provisional/support_ai_labels.jsonl"
 UNPINNED_DIRS = ("labels", "drafts")
 SUPPORT_LABELS = [label.value for label in SupportLabel]
 UNLABELLED = "unlabelled"
+# The moment the reason/label rule came into force (see `schema.reason_mismatch`). A record
+# made before it with a pair that does not fit is history: it is listed as a NOTE and left
+# alone, because a label file is append-only. A record made after it could not have come
+# from the labelling page, which refuses such a pair, so it is a PROBLEM.
+REASON_RULE_SINCE = datetime(2026, 11, 26, 6, 0, tzinfo=UTC)
 
 
 class RunError(RuntimeError):
@@ -155,6 +162,7 @@ def _check_label_file(
                 f"{rel}: {len(drafts)} expert labels were recorded under a draft guide "
                 f"(first: {drafts[0]}). The guide must be final before judgments are collected."
             )
+    _check_reason_pairs(loaded, rel, records)
     try:
         resolved = resolve(records)
     except LabelFileError as e:
@@ -167,6 +175,31 @@ def _check_label_file(
                 f"{rel}: {len(unknown)} labelled targets do not exist in the dataset "
                 f"(first: {'/'.join(unknown[0][1:])})"
             )
+
+
+def _check_reason_pairs(loaded: Loaded, rel: str, records: Sequence) -> None:
+    """A reason must belong to its label. New records: a problem. Old records: one note."""
+    old: list[str] = []
+    for r in records:
+        if not isinstance(r, SupportLabelRecord):
+            continue  # relevance grades have no reason
+        mismatch = reason_mismatch(r.label, r.reason)
+        if mismatch is None:
+            continue
+        if r.created_at >= REASON_RULE_SINCE:
+            loaded.problems.append(
+                f"{rel}: record {r.record_id} (item {r.item_id}): {mismatch}. "
+                "The labelling page refuses this pair, so this line was not made by it."
+            )
+        else:
+            old.append(f"{r.item_id} {r.label.value} + {r.reason.value}")
+    if old:
+        loaded.notes.append(
+            f"{rel}: {len(old)} records made before the reason rule of "
+            f"{REASON_RULE_SINCE:%Y-%m-%d %H:%M} UTC pair a label with a reason that does not "
+            "belong to it. They are kept as recorded "
+            f"(the file is append-only): {'; '.join(old)}"
+        )
 
 
 def load_dataset(folder: Path | str) -> Loaded:
@@ -606,8 +639,20 @@ def git_state() -> dict[str, str | bool | None]:
     }
 
 
-def run(folder: Path | str, adapter: Adapter, *, k: int = DEFAULT_K) -> dict:
-    """The reproducible tier, as one JSON-ready dictionary."""
+def run(
+    folder: Path | str,
+    adapter: Adapter,
+    *,
+    k: int = DEFAULT_K,
+    label_facts: Path | str | None = None,
+) -> dict:
+    """The reproducible tier, as one JSON-ready dictionary.
+
+    `label_facts` is the small file that says which constructed items carry a planted fault
+    and which labels were AI-led (see `evalbench.label_facts`). Without it the result still
+    holds the expert score, but the report will not print that score: an expert figure is
+    only shown with the controls beside it.
+    """
     clock = time.perf_counter
     started = clock()
     loaded = load_dataset(folder)
@@ -691,6 +736,16 @@ def run(folder: Path | str, adapter: Adapter, *, k: int = DEFAULT_K) -> dict:
                 "disputed_items_left_out": disputed,
                 "error_reasons": error_reasons(loaded.expert_support),
                 "consistency_retest": retest_agreement(loaded.expert_support),
+                # What the report prints next to every expert figure (and without which it
+                # prints none): constructed controls, attention check, AI-led count, limits.
+                "beside_the_score": beside_the_score(
+                    label_facts,
+                    dataset_name=loaded.manifest.name,
+                    dataset_version=loaded.manifest.version,
+                    items=loaded.items,
+                    predicted=predicted,
+                    expert_records=loaded.expert_support,
+                ),
             },
             "provisional_ai": {
                 "provisional": True,

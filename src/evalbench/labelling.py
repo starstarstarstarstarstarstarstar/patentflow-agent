@@ -54,6 +54,7 @@ from evalbench.schema import (
     SupportItem,
     SupportLabel,
     SupportLabelRecord,
+    reason_mismatch,
 )
 
 # --------------------------------------------------------------------------------------
@@ -94,6 +95,20 @@ REASON_KEYS: dict[str, ErrorReason] = {
     "7": ErrorReason.other,
 }
 GRADE_KEYS: dict[str, int] = {"0": 0, "1": 1, "2": 2}
+
+
+def reasons_for(label: SupportLabel) -> tuple[ErrorReason, ...]:
+    """The reasons that belong to a label. The page offers only these; the rest are greyed out.
+
+    reasons_for(invalid_citation) -> (quote_not_in_passage,)
+    reasons_for(partial)          -> every reason except quote_not_in_passage
+    reasons_for(supported)        -> ()   a supported label has no reason
+    """
+    if label is SupportLabel.supported:
+        return ()
+    return tuple(r for r in REASON_KEYS.values() if reason_mismatch(label, r) is None)
+
+
 UNDO_KEY = "Z"
 BACK_KEY = "B"
 
@@ -466,6 +481,12 @@ def make_record(
     )
     try:
         if target[0] == "support":
+            # A reason that does not belong to the label is refused HERE, for every new
+            # record. The schema does not refuse it, so that old lines stay readable
+            # (see `schema.reason_mismatch`).
+            mismatch = reason_mismatch(SupportLabel(answer), reason)
+            if mismatch:
+                raise LabellingError(f"Not saved: {mismatch}.")
             return SupportLabelRecord(item_id=target[1], label=answer, reason=reason, **common)
         return RelevanceLabelRecord(question_id=target[1], doc_id=target[2], grade=answer, **common)
     except ValidationError as e:

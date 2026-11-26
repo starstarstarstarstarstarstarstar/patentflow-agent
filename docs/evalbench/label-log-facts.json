@@ -1,0 +1,30 @@
+{
+  "schema": "evalbench.label_facts/1",
+  "dataset_name": "patent-chem-v1",
+  "dataset_version": "0.1.0",
+  "source": "docs/evalbench/LABEL-LOG.md (sections 1 and 2, and 'Recheck 1: what came back')",
+  "written": "2026-11-26",
+  "clean_items": [
+    "con-E001", "con-E002", "con-E003", "con-E004", "con-E005", "con-E006", "con-E007",
+    "con-E008", "con-E009", "con-E010", "con-E011", "con-E012", "con-E013", "con-E014",
+    "con-E015", "con-E016", "con-E017", "con-E018", "con-E019", "con-E020"
+  ],
+  "planted_fault_items": [
+    "con-E021", "con-E022", "con-E023", "con-E024", "con-E025", "con-E026", "con-E027",
+    "con-E028", "con-E029", "con-E030", "con-E031", "con-E032", "con-E033", "con-E034",
+    "con-E035", "con-E036", "con-E037", "con-E038", "con-E039", "con-E040"
+  ],
+  "attention_read_only_items": [
+    "con-E022", "con-E023", "con-E025", "con-E027", "con-E028", "con-E030"
+  ],
+  "attention_announced_items": ["con-E038", "con-E040"],
+  "attention_not_counted": {
+    "con-E037": "labelled supported where the older AI label says partial; the label log calls it a matter of reading, not a miss"
+  },
+  "ai_led_items": [
+    "con-E003", "con-E021", "con-E024", "con-E026", "con-E029", "con-E031", "con-E032",
+    "con-E033", "con-E034", "con-E035", "con-E036", "con-E039",
+    "sys-1ce75a6200ef", "sys-484dc4041dea", "sys-7435bac96441", "sys-3ad01ac67860"
+  ],
+  "limits": "One labeller, working fast, who accepted planted faults and asked an AI for some answers: these figures show how often the checker agrees with that labeller, and the checker's current rules were designed on seven of the documents the labelled items come from, so they are a pilot reading and not a validated accuracy."
+}

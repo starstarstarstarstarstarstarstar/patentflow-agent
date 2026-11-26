@@ -444,3 +444,80 @@ committed.
 Count the pieces. How many sentences does a reader see? Which cuts are wrong? Now look at
 `_ABBREVIATION` in `verification.py`: which of the wrong cuts does version 4 repair, which does
 it leave, and why was the one it leaves not simply added to the list?
+
+## 15. The page saved a reason that does not belong to the label (2026-11-26)
+
+**What went wrong, in plain English.** A label that is not `supported` needs a reason. The
+guide pairs them: `invalid_citation` means "the quote is not at the cited address", and its
+reason is `quote_not_in_passage`. That reason goes with no other label. The labelling page
+offered all seven reasons after any label and saved whatever was pressed. Five records in the
+real label file carry a pair that does not fit (four items: `con-E038`, `sys-14cf794a7734`,
+`sys-0ac5b1c26efc`, `sys-256602db1132`). The report then counts "quote not in passage" under
+`partial`, which reads as a different kind of error than the one the labeller saw.
+
+**Where.** Nothing checked the pair. `src/evalbench/schema.py`, `SupportLabelRecord._reason_rules`
+checks that a reason is present, not which one. `src/evalbench/labelling.py`, function
+`make_record` (line 450) passed label and reason straight to the record. `ui/evalbench_label.py`,
+function `support_keys`, drew every reason key for every label.
+
+**How it was reproduced.** On a temp dataset, with the rule switched off:
+`session.record(("support", "t01"), SupportLabel.partial, reason=ErrorReason.quote_not_in_passage)`
+wrote a line. No error.
+
+**The failing tests.** `tests/test_evalbench_labelling.py`:
+`test_session_refuses_a_reason_that_does_not_belong_and_writes_nothing`,
+`test_page_greys_out_the_reasons_that_do_not_belong`, `test_reasons_offered_for_each_label_by_hand`;
+and four in `tests/test_evalbench_reason_rule.py`. With the rule switched off, 7 fail.
+
+**The fix.** One function says whether a pair fits: `reason_mismatch` in
+`src/evalbench/schema.py` (line 125). It is used in three places. `make_record`
+(`labelling.py` line 487) refuses the pair before a record exists. The page greys out the keys
+that do not fit (`ui/evalbench_label.py` line 212, `reasons_for` in `labelling.py` line 100).
+`evalbench validate` (`_check_reason_pairs`, `runner.py` line 180) reports a mismatched record
+made after the rule as a PROBLEM.
+
+**Why the rule is not inside the record itself.** That would be the shortest fix: three lines
+in `_reason_rules`. But the label file is append-only, and it already holds five lines that
+break the rule. A record that refuses to load them would make the whole file unreadable, and
+"fix the old lines" is exactly what an append-only file forbids. So the old lines are listed
+in one NOTE by `evalbench validate` and left as the labeller made them. The dividing line is a
+time, `REASON_RULE_SINCE` in `runner.py` (line 94).
+
+**Exercise.** Read `reason_mismatch`. It returns `None` when the reason is `None`. Write down
+which records that lets through (think of a `supported` label, and of an AI-written label).
+Then find the rule in `SupportLabelRecord._reason_rules` that already stops an expert from
+leaving the reason out. Why is it better that each rule lives in one place only?
+
+## 16. An expert score that looked like a result on its own (2026-11-26)
+
+**What went wrong, in plain English.** Not a crash: a page that was true line by line and
+still misleading. The report printed "accuracy 65.3%" against expert labels, and the facts
+that tell a reader how far to trust those labels (the labeller missed planted faults, 16 labels
+followed an AI's answer) were in another document, `LABEL-LOG.md`. A figure travels; the
+document beside it does not.
+
+**Where.** `src/evalbench/report.py`, function `section_expert`: it printed the score block
+whenever the result had an expert score.
+
+**How it was reproduced.** `evalbench run` then `evalbench report` on the real dataset: the
+expert section held the figures and no word about the labels.
+
+**The failing test.** `tests/test_evalbench_beside_score.py`,
+`test_expert_figures_are_withheld_when_the_result_has_no_block` (seen to fail first with
+"expert figure 95% with no controls block in the section"), and
+`test_real_report_shows_no_expert_figure_alone`.
+
+**The fix.** `evalbench run` works out three things and writes them into the result
+(`beside_the_score` in `src/evalbench/label_facts.py`, line 99): what the checker does on
+faults planted on purpose (no human label needed), what the labeller did on the same planted
+faults, and how many labels were AI-led. `section_expert` prints them above the scores
+(`beside_block`, `report.py` line 414). If the result does not carry them, the section prints
+no figure at all (`report.py` line 513) and says why.
+
+**Three older tests had to change.** They rendered an expert figure with nothing beside it,
+which is what the new rule forbids. They now run with a facts file for the test dataset
+(`scored` in `tests/test_evalbench_report.py`); what they assert is unchanged.
+
+**Exercise.** `docs/evalbench/label-log-facts.json` holds lists of item ids and no counts.
+The counts ("0 of 6", "16 of 72") are worked out on every run. What could go wrong if the
+file held the counts instead, and somebody later corrected a label?

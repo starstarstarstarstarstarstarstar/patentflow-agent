@@ -14,6 +14,10 @@ Rules the page keeps, each one there to stop a reader taking away a false statem
 3. Scores against AI-written labels sit in their own box, titled PROVISIONAL, after the
    expert sections. Recorded runs sit in another. Neither is ever merged into a headline.
 4. A recorded run made with the mock model shows no score at all.
+5. No expert figure stands alone. Right above the expert scores the page prints what the
+   checker does on planted faults (known by construction, no human label), how the labeller
+   did on the same planted faults, how many labels were AI-led, and one sentence of limits.
+   A result that does not carry those gets no expert figure at all: the cells say so in words.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from evalbench.runner import AWAITING
 UNDEFINED = "undefined: nothing to measure"
 NOT_MEASURED = "not measured"
 MOCK_HIDDEN = "not shown: mock model"
+WITHHELD = "not shown: nothing recorded to read beside it"
 SMALL_SAMPLE = 30  # under this many items an interval is too wide to read the point value alone
 
 CSS = """
@@ -77,6 +82,9 @@ dl.facts dt { color: var(--muted); } dl.facts dd { margin:0; overflow-wrap:anywh
 details { margin: 8px 0; } summary { cursor:pointer; color: var(--accent); }
 code { font-size:.86rem; overflow-wrap:anywhere; }
 h1, h2, h3, p, li { overflow-wrap: anywhere; }
+.beside { border:2px solid var(--accent); border-radius:8px; padding:4px 16px 12px;
+  margin:14px 0 18px; }
+.beside h3 { margin-top: 14px; }
 .banner { border:2px solid var(--stale-line); background:var(--stale-bg); border-radius:8px;
   padding:12px 16px; font-weight:700; margin: 0 0 12px; }
 @media (max-width: 640px) { dl.facts { grid-template-columns: minmax(0, 1fr); gap:0; }
@@ -174,8 +182,10 @@ def section_about(result: Mapping | None) -> str:
         "invisible to it. A document nobody judged is unknown, never a miss.</li>",
         "<li>A value that does not exist is written in words. Nothing on this page is a zero "
         "unless something was measured and came out as zero.</li>",
-        "<li>Only the section titled EXPERT-VERIFIED holds validated results. The PROVISIONAL and "
-        "RECORDED sections are kept apart on purpose and are never merged into it.</li></ul>",
+        "<li>Only the section titled EXPERT-VERIFIED holds figures measured against an expert's "
+        "labels, and it prints them only together with what is known about those labels. The "
+        "PROVISIONAL and RECORDED sections are kept apart on purpose and are never merged into "
+        "it.</li></ul>",
     ]
     if result is None:
         out.append(
@@ -391,9 +401,108 @@ def _retest(retest: Mapping | None, missing: str) -> str:
     return "".join(out)
 
 
+def of(part: int, whole: int) -> str:
+    """'18 of 20': a count out of a count. Never a percentage: with 6 or 20 items a
+    percentage would look more exact than it is."""
+    return f"{part:,} of {whole:,}"
+
+
+def _ids(item_ids: Sequence[str]) -> str:
+    return ", ".join(f"<code>{escape(i)}</code>" for i in item_ids)
+
+
+def beside_block(block: Mapping | None) -> str | None:
+    """The controls printed beside the expert score, or None when the result has none.
+
+    None is a decision, not a gap: the caller then prints no expert figure.
+    """
+    if not block or block.get("status") != "recorded":
+        return None
+    c, a, ai = block["constructed_controls"], block["attention_check"], block["ai_led_labels"]
+    passed = (
+        f' <span class="muted">passed anyway: {_ids(c["planted_passed"])}</span>'
+        if c["planted_passed"]
+        else ""
+    )
+    wrong = (
+        f' <span class="flag">{len(a["known_wrong_labels"])} LABELS KNOWN TO BE WRONG</span> '
+        f'<span class="muted">still in the key the scores below use: '
+        f"{_ids(a['known_wrong_labels'])}</span>"
+        if a["known_wrong_labels"]
+        else ""
+    )
+    out = [
+        '<div id="beside-the-score" class="beside">',
+        "<h3>Read these beside the expert score</h3>",
+        "<p>The expert score below says how often the system agrees with one labeller. These "
+        "rows say what is known without that labeller, and how far the labeller can be "
+        "relied on.</p>",
+        "<h3>Constructed controls: the system, on faults planted on purpose</h3>",
+        table(
+            ["Check", "Result", "Measured against"],
+            [
+                [
+                    "Clean constructed items the system passes",
+                    of(c["clean_passed"], c["clean_total"]),
+                    escape(c["measured_against"]),
+                ],
+                [
+                    "Planted faults the system rejects",
+                    of(c["planted_rejected"], c["planted_total"]) + passed,
+                    escape(c["measured_against"]),
+                ],
+            ],
+            numeric=(),
+        ),
+        "<h3>Labeller attention check: the labeller, on the same planted faults</h3>",
+        table(
+            ["Check", "Result", "Measured against"],
+            [
+                [
+                    "Faults only reading can find, caught in the first pass",
+                    of(a["read_only_caught_first_pass"], a["read_only_total"]),
+                    escape(a["measured_against"]),
+                ],
+                [
+                    "The same faults, caught in the label used today (after any second look)",
+                    of(a["read_only_caught_final"], a["read_only_total"]) + wrong,
+                    escape(a["measured_against"]),
+                ],
+                [
+                    "Faults the labelling page itself announces, caught",
+                    of(a["announced_caught_final"], a["announced_total"]),
+                    escape(a["measured_against"]),
+                ],
+                [
+                    "AI-led labels: the labeller asked an AI what to answer, then labelled",
+                    of(ai["count"], ai["of_labelled_items"]),
+                    "the label log; these labels are an AI's reading confirmed by the expert",
+                ],
+            ],
+            numeric=(),
+        ),
+    ]
+    for item_id, why in a["not_counted"].items():
+        out.append(
+            f'<p class="muted">Left out of the attention check: <code>{escape(item_id)}</code> '
+            f"({escape(why)}).</p>"
+        )
+    out.append(f'<p class="note"><strong>Limits.</strong> {escape(block["limits"])}</p>')
+    out.append(
+        f'<p class="muted">Source of the item lists: {escape(block["source"])}, written '
+        f"{escape(block['written'])}. Every count is worked out from the label file and the "
+        "system's verdicts when the result is made.</p>"
+    )
+    # The closing comment lets a test cut this block out whole.
+    out.append("</div><!--beside-->")
+    return "".join(out)
+
+
 def section_expert(result: Mapping | None) -> str:
     out = [
-        '<section id="expert"><span class="tag">Validated results</span>',
+        # The tag says what the figures are measured AGAINST. It does not say "validated":
+        # how far the labels can be trusted is what the block beside the score is for.
+        '<section id="expert"><span class="tag">Measured against expert labels</span>',
         "<h2>EXPERT-VERIFIED results: citation verification</h2>",
     ]
     if result is None:
@@ -401,11 +510,29 @@ def section_expert(result: Mapping | None) -> str:
     block = result["citation_verification"]["expert"]
     scored = bool(block.get("n"))
     missing = block.get("reason") or AWAITING
-    if scored:
+    beside = beside_block(block.get("beside_the_score")) if scored else None
+    if scored and beside is None:
+        # There IS an expert score in the result, and nothing to read beside it. The score
+        # is not printed. From here on the section is drawn as if nothing had been scored,
+        # with words in every cell that say why.
+        why = (block.get("beside_the_score") or {}).get("reason") or (
+            "this result file was written before the controls were recorded"
+        )
+        out.append(
+            f'<p class="note"><strong>Expert figures are not shown.</strong> {block["n"]} items '
+            "have an expert label and a score exists in the result file, but the result does "
+            "not carry the constructed controls, the labeller attention check and the limits "
+            f"that must stand beside it. Reason: {escape(why)}. Run <code>evalbench run</code> "
+            "with a label facts file for this dataset.</p>"
+        )
+        block = {"disputed_items_left_out": block.get("disputed_items_left_out")}
+        scored, missing = False, WITHHELD
+    elif scored:
         out.append(
             "<p>The system's support verdict on each item, against the label an expert gave it. "
             "Only labels the expert verified or adjudicated are used.</p>"
         )
+        out.append(beside)
     else:
         out.append(
             f'<p class="note">No expert label exists for this dataset yet. Every cell below reads '

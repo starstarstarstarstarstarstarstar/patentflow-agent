@@ -812,3 +812,55 @@ def test_no_draft_or_demo_label_is_in_the_real_dataset():
         path = DATASET / "labels" / name
         if path.is_file():
             assert all(not r.guide_version.endswith("-draft") for r in read_jsonl(path, model))
+
+
+# ---- a reason must belong to its label (rule of 2026-11-26) ---------------------------------
+
+
+def test_reasons_offered_for_each_label_by_hand():
+    only = ErrorReason.quote_not_in_passage
+    assert lab.reasons_for(SupportLabel.supported) == ()
+    assert lab.reasons_for(SupportLabel.invalid_citation) == (only,)
+    for label in (SupportLabel.partial, SupportLabel.unsupported):
+        offered = lab.reasons_for(label)
+        assert only not in offered and len(offered) == len(ErrorReason) - 1
+
+
+def test_session_refuses_a_reason_that_does_not_belong_and_writes_nothing(tiny):
+    s = session_at(tiny, DAY0)
+    with pytest.raises(lab.LabellingError, match="takes the reason 'quote_not_in_passage' only"):
+        s.record(t("t01"), SupportLabel.invalid_citation, reason=ErrorReason.over_generalised)
+    with pytest.raises(lab.LabellingError, match="belongs to the label 'invalid_citation' only"):
+        s.record(t("t01"), SupportLabel.partial, reason=ErrorReason.quote_not_in_passage)
+    with pytest.raises(lab.LabellingError, match="belongs to the label 'invalid_citation' only"):
+        s.record(t("t01"), SupportLabel.unsupported, reason=ErrorReason.quote_not_in_passage)
+    assert not lab.labels_path(tiny, "support").exists()  # three refusals, no line written
+    # The two pairs that do fit are saved as before.
+    s.record(t("t01"), SupportLabel.invalid_citation, reason=ErrorReason.quote_not_in_passage)
+    s.record(t("t02"), SupportLabel.unsupported, reason=ErrorReason.wrong_entity)
+    assert len(support_records(tiny)) == 2
+
+
+def reason_buttons(at: AppTest) -> dict[str, bool]:
+    """reason name -> can it be pressed? Read off the page after a non-supported label."""
+    names = {r.value for r in ErrorReason}
+    return {b.label: not b.disabled for b in at.button if b.label in names}
+
+
+def test_page_greys_out_the_reasons_that_do_not_belong(monkeypatch, tiny):
+    at = run_page(monkeypatch, tiny)
+    next(b for b in at.button if b.label == "invalid_citation").click().run()
+    assert not at.exception
+    can = reason_buttons(at)
+    assert len(can) == len(ErrorReason)  # every reason stays on screen, in its place
+    assert [name for name, ok in can.items() if ok] == ["quote_not_in_passage"]
+    next(b for b in at.button if b.label == "quote_not_in_passage").click().run()
+    assert [(r.label.value, r.reason.value) for r in support_records(tiny)] == [
+        ("invalid_citation", "quote_not_in_passage")
+    ]
+
+    next(b for b in at.button if b.label == "partial").click().run()
+    can = reason_buttons(at)
+    assert can["quote_not_in_passage"] is False
+    assert all(ok for name, ok in can.items() if name != "quote_not_in_passage")
+    assert len(support_records(tiny)) == 1  # choosing a label alone saves nothing

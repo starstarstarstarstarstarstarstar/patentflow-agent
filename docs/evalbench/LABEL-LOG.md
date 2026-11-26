@@ -188,3 +188,17 @@ Read as supported against not supported:
 
 **Status: usable with the limits above stated beside every figure. No further labelling is
 planned for this version.**
+
+## What was built from this log (2026-11-26)
+
+- Proposal 1 (retest all 60) is dropped: the owner closed labelling for this version.
+- Proposal 2 is built. `evalbench report` prints the constructed controls, the attention check
+  and the count of AI-led labels above every expert figure, and prints no expert figure without
+  them. The item lists come from `label-log-facts.json`, beside this file; the counts are
+  worked out from the label file on every run.
+- Proposal 3 is built. The page and `evalbench validate` refuse a reason that does not belong
+  to the label for new records. The five older records with such a pair (four items, named
+  above) are listed in a note by `evalbench validate` and are unchanged.
+- `evalbench run` on 2026-11-26, checker version 4: n = 72, accuracy 0.653 (Wilson 95%: 0.538
+  to 0.752); for `supported`, precision 40 of 41 (0.874 to 0.996), recall 40 of 50 (0.670 to
+  0.888). Measured against `expert` labels, with every limit above.

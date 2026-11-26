@@ -208,8 +208,9 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
   a topic), never patentability.
 - Labelling is done in a personal capacity on public data. The README says the labels are the
   author's own judgments and not USPTO determinations.
-- Three gates before the repository is public: a deny-list scan of the full git history, the
-  redistribution check, and the owner's answer from their agency's ethics office.
+- Two gates before the repository is public: a deny-list scan of the full git history and the
+  redistribution check. (A third gate was dropped by the owner on 2026-11-26; see the README,
+  "Before any public release".)
 
 **9. Finish lines.**
 
