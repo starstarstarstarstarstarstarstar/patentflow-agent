@@ -555,3 +555,35 @@ either of them asks the question.
 into the schema. Write down what `schema_keys` returns for
 `{"properties": {"text": {"type": "string", "maxLength": 10}}}`, then check it in a Python
 shell.
+
+## 18. The second try could not succeed, because it was the same request (2026-11-26)
+
+**Cause, in plain English.** The relevance judge asks the model about one part of a document
+and, when no usable answer comes back, asks once more. The first version asked the second time
+with exactly the same request. The model runs at temperature 0 with a fixed seed, which means
+the same request gives the same answer every time. The answer that failed was a long sentence
+cut off at the token limit, so the JSON never closed. Asked again the same way, it was cut off
+at the same word. A retry that changes nothing is not a retry.
+
+**Where.** `src/evalbench/relevance_judge.py`, function `_ask`, the loop
+`for _ in range(2):` (now `for room in (max_tokens, max_tokens * 3):`).
+
+**How it was reproduced.** It showed in the real run: `var/evalbench/relevance_judge/failures.jsonl`
+held one document with "the answer does not fit RelevanceAnswer" and the first 200 characters
+of an answer that stops mid-sentence. In a test it is reproduced with a scripted model that
+fails on its first request only.
+
+**The failing test.** `tests/test_evalbench_relevance_judge.py`,
+`test_an_answer_cut_off_is_asked_again_with_more_room_not_the_same_way_twice`. Seen to fail
+with `[250, 250]`: both requests had 250 tokens of room.
+
+**The fix.** The second try gets three times the room (750 tokens). Only if that fails too is
+the part cut in two. The support judge already did this (`judge.py`, `judge_item`); the new
+judge had not copied it.
+
+**What it did not change.** No rule about what a grade means. Pairs judged before the fix were
+not judged again; the document that had failed was judged on the next start of the run, which
+skips what is finished.
+
+**Exercise.** Why would the same retry be reasonable for a model running at temperature 0.8?
+What would you log to tell "cut off at the limit" apart from "the server was down"?

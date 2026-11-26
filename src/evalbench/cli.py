@@ -172,6 +172,22 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"gap to retest {judge['c2_gap_to_retest']}"
         )
     print(f"retrieval {result['retrieval']['status']}")
+    prov = result["retrieval_provisional"]
+    if prov["retrievers"]:
+        # Said on a line of its own, with its kind in it, so nobody reads it as the line above.
+        means = ", ".join(
+            f"{name} {data['summary']['mean_recall']:.3f}"
+            if data["summary"]["mean_recall"] is not None
+            else f"{name} undefined"
+            for name, data in prov["retrievers"].items()
+        )
+        print(
+            f"retrieval PROVISIONAL AI, uncalibrated judge, not a result: mean pooled "
+            f"Recall@{prov['k']} {means}; {prov['judge']['pairs_judged']} of "
+            f"{prov['judge']['pairs_in_pools']} pooled pairs judged"
+        )
+    else:
+        print(f"retrieval PROVISIONAL AI: {prov['status']}")
     print(f"written   {path}")
     return 0
 

@@ -18,6 +18,7 @@ Three rules shape the result file, and each is there to stop a false statement:
 from __future__ import annotations
 
 import json
+import random
 import subprocess
 import time
 from collections import Counter
@@ -67,6 +68,7 @@ from evalbench.pools import (
     read_index,
 )
 from evalbench.questions import check_questions
+from evalbench.relevance_judge import NO_CALIBRATION
 from evalbench.schema import (
     CorpusDocument,
     DatasetManifest,
@@ -87,6 +89,10 @@ PROVISIONAL_SUPPORT_FILE = "provisional/support_ai_labels.jsonl"
 # The LLM judge's labels (see `evalbench.judge`). A file of its own, on purpose: the judge is
 # a second AI labeller, and an item may hold one live AI record per file, not two in one.
 JUDGE_SUPPORT_FILE = "provisional/support_judge_labels.jsonl"
+# The relevance judge's grades (see `evalbench.relevance_judge`). AI records only. They feed
+# the block `retrieval_provisional` and nothing else: the expert block `retrieval` reads
+# `labels/relevance.jsonl` and never this file.
+RELEVANCE_JUDGE_FILE = "provisional/relevance_judge_labels.jsonl"
 # Folders the manifest does not pin: labels grow with every judgment, drafts are not released.
 UNPINNED_DIRS = ("labels", "drafts")
 SUPPORT_LABELS = [label.value for label in SupportLabel]
@@ -124,6 +130,7 @@ class Loaded:
     provisional_support: list[SupportLabelRecord] = field(default_factory=list)
     judge_support: list[SupportLabelRecord] = field(default_factory=list)
     relevance: list[RelevanceLabelRecord] = field(default_factory=list)
+    judge_relevance: list[RelevanceLabelRecord] = field(default_factory=list)
     problems: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
@@ -303,6 +310,14 @@ def load_dataset(folder: Path | str) -> Loaded:
     _check_label_file(
         loaded, RELEVANCE_LABELS_FILE, loaded.relevance, LabelerKind.expert, pool_targets
     )
+    loaded.judge_relevance = _read(loaded, RELEVANCE_JUDGE_FILE, RelevanceLabelRecord)
+    _check_label_file(
+        loaded, RELEVANCE_JUDGE_FILE, loaded.judge_relevance, LabelerKind.ai, pool_targets
+    )
+    try:
+        resolve([*loaded.relevance, *loaded.judge_relevance])
+    except LabelFileError as e:
+        loaded.problems.append(f"{RELEVANCE_LABELS_FILE} + {RELEVANCE_JUDGE_FILE}: {e}")
     try:
         # Read together as well: a record id used in both files would make one item ambiguous.
         resolve([*loaded.expert_support, *loaded.provisional_support])
@@ -342,6 +357,7 @@ def _counts(loaded: Loaded) -> dict[str, int]:
         "provisional_support_records": len(loaded.provisional_support),
         "judge_support_records": len(loaded.judge_support),
         "expert_relevance_records": len(loaded.relevance),
+        "judge_relevance_records": len(loaded.judge_relevance),
     }
 
 
@@ -587,7 +603,98 @@ RECALL_DEFINITION = (
 )
 
 
-def score_retrieval(loaded: Loaded, adapter: Adapter, k: int) -> dict:
+class _Rankings:
+    """Each retriever's top k for each question, fetched once and kept.
+
+    WHY a class: the expert block and the provisional block score the SAME rankings against
+    two different sets of grades. Fetching them once makes that plain, and saves the time.
+    """
+
+    def __init__(self, loaded: Loaded, adapter: Adapter, k: int) -> None:
+        self._loaded, self._adapter, self._k = loaded, adapter, k
+        self._known = {d.doc_id for d in loaded.corpus}
+        self._kept: dict[tuple[str, str], object] = {}
+
+    def get(self, question: QuestionItem, retriever: str):
+        """The ranking, or the `RetrieverSkipped` that says why there is none."""
+        key = (retriever, question.item_id)
+        if key not in self._kept:
+            try:
+                ranked = self._adapter.retrieve(question, retriever, self._k)
+            except RetrieverSkipped as e:
+                self._kept[key] = e
+            else:
+                problems = check_ranking(ranked, self._known, self._k)
+                if problems:
+                    raise RunError("; ".join(problems))
+                self._kept[key] = ranked
+        return self._kept[key]
+
+
+def _retriever_blocks(
+    loaded: Loaded,
+    adapter: Adapter,
+    k: int,
+    rankings: _Rankings,
+    grades_by_question: Mapping[str, Mapping[str, int]],
+    *,
+    unscored: str,
+) -> tuple[dict[str, dict], dict[str, list]]:
+    """Pooled Recall@K of every retriever against ONE set of grades.
+
+    The caller chooses the grades: the expert's, or the AI judge's. This function cannot
+    mix them because it is handed one mapping. Returns the blocks for the result, and the
+    raw per-question scores for a caller that wants to add an interval.
+    """
+    current = set(loaded.current_pools)
+    retrievers: dict[str, dict] = {}
+    raw: dict[str, list] = {}
+    for name in adapter.retrievers():
+        per_question = []
+        scores = []
+        for q in loaded.questions:
+            if q.item_id not in current:
+                per_question.append(
+                    {"question_id": q.item_id, "status": "no current pool", "recall": None}
+                )
+                continue
+            ranked = rankings.get(q, name)
+            if isinstance(ranked, RetrieverSkipped):
+                # Not scored for this question, and not counted as a zero either.
+                per_question.append(
+                    {
+                        "question_id": q.item_id,
+                        "status": "retriever skipped",
+                        "reason": str(ranked),
+                        "recall": None,
+                    }
+                )
+                continue
+            grades = grades_by_question.get(q.item_id, {})
+            score = pooled_recall_at_k(ranked.doc_ids, grades, k)
+            scores.append(score)
+            per_question.append(
+                {
+                    "question_id": q.item_id,
+                    "status": "scored" if score.recall is not None else unscored,
+                    "pool_size": len(load_pool(loaded.folder, q.item_id)),
+                    "judged_in_pool": len(grades),
+                    **asdict(score),
+                }
+            )
+        retrievers[name] = {
+            "config": adapter.retriever_config(name),
+            "summary": asdict(summarise_recall(scores)),
+            "per_question": per_question,
+        }
+        raw[name] = scores
+    return retrievers, raw
+
+
+def score_retrieval(
+    loaded: Loaded, adapter: Adapter, k: int, rankings: _Rankings | None = None
+) -> dict:
+    """The EXPERT retrieval block. Reads expert relevance labels and nothing else."""
     out: dict = {"k": k, "definition": RECALL_DEFINITION, "retrievers_not_built": {}}
     if loaded.questions_state != "frozen":
         return {
@@ -602,56 +709,153 @@ def score_retrieval(loaded: Loaded, adapter: Adapter, k: int) -> dict:
     for target, r in expert_only(resolve(loaded.relevance)).items():
         grades_by_question.setdefault(target[1], {})[target[2]] = int(r.value)
 
-    known = {d.doc_id for d in loaded.corpus}
-    current = set(loaded.current_pools)
-    retrievers: dict[str, dict] = {}
-    for name in adapter.retrievers():
-        per_question = []
-        scores = []
-        for q in loaded.questions:
-            if q.item_id not in current:
-                per_question.append(
-                    {"question_id": q.item_id, "status": "no current pool", "recall": None}
-                )
-                continue
-            try:
-                ranked = adapter.retrieve(q, name, k)
-            except RetrieverSkipped as e:
-                # Not scored for this question, and not counted as a zero either.
-                per_question.append(
-                    {
-                        "question_id": q.item_id,
-                        "status": "retriever skipped",
-                        "reason": str(e),
-                        "recall": None,
-                    }
-                )
-                continue
-            problems = check_ranking(ranked, known, k)
-            if problems:
-                raise RunError("; ".join(problems))
-            grades = grades_by_question.get(q.item_id, {})
-            score = pooled_recall_at_k(ranked.doc_ids, grades, k)
-            scores.append(score)
-            per_question.append(
-                {
-                    "question_id": q.item_id,
-                    "status": "scored" if score.recall is not None else AWAITING,
-                    "pool_size": len(load_pool(loaded.folder, q.item_id)),
-                    "judged_in_pool": len(grades),
-                    **asdict(score),
-                }
-            )
-        retrievers[name] = {
-            "config": adapter.retriever_config(name),
-            "summary": asdict(summarise_recall(scores)),
-            "per_question": per_question,
-        }
+    rankings = rankings or _Rankings(loaded, adapter, k)
+    retrievers, _ = _retriever_blocks(
+        loaded, adapter, k, rankings, grades_by_question, unscored=AWAITING
+    )
     any_grade = any(grades_by_question.values())
     return {
         **out,
         "status": "scored" if any_grade else AWAITING,
         "reason": None if any_grade else "no expert relevance judgment exists yet",
+        "questions": len(loaded.questions),
+        "pools": pool_completeness(loaded),
+        "retrievers": retrievers,
+    }
+
+
+# ---------------------------------------------------------------------------------------
+# Retrieval against the AI judge's grades: provisional, and kept in a block of its own
+# ---------------------------------------------------------------------------------------
+
+PROVISIONAL_RETRIEVAL_WARNING = (
+    "Scored against grades given by an LLM judge that nobody has checked, on AI-written, "
+    "unreviewed questions. Never a headline result, never shown in the expert section, "
+    "never mixed into an expert figure."
+)
+NO_GRADE_2 = "undefined: the judge graded no pooled document 2"
+MEAN_INTERVAL_RESAMPLES = 2000
+MEAN_INTERVAL_SEED = 20261126
+
+
+def _mean_interval(values: Sequence[float]) -> list[float] | None:
+    """A 95% interval for a mean over questions, by bootstrap: draw the same number of
+    questions again and again, with replacement, and see how far the mean moves. The seed is
+    fixed so the interval is the same on every run. None under two questions."""
+    if len(values) < 2:
+        return None
+    rng = random.Random(MEAN_INTERVAL_SEED)
+    means = sorted(
+        sum(values[rng.randrange(len(values))] for _ in values) / len(values)
+        for _ in range(MEAN_INTERVAL_RESAMPLES)
+    )
+    return [means[int(0.025 * (len(means) - 1))], means[int(0.975 * (len(means) - 1))]]
+
+
+def _evidence_check(loaded: Loaded, grades: Mapping[str, Mapping[str, int]]) -> dict:
+    """What the judge gave the documents each question was WRITTEN from.
+
+    Every required fact of a question quotes a document, so by the way the question was made
+    that document should be a grade 2. The questions were written by an AI and no expert
+    reviewed them, so this is one AI agreeing with another. It can show a judge that is
+    plainly broken. It is not a calibration.
+    """
+    pairs = sorted(
+        {
+            (q.item_id, e.doc_id)
+            for q in loaded.questions
+            for f in q.required_facts
+            for e in f.evidence
+        }
+    )
+    graded = [(qid, doc, grades.get(qid, {}).get(doc)) for qid, doc in pairs]
+    judged = [g for _, _, g in graded if g is not None]
+    return {
+        "what": (
+            "grades the judge gave the documents the questions quote as evidence; agreement "
+            "between two AIs, not a calibration"
+        ),
+        "evidence_pairs": len(pairs),
+        "judged": len(judged),
+        "not_in_a_pool": sorted(f"{qid}/{doc}" for qid, doc, g in graded if g is None),
+        "graded_2": sum(1 for g in judged if g == 2),
+        "graded_2_interval": _interval(
+            wilson_interval(sum(1 for g in judged if g == 2), len(judged))
+        ),
+        "graded_1": sum(1 for g in judged if g == 1),
+        "graded_0": sum(1 for g in judged if g == 0),
+        "not_graded_2": sorted(
+            f"{qid}/{doc}" for qid, doc, g in graded if g is not None and g != 2
+        ),
+    }
+
+
+def score_retrieval_provisional(
+    loaded: Loaded, adapter: Adapter, k: int, rankings: _Rankings | None = None
+) -> dict:
+    """Pooled Recall@K against the AI relevance judge's grades. Provisional, always.
+
+    Reads `RELEVANCE_JUDGE_FILE` and no expert label. Its output goes under the result key
+    `retrieval_provisional`; the expert block `retrieval` is built by `score_retrieval` from
+    other records and is not touched here.
+    """
+    out: dict = {
+        "provisional": True,
+        "measured_against": "provisional AI",
+        "warning": PROVISIONAL_RETRIEVAL_WARNING,
+        "questions_note": "AI-written, unreviewed questions",
+        "label_file": RELEVANCE_JUDGE_FILE,
+        "k": k,
+        "definition": RECALL_DEFINITION,
+    }
+    grades: dict[str, dict[str, int]] = {}
+    live = [r.deciding for r in resolve(loaded.judge_relevance).values() if r.deciding]
+    for record in live:
+        grades.setdefault(record.question_id, {})[record.doc_id] = int(record.grade)
+    if loaded.questions_state != "frozen" or not live:
+        return {
+            **out,
+            "status": "no relevance judge grades",
+            "reason": "no relevance judge has been run on this dataset's pools",
+            "judge": None,
+            "retrievers": None,
+        }
+    rankings = rankings or _Rankings(loaded, adapter, k)
+    retrievers, raw = _retriever_blocks(loaded, adapter, k, rankings, grades, unscored=NO_GRADE_2)
+    for name, scores in raw.items():
+        summary = retrievers[name]["summary"]
+        recalls = [s.recall for s in scores if s.recall is not None]
+        hits = sum(s.hits for s in scores)
+        known = sum(s.known_relevant for s in scores)
+        summary["mean_recall_interval"] = _mean_interval(recalls)
+        # The same thing counted over documents instead of averaged over questions.
+        summary["hits"] = hits
+        summary["known_relevant"] = known
+        summary["micro_recall"] = hits / known if known else None
+        summary["micro_recall_interval"] = _interval(wilson_interval(hits, known))
+    in_pools = sum(len(load_pool(loaded.folder, qid)) for qid in loaded.current_pools)
+    counts = Counter(g for by_doc in grades.values() for g in by_doc.values())
+    return {
+        **out,
+        "status": "scored against provisional AI grades",
+        "reason": None,
+        "interval_method": (
+            f"mean recall: percentile bootstrap over the questions, {MEAN_INTERVAL_RESAMPLES} "
+            "resamples, fixed seed; counts: Wilson score interval"
+        ),
+        "judge": {
+            "labeler_ids": sorted({r.labeler_id for r in live}),
+            "calibration": {
+                "status": "not calibrated",
+                "possible": False,
+                "reason": NO_CALIBRATION,
+            },
+            "pairs_in_pools": in_pools,
+            "pairs_judged": len(live),
+            "judged_share": len(live) / in_pools if in_pools else None,
+            "grade_counts": {str(g): counts.get(g, 0) for g in (0, 1, 2)},
+            "evidence_documents": _evidence_check(loaded, grades),
+        },
         "questions": len(loaded.questions),
         "pools": pool_completeness(loaded),
         "retrievers": retrievers,
@@ -772,7 +976,12 @@ def run(
         if r.status is LabelStatus.expert_disputed
     )
 
-    retrieval = score_retrieval(loaded, adapter, k)
+    # One set of rankings, scored twice: against the expert's grades (the block `retrieval`)
+    # and against the AI judge's grades (the block `retrieval_provisional`). Two blocks, so
+    # a reader of the file can never take one for the other.
+    rankings = _Rankings(loaded, adapter, k) if loaded.questions_state == "frozen" else None
+    retrieval = score_retrieval(loaded, adapter, k, rankings)
+    retrieval_provisional = score_retrieval_provisional(loaded, adapter, k, rankings)
     t_retrieved = clock()
 
     manifest = loaded.manifest
@@ -836,6 +1045,7 @@ def run(
             },
         },
         "retrieval": retrieval,
+        "retrieval_provisional": retrieval_provisional,
         "required_fact_recall": {
             "status": "not part of the reproducible tier",
             "reason": "needs a system's full answer to each question, which needs a model",

@@ -26,6 +26,11 @@ THE RULES BELOW WERE FIXED BEFORE THE JUDGE SAW ANY POOLED PAIR (2026-11-26):
       missing or is not in the document is recorded as 1 for that part, and the note says so.
   R4. A part the model cannot answer twice is cut in two and each half is judged. A half
       that still gets no answer leaves the pair unjudged; it is never guessed.
+
+CHANGED DURING THE FIRST RUN (2026-11-26), and only this: the second try of R4 now gets three
+times the room for its answer. One document had failed because the model's answer was cut
+off at the token limit, and the identical second request was cut off the same way. No rule
+about what a grade means was touched. Pairs judged before the change were not judged again.
 """
 
 from __future__ import annotations
@@ -188,16 +193,19 @@ def _ask(
     """One part, asked once and once more; then cut in two (rule R4). Raises `LLMError`
     when a half still gets no answer."""
     system, user = build_messages(question_text, document, part_text, part, of, guide)
-    for _ in range(2):
+    # WHY the second try gets three times the room: the usual failure is an answer cut off at
+    # the token limit, so the JSON never closes. At temperature 0 the same request returns
+    # the same cut-off answer, so asking the same way twice cannot help.
+    for room in (max_tokens, max_tokens * 3):
         try:
-            return [client.complete(system, user, RelevanceAnswer, max_tokens)]
+            return [client.complete(system, user, RelevanceAnswer, room)]
         except LLMError:
             continue
     middle = len(part_text) // 2
     answers = []
     for half in (part_text[:middle], part_text[middle:]):
         system, user = build_messages(question_text, document, half, part, of, guide)
-        answers.append(client.complete(system, user, RelevanceAnswer, max_tokens))
+        answers.append(client.complete(system, user, RelevanceAnswer, max_tokens * 3))
     return answers
 
 

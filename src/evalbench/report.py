@@ -691,6 +691,148 @@ def section_provisional(result: Mapping | None) -> str:
     return "".join(out)
 
 
+def section_retrieval_provisional(result: Mapping | None) -> str:
+    """Pooled recall against the AI relevance judge's grades. A box of its own, marked
+    PROVISIONAL, after the expert sections. The expert retrieval section never reads this block.
+    """
+    out = [
+        '<section id="retrieval-provisional" class="provisional">'
+        '<span class="tag">Not a result</span>',
+        "<h2>PROVISIONAL: retrieval scored against an AI judge's grades. Not validated "
+        "performance.</h2>",
+    ]
+    block = (result or {}).get("retrieval_provisional")
+    if block is None:
+        return "".join(out) + f"<p>{words('no reproducible result file was given')}</p></section>"
+    out.append(f'<p class="note">{escape(block["warning"])}</p>')
+    if not block.get("retrievers"):
+        out.append(
+            f"<p>{escape(block['reason'][:1].upper() + block['reason'][1:])}. Nothing is "
+            "scored here.</p></section>"
+        )
+        return "".join(out)
+    k = block["k"]
+    judge = block["judge"]
+    evidence = judge["evidence_documents"]
+    grades = judge["grade_counts"]
+    pools = block["pools"]
+    out.append(
+        f'<p class="note"><span class="flag">NOT CALIBRATED</span> '
+        f"{escape(judge['calibration']['reason'])}</p>"
+    )
+    out.append(
+        facts(
+            [
+                ("Measured against", "provisional AI grades, on AI-written, unreviewed questions"),
+                ("Judge", ", ".join(f"<code>{escape(i)}</code>" for i in judge["labeler_ids"])),
+                (
+                    "Pooled pairs judged",
+                    f"{judge['pairs_judged']} of {judge['pairs_in_pools']} "
+                    f"({pct(judge['judged_share'], UNDEFINED)})",
+                ),
+                (
+                    "Grades given",
+                    f"grade 2: {grades['2']} &middot; grade 1: {grades['1']} &middot; "
+                    f"grade 0: {grades['0']}",
+                ),
+                (
+                    "Pool completeness",
+                    f"{pools['current'] - pools['partial']} of {pools['current']} pools were "
+                    "built from every planned retriever"
+                    + (f"; {pools['partial']} partial" if pools["partial"] else ""),
+                ),
+                (
+                    "Documents the questions quote as evidence",
+                    f"{evidence['graded_2']} of {evidence['judged']} graded 2 by the judge "
+                    f"{_in_brackets(evidence['graded_2_interval'])}. One AI agreeing with "
+                    "another: the questions were written by an AI from these documents. "
+                    "Not a calibration.",
+                ),
+            ]
+        )
+    )
+    out.append(f'<p class="muted">{escape(block["definition"])}</p>')
+    head = [
+        "Retriever",
+        f"Mean pooled Recall@{k} (provisional AI)",
+        "95% interval",
+        "Questions scored",
+        "Relevant found / known",
+        f"Mean judged share of top {k}",
+    ]
+    rows = []
+    for name, data in block["retrievers"].items():
+        s = data["summary"]
+        rows.append(
+            [
+                f"<code>{escape(name)}</code>",
+                pct(s["mean_recall"], UNDEFINED),
+                interval(s["mean_recall_interval"], UNDEFINED),
+                f"{s['scored']} of {s['questions']}",
+                f"{s['hits']} / {s['known_relevant']} "
+                f"({pct(s['micro_recall'], UNDEFINED)}) {_in_brackets(s['micro_recall_interval'])}",
+                pct(s["mean_judged_share"], UNDEFINED),
+            ]
+        )
+    out.append(table(head, rows, numeric=(1, 2, 3, 4, 5)))
+    open_questions = sum(d["summary"]["not_fully_judged"] for d in block["retrievers"].values())
+    if open_questions:
+        # Said loudly: with unjudged documents in a top K, the rows above are not comparable.
+        out.append(
+            f'<p class="note"><span class="flag">NOT COMPARABLE</span> The judge has not graded '
+            f"every pooled pair ({judge['pairs_judged']} of {judge['pairs_in_pools']}). A top "
+            f"{k} that holds an ungraded document cannot be set beside another retriever's.</p>"
+        )
+    else:
+        out.append(
+            '<p class="muted">How to read it: the retrievers shown built the pools together, '
+            f"and every document in each one's top {k} has a grade, so the rows can be set side "
+            "by side. A document none of them proposed was never graded and counts for nobody."
+            "</p>"
+        )
+    out.append(
+        f'<p class="muted">The intervals are wide because there are {block["questions"]} '
+        f"questions. {escape(block['interval_method'][:1].upper() + block['interval_method'][1:])}."
+        "</p>"
+    )
+    # Plain names in the heading row: `table` escapes its headings, so markup would show as text.
+    qhead = ["Question", *block["retrievers"], "Grade-2 documents known", "Pool graded"]
+    per_q: dict[str, list[str]] = {}
+    known: dict[str, tuple[str, str]] = {}
+    for data in block["retrievers"].values():
+        for q in data["per_question"]:
+            if "k" not in q:
+                cell = words(q["status"])
+            elif q["recall"] is None:
+                cell = words("undefined: no grade-2 document")
+            else:
+                cell = (
+                    pct(q["recall"], UNDEFINED)
+                    + f' <span class="muted">({q["hits"]} / {q["known_relevant"]})</span>'
+                )
+            per_q.setdefault(q["question_id"], []).append(cell)
+            if "k" in q:
+                known[q["question_id"]] = (
+                    str(q["known_relevant"]),
+                    f"{q['judged_in_pool']} of {q['pool_size']}",
+                )
+    out.append(f"<h3>Per question, pooled Recall@{k} (provisional AI)</h3>")
+    missing = (words(NOT_MEASURED), words(NOT_MEASURED))
+    out.append(
+        table(
+            qhead,
+            [[escape(qid), *cells, *known.get(qid, missing)] for qid, cells in per_q.items()],
+            numeric=tuple(range(1, len(qhead))),
+        )
+    )
+    out.append(
+        f'<p class="muted">Grade file: <code>{escape(block["label_file"])}</code>. How the judge '
+        "reads a document and why it cannot be calibrated: "
+        "<code>docs/evalbench/RELEVANCE-JUDGE.md</code>.</p></section>"
+    )
+    return "".join(out)
+
+
 def _num(value: float | None, pair: Sequence[float] | None = None) -> str:
     """A kappa (not a percentage): three decimals, with its interval when there is one."""
     if value is None:
@@ -1018,6 +1160,7 @@ def render(
         section_expert(reproducible),
         section_retrieval(reproducible),
         section_provisional(reproducible),
+        section_retrieval_provisional(reproducible),
         section_judge(reproducible),
         section_recorded(recorded, ds if reproducible else None),
         section_limitations(reproducible),

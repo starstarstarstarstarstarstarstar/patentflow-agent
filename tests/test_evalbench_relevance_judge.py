@@ -50,9 +50,11 @@ class ScriptedClient:
     def __init__(self, answer) -> None:
         self.answer = answer
         self.asked: list[tuple[str, str]] = []
+        self.room: list[int] = []  # the max_tokens of each request
 
     def complete(self, system, user, answer_model, max_tokens):
         self.asked.append((system, user))
+        self.room.append(max_tokens)
         result = self.answer(system, user)
         if isinstance(result, Exception):
             raise result
@@ -207,3 +209,13 @@ def test_a_document_that_cannot_be_judged_is_reported_and_the_others_go_on():
 
 def test_the_no_calibration_sentence_says_it_plainly():
     assert "cannot be" in NO_CALIBRATION and "no expert relevance label" in NO_CALIBRATION
+
+
+def test_an_answer_cut_off_is_asked_again_with_more_room_not_the_same_way_twice():
+    """A real failure of the first run: the model wrote a long `because`, hit the token limit
+    and the JSON never closed. With temperature 0 the same request gives the same cut-off
+    answer, so the second try must differ: it gets three times the room."""
+    client = ScriptedClient(lambda s, u: LLMError("cut off") if len(client.room) == 1 else says(1))
+    [judgment] = judge_document(document(), [("q1", QUESTION)], GUIDE, client)
+    assert len(client.room) == 2 and client.room[1] == 3 * client.room[0]
+    assert len(judgment.parts) == 1  # answered whole on the second try: no cutting in two

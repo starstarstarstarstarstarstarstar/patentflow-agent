@@ -370,3 +370,38 @@ def tiny_label_facts(folder: Path, **changes) -> Path:
     path = folder.parent / f"{folder.name}-label-facts.json"
     path.write_text(json.dumps(facts, indent=2), encoding="utf-8")
     return path
+
+
+# AI grades for the tiny pools, made up for the tests and deliberately DIFFERENT from the
+# expert's (RELEVANCE_LABELS says q1: D1=2, D2=0, D3=2), so a test can tell which grades a
+# figure was computed from.
+#   word_overlap q1 top 2 = D1 D2: by the expert 1 of 2 known = 0.5; by the AI 2 of 2 = 1.0.
+RELEVANCE_JUDGE_GRADES = {("q1", "D1"): 2, ("q1", "D2"): 2, ("q1", "D3"): 0}
+RELEVANCE_JUDGE_FILE = "provisional/relevance_judge_labels.jsonl"
+
+
+def add_relevance_judge_labels(folder: Path, *, kind: str = "ai", extra=(), skip=()) -> None:
+    """Write AI relevance grades for every pooled pair of the tiny dataset and pin the file.
+
+    A pair not named in `RELEVANCE_JUDGE_GRADES` gets grade 2 when the document is D4 and
+    grade 1 otherwise. `extra` adds (question id, document id, grade) records as they are.
+    """
+    from evalbench.pools import frozen_questions, load_pool, pin_files
+    from evalbench.schema import LabelerKind
+
+    pairs = [
+        (q.item_id, e.doc_id)
+        for q in frozen_questions(folder)
+        for e in load_pool(folder, q.item_id)
+    ]
+    rows = [
+        (qid, doc, RELEVANCE_JUDGE_GRADES.get((qid, doc), 2 if doc == "D4" else 1))
+        for qid, doc in sorted(pairs)
+        if (qid, doc) not in set(skip)  # `skip` leaves pooled pairs without a grade
+    ]
+    for qid, doc, grade in [*rows, *extra]:
+        record = relevance_label(f"rj-{qid}-{doc}", qid, doc, grade).model_copy(
+            update={"labeler_kind": LabelerKind(kind), "labeler_id": "relevance-judge-test"}
+        )
+        append_jsonl(folder / RELEVANCE_JUDGE_FILE, record)
+    pin_files(folder, [RELEVANCE_JUDGE_FILE])
