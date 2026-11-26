@@ -136,7 +136,7 @@ class EngineService:
     @staticmethod
     def _open_store(settings: ApiSettings) -> Any:
         if settings.database_url:
-            from prooflayer.store import PostgresStore
+            from prooflayer.store.postgres import PostgresStore
 
             return PostgresStore(settings.database_url)
         from prooflayer.store import SqliteStore

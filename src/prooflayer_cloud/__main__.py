@@ -4,8 +4,10 @@
     python -m prooflayer_cloud create-admin EMAIL    make a NEW admin account
     python -m prooflayer_cloud promote-admin EMAIL   give the admin role to an existing account
     python -m prooflayer_cloud serve                 run the server
+    python -m prooflayer_cloud worker [--once]       run background jobs (see worker.py)
+    python -m prooflayer_cloud sweep                 queue stuck jobs again, once, and say how many
 
-All four read `PROOFLAYER_CLOUD_DATABASE_URL`. `create-admin` reads the password from
+All of them read `PROOFLAYER_CLOUD_DATABASE_URL`. `create-admin` reads the password from
 `PROOFLAYER_CLOUD_ADMIN_PASSWORD` or asks for it. It is never a command-line argument: those
 are visible to every user of the machine in the process list and stay in the shell history.
 """
@@ -115,6 +117,36 @@ def server_config(app: Any, settings: CloudSettings) -> Any:
     )
 
 
+def run_worker(settings: CloudSettings, *, once: bool) -> str:
+    """Run the worker until SIGTERM or Ctrl-C; with `once`, until no job is due."""
+    import signal
+    import threading
+
+    from prooflayer_cloud.worker import Worker
+
+    configure_logging()
+    db = CloudDb(settings.database_url)
+    worker = Worker(db, settings)
+    try:
+        if once:
+            worker.sweep()
+            ran = 0
+            while worker.run_once() is not None:
+                ran += 1
+            return f"ran {ran} job(s); the queue now holds {db.queue_counts()}"
+        stop = threading.Event()
+        # SIGTERM is what `docker stop` and systemd send. The handler only sets a flag: the
+        # job in hand is finished first and the loop ends after it, so a normal stop never
+        # leaves a job half done. (A kill that cannot be caught is the sweeper's business.)
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            signal.signal(sig, lambda *_: stop.set())
+        worker.run_forever(stop)
+        return "the worker stopped"
+    finally:
+        worker.close()
+        db.close()
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m prooflayer_cloud")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -122,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("serve")
     commands.add_parser("create-admin").add_argument("email")
     commands.add_parser("promote-admin").add_argument("email")
+    commands.add_parser("worker").add_argument("--once", action="store_true")
+    commands.add_parser("sweep")
     args = parser.parse_args(argv)
     settings = CloudSettings()
 
@@ -134,6 +168,15 @@ def main(argv: list[str] | None = None) -> int:
         print(create_admin(settings, args.email, password))
     elif args.command == "promote-admin":
         print(promote_admin(settings, args.email))
+    elif args.command == "worker":
+        print(run_worker(settings, once=args.once))
+    elif args.command == "sweep":
+        db = CloudDb(settings.database_url)
+        try:
+            swept = db.sweep_stuck(datetime.now(UTC), settings.job_stuck_after_s)
+        finally:
+            db.close()
+        print(f"swept {len(swept)} stuck job(s)")
     else:
         import uvicorn
 

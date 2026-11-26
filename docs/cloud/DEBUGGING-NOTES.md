@@ -165,3 +165,60 @@ window. A made-up email never comes back, so its row stayed for good.
 **Where.** `src/prooflayer_cloud/db.py`, `hit`. **The fix.** The first request of a window
 deletes every row of an earlier window, whatever its key.
 **Exercise.** Which cleanup rules depend on the thing being cleaned coming back?
+
+## 12. A test that passed or failed by the order of three jobs (2026-11-26, step 18)
+
+**In plain words.** A test queued three questions while the model was "down", then let the
+model come back and expected the third question to be answered. It gave the pretend model ONE
+reply. All three jobs had become due at the same moment, so which one the worker took first
+was decided by their ids, and ids are random. When the third job came first the test passed.
+When another came first, that job used the one reply, and the third met a pretend model with
+nothing left to say.
+**Where.** `tests/test_cloud_worker.py`, `test_with_the_model_down_the_breaker_opens_and_later_jobs_fail_fast`
+(the product code was right: `db.py`, `claim_statement`, orders by `run_after`, `created_at`, `job_id`).
+**How it showed.** It passed once, failed after an unrelated formatting run, then on three runs
+in a row: failed, failed, passed. A test that changes its mind without a code change is the sign.
+**The failing output.** `AssertionError: assert 'queued' == 'done'`, with the worker's log
+line `job ... failed` above it (the pretend model raised `IndexError`: no reply left).
+**The fix.** The test gives each of the three runs its own reply and no longer assumes an order.
+Run six times in a row afterwards: 24 passed each time.
+**Exercise.** The test's clock does not move unless the test moves it. Which other values in a
+test are "the same moment" that would differ by milliseconds on a real system?
+
+## 13. A cancel at the last moment left a document's chunks behind (2026-11-26, step 18)
+
+**In plain words.** While a worker ingests a file it remembers the id of what it saved in the
+engine, so it can remove that again if the job is taken away. The first version forgot the id
+as soon as the work was done, BEFORE the result was written. If the owner cancelled in exactly
+that gap, the result was refused (correct) and the clean-up found nothing to remove (wrong):
+the chunks stayed in the engine's tables, belonging to no document.
+**Where.** `src/prooflayer_cloud/worker.py`, `_ingest`, the line after
+`self._beat(job, "finishing")` (line 293), which used to be `self._saved.pop(job["job_id"], None)`.
+**How it was found.** By reading `run_once` after writing it, not by a test. The existing
+cancel test cancelled DURING the save and passed.
+**Reproduced.** `tests/test_cloud_worker.py`, `test_a_cancel_after_the_last_sign_of_life_still_removes_what_was_saved`:
+the cancel is made right after the last sign of life. With the old line put back:
+`AssertionError: saved chunks were left behind` (`assert 1 == 0`).
+**The fix.** `_ingest` no longer forgets the id. `run_once` forgets it in a `finally`, after
+the job has reached an end state, and `_lost` and `_failed` remove the chunks when nobody
+wants them. The test passes.
+**Exercise.** `finally` runs whether the `try` ended well or badly. Why is that the right
+place to forget something, and the wrong place to decide whether to delete it?
+
+## 14. Two tests that failed for a reason of their own (2026-11-26, step 18)
+
+**In plain words.** Twice a new test failed and the product code was fine. (a) The retry test
+moved the test clock forward an hour to show "nothing is left to run". The access token of
+the test lives 15 minutes, so the next request got a 401, and the test died on
+`KeyError: 'status'` while reading an error body as if it were an answer. (b) The test for
+note 13 read `owner_id` from an upload's response. That response does not carry the owner (on
+purpose), so the hook raised `KeyError` inside the worker, the worker recorded
+`Internal error (KeyError).` and queued the job again, and the test failed with
+`assert 'queued' == 'cancelled'` in BOTH versions of the code.
+**Where.** `tests/test_cloud_queue.py` (the clock now moves 600 s) and `tests/test_cloud_worker.py`
+(the owner comes from the sign-up).
+**Why it matters.** In (b) the plan was "see the test fail on the old code, pass on the new".
+It failed on both, and only reading the failure showed that it was failing for its own
+reason. Had the old code been checked alone, a broken test would have been taken as proof.
+**Exercise.** A test fails with `KeyError` on a response body. What is the first thing to print?
+

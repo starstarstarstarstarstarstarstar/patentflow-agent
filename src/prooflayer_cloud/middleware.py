@@ -69,17 +69,23 @@ class BodyLimitMiddleware:
     size is, and it can be left out. So the bytes are also counted as they arrive.
     """
 
-    def __init__(self, app: ASGIApp, *, limit: int) -> None:
+    def __init__(
+        self, app: ASGIApp, *, limit: int, overrides: dict[tuple[str, str], int] | None = None
+    ) -> None:
         self.app = app
-        self.limit = limit
+        self.default_limit = limit
+        # (method, path) -> its own limit. The upload route is the one entry: a file is
+        # allowed to be larger than a JSON request, and ONLY there.
+        self.overrides = overrides or {}
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
-        message = f"The request body is larger than {self.limit} bytes."
+        limit = self.overrides.get((scope["method"], scope["path"]), self.default_limit)
+        message = f"The request body is larger than {limit} bytes."
         declared = dict(scope["headers"]).get(b"content-length", b"").decode("latin-1")
-        if declared.isdigit() and int(declared) > self.limit:
+        if declared.isdigit() and int(declared) > limit:
             request_id = scope.get("state", {}).get("request_id", "")
             body = json.dumps(
                 {
@@ -111,7 +117,7 @@ class BodyLimitMiddleware:
             got = await receive()
             if got["type"] == "http.request":
                 seen += len(got.get("body", b""))
-                if seen > self.limit:
+                if seen > limit:
                     # Raised while the route is reading the body, so the usual error
                     # handler turns it into the usual error body.
                     raise HTTPException(413, message)

@@ -7,6 +7,7 @@ There is no signing secret here: the tokens are random strings looked up in the 
 
 from __future__ import annotations
 
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from pydantic import Field, field_validator
@@ -66,8 +67,48 @@ class CloudSettings(BaseSettings):
     ask_per_user: int = Field(20, ge=1)
     ask_per_address: int = Field(60, ge=1)
 
-    # The largest JSON body accepted. Uploads (step 18) get their own, larger limit.
+    upload_per_user: int = Field(30, ge=1)
+
+    # The largest JSON body accepted. An upload has its own, larger limit below.
     max_body_bytes: int = Field(64 * 1024, ge=1024)
+
+    # ---- uploads ----
+    # Where uploaded files are kept: one folder per user below this one. No route serves a
+    # file from here by its path; the service has no static-file route at all.
+    data_dir: Path = Path("var/prooflayer_cloud")
+    # The largest file accepted. 25 MiB holds a long scanned paper (the engine's API uses the same).
+    max_upload_bytes: int = Field(25 * 1024 * 1024, ge=1)
+    # All files of one user together. Without it, one account could fill the disk at the
+    # upload rate limit times the file limit.
+    user_storage_bytes: int = Field(500 * 1024 * 1024, ge=1)
+
+    # ---- background jobs ----
+    # A job is tried this many times in all, then it is `failed` for good.
+    job_max_attempts: int = Field(3, ge=1, le=20)
+    # Wait before try 2, 3, 4...: base, 2 x base, 4 x base, never more than the cap.
+    job_backoff_base_s: float = Field(10.0, gt=0)
+    job_backoff_cap_s: float = Field(600.0, gt=0)
+    # A `running` job that gave no sign of life for this long is taken for dead (its worker
+    # crashed or hangs) and is queued again by the sweeper. The worker gives a sign of life
+    # between the parts of a job, NOT during one: a single model call or a single parse that
+    # honestly takes longer than this is taken for dead too, and its late result is discarded.
+    job_stuck_after_s: float = Field(30 * 60.0, gt=0)
+    # How long an idle worker sleeps before it looks at the queue again.
+    worker_poll_s: float = Field(1.0, gt=0)
+    worker_sweep_every_s: float = Field(30.0, gt=0)
+
+    # ---- the model ----
+    # The circuit breaker around the model client: after this many failed calls in a row the
+    # model is not called for `breaker_reset_s` seconds and every job that needs it fails at
+    # once with the reason, instead of each one waiting for its own timeout.
+    breaker_failures: int = Field(3, ge=1)
+    breaker_reset_s: float = Field(60.0, gt=0)
+    # Passages shown to the model for one question.
+    ask_top_k: int = Field(8, ge=1, le=24)
+
+    @property
+    def upload_dir(self) -> Path:
+        return self.data_dir / "uploads"
 
     @field_validator("cors_origin")
     @classmethod

@@ -287,7 +287,7 @@ def test_every_kind_of_answer_carries_the_security_headers_and_a_request_id(clou
 def test_a_request_id_sent_by_the_caller_is_kept(cloud):
     answer = cloud.client().get("/health", headers={"X-Request-ID": "trace-1234"})
     assert answer.status_code == 200 and answer.headers["x-request-id"] == "trace-1234"
-    assert answer.json()["migration"] == "c0001"
+    assert answer.json()["migration"] == "c0002"
 
 
 def test_hsts_is_not_sent_when_the_service_is_set_up_for_plain_http(make_cloud):

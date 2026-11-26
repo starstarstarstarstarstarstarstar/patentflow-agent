@@ -473,3 +473,32 @@ accident if the fixture changes).
 
 **Exercise.** Why is it better for `to_engine` to raise an error on a document with no text
 than to quietly return a document with one empty page?
+
+## 15. The API could not start on PostgreSQL (2026-11-26, found in step 18)
+
+**In plain words.** The engine's API can keep its data in PostgreSQL when
+`PROOFLAYER_API_DATABASE_URL` is set. The few lines that open that store asked for
+`PostgresStore` from the package `prooflayer.store`. That package leaves `PostgresStore` out
+of its front door on purpose (it needs Alembic and a database driver, which a SQLite-only
+program should not have to load); it lives in `prooflayer.store.postgres`. So the import
+could not work, and the API would have stopped with `ImportError` at start-up.
+
+**Why nothing noticed.** Every test hands a ready-made store to `create_app`. The lines that
+BUILD a store from the setting had never run, in a test or live. The session card of step 14
+said so in its own words: "PostgreSQL chosen by setting was NOT run live".
+
+**Where.** `src/prooflayer/api/service.py`, `EngineService._open_store`, line 139.
+
+**How it was found.** The web service's worker copied that import, and its first test failed:
+`ImportError: cannot import name 'PostgresStore' from 'prooflayer.store'`.
+
+**The failing test.** `tests/test_prooflayer_api.py`,
+`test_the_database_setting_alone_opens_the_postgresql_store`: it builds `EngineService` from
+settings alone, with a database URL. Before the fix: the `ImportError` above, at
+`service.py:139`. After: passes (it needs the PostgreSQL container and skips without it).
+
+**The fix.** `from prooflayer.store.postgres import PostgresStore`.
+
+**Exercise.** An import inside a function runs only when the function is called. What does
+that mean for a typo in it, compared with an import at the top of the file?
+

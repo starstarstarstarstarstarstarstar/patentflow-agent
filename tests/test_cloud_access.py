@@ -132,12 +132,22 @@ def test_a_user_gets_nothing_of_another_user_on_any_route(cloud):
     assert aimed.status_code == 404 and aimed.json()["error"]["code"] == "document_not_found"
     assert counts(cloud) == before
 
+    # Bob's POST to Ada's job (cancel) changed nothing either: a count would not show that.
+    assert {j["status"] for j in cloud.rows("jobs")} == {"queued"}
+
     # Control: the owner gets a real answer from every one of the same routes, so the 404s
-    # above are about WHO asked and not about a broken route. DELETE goes last.
+    # above are about WHO asked and not about a broken route. Reads first, then the cancel,
+    # DELETE last. Two routes show a FINISHED answer; Ada's is still queued, and their real
+    # answer to the owner is then 409 `answer_not_ready` (to Bob the same routes said 404).
+    order = {"GET": 0, "POST": 1, "DELETE": 2}
     ada_client = cloud.client()
-    for method, path in sorted(item_routes, key=lambda r: r[0] == "DELETE"):
+    for method, path in sorted(item_routes, key=lambda r: order[r[0]]):
         own = ada_client.request(method, fill(path, ids), headers=ada_headers)
-        assert own.status_code in (200, 204), f"{method} {path} answered {own.status_code}"
+        if path.endswith(("/claims", "/evidence")):
+            assert own.status_code == 409 and own.json()["error"]["code"] == "answer_not_ready"
+        else:
+            assert own.status_code in (200, 204), f"{method} {path} answered {own.status_code}"
+    assert {j["status"] for j in cloud.rows("jobs")} == {"cancelled"}  # Ada's cancel did work
 
 
 def test_an_admin_reads_every_users_things_through_the_admin_routes_only(cloud):

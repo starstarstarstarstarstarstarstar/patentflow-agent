@@ -117,8 +117,15 @@ class DocumentOut(BaseModel):
     document_id: str
     title: str
     source_name: str
-    status: str
+    status: str = Field(description="queued, running, done, failed or cancelled (its ingest job)")
     created_at: datetime
+    sha256: str | None = Field(None, description="SHA-256 of the file as it arrived")
+    size_bytes: int | None = None
+    media_type: str | None = Field(None, description="Read from the bytes, never from the name")
+    error: str | None = Field(None, description="Why ingest failed or is waiting to try again")
+    pages: int | None = None
+    chunks: int | None = None
+    vectors: int | None = Field(None, description="0: found by keyword search only")
 
 
 class AskIn(StrictModel):
@@ -144,7 +151,7 @@ class AskIn(StrictModel):
 class AskAccepted(BaseModel):
     answer_id: str
     job_id: str
-    status: str = Field(description="`queued`: the worker that answers it is a later step")
+    status: str = Field(description="`queued`: poll `GET /v1/jobs/{job_id}` until it ends")
 
 
 class AnswerOut(BaseModel):
@@ -154,17 +161,69 @@ class AnswerOut(BaseModel):
     request: dict[str, Any]
     body: dict[str, Any] | None
     created_at: datetime
+    error: str | None = None
 
 
 class JobOut(BaseModel):
+    """A job as its owner sees it. The lock token is NOT here: it is the worker's own."""
+
     job_id: str
     kind: str
-    status: str
-    subject_id: str
-    attempts: int
-    error: str | None
+    status: str = Field(description="queued, running, done, failed or cancelled")
+    subject_id: str = Field(description="The document (ingest) or the answer (ask) it works on")
+    attempts: int = Field(description="Tries started so far")
+    max_attempts: int | None = None
+    error: str | None = Field(None, description="The last failure, in words")
+    stage: str | None = Field(None, description="The part of the work going on right now")
+    run_after: datetime | None = Field(None, description="A queued job is not tried before this")
     created_at: datetime
     updated_at: datetime
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+
+
+class UploadOut(BaseModel):
+    document: DocumentOut
+    job_id: str | None = Field(description="The ingest job to poll")
+    duplicate: bool = Field(
+        description="True: you already had this exact file; the document that exists is returned"
+    )
+
+
+class DocumentStatusOut(BaseModel):
+    document: DocumentOut
+    job: JobOut | None = Field(description="The newest ingest job of the document")
+
+
+class ClaimsOut(BaseModel):
+    """What a finished answer says, claim by claim, each with its quotes and its verdict."""
+
+    answer_id: str
+    question: str
+    abstained: bool
+    abstain_reason: str | None
+    abstain_detail: str
+    text: str
+    support: str
+    claims: list[dict[str, Any]] = Field(description="Kept: each with evidence, checks, verdict")
+    dropped: list[dict[str, Any]] = Field(description="Made by the model and withheld, with why")
+
+
+class PassageOut(BaseModel):
+    chunk_id: str
+    document_id: str | None = Field(description="YOUR document id; null if it is gone")
+    title: str | None
+    shown_to_model: bool = Field(description="False: the model cited a passage it was not shown")
+    text: str | None
+    heading_path: list[str]
+    spans: list[dict[str, Any]] = Field(description="Where the passage sits: page, characters")
+    cited_by: list[str] = Field(description="Ids of the claims that quote this passage")
+    quotes: list[dict[str, Any]] = Field(description="Each quote, its claim, and whether found")
+
+
+class EvidenceOut(BaseModel):
+    answer_id: str
+    passages: list[PassageOut]
 
 
 # What an admin sees: the same rows with the owner beside them.

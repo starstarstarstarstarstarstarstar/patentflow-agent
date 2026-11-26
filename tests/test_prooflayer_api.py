@@ -657,3 +657,19 @@ def test_the_api_on_both_back_ends(prooflayer_store, tmp_path):
     answer = http.post("/v1/ask", json={"question": QUESTION}).json()["answer"]
     assert answer["claims"][0]["support"] == "supported"
     assert http.get(f"/v1/answers/{answer['answer_id']}").status_code == 200
+
+
+def test_the_database_setting_alone_opens_the_postgresql_store(postgres_url, tmp_path):
+    """Nothing is handed in: the service has to open PostgreSQL by itself, from the setting.
+
+    Every other test hands a ready store to `create_app`, so the few lines that build one
+    from `PROOFLAYER_API_DATABASE_URL` had never run. They held an import that could not
+    work (docs/prooflayer/DEBUGGING-NOTES.md, "The API could not start on PostgreSQL").
+    """
+    settings = ApiSettings(data_dir=tmp_path / "data", database_url=postgres_url)
+    service = service_module.EngineService(settings)
+    try:
+        assert service.backend == "postgres"
+        assert set(service.store.counts()) >= {"documents", "chunks"}
+    finally:
+        service.close()

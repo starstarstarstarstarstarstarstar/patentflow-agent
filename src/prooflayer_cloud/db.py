@@ -395,7 +395,7 @@ class CloudDb:
         return self._list(t.jobs, t.jobs.c.job_id, owner_id, limit, offset)
 
     def create_document(self, owner_id: str, title: str, source_name: str, now: datetime) -> Row:
-        """Record a document for its owner. The upload route of step 18 calls this."""
+        """Record a document with no file behind it. The upload route uses `create_upload`."""
         row = {
             "document_id": new_id(),
             "owner_id": owner_id,
@@ -409,15 +409,121 @@ class CloudDb:
             conn.execute(sa.insert(t.user_documents).values(row))
         return row
 
-    def delete_document(self, owner_id: str, document_id: str) -> bool:
+    def storage_used(self, owner_id: str) -> int:
+        """How many bytes this owner's files take, by the sizes recorded at upload."""
         docs = t.user_documents
-        with self._engine.begin() as conn:
-            done = conn.execute(
-                sa.delete(docs).where(
-                    docs.c.document_id == document_id, docs.c.owner_id == owner_id
+        with self._engine.connect() as conn:
+            return conn.execute(
+                sa.select(sa.func.coalesce(sa.func.sum(docs.c.size_bytes), 0)).where(
+                    docs.c.owner_id == owner_id
                 )
+            ).scalar_one()
+
+    def document_by_sha256(self, owner_id: str, sha256: str) -> Row | None:
+        docs = t.user_documents
+        with self._engine.connect() as conn:
+            row = (
+                conn.execute(
+                    sa.select(docs).where(docs.c.owner_id == owner_id, docs.c.sha256 == sha256)
+                )
+                .mappings()
+                .first()
             )
-        return done.rowcount == 1
+        return dict(row) if row else None
+
+    def create_upload(
+        self,
+        owner_id: str,
+        *,
+        title: str,
+        source_name: str,
+        sha256: str,
+        size_bytes: int,
+        media_type: str,
+        now: datetime,
+        max_attempts: int,
+    ) -> tuple[Row, Row | None, bool]:
+        """Record an uploaded file and queue its ingest job: (document, job, was it new).
+
+        Duplicate detection is the unique index on (owner, sha256), not a look-up before the
+        insert: two uploads of the same file arriving together both find "nothing there yet"
+        when they look, and only the database can let exactly one of them in.
+
+        The same bytes again: the document that exists is returned and nothing is queued,
+        unless its last ingest failed or was cancelled; then a new job is queued for it.
+        """
+        docs, row = t.user_documents, None
+        new = {
+            "document_id": new_id(),
+            "owner_id": owner_id,
+            "title": title,
+            "source_name": source_name,
+            "status": "queued",
+            "engine_document_id": None,
+            "created_at": now,
+            "sha256": sha256,
+            "size_bytes": size_bytes,
+            "media_type": media_type,
+        }
+        with self._engine.begin() as conn:
+            made = conn.execute(
+                pg_insert(docs)
+                .values(new)
+                .on_conflict_do_nothing(index_elements=[docs.c.owner_id, docs.c.sha256])
+                .returning(docs)
+            ).mappings()
+            row = made.first()
+            if row is not None:
+                job = self._add_job(conn, owner_id, "ingest", row["document_id"], now, max_attempts)
+                return dict(row), job, True
+            # FOR UPDATE: two repeats of a failed upload must not both queue a new job.
+            existing = dict(
+                conn.execute(
+                    sa.select(docs)
+                    .where(docs.c.owner_id == owner_id, docs.c.sha256 == sha256)
+                    .with_for_update()
+                )
+                .mappings()
+                .one()
+            )
+            if existing["status"] in ("failed", "cancelled"):
+                conn.execute(
+                    sa.update(docs)
+                    .where(docs.c.document_id == existing["document_id"])
+                    .values(status="queued", error=None)
+                )
+                existing.update(status="queued", error=None)
+                job = self._add_job(
+                    conn, owner_id, "ingest", existing["document_id"], now, max_attempts
+                )
+                return existing, job, False
+            return existing, self._latest_job(conn, owner_id, existing["document_id"]), False
+
+    def delete_document(self, owner_id: str, document_id: str, now: datetime) -> Row | None:
+        """Remove a document's record; returns the removed row (None when it is not theirs).
+
+        A job still working on it is cancelled in the same transaction, so the worker's
+        result, when it comes, is refused (see `finish_job`) and the worker cleans up.
+        """
+        docs, j = t.user_documents, t.jobs
+        with self._engine.begin() as conn:
+            gone = (
+                conn.execute(
+                    sa.delete(docs)
+                    .where(docs.c.document_id == document_id, docs.c.owner_id == owner_id)
+                    .returning(docs)
+                )
+                .mappings()
+                .first()
+            )
+            if gone is None:
+                return None
+            conn.execute(
+                sa.update(j)
+                .where(j.c.subject_id == document_id, j.c.status.in_(LIVE))
+                .values(status="cancelled", finished_at=now, updated_at=now, **_UNLOCKED)
+            )
+        return dict(gone)
 
     def documents_not_owned(self, owner_id: str, document_ids: list[str]) -> list[str]:
         """Of `document_ids`, the ones this owner does not have (missing or somebody else's)."""
@@ -433,7 +539,7 @@ class CloudDb:
         return [d for d in document_ids if d not in own]
 
     def create_question(
-        self, owner_id: str, question: str, request: Row, now: datetime
+        self, owner_id: str, question: str, request: Row, now: datetime, max_attempts: int = 3
     ) -> tuple[Row, Row]:
         """Record a question and the job that will answer it, together or not at all."""
         answer = {
@@ -445,21 +551,266 @@ class CloudDb:
             "body": None,
             "created_at": now,
         }
+        with self._engine.begin() as conn:
+            conn.execute(sa.insert(t.user_answers).values(answer))
+            job = self._add_job(conn, owner_id, "ask", answer["answer_id"], now, max_attempts)
+        return answer, job
+
+    def documents_of(self, owner_id: str, document_ids: list[str] | None) -> list[Row]:
+        """This owner's documents (all of them, or the named ones), whatever their state."""
+        docs = t.user_documents
+        query = sa.select(docs).where(docs.c.owner_id == owner_id)
+        if document_ids is not None:
+            query = query.where(docs.c.document_id.in_(document_ids))
+        with self._engine.connect() as conn:
+            return [dict(row) for row in conn.execute(query).mappings()]
+
+    # ----------------------------------------------------------- the job queue
+    #
+    # The queue is the `jobs` table. A job goes  queued -> running -> done | failed,  back to
+    # `queued` when a try failed and tries are left, and to `cancelled` from queued or running.
+    # The document or answer a job works on (its "subject") is moved in the SAME transaction
+    # as the job, so the two can never tell different stories.
+
+    def _add_job(
+        self,
+        conn: sa.Connection,
+        owner_id: str,
+        kind: str,
+        subject_id: str,
+        now: datetime,
+        max_attempts: int,
+    ) -> Row:
         job = {
             "job_id": new_id(),
             "owner_id": owner_id,
-            "kind": "ask",
+            "kind": kind,
             "status": "queued",
-            "subject_id": answer["answer_id"],
+            "subject_id": subject_id,
             "attempts": 0,
             "error": None,
             "created_at": now,
             "updated_at": now,
+            "run_after": now,
+            "max_attempts": max_attempts,
         }
+        conn.execute(sa.insert(t.jobs).values(job))
+        return job
+
+    def _latest_job(self, conn: sa.Connection, owner_id: str, subject_id: str) -> Row | None:
+        j = t.jobs
+        row = (
+            conn.execute(
+                sa.select(j)
+                .where(j.c.owner_id == owner_id, j.c.subject_id == subject_id)
+                .order_by(j.c.created_at.desc(), j.c.job_id)
+                .limit(1)
+            )
+            .mappings()
+            .first()
+        )
+        return dict(row) if row else None
+
+    def latest_job(self, owner_id: str, subject_id: str) -> Row | None:
+        """The newest job for one of this owner's documents or answers."""
+        with self._engine.connect() as conn:
+            return self._latest_job(conn, owner_id, subject_id)
+
+    @staticmethod
+    def _set_subject(conn: sa.Connection, job: Any, **values: Any) -> int:
+        """Move the job's document or answer along with the job. Returns rows changed (0 or 1)."""
+        if job["kind"] == "ingest":
+            table, column = t.user_documents, t.user_documents.c.document_id
+        else:
+            table, column = t.user_answers, t.user_answers.c.answer_id
+        done = conn.execute(sa.update(table).where(column == job["subject_id"]).values(**values))
+        return done.rowcount
+
+    def claim_job(self, worker: str, now: datetime) -> Row | None:
+        """Take the oldest job that is due, or None. Safe with any number of workers.
+
+        Returns the job row; its `lock_token` is the worker's proof that the job is its own
+        and has to be handed back with every later write.
+        """
         with self._engine.begin() as conn:
-            conn.execute(sa.insert(t.user_answers).values(answer))
-            conn.execute(sa.insert(t.jobs).values(job))
-        return answer, job
+            row = conn.execute(claim_statement(worker, new_id(), now)).mappings().first()
+            if row is None:
+                return None
+            self._set_subject(conn, row, status="running", error=None)
+        return dict(row)
+
+    def heartbeat(self, job_id: str, lock_token: str, now: datetime, stage: str) -> bool:
+        """ "Still working, now at `stage`." False: the job is no longer this worker's
+        (cancelled, or taken back by the sweeper) and the worker should stop."""
+        j = t.jobs
+        with self._engine.begin() as conn:
+            done = conn.execute(
+                sa.update(j)
+                .where(_held(job_id, lock_token))
+                .values(heartbeat_at=now, updated_at=now, stage=stage)
+            )
+        return done.rowcount == 1
+
+    def finish_job(self, job_id: str, lock_token: str, now: datetime, subject: Row) -> bool:
+        """Mark the job done and write `subject` (the result) onto its document or answer.
+
+        False, with NOTHING written, when the job is no longer this worker's: it was
+        cancelled, its document was deleted, or the sweeper gave it to somebody else.
+        """
+        j = t.jobs
+        with self._engine.begin() as conn:
+            row = (
+                conn.execute(
+                    sa.update(j)
+                    .where(_held(job_id, lock_token))
+                    .values(status="done", finished_at=now, updated_at=now, error=None, **_UNLOCKED)
+                    .returning(j)
+                )
+                .mappings()
+                .first()
+            )
+            if row is None:
+                return False
+            if self._set_subject(conn, row, status="done", error=None, **subject) == 0:
+                # The document or answer vanished without its job being cancelled. Do not
+                # leave a `done` job that points at nothing.
+                conn.execute(sa.update(j).where(j.c.job_id == job_id).values(status="cancelled"))
+                return False
+        return True
+
+    def fail_job(
+        self,
+        job_id: str,
+        lock_token: str,
+        now: datetime,
+        error: str,
+        *,
+        retry: bool,
+        backoff_base_s: float,
+        backoff_cap_s: float,
+    ) -> Row | None:
+        """Record a failed try. The job after it (queued again, or failed), or None when the
+        job is no longer this worker's.
+
+        With `retry` and tries left, the job is queued again for LATER: after the first
+        failure it waits `backoff_base_s`, then twice that, then four times, never more than
+        `backoff_cap_s`. Trying again at once would hit the same broken thing again, and a
+        hundred jobs doing so would keep it broken. The message is stored either way, so
+        the owner can see why the job is waiting.
+        """
+        j = t.jobs
+        message = clean_error(error)
+        with self._engine.begin() as conn:
+            row = (
+                conn.execute(sa.select(j).where(_held(job_id, lock_token)).with_for_update())
+                .mappings()
+                .first()
+            )
+            if row is None:
+                return None
+            if retry and row["attempts"] < row["max_attempts"]:
+                wait = min(backoff_base_s * 2 ** (row["attempts"] - 1), backoff_cap_s)
+                values = {"status": "queued", "run_after": now + timedelta(seconds=wait)}
+            else:
+                values = {"status": "failed", "finished_at": now}
+            values.update(error=message, updated_at=now, **_UNLOCKED)
+            after = (
+                conn.execute(sa.update(j).where(j.c.job_id == job_id).values(**values).returning(j))
+                .mappings()
+                .one()
+            )
+            self._set_subject(conn, after, status=after["status"], error=message)
+        return dict(after)
+
+    def sweep_stuck(self, now: datetime, stuck_after_s: float) -> list[Row]:
+        """Take back every `running` job whose worker gave no sign of life for `stuck_after_s`.
+
+        A worker that crashes cannot say so. What is left behind is a job that says `running`
+        for ever. This finds those and queues them again, or fails them when their tries are
+        used up (the claim already counted the try, so a job that crashes its worker every
+        time cannot go round for ever). Returns the jobs as they are afterwards.
+        """
+        j = t.jobs
+        cutoff = now - timedelta(seconds=stuck_after_s)
+        swept: list[Row] = []
+        with self._engine.begin() as conn:
+            stuck = (
+                conn.execute(
+                    sa.select(j)
+                    .where(j.c.status == "running", j.c.heartbeat_at < cutoff)
+                    .order_by(j.c.job_id)
+                    # Two sweepers at once: each takes the rows the other has not locked.
+                    .with_for_update(skip_locked=True)
+                )
+                .mappings()
+                .all()
+            )
+            for row in stuck:
+                tries = f"try {row['attempts']} of {row['max_attempts']}"
+                if row["attempts"] >= row["max_attempts"]:
+                    values = {"status": "failed", "finished_at": now}
+                    message = f"The worker stopped while running this job ({tries}). Given up."
+                else:
+                    values = {"status": "queued", "run_after": now}
+                    message = f"The worker stopped while running this job ({tries}). Queued again."
+                values.update(error=message, updated_at=now, **_UNLOCKED)
+                after = (
+                    conn.execute(
+                        sa.update(j)
+                        .where(j.c.job_id == row["job_id"])
+                        .values(**values)
+                        .returning(j)
+                    )
+                    .mappings()
+                    .one()
+                )
+                self._set_subject(conn, after, status=after["status"], error=message)
+                swept.append(dict(after))
+        return swept
+
+    def cancel_job(self, owner_id: str, job_id: str, now: datetime) -> tuple[Row, bool] | None:
+        """Cancel one of this owner's jobs: (the job afterwards, whether this call changed it).
+
+        None when the job is not theirs. A job that already ended is returned unchanged.
+        A queued job simply never starts. A RUNNING job is marked cancelled at once and its
+        lock token is cleared: the worker is not interrupted (it is one process doing one
+        thing), but it finds out at its next sign of life, and whatever it tries to write
+        after this moment is refused.
+        """
+        j = t.jobs
+        with self._engine.begin() as conn:
+            row = (
+                conn.execute(
+                    sa.select(j)
+                    .where(j.c.job_id == job_id, j.c.owner_id == owner_id)
+                    .with_for_update()
+                )
+                .mappings()
+                .first()
+            )
+            if row is None:
+                return None
+            if row["status"] not in LIVE:
+                return dict(row), False
+            after = (
+                conn.execute(
+                    sa.update(j)
+                    .where(j.c.job_id == job_id)
+                    .values(status="cancelled", finished_at=now, updated_at=now, **_UNLOCKED)
+                    .returning(j)
+                )
+                .mappings()
+                .one()
+            )
+            self._set_subject(conn, after, status="cancelled")
+        return dict(after), True
+
+    def queue_counts(self) -> dict[str, int]:
+        """How many jobs are in each state (for the worker's log line and for an admin)."""
+        j = t.jobs
+        with self._engine.connect() as conn:
+            found = conn.execute(sa.select(j.c.status, sa.func.count()).group_by(j.c.status))
+            return {status: count for status, count in found}
 
     # ------------------------------------------------ admin only (any owner)
 
@@ -505,3 +856,70 @@ _ADMIN_TABLES = {
     "answer": (t.user_answers, t.user_answers.c.answer_id),
     "job": (t.jobs, t.jobs.c.job_id),
 }
+
+
+# A job that is still to do or being done. Everything else is an end state.
+LIVE = ("queued", "running")
+# What "nobody has this job" looks like. Written whenever a job leaves `running`.
+_UNLOCKED: dict[str, Any] = {"locked_by": None, "lock_token": None, "stage": None}
+ERROR_MAX_CHARS = 1000
+
+
+def _held(job_id: str, lock_token: str) -> sa.ColumnElement[bool]:
+    """ "This job, still running, still mine." The condition on every write by a worker."""
+    j = t.jobs
+    return sa.and_(j.c.job_id == job_id, j.c.lock_token == lock_token, j.c.status == "running")
+
+
+def clean_error(text: str) -> str:
+    """An error message fit to store and to show: no control characters, not too long.
+
+    The text comes from an exception, and an exception about a broken file can carry bytes of
+    that file. PostgreSQL refuses a zero byte in text, and then the write that should record
+    the failure would itself fail.
+    """
+    cleaned = "".join(ch if ch.isprintable() or ch in "\n\t" else " " for ch in text).strip()
+    return cleaned[:ERROR_MAX_CHARS] or "The job failed and gave no message."
+
+
+def claim_statement(
+    worker: str, lock_token: str, now: datetime, *, skip_locked: bool = True
+) -> sa.Update:
+    """ONE statement that takes the oldest due job, built so that two workers cannot both get it.
+
+    The inner SELECT picks the job and LOCKS its row (`FOR UPDATE`). `SKIP LOCKED` adds: "a
+    row somebody else has locked does not exist for me, give me the next one". So a second
+    worker asking at the same instant neither waits for the first nor gets the same row. The
+    outer UPDATE then marks the picked job `running`, in the same statement.
+
+    The try is counted HERE (`attempts + 1`), not when the job ends: a worker that dies
+    mid-job never reaches the end, and its try must count all the same.
+
+    `skip_locked=False` exists for one test only, which shows what happens without it.
+    """
+    j = t.jobs
+    due = (
+        sa.select(j.c.job_id)
+        .where(j.c.status == "queued", j.c.run_after <= now)
+        .order_by(j.c.run_after, j.c.created_at, j.c.job_id)
+        .limit(1)
+        .with_for_update(skip_locked=skip_locked)
+        .scalar_subquery()
+    )
+    return (
+        sa.update(j)
+        .where(j.c.job_id == due)
+        .values(
+            status="running",
+            attempts=j.c.attempts + 1,
+            locked_by=worker,
+            lock_token=lock_token,
+            locked_at=now,
+            heartbeat_at=now,
+            started_at=now,
+            finished_at=None,
+            updated_at=now,
+            stage="claimed",
+        )
+        .returning(j)
+    )

@@ -5,7 +5,7 @@
     session_tokens   the access and refresh tokens of a session, stored as SHA-256 only
     user_documents   a document a user owns (the engine's own `documents` table has no owner)
     user_answers     a question a user asked and, later, its answer
-    jobs             a piece of background work a user owns (the queue itself is step 18)
+    jobs             a piece of background work a user owns, and the queue the worker takes from
     rate_counters    how many requests one key made in one time window
 
 Every row a user can read carries `owner_id`, and every read puts the owner in the SQL
@@ -100,9 +100,24 @@ user_documents = sa.Table(
     sa.Column("title", sa.Text, nullable=False),
     sa.Column("source_name", sa.Text, nullable=False),
     sa.Column("status", sa.String(20), nullable=False),
-    # The id the engine gave the document once it was ingested (step 18 fills it in).
+    # The id the engine gave the document once the worker ingested it.
     sa.Column("engine_document_id", sa.String(64), nullable=True),
     sa.Column("created_at", UtcDateTime, nullable=False),
+    # The file as it arrived: SHA-256 of its bytes (also its name on disk), its size, and the
+    # kind the BYTES say it is (never the name the sender typed).
+    sa.Column("sha256", sa.String(64), nullable=True),
+    sa.Column("size_bytes", sa.BigInteger, nullable=True),
+    sa.Column("media_type", sa.String(50), nullable=True),
+    # Why ingest failed, in words a user can read. Empty while all is well.
+    sa.Column("error", sa.Text, nullable=True),
+    # What ingest made of it.
+    sa.Column("pages", sa.Integer, nullable=True),
+    sa.Column("chunks", sa.Integer, nullable=True),
+    sa.Column("vectors", sa.Integer, nullable=True),
+    # Duplicate detection: one owner cannot hold the same bytes twice. The database enforces
+    # it, so two uploads of one file arriving together cannot both get in. (Rows without a
+    # checksum do not collide: PostgreSQL treats every NULL as different from every other.)
+    sa.Index("user_documents_owner_sha256", "owner_id", "sha256", unique=True),
 )
 
 user_answers = sa.Table(
@@ -116,6 +131,8 @@ user_answers = sa.Table(
     sa.Column("request", JSON_TYPE, nullable=False),
     sa.Column("body", JSON_TYPE, nullable=True),
     sa.Column("created_at", UtcDateTime, nullable=False),
+    # Why the job that should have answered it failed. Empty while all is well.
+    sa.Column("error", sa.Text, nullable=True),
 )
 
 jobs = sa.Table(
@@ -131,10 +148,33 @@ jobs = sa.Table(
     sa.Column("error", sa.Text, nullable=True),
     sa.Column("created_at", UtcDateTime, nullable=False),
     sa.Column("updated_at", UtcDateTime, nullable=False),
+    # ---- the queue (migration c0002) ----
+    # Not before this moment. A new job: now. A job waiting for its next try: now + backoff.
+    sa.Column("run_after", UtcDateTime, nullable=False),
+    # After this many tries the job is `failed` for good. Copied from the settings when the
+    # job is made, so changing the setting does not change jobs that already wait.
+    sa.Column("max_attempts", sa.Integer, nullable=False),
+    # Who has the job: the worker's name (for a person reading the table) and a random token
+    # made new at every claim. Every write by a worker says "where lock_token is mine", so a
+    # worker whose job was taken away (cancelled, or given up for dead) cannot write a late
+    # result over the newer state.
+    sa.Column("locked_by", sa.String(100), nullable=True),
+    sa.Column("lock_token", sa.String(32), nullable=True),
+    sa.Column("locked_at", UtcDateTime, nullable=True),
+    # The last sign of life from the worker. The sweeper takes a `running` job back when this
+    # is older than the limit: that worker crashed or hangs.
+    sa.Column("heartbeat_at", UtcDateTime, nullable=True),
+    # Which part of the work is going on (parsing, chunking, saving, embedding, answering).
+    sa.Column("stage", sa.String(20), nullable=True),
+    sa.Column("started_at", UtcDateTime, nullable=True),
+    sa.Column("finished_at", UtcDateTime, nullable=True),
     sa.CheckConstraint("kind IN ('ingest', 'ask')", name="jobs_kind_known"),
     sa.CheckConstraint(
         "status IN ('queued', 'running', 'done', 'failed', 'cancelled')", name="jobs_status_known"
     ),
+    # The claim query reads "queued and due, oldest first": this index serves it.
+    sa.Index("jobs_queue", "status", "run_after"),
+    sa.Index("jobs_subject", "subject_id"),
 )
 
 rate_counters = sa.Table(

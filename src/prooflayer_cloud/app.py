@@ -15,6 +15,7 @@ would be plain text it cannot look up.
 """
 
 import logging
+import threading
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime
@@ -24,9 +25,12 @@ import sqlalchemy as sa
 from fastapi import APIRouter, Depends, FastAPI, Path, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from starlette.concurrency import run_in_threadpool
 
 import prooflayer_cloud
-from prooflayer.api.app import RequestIdMiddleware
+from prooflayer.api.app import RequestIdMiddleware, read_limited
+from prooflayer.api.service import ACCEPTED_CONTENT, clean_source_name, detect_media_type
+from prooflayer.ids import sha256_hex
 from prooflayer_cloud import schemas as s
 from prooflayer_cloud.db import CloudDb, Principal, RefreshRefused, head_revision
 from prooflayer_cloud.errors import (
@@ -49,6 +53,7 @@ from prooflayer_cloud.security import (
     new_token,
 )
 from prooflayer_cloud.settings import OFFSET_MAX, PAGE_SIZE_DEFAULT, PAGE_SIZE_MAX, CloudSettings
+from prooflayer_cloud.storage import remove_upload, save_upload
 
 # Who did what, for a person reading the log later. Never a password, never a token.
 audit = logging.getLogger("prooflayer_cloud.audit")
@@ -57,6 +62,8 @@ REFRESH_COOKIE = "pl_refresh"
 # The browser sends the refresh cookie to these paths only, so it does not travel with
 # every ordinary request.
 AUTH_PATH = "/v1/auth"
+UPLOAD_ROUTE = ("POST", "/v1/documents")
+TITLE_MAX_CHARS = 300
 
 DESCRIPTION = """ProofLayer Cloud: accounts, ownership and jobs around the ProofLayer engine.
 
@@ -97,6 +104,8 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         yield
+        if app.state.engine_store is not None:
+            app.state.engine_store.close()
         db.close()
 
     app = FastAPI(
@@ -109,10 +118,29 @@ def create_app(
     )
     app.state.db = db
     app.state.settings = settings
+    app.state.engine_store = None
+    engine_store_lock = threading.Lock()
+
+    def engine_store() -> Any:
+        """The engine's tables, opened the first time a document is deleted.
+
+        The web process does not ingest or search (the worker does), but deleting a document
+        must also remove its chunks, and that should not wait for a worker to be running.
+        """
+        with engine_store_lock:
+            if app.state.engine_store is None:
+                from prooflayer.store.postgres import PostgresStore
+
+                app.state.engine_store = PostgresStore(settings.database_url)
+            return app.state.engine_store
 
     # The LAST one added is the OUTERMOST: a request passes request id, then security
     # headers, then CORS, then the body limit, then the routes.
-    app.add_middleware(BodyLimitMiddleware, limit=settings.max_body_bytes)
+    app.add_middleware(
+        BodyLimitMiddleware,
+        limit=settings.max_body_bytes,
+        overrides={UPLOAD_ROUTE: settings.max_upload_bytes},
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.cors_origin],  # one named origin, never "*"
@@ -366,9 +394,116 @@ def create_app(
         responses=error_responses(404),
     )
     def delete_document(document_id: IdPath, me: Signed) -> None:
-        if not db.delete_document(me.user_id, document_id):
+        # The record goes first, in one transaction with the cancelling of its job. From
+        # that moment the document is gone for every route and for every later question.
+        # The chunks and the file follow; if one of those steps fails, what is left behind
+        # can no longer be reached (a search only reads documents that have a record).
+        gone = db.delete_document(me.user_id, document_id, clock())
+        if gone is None:
             raise not_found("document")
+        if gone["engine_document_id"]:
+            engine_store().delete_document(gone["engine_document_id"])
+        if gone["sha256"]:
+            remove_upload(settings.upload_dir, me.user_id, gone["sha256"])
         audit.info("document deleted user=%s document=%s", me.user_id, document_id)
+
+    def store_upload(
+        me: Principal, data: bytes, filename: str | None, title: str | None, response: Response
+    ) -> dict[str, Any]:
+        # The kind of file is read from the BYTES. The name is whatever the sender typed.
+        media_type = detect_media_type(data)
+        digest = sha256_hex(data)
+        source_name = clean_source_name(filename)
+        shown = "".join(ch for ch in (title or "") if ch.isprintable()).strip()[:TITLE_MAX_CHARS]
+        if db.document_by_sha256(me.user_id, digest) is None:
+            used = db.storage_used(me.user_id)
+            if used + len(data) > settings.user_storage_bytes:
+                raise CloudError(
+                    413,
+                    "storage_quota_exceeded",
+                    f"Your files take {used} bytes and this one {len(data)}; the limit for one "
+                    f"account is {settings.user_storage_bytes} bytes. Delete a document first.",
+                )
+        # The file first, the record second. A file without a record is invisible and is
+        # overwritten by the next upload of the same bytes; a record without a file would be
+        # a job that can only fail.
+        save_upload(settings.upload_dir, me.user_id, digest, data)
+        document, job, created = db.create_upload(
+            me.user_id,
+            title=shown or source_name,
+            source_name=source_name,
+            sha256=digest,
+            size_bytes=len(data),
+            media_type=media_type,
+            now=clock(),
+            max_attempts=settings.job_max_attempts,
+        )
+        response.status_code = 201 if created else 200
+        audit.info(
+            "upload user=%s document=%s bytes=%s new=%s",
+            me.user_id,
+            document["document_id"],
+            len(data),
+            created,
+        )
+        return {
+            "document": document,
+            "job_id": job["job_id"] if job else None,
+            "duplicate": not created,
+        }
+
+    @signed.post(
+        "/documents",
+        tags=["documents"],
+        status_code=201,
+        response_model=s.UploadOut,
+        responses={
+            200: {"model": s.UploadOut, "description": "You already had this exact file"},
+            **error_responses(400, 413, 415, 429),
+        },
+        summary="Upload a file (the raw bytes as the body) and queue its ingest",
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {
+                    kind: {"schema": {"type": "string", "format": "binary"}}
+                    for kind in [*ACCEPTED_CONTENT, "application/octet-stream"]
+                },
+            }
+        },
+    )
+    async def upload_document(
+        request: Request,
+        response: Response,
+        me: Signed,
+        filename: Annotated[
+            str | None, Query(max_length=300, description="Shown back to you; never used as a path")
+        ] = None,
+        title: Annotated[str | None, Query(max_length=TITLE_MAX_CHARS)] = None,
+    ) -> dict[str, Any]:
+        """The body is the file itself: PDF, XML or UTF-8 text, at most the server's limit.
+
+        `async def`, unlike the other routes: reading the body piece by piece has to be
+        awaited. Everything that talks to the database or the disk is then run on a worker
+        thread (`run_in_threadpool`), so one slow upload does not hold up every other request.
+        The caller is known before a single byte of the body is read (`me` comes first).
+        """
+        await run_in_threadpool(limit, "upload:user", me.user_id, settings.upload_per_user)
+        data = await read_limited(request, settings.max_upload_bytes)
+        return await run_in_threadpool(store_upload, me, data, filename, title, response)
+
+    @signed.get(
+        "/documents/{document_id}/status",
+        tags=["documents"],
+        response_model=s.DocumentStatusOut,
+        responses=error_responses(404),
+        summary="Where a document's ingest stands, with its newest job",
+    )
+    def document_status(document_id: IdPath, me: Signed) -> dict[str, Any]:
+        found = db.get_document(me.user_id, document_id)
+        if found is None:
+            raise not_found("document")
+        return {"document": found, "job": db.latest_job(me.user_id, document_id)}
 
     @signed.post(
         "/ask",
@@ -376,7 +511,7 @@ def create_app(
         status_code=202,
         response_model=s.AskAccepted,
         responses=error_responses(404, 429),
-        summary="Ask a question of my documents (recorded as a queued job)",
+        summary="Ask a question of my documents (a queued job; the worker answers it)",
     )
     def ask(body: s.AskIn, request: Request, me: Signed) -> s.AskAccepted:
         limit("ask:user", me.user_id, settings.ask_per_user)
@@ -390,6 +525,7 @@ def create_app(
             body.question,
             {"mode": body.mode, "document_ids": body.document_ids},
             clock(),
+            settings.job_max_attempts,
         )
         return s.AskAccepted(
             answer_id=answer["answer_id"], job_id=job["job_id"], status=job["status"]
@@ -413,6 +549,38 @@ def create_app(
             raise not_found("answer")
         return found
 
+    def finished_answer(me: Principal, answer_id: str) -> dict[str, Any]:
+        found = db.get_answer(me.user_id, answer_id)
+        if found is None:
+            raise not_found("answer")
+        if found["status"] != "done" or found["body"] is None:
+            why = f" ({found['error']})" if found.get("error") else ""
+            raise CloudError(
+                409, "answer_not_ready", f"The answer is {found['status']}, not done{why}."
+            )
+        return found
+
+    @signed.get(
+        "/answers/{answer_id}/claims",
+        tags=["answers"],
+        response_model=s.ClaimsOut,
+        responses=error_responses(404, 409),
+        summary="The claims of a finished answer, each with its quotes and its verdict",
+    )
+    def answer_claims(answer_id: IdPath, me: Signed) -> dict[str, Any]:
+        found = finished_answer(me, answer_id)
+        return {"answer_id": answer_id, **found["body"], "question": found["question"]}
+
+    @signed.get(
+        "/answers/{answer_id}/evidence",
+        tags=["answers"],
+        response_model=s.EvidenceOut,
+        responses=error_responses(404, 409),
+        summary="The source passages the claims of a finished answer quote",
+    )
+    def answer_evidence(answer_id: IdPath, me: Signed) -> dict[str, Any]:
+        return {"answer_id": answer_id, "passages": passages_of(finished_answer(me, answer_id))}
+
     @signed.get("/jobs", tags=["jobs"], response_model=list[s.JobOut])
     def list_jobs(
         me: Signed, limit: Limit = PAGE_SIZE_DEFAULT, offset: Offset = 0
@@ -427,6 +595,23 @@ def create_app(
         if found is None:
             raise not_found("job")
         return found
+
+    @signed.post(
+        "/jobs/{job_id}/cancel",
+        tags=["jobs"],
+        response_model=s.JobOut,
+        responses=error_responses(404, 409),
+        summary="Cancel a job that is queued or running",
+    )
+    def cancel_job(job_id: IdPath, me: Signed) -> dict[str, Any]:
+        found = db.cancel_job(me.user_id, job_id, clock())
+        if found is None:
+            raise not_found("job")
+        job, changed = found
+        if not changed:
+            raise CloudError(409, "job_already_ended", f"The job is already {job['status']}.")
+        audit.info("job cancelled user=%s job=%s", me.user_id, job_id)
+        return job
 
     # -------------------------------------------------------------- admin
 
@@ -516,3 +701,48 @@ def _expired_cookie(secure: bool) -> str:
     return f"{REFRESH_COOKIE}=; Max-Age=0; Path={AUTH_PATH}; HttpOnly; SameSite=strict" + (
         "; Secure" if secure else ""
     )
+
+
+def passages_of(answer: dict[str, Any]) -> list[dict[str, Any]]:
+    """The passages a stored answer's claims quote, with who quotes them.
+
+    Built only from what the worker stored with the answer, so it shows the text the model
+    was actually given, even if the document was ingested again or deleted since.
+    """
+    body = answer["body"]
+    shown = {hit["chunk"]["chunk_id"]: hit["chunk"] for hit in body.get("retrieved", [])}
+    owned = body.get("documents", {})
+    passages: dict[str, dict[str, Any]] = {}
+    for kept, claims in ((True, body.get("claims", [])), (False, body.get("dropped", []))):
+        for claim in claims:
+            for evidence in claim.get("evidence", []):
+                chunk = shown.get(evidence["chunk_id"])
+                mine = owned.get(evidence["document_id"], {})
+                passage = passages.setdefault(
+                    evidence["chunk_id"],
+                    {
+                        "chunk_id": evidence["chunk_id"],
+                        "document_id": mine.get("document_id"),
+                        "title": mine.get("title"),
+                        "shown_to_model": chunk is not None,
+                        "text": chunk["text"] if chunk else None,
+                        "heading_path": chunk["heading_path"] if chunk else [],
+                        "spans": chunk["spans"] if chunk else [],
+                        "cited_by": [],
+                        "quotes": [],
+                    },
+                )
+                if claim["claim_id"] not in passage["cited_by"]:
+                    passage["cited_by"].append(claim["claim_id"])
+                passage["quotes"].append(
+                    {
+                        "claim_id": claim["claim_id"],
+                        "claim_kept": kept,
+                        "support": claim["support"],
+                        "quote": evidence["quote"],
+                        # No span: the quote was NOT found in the passage it names.
+                        "found_in_source": bool(evidence.get("spans")),
+                        "spans": evidence.get("spans", []),
+                    }
+                )
+    return list(passages.values())

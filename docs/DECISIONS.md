@@ -710,3 +710,73 @@ them is not what limits them. A window is a fixed slice of time (60 seconds by d
 **What it costs, and what it does not do.** Up to twice the allowance can pass across the
 edge of two windows. The address is the connection's peer (see `docs/cloud/SPEC.md` section
 5 for proxies). The write was not timed and nothing was load tested.
+
+## 26. The job queue: one PostgreSQL table, claimed with `FOR UPDATE SKIP LOCKED`, writes fenced by a token (2026-11-26)
+
+**The problem.** Ingest and asking take seconds to minutes and cannot run inside a web request.
+Work has to be recorded, done by another process, retried when it fails, and found again when
+that process dies. D7 already said: a table in PostgreSQL, no Redis, no Celery. This entry
+records the choices inside that.
+
+**The simpler choices, and why not.** (a) A background task inside the web process (what the
+engine's own API does): the record is lost on restart and it cannot be a second process.
+(b) "Select a queued row, then update it": two workers select the same row before either
+updates it; the test `test_control_a_claim_without_a_lock_gives_one_job_to_both` does exactly
+that and shows the job started twice. (c) Holding the row lock for the whole job: simple and
+crash-safe (a dead connection frees the lock), but it keeps a transaction open for minutes,
+and the job's progress cannot be seen from outside it.
+
+**Taken.** One statement claims a job (`db.py`, `claim_statement`): the inner SELECT locks the
+row with `FOR UPDATE SKIP LOCKED`, the outer UPDATE marks it `running`. The claim commits at
+once. From then on the job is protected by a random `lock_token` made at the claim: every
+write by the worker carries it. The try is counted at the claim. A sweeper takes back
+`running` jobs with no sign of life.
+
+**What it costs.** Because the lock is not held while the job runs, a dead worker is found by
+a time limit and not at once, and a job that is merely slow can be taken for dead. The token
+makes that safe (the slow worker's result is refused) but the work is done twice. Polling: an
+idle worker asks once a second. `LISTEN/NOTIFY` would remove the wait and was left out: nothing
+measured says a second matters here.
+
+## 27. The circuit breaker is our own small class, not a library (2026-11-26)
+
+**The problem.** With the model server down, every job would spend its timeout and its retries
+to learn what the last job already knew.
+
+**The simpler choice.** Nothing: rely on the client's timeout and retry. That is correct and
+slow; with a 120 s timeout a queue of ten questions would take minutes to fail.
+
+**The other choice.** A library (`pybreaker`, `tenacity`'s stop conditions). A new dependency
+for about forty lines, and those lines are worth reading for somebody learning what a breaker
+is: three states, one counter, one clock.
+
+**Taken.** `prooflayer_cloud/model_client.py`: `CircuitBreaker` (closed, open, half open) and
+`GuardedClient`, which wraps the engine's client and has the same shape. It lives in the web
+service, not in the engine: the engine's client already has the timeout and the retry, and a
+breaker is about many calls over time, which only a long-running process has.
+
+**What it does not do.** Its memory is one process. It counts calls, not requests: the engine's
+client retries inside one call, so 3 failed calls can be 9 requests.
+
+## 28. Uploads: the raw body, a file on local disk named by its checksum (2026-11-26)
+
+**The problem.** A file has to arrive, be checked, be kept where the worker finds it, and never
+be reachable by a path the sender chose.
+
+**The simpler choice.** The bytes in a database column. One place for everything, and no file
+to lose; but 25 MiB rows make every backup and every `SELECT *` heavy, and the engine's parser
+wants bytes it can read in one go either way.
+
+**The other choice.** Object storage (S3 or a look-alike). Right for more than one machine;
+a service this build does not have and may not sign up for (hard rule 5).
+
+**Taken.** The raw request body (as in the engine's API: no multipart parser, so no new
+dependency), read into memory with a cap, then written to
+`<data_dir>/uploads/<owner id>/<sha256>` with mode 0600. The checksum is the name: the same
+bytes twice are one file, and nothing the sender typed is part of a path. `storage.py` is the
+one place that knows the layout, which is where object storage would be put in later.
+
+**What it costs.** One machine only: the web process and the worker must see the same folder.
+A file and its database row are written one after the other, not together: a crash in between
+leaves a file with no row (invisible, and overwritten by the next upload of the same bytes).
+
