@@ -192,6 +192,24 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def judge_v2_line(block: dict) -> str:
+    """The one line `evalbench run` prints about version 2 of the judge."""
+    if block.get("verdict") is None:
+        return f"judge v2  not measured: {block.get('reason')}"
+    held = block["halves"]["held_out"]["groups"]
+
+    def kappa(group: dict) -> str:
+        # Kappa is undefined when one side used a single label only.
+        return "undefined" if group["kappa"] is None else f"{group['kappa']:.3f}"
+
+    return (
+        f"judge v2  {block['verdict']} (provisional AI, scores nothing): held-out kappa "
+        f"{kappa(held['all'])} on n={held['all']['n']}, {kappa(held['not_ai_led'])} on the "
+        f"{held['not_ai_led']['n']} labels not AI-led; needs {block['kappa_min']:.2f} on both; "
+        "the development half decides nothing"
+    )
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     if args.tier == "recorded":
         return cmd_run_recorded(args)
@@ -231,6 +249,8 @@ def cmd_run(args: argparse.Namespace) -> int:
             f"(provisional AI labels, not a result: n={cv['provisional_ai']['n']} "
             f"accuracy={cv['provisional_ai']['accuracy']:.3f})"
         )
+    # `.get`: a result written before version 2 existed has no such block.
+    print(judge_v2_line(cv.get("llm_judge_v2") or {"verdict": None, "reason": "not in this run"}))
     judge = cv["llm_judge"]
     if judge["verdict"] is None:
         print(f"judge     not measured: {judge['reason']}")
