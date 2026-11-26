@@ -593,3 +593,54 @@ Only fastapi 0.163.2, starlette 1.10.0 and uvicorn 0.54.0 were run.
 files in the data folder, not rows in the database, so two servers on one database would not
 share them. `GET /v1/documents` reads every summary and cuts the page out in Python.
 
+## 22. PatentFlow on the engine: a bridge module, two switches, the old path kept (2026-11-26)
+
+**The problem.** Build step 15 makes PatentFlow the first application on the engine. PatentFlow
+has its own classes (`PatentDocument`, `Passage`, `ExtractedFact`, `Verification`), and its
+reports, review page and saved runs are built on them. The engine has others (`Document`,
+`Chunk`, `Claim`, `Evidence`). No new package was installed.
+
+**A bridge, not a rewrite.** The simpler-looking choice was to change PatentFlow's pipeline to
+use the engine's classes directly. That touches every report and every saved run, and it
+cannot be switched off. Instead one module, `src/patentflow/engine_bridge.py`, converts in
+both directions, and the pipeline has three `if self.engine_on:` branches. The old code is
+all still there, so the two paths can be run side by side and compared, which is what the
+brief asks for.
+
+**Two settings instead of one.** `PATENTFLOW_ENGINE_RETRIEVAL` (the name
+`docs/prooflayer/SPEC.md` section 7 gave it) switches passage choice, storage and checking.
+`PATENTFLOW_ENGINE_LLM` switches the model client. One setting for everything would have been
+simpler, but the client changes the request that is sent (a seed, a strict flag) and can
+change what the model answers; with one switch a worse result could not be traced to its
+cause. Two switches cost one extra line of settings and allowed the arms in
+`docs/prooflayer/EVAL.md` section 6.
+
+**Passages are ranked in a throw-away index of their own document.** The engine store has one
+keyword index for everything in it, and BM25 weighs a word by how rare it is in the whole
+index. Ranking a document's passages there would make a run depend on what other runs had
+saved before. So the bridge builds an in-memory store for the one document, ranks, and drops
+it. The persistent store is for keeping documents and their character positions. The cost:
+the document is converted twice (once to rank, once to save).
+
+**Keyword retriever, not hybrid.** Hybrid search needs a vector for every passage of every
+document a run reads, made during the run. Step 11 needed about 15 minutes of processor time to embed the whole corpus, for
+a gain nobody has measured on passage choice. The keyword retriever is the like-for-like
+replacement of what PatentFlow did, so it was built first. Hybrid is listed as not tried.
+
+**The checker goes through the engine's `RuleVerifier`, with a way back.** On the engine path a
+fact becomes a `Claim` and the verdict is copied into a `Verification`. The rule code is the
+same as on the old path (entry 7), so the verdict must be the same: 200 of 200 benchmark items
+agree. The engine's models refuse an empty quote when built; for such a fact the bridge calls
+the old `check_fact`, so one odd fact cannot fail a run.
+
+**What it costs.** Two code paths to keep working until the old one is retired. The place of
+each quote (the reason for storing documents in the engine) is held in memory during a run and
+is not yet written into the saved run or shown in the report.
+
+**The defaults.** Both settings default to `on`, by a rule written down before the results:
+a setting becomes the default only if the checker's verdicts are the same on all 200 benchmark
+items and every recorded arm with the setting on matches at least as many required facts as
+the old path with no failed question. Four arms on 4 questions matched 7 of 17 each
+(`docs/prooflayer/EVAL.md` section 6). That is weak evidence: one question lost a fact,
+another gained one, 41 fewer claims were reported and nobody judged them. The default goes
+back to `off` if a larger run comes out lower.

@@ -15,6 +15,20 @@ def get_llm(settings: Settings, backend: str | None = None, model: str | None = 
 
         return MockLLM()
     if backend in ("openai_compatible", "lmstudio", "openai"):
+        # Build step 15: with PATENTFLOW_ENGINE_LLM=on the request is sent by the ProofLayer
+        # engine's model client. That client always asks for grammar-constrained JSON, so a
+        # user who switched structured output off keeps the old client.
+        if settings.engine_llm == "on" and settings.llm_structured_output:
+            from patentflow.llm.engine_client import EngineLLMClient
+
+            return EngineLLMClient(
+                base_url=settings.llm_base_url,
+                model=model or settings.llm_model,
+                api_key=settings.llm_api_key.get_secret_value(),
+                temperature=settings.llm_temperature,
+                max_tokens=settings.llm_max_tokens,
+                timeout_s=settings.llm_timeout_s,
+            )
         from patentflow.llm.openai_compat import OpenAICompatibleClient
 
         return OpenAICompatibleClient(

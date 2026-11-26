@@ -448,3 +448,28 @@ make the folder first, then start the server and write `$!`.
 
 **Exercise.** In `A && B & C`, which of A, B and C has finished when C starts?
 
+
+## 14. A document with no text cannot be an engine document (2026-11-26, caught by a test)
+
+**In plain words.** PatentFlow's offline fixture has one document that is metadata only: a
+title and dates, no passage of text. PatentFlow is happy with that (the report lists it under
+"missing information"). The engine is not: an engine `Document` needs at least one page, and a
+page is built from blocks of text. So "save every document of the run in the engine store"
+cannot be done for that one.
+
+**Where.** `src/patentflow/engine_bridge.py`, function `to_engine`: it raises `ValueError`
+when no passage has any text. `src/patentflow/pipeline/orchestrator.py`, `stage_retrieve`:
+the loop that saves documents skips a document with no text instead of calling `to_engine`.
+
+**How it showed.** The first version of the test
+`test_the_offline_run_gives_the_same_facts_and_verdicts_on_both_paths` in
+`tests/test_engine_bridge.py` said "the store holds as many documents as the run". It failed:
+`assert 7 == 8`. The code was right (it already skipped the empty document) and the test's
+expectation was wrong.
+
+**The fix.** The test now says what is true: the store holds every document that has text,
+and it also checks that the fixture really has one without (so the test cannot pass by
+accident if the fixture changes).
+
+**Exercise.** Why is it better for `to_engine` to raise an error on a document with no text
+than to quietly return a document with one empty page?

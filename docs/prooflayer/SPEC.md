@@ -313,7 +313,15 @@ It stays separate. EvalBench may import a system only inside its adapters folder
 harness that shared its model client with the system it measures would be measuring itself
 with the system's own tool.
 
-## 7. Where PatentFlow will call the engine (the contract for step 15)
+## 7. Where PatentFlow calls the engine (written as the contract for step 15; step 15 is built)
+
+**Status after step 15 (2026-11-26).** All five rows below are built. The switch of the last
+two rows exists under the name given here, and a second setting, `PATENTFLOW_ENGINE_LLM`,
+switches the model client (row 3). The bridge is `src/patentflow/engine_bridge.py`. On the
+engine path a fact is also checked through `RuleVerifier` (the same rules, plus the place of
+the quote). Both settings default to `on` since step 15. The measurements and what they do not show:
+`docs/prooflayer/PATENTFLOW.md` and `docs/prooflayer/EVAL.md` section 6. The line numbers in
+the table are those of the day it was written.
 
 | PatentFlow call today | Engine call after | Switch |
 | --- | --- | --- |

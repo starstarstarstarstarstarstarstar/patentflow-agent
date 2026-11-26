@@ -51,6 +51,7 @@ from evalbench.labelling import question_hash
 from evalbench.schema import CorpusDocument, QuestionItem, SupportItem, SupportLabel
 from patentflow.artsearch import vectors
 from patentflow.config import Settings, get_settings
+from patentflow.engine_bridge import EngineBridge
 from patentflow.llm import get_llm, prompts
 from patentflow.pipeline.orchestrator import ResearchOrchestrator
 from patentflow.pipeline.verification import VERIFIER_VERSION, check_fact
@@ -277,9 +278,15 @@ class PatentFlowAdapter(Adapter):
 
     # ------------------------------------------------------------------ identity
     def describe(self) -> dict[str, str | int | float | bool | None]:
+        # Which of PatentFlow's two paths judges an item is part of what ran (build step 15).
+        settings = self._settings or get_settings()
+        if settings.engine_retrieval == "on":
+            judge = "patentflow.engine_bridge.EngineBridge.check_fact (engine rules, no model)"
+        else:
+            judge = "patentflow.pipeline.verification.check_fact (rules, no model)"
         return {
             "name": self.name,
-            "support_judge": "patentflow.pipeline.verification.check_fact (rules, no model)",
+            "support_judge": judge,
             "verifier_version": VERIFIER_VERSION,
             "keyword_index": "SQLite FTS5, BM25, porter stemming, built in memory at run time",
         }
@@ -513,7 +520,14 @@ class PatentFlowAdapter(Adapter):
             unit=None,
             extractor="evalbench",
         )
-        verification = check_fact(fact, documents)
+        settings = self._settings or get_settings()
+        if settings.engine_retrieval == "on":
+            # PatentFlow on the ProofLayer engine: the fact goes through the bridge (engine
+            # Claim, engine RuleVerifier) and comes back as a Verification. A store in
+            # memory: judging an item must not leave anything on the disk.
+            verification = EngineBridge().check_fact(fact, documents)
+        else:
+            verification = check_fact(fact, documents)
         failed = [c.name for c in verification.checks if not c.passed]
         return SupportVerdict(
             item_id=item.item_id,
@@ -556,6 +570,9 @@ class PatentFlowAdapter(Adapter):
             "stage_max_retries": settings.stage_max_retries,
             "max_llm_calls": settings.max_llm_calls,
             "max_steps": settings.max_steps,
+            # Build step 15: which path ran. "off" is PatentFlow's own code.
+            "engine_retrieval": settings.engine_retrieval,
+            "engine_llm": settings.engine_llm,
         }
 
     # ------------------------------------------------------------------ (c) full question

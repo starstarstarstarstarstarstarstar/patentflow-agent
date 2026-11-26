@@ -16,6 +16,7 @@ from collections.abc import Callable
 from pydantic import ValidationError
 
 from patentflow.config import Settings
+from patentflow.engine_bridge import EngineBridge
 from patentflow.llm.base import LLMClient, LLMError
 from patentflow.llm.prompts import (
     ExtractOutput,
@@ -92,8 +93,13 @@ class ResearchOrchestrator:
         llm: LLMClient,
         store: RunStore,
         sleep: Callable[[float], None] = time.sleep,
+        engine: EngineBridge | None = None,
     ):
         self.s = settings
+        # The ProofLayer engine, used only when PATENTFLOW_ENGINE_RETRIEVAL is "on". A caller
+        # may hand one in (a test, the benchmark); otherwise it is made on first use, with
+        # its store in the file named by `engine_store_path`.
+        self._engine = engine
         self.provider = provider
         self.llm = llm
         self.store = store
@@ -105,6 +111,17 @@ class ResearchOrchestrator:
             Stage.verify: self.stage_verify,
             Stage.synthesize: self.stage_synthesize,
         }
+
+    # ------------------------------------------------------------------ the engine
+    @property
+    def engine_on(self) -> bool:
+        return self.s.engine_retrieval == "on"
+
+    @property
+    def engine(self) -> EngineBridge:
+        if self._engine is None:
+            self._engine = EngineBridge.at(self.s.engine_store_path)
+        return self._engine
 
     # ------------------------------------------------------------------ control
     def create(self, request: ResearchRequest) -> ResearchRun:
@@ -301,6 +318,12 @@ class ResearchOrchestrator:
                 "broaden the question or date range"
             )
         run.documents = [self._select_passages(d, plan.search_terms) for d in docs]
+        if self.engine_on:
+            # Engine path: each kept document is saved in the engine store, one chunk per
+            # passage, so a quote found later has an exact place (page and characters).
+            for d in run.documents:
+                if any(p.text for p in d.passages):
+                    self.engine.add(d)
 
     def _select_passages(self, doc: PatentDocument, terms: list[str]) -> PatentDocument:
         cap = self.s.passages_per_document
@@ -308,9 +331,13 @@ class ResearchOrchestrator:
             return doc
         keep = [p for p in doc.passages if p.section in ("abstract", "title")]
         keep += [p for p in doc.passages if p.section == "claims"][:10]
-        idx = CorpusIndex()
-        idx.add(doc)
-        ranked = idx.rank_passages(doc.publication_number, terms + EXTRACTION_CUES, cap * 2)
+        if self.engine_on:
+            # Engine path: the engine's keyword retriever ranks this document's passages.
+            ranked = EngineBridge.rank_passages(doc, terms + EXTRACTION_CUES, cap * 2)
+        else:
+            idx = CorpusIndex()
+            idx.add(doc)
+            ranked = idx.rank_passages(doc.publication_number, terms + EXTRACTION_CUES, cap * 2)
         by_id = {p.passage_id: p for p in doc.passages}
         for pid in ranked:
             if len(keep) >= cap:
@@ -417,7 +444,12 @@ class ResearchOrchestrator:
         run.verifications = {}
         labels = PROSECUTION_LABEL_WORDS if run.kind == "prosecution" else frozenset()
         for f in run.facts:
-            v = check_fact(f, docs, extra_label_words=labels)
+            if self.engine_on:
+                # Engine path: fact -> engine Claim -> RuleVerifier -> Verification. The
+                # rules are the same code `check_fact` calls, so the verdict is the same.
+                v = self.engine.check_fact(f, docs, extra_label_words=labels)
+            else:
+                v = check_fact(f, docs, extra_label_words=labels)
             if (
                 self.s.use_model_judge
                 and self.llm.name != "mock"

@@ -25,6 +25,8 @@ def settings(tmp_path: Path) -> Settings:
         llm_backend="mock",
         offline_corpus=CORPUS,
         db_path=tmp_path / "runs.sqlite3",
+        # The ProofLayer engine's store (build step 15) also goes into the test's own folder.
+        engine_store_path=tmp_path / "engine.sqlite3",
         cache_dir=tmp_path / "cache",
         bulk_index_path=tmp_path / "bulk.sqlite3",
         bulk_xml_dir=tmp_path / "bulk",
@@ -61,3 +63,17 @@ def _runs_index_in_a_temp_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     index = tmp_path / "runs" / "index.jsonl"
     monkeypatch.setenv("EVALBENCH_RUNS_INDEX", str(index))
     return index
+
+
+@pytest.fixture(autouse=True)
+def _engine_store_in_a_temp_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """No test writes into the real engine store (`var/patentflow_engine.sqlite3`).
+
+    With PATENTFLOW_ENGINE_RETRIEVAL on, a PatentFlow run saves its documents in the engine
+    store named by the settings. A test that builds its own `Settings()` would otherwise save
+    made-up documents into the developer's real store. (Found in build step 15: one full test
+    run with the setting on left that file behind.)
+    """
+    path = tmp_path / "engine-store" / "engine.sqlite3"
+    monkeypatch.setenv("PATENTFLOW_ENGINE_STORE_PATH", str(path))
+    return path

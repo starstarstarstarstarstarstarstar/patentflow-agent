@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -62,6 +63,21 @@ class Settings(BaseSettings):
     max_documents: int = Field(25, ge=1, le=200)
     stage_max_retries: int = Field(2, ge=0, le=5)
     passages_per_document: int = 40
+
+    # the ProofLayer engine (build step 15; docs/prooflayer/PATENTFLOW.md)
+    # Both are "on" since step 15: four recorded arms matched the same 7 of 17 required facts
+    # with no failed question, and the checker's verdicts are the same on 200 of 200 items
+    # (docs/prooflayer/EVAL.md section 6, with what that does NOT show). "off" is the old path.
+    engine_retrieval: Literal["off", "on"] = Field(
+        "on",
+        description="on = passages are chosen, stored and checked through the ProofLayer "
+        "engine; off = PatentFlow's own code, as before step 15",
+    )
+    engine_llm: Literal["off", "on"] = Field(
+        "on",
+        description="on = model calls go through the engine's model client; off = PatentFlow's own",
+    )
+    engine_store_path: Path = REPO_ROOT / "var/patentflow_engine.sqlite3"
 
     # storage
     db_path: Path = REPO_ROOT / "var/patentflow.sqlite3"

@@ -492,3 +492,171 @@ extra rounds).
     .venv/bin/python benchmarks/prooflayer/agent_table.py plain=var/evalbench/recorded/prooflayer-plain-2.recorded.json agent=var/evalbench/recorded/prooflayer-agent-1.recorded.json
     .venv/bin/python benchmarks/prooflayer/agent_retry_ablation.py --result var/evalbench/recorded/prooflayer-agent-1.recorded.json
     .venv/bin/python -m evalbench.cli compare rec-20261126T120338Z-30d084 rec-20261126T115026Z-045dbb --markdown
+
+## 6. PatentFlow before against PatentFlow on ProofLayer (build step 15, 2026-11-26)
+
+**Read this first.** Two paths through the same PatentFlow pipeline are compared: the old one,
+and the one where passages are chosen, stored and checked through the engine and the model
+is called through the engine's client. On every measure that has an expert or a constructed
+answer the two are identical, because that code is the same. On the one measure where they
+could differ, required facts matched in a full run with a model, they came out equal in total
+(7 of 17 on 4 questions) with one question a fact better and one a fact worse. That figure is
+`provisional`: an unaudited matcher on AI-written, unreviewed questions, 4 questions, 1
+repeat. Nothing here is a headline. It does not show the engine path is better. It shows no
+loss was found that is larger than one fact on one question.
+
+### What was compared
+
+- **A, the old path:** PatentFlow as it was at commit e418bf5.
+- **The engine path:** `PATENTFLOW_ENGINE_RETRIEVAL=on` (the engine's keyword retriever picks
+  the passages of a long document; kept documents are saved in an engine store; facts are
+  checked through the engine's `RuleVerifier`) and `PATENTFLOW_ENGINE_LLM=on` (requests sent
+  by the engine's model client). How it is built: [PATENTFLOW.md](PATENTFLOW.md).
+- Which documents a question gets is the same code on both paths (PatentFlow's own search).
+  Step 11 compared the engine's document retrievers with it (section 3).
+
+### The table
+
+EvalBench runs `rep-20261126T124413Z-f98d35` (old path) and `rep-20261126T124418Z-6ce484`
+(engine path) for the first three blocks, compared with `evalbench compare`; the script
+`benchmarks/prooflayer/patentflow_on_engine.py` for the lines marked "no model"; four
+recorded runs for the last block (`benchmarks/prooflayer/step15_table.py`).
+
+| Measure | Measured against | Old path | Engine path | Reading |
+| --- | --- | --- | --- | --- |
+| **Citation checking** | | | | |
+| Support verdicts: accuracy | expert (72 labels, limits in `docs/evalbench/LABEL-LOG.md`) | 47 of 72 = 0.653 (0.538 to 0.752) | 47 of 72 = 0.653 (0.538 to 0.752) | no difference; item by item, 0 items where only one path agrees with the label |
+| "Supported" precision | expert | 40 of 41 | 40 of 41 | no difference |
+| "Supported" recall | expert | 40 of 50 | 40 of 50 | no difference |
+| Clean constructed items passed | by construction | 20 of 20 | 20 of 20 | no difference |
+| Planted faults rejected | by construction | 18 of 20 | 18 of 20 | no difference; the same 2 get through |
+| Verdict the same on both paths, all 200 items (no model) | by construction | does not apply | 200 of 200, and the same failed checks on 200 of 200 | identical |
+| Agreement with the model judge of step 03, 200 items. THAT JUDGE FAILED ITS CALIBRATION (kappa 0.562, 0.70 needed); this is not a score | provisional AI | 122 of 200 | 122 of 200 | no difference |
+| **Retrieval** | | | | |
+| Document search, mean pooled Recall@10, keyword / planned terms / vector (uncalibrated judge; AI-written, unreviewed questions; 12 questions) | provisional AI | 0.858 / 0.775 / 0.833 | 0.858 / 0.775 / 0.833 | no difference: the same code runs on both paths |
+| Document search against expert grades | expert | awaiting expert labels | awaiting expert labels | not comparable; no expert relevance label exists |
+| Passage choice at 15 passages a document: required facts whose evidence passage is among those kept, of 50 (no model; AI-written, unreviewed questions) | by construction | 25 | 24 | **a loss of 1**; by question the engine path keeps more on 2, fewer on 4, the same on 6 |
+| The same at 40 passages a document (PatentFlow's default) | by construction | 42 | 47 | a gain of 5; more on 4 questions, fewer on 1, the same on 7 |
+| (Question, document) pairs where both paths kept exactly the same passages | by construction | does not apply | 1 of 27 | the two paths choose differently almost everywhere |
+
+The three questions the recorded block cannot answer alone are answered by the lines above
+it: is the checker the same (yes, 200 of 200), is document search the same (yes, it is the
+same code), and does the engine choose the same passages (no, almost never).
+
+### The recorded runs, arm by arm
+
+PatentFlow's full pipeline with local Qwen 3.5 9B (Q4_K_M, LM Studio), 4 of the 12 frozen
+questions, 1 repeat each, all on 2026-11-26 between 12:32Z and 13:07Z. The 4 questions were
+fixed before any arm ran, by a rule that looks at no result: every third question by id
+(q01, q04, q07, q10; 17 of the 50 required facts). Settings as in recorded run 1 (10
+documents a question, 15 passages a document, 6000 output tokens).
+
+| Measure | Measured against | A: old path | B: engine passages, storage, checking | C: engine model client | D: both (B + C) |
+| --- | --- | --- | --- | --- | --- |
+| Required facts matched, of 17 (AI-written, unreviewed questions; matcher not audited) | provisional | 7 = 0.412 | 7 = 0.412 | 7 = 0.412 | 7 = 0.412 |
+| the same, question q01 | provisional | 4 | 4 | 4 | 4 |
+| the same, question q04 | provisional | 0 | 0 | 0 | 0 |
+| the same, question q07 | provisional | 1 | 2 | 1 | 2 |
+| the same, question q10 | provisional | 2 | 1 | 2 | 1 |
+| Facts extracted by the model | measured | 311 | 278 | 311 | 278 |
+| Claims reported (passed the checker) | measured | 294 | 253 | 294 | 253 |
+| Facts that failed the checker | measured | 17 | 25 | 17 | 25 |
+| Documents read, 4 questions | measured | 27 | 27 | 27 | 27 |
+| Questions that failed | measured | 0 | 0 | 0 | 0 |
+| Time for the 4 questions | measured | 532 s | 499 s | 532 s | 445 s |
+| of which the extract stage | measured | 410 s | 341 s | 410 s | 339 s |
+| Prompt tokens | measured | 134,402 | 134,226 | 134,476 | 127,997 |
+| Completion tokens | measured | 66,101 | 61,411 | 65,937 | 54,726 |
+| API charges | measured | $0 (local) | $0 (local) | $0 (local) | $0 (local) |
+
+Arm A is PatentFlow as it was (run `rec-20261126T123249Z-929d26`). Arm B has
+`PATENTFLOW_ENGINE_RETRIEVAL=on` only, arm C `PATENTFLOW_ENGINE_LLM=on` only, arm D both.
+Result files: `var/evalbench/recorded/step15-{before,retrieval,client,after}.recorded.json`
+(not in git; `var/` is ignored). Arm C equals arm A in every count: the engine's model client
+changed nothing that is counted here. Arm B equals arm D in facts and claims: everything that
+differs from the old path comes from the passage choice.
+
+Run-to-run noise of the old path: the same 4 questions inside recorded run 1 this morning
+gave 7 facts in each of its 3 repeats, with 285, 294 and 294 claims reported. Arm A today
+gave 7 and 294. So on the old path a rerun changes nothing that is counted here, and the
+differences between the arms come from the settings, as far as 4 questions can say.
+
+### Wins of the engine path
+
+- A checked quote has an exact place (page and character offsets), which the old path
+  cannot give. This is a capability, not a score; nobody measured its use.
+- Question q07: 2 of 5 required facts matched instead of 1 (fact f2). It comes from the
+  passage choice: arm B has it, arm C does not change it.
+- At 40 passages a document the evidence passage is kept for 47 of 50 facts instead of 42
+  (by construction, no model). Counted by question: more on 4, fewer on 1 (sign test
+  p = 0.375), so this is inside the noise.
+- One model client to maintain instead of two, once the old one is retired.
+- The arms with the engine's passage choice spent less time in the extract stage (about 340 s
+  against 410 s). They also extracted fewer facts (278 against 311), and writing fewer facts
+  takes less time; whether that is the whole reason was not checked. It is the second loss
+  below, seen from the other side.
+
+### Losses of the engine path
+
+- Question q10: 1 of 4 required facts matched instead of 2 (fact f1 is lost). Also from the
+  passage choice.
+- Fewer claims reported: 253 against 294 (41 fewer, 14%), and more extracted facts failed the
+  checker: 25 against 17. Nobody judged whether the 41 missing claims were right, relevant or
+  noise, so this cannot be called better or worse; it is a real change in what a user gets.
+- At 15 passages a document, the setting the real model needs, the evidence passage is kept
+  for 24 of 50 facts instead of 25 (by construction). Counted by question: more on 2, fewer
+  on 4 (sign test p = 0.69): inside the noise, and in the wrong direction.
+- Two code paths now exist and both must keep working until the old one is removed.
+- On the engine path each long document is converted to engine objects twice (once to rank
+  its passages, once to save it). Over the 4 questions the retrieve stage took 1.2 s instead
+  of 0.7 s and the verify stage 0.2 s instead of 0.04 s.
+
+### What this does not show
+
+- It does not show the engine path is better, or equal in general. 4 questions and 1 repeat
+  can show a large loss and nothing finer. A loss of one fact on one question and a gain of
+  one on another is what was seen; with 12 questions or other questions the balance could
+  fall either way.
+- It does not show any reported claim is correct. "Required facts matched" is counted by a
+  rule-based matcher nobody has audited, against facts an AI wrote and nobody reviewed.
+- It says nothing about the checker's quality that was not known before: the checker is the
+  same code on both paths, so 47 of 72 is the old figure, measured twice.
+- It says nothing new about document search. PatentFlow's own search runs on both paths.
+- The agreement with the model judge (122 of 200) is not evidence of anything: that judge
+  failed its calibration. It is in the table only as one more place where the two paths
+  could have differed and did not.
+- The engine's hybrid retriever, its reranker and its vector index were not used for passage
+  choice. Nothing here is about them.
+- The times are single runs on a shared machine. The test suite was run beside arm B (its
+  first question took 235 s against 183 s in arm D), so arm B's total is too high by an
+  unknown amount. Arm A's manifest does not carry the two new settings: it was started
+  before they existed and ran the code of commit e418bf5.
+- No expert looked at any output of this step.
+
+### What was decided
+
+The rule was written into the step report before the first engine arm printed a result: a
+setting becomes the default only if the checker's verdict is the same on all 200 items and
+every recorded arm that has the setting on matches at least as many required facts as the
+old path (7 of 17) with no failed question. All four arms matched 7 with no failure, so both
+`PATENTFLOW_ENGINE_RETRIEVAL` and `PATENTFLOW_ENGINE_LLM` now default to `on`. The old path is
+one setting away (`off`) and nothing of it was removed.
+
+This is a decision under the rule, not a finding that the engine path is as good. If the
+41 claims that are no longer reported turn out to matter, or a run on all 12 questions comes
+out lower, the default goes back to `off`. The run on all 12 questions with 3 repeats (about
+100 minutes of model time for each arm) was not done in this step.
+
+### Reproduce
+
+    .venv/bin/python benchmarks/prooflayer/patentflow_on_engine.py
+    PATENTFLOW_ENGINE_RETRIEVAL=off .venv/bin/evalbench run --out var/evalbench/step15/old-path.json
+    PATENTFLOW_ENGINE_RETRIEVAL=on  .venv/bin/evalbench run --out var/evalbench/step15/engine-path.json
+    .venv/bin/evalbench compare RUN_A RUN_B --markdown
+    ~/.lmstudio/bin/lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
+    bash benchmarks/prooflayer/run_step15_arm.sh off off before      # then on off retrieval, off on client, on on after
+    .venv/bin/python benchmarks/prooflayer/step15_table.py
+    ~/.lmstudio/bin/lms unload --all
+
+A result file is never overwritten: move the old `var/evalbench/recorded/step15-*.recorded.json`
+aside first. The recorded runs need the model and about 9 minutes each on this machine.
