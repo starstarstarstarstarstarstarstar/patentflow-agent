@@ -101,3 +101,6 @@ the same items proves nothing. So:
 Proposed order, smallest first: B (stop cutting at known abbreviations such as "wt.", "e.g.",
 "Fig."), then A (a short list of framing words: contains, comprises, has, range, weight), then C
 (a negation outside the quote's span gives `partial`, not `unsupported`). D waits for a ruling.
+
+**Done 2026-11-25:** B, A, C and D are in checker version 4. What changed, the old-against-new
+table and what it cost: `CHECKER-V4.md`.

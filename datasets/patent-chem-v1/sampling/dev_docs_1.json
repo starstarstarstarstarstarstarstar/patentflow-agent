@@ -1,0 +1,28 @@
+{
+  "schema": "dev-docs/1",
+  "name": "dev_docs_1",
+  "date": "2026-11-25",
+  "why": "These are the source documents of the ten items read in docs/evalbench/FAILURE-ANALYSIS-1.md; checker version 4 was designed on those items, so no item from these documents may be used as evidence that the change works.",
+  "rule": "A support item is development data when its doc_id is in this list. Every other item is held out. The split is by document, not by item (docs/evalbench/SPEC.md, decision 7).",
+  "source_items": [
+    "sys-01f0e7651876",
+    "sys-33b49bc6a890",
+    "sys-422e92d2f495",
+    "sys-589f1a2fcd1f",
+    "sys-698e76c8964a",
+    "sys-8ea31c244330",
+    "sys-a1fc16b3df72",
+    "sys-a7cbfdd36680",
+    "sys-a849ef0ffdb6",
+    "sys-e69555e34c8a"
+  ],
+  "doc_ids": [
+    "US20240424596A1",
+    "US20240424616A1",
+    "US20240425186A1",
+    "US20240425537A1",
+    "US20240425952A2",
+    "US20240429091A1",
+    "US20240429435A1"
+  ]
+}

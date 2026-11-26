@@ -162,6 +162,8 @@ known to be wrong: the fault is in the item by construction.
 
 **What `evalbench run` prints now.** n = 72, accuracy 0.611 (Wilson 95%: 0.496 to 0.715). For
 `supported`: precision 37 of 37 (0.906 to 1.000), recall 37 of 50 (0.604 to 0.841).
+(Checker version 3. The figures of version 4 are in `CHECKER-V4.md`; every checker figure in
+this section is version 3.)
 
 Read as supported against not supported:
 

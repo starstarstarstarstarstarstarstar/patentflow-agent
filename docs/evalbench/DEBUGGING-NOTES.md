@@ -392,3 +392,55 @@ counting exactly the settled items. No program code changed.
 ("this dataset has 0 labels today"). Open `tests/test_evalbench_runner.py`, find
 `test_real_run_counts_items_and_keeps_ai_labels_apart`, and say which of its assertions are
 rules and which are snapshots. Which ones will need the unlabelled copy for ever?
+
+## 14. "(wt. %)" ended the sentence, and the subject of the statement was lost (2026-11-25)
+
+**In plain English.** The checker compares a statement with the quote offered as its evidence.
+When the quote is short ("(1.5-2.5)% Ti") the statement needs words the quote does not have
+("the cobalt based filler alloy"), and the checker may take them from the sentence the quote
+stands in. To find that sentence it walks back from the quote to the last full stop followed by
+a space. In a patent the last full stop before a list of percentages is very often the one in
+"(wt. %)". So the "sentence" began at "%) of ..." and the subject, which stands before the
+abbreviation, was thrown away. The checker then said the statement's words were not there, and
+rejected a statement that a reader would accept at once. The code's own comment called a short
+sentence "the safe direction". It is safe against letting a wrong statement through. It is not
+safe against rejecting a right one, and nobody had measured that side.
+
+**Where.** `src/patentflow/pipeline/verification.py`. In version 3: `quote_context` (line 265),
+which cut at every match of `_SENTENCE_END` (line 259, the pattern `[.!?]\s+`). In version 4:
+`_ABBREVIATION` (line 305), `_sentence_ends` (line 313) and `quote_context` (line 326).
+
+**How it was reproduced.** With made-up text, not with a benchmark item:
+
+```python
+from patentflow.pipeline.verification import normalize, quote_context
+p = normalize("A filler alloy is described. The cobalt based filler alloy comprises in weight "
+              "percentage (wt. %) of (3.0-5.0)% Cr, (1.5-2.5)% Ti, and cobalt to balance.")
+quote_context(p, normalize("(1.5-2.5)% Ti"))
+# version 3: '%) of (3.0-5.0)% cr, (1.5-2.5)% ti, and cobalt to balance.'
+```
+
+**The failing tests.** In `tests/test_verification.py`:
+`test_b_an_abbreviation_does_not_end_the_sentence_around_the_quote` (the context began at
+"%) of"), `test_b_the_subject_before_an_abbreviation_reaches_the_verdict` (the verdict was
+`unsupported`) and `test_b_each_listed_abbreviation_is_not_a_sentence_end`, once per abbreviation.
+
+**The fix.** `_sentence_ends` yields the same matches as before, except a full stop that comes
+straight after a listed abbreviation: wt., vol., e.g., i.e., fig., figs., approx., vs., et al.,
+and ca. and no. when a digit follows. The list is short on purpose. The text is lower case by
+then, so "al." alone could be the element at the end of a sentence ("the remainder being Al.");
+it counts only as "et al.". For the same reason "ca." and "no." count only before a digit. "c."
+and "f." are not on the list, because "at 400 °C. The sheet ..." really ends a sentence;
+`test_b_a_real_sentence_end_still_ends_the_context` holds those cases in place.
+
+**What the fix did not do.** It made one statement pass that the labeller calls `partial`
+(`sys-01f158ebbcdc`), and another of the ten items is still rejected for a cut of the same kind
+that the list leaves alone, at "1070° C. for 10 h". Both are written up in `CHECKER-V4.md`. A fix can be correct for the
+bug it was written for and still move a figure the wrong way; that is why the old and the new
+checker were run side by side (`benchmarks/evalbench/compare_verifier.py`) before anything was
+committed.
+
+**Exercise.** In a Python prompt, run `import re; re.split(r"[.!?]\s+", "It was heated at 400° C. for 2 h, e.g. in air. Fig. 3 shows it.")`.
+Count the pieces. How many sentences does a reader see? Which cuts are wrong? Now look at
+`_ABBREVIATION` in `verification.py`: which of the wrong cuts does version 4 repair, which does
+it leave, and why was the one it leaves not simply added to the list?
