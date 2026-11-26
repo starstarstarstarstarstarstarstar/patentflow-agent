@@ -106,6 +106,12 @@ class CloudSettings(BaseSettings):
     # Passages shown to the model for one question.
     ask_top_k: int = Field(8, ge=1, le=24)
 
+    # ---- the evaluation dashboard ----
+    # The folder that holds EvalBench's run registry (`index.jsonl`) and one result file per
+    # run (`<run id>.json`); `var/evalbench/runs` when EvalBench ran in this repository. Not
+    # set: the dashboard says so in words and shows nothing. The service only READS it.
+    eval_dir: Path | None = None
+
     @property
     def upload_dir(self) -> Path:
         return self.data_dir / "uploads"

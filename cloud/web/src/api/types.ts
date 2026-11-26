@@ -25,5 +25,14 @@ export type Passage = Schemas["PassageOut"];
 export type Quote = Schemas["QuoteOut"];
 export type ErrorBody = Schemas["ErrorBody"];
 
+// The evaluation dashboard (administrators only).
+export type EvalRuns = Schemas["RunsOut"];
+export type EvalRunLine = Schemas["RunLine"];
+export type EvalRun = Schemas["RunOut"];
+export type EvalComparison = Schemas["ComparisonOut"];
+export type Figure = Schemas["FigureOut"];
+export type Limits = Schemas["LimitsOut"];
+export type RetrievalBlock = Schemas["RetrievalBlockOut"];
+
 /** A job or a document in one of these states will not change by itself any more. */
 export const ENDED = new Set(["done", "failed", "cancelled"]);

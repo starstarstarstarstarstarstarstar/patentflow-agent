@@ -6,12 +6,41 @@ import { AnswerScreen } from "./screens/AnswerScreen";
 import { AskScreen } from "./screens/AskScreen";
 import { DocumentScreen } from "./screens/DocumentScreen";
 import { DocumentsScreen } from "./screens/DocumentsScreen";
+import { EvaluationCompareScreen, EvaluationRunScreen, EvaluationScreen } from "./screens/EvaluationScreen";
 import { SignInScreen } from "./screens/SignInScreen";
 import { Empty, ErrorNote, Loading } from "./ui";
 
 const ID = "[0-9a-f]{32}";
+// An EvalBench run id, for example rep-20261126T084153Z-6bbd6b.
+const RUN = "(?:rep|rec)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}";
 
-function screenFor(path: string, query: URLSearchParams) {
+function evaluationScreenFor(path: string, query: URLSearchParams, isAdmin: boolean) {
+  if (!isAdmin) {
+    // The service refuses these routes to anybody else (403). The page says so itself
+    // instead of asking and showing the refusal.
+    return <Empty title="The evaluation pages are for administrators." />;
+  }
+  if (path === "/evaluation") return <EvaluationScreen />;
+  const run = new RegExp(`^/evaluation/runs/(${RUN})$`).exec(path);
+  if (run?.[1]) return <EvaluationRunScreen runId={run[1]} />;
+  const [a, b] = [query.get("a") ?? "", query.get("b") ?? ""];
+  const isRun = new RegExp(`^${RUN}$`);
+  if (path === "/evaluation/compare" && isRun.test(a) && isRun.test(b)) {
+    return <EvaluationCompareScreen a={a} b={b} />;
+  }
+  return (
+    <Empty title="There is no evaluation page at this address.">
+      <p>
+        <Link to="/evaluation">Go to the runs</Link>
+      </p>
+    </Empty>
+  );
+}
+
+function screenFor(path: string, query: URLSearchParams, isAdmin: boolean) {
+  if (path === "/evaluation" || path.startsWith("/evaluation/")) {
+    return evaluationScreenFor(path, query, isAdmin);
+  }
   if (path === "/" || path === "/documents") return <DocumentsScreen />;
   if (path === "/ask") return <AskScreen />;
   const document = new RegExp(`^/documents/(${ID})$`).exec(path);
@@ -34,6 +63,8 @@ export function App() {
 
   const signedIn = session.state === "in";
   const onAuthPage = path === "/sign-in" || path === "/sign-up";
+  // Only decides what is DRAWN. Who may read the figures is decided by the service.
+  const isAdmin = session.state === "in" && session.user.role === "admin";
 
   useEffect(() => {
     // Send people where their session says they belong.
@@ -66,7 +97,7 @@ export function App() {
       </>
     );
   } else if (onAuthPage) content = <Loading what="your documents" />;
-  else content = screenFor(path, query);
+  else content = screenFor(path, query, isAdmin);
 
   return (
     <>
@@ -89,6 +120,11 @@ export function App() {
             >
               Ask
             </Link>
+            {isAdmin && (
+              <Link to="/evaluation" className={path.startsWith("/evaluation") ? "current" : undefined}>
+                Evaluation
+              </Link>
+            )}
           </nav>
         )}
         {signedIn && (

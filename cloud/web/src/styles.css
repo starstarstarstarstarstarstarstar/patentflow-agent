@@ -549,3 +549,113 @@ button.claim.withheld .claim-text {
 .confirm {
   white-space: nowrap;
 }
+
+/* ---- the evaluation dashboard ---- */
+
+table.figures {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+}
+
+table.figures th,
+table.figures td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-top: 1px solid var(--line);
+}
+
+table.figures thead th {
+  border-top: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+table.figures tbody th {
+  font-weight: 500;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+/* A second line under a figure or a label: its interval, its repeats, its caveat. */
+.range {
+  display: block;
+  font-weight: 400;
+}
+
+/* Words where a number would stand. A dashed box, so it is not told apart by colour alone. */
+.words {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px dashed var(--muted);
+  border-radius: 4px;
+  font-style: italic;
+}
+
+.limits {
+  margin: 12px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--warn);
+  background: var(--warn-bg);
+  border-radius: 0 6px 6px 0;
+}
+
+.limits h3 {
+  margin-top: 0;
+}
+
+.provisional {
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.kind-expert {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+.kind-by-construction {
+  color: var(--good);
+  background: var(--good-bg);
+}
+
+.kind-provisional,
+.kind-provisional-ai {
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-style: dashed;
+}
+
+.kind-measured {
+  color: var(--ink);
+  background: var(--page);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 0 20px;
+}
+
+/* A run id is one word: broken over three lines it cannot be read or compared. */
+.run-id {
+  white-space: nowrap;
+}
+
+/* Setting values are long paths and hashes with no space to break at. */
+.settings {
+  overflow-wrap: anywhere;
+  max-width: 420px;
+}
+
+/* Two settings side by side: three columns of fixed share, and a checksum of 64 characters
+   breaks where it must. Without this the table grew wider than its card and the page. */
+.settings-table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}

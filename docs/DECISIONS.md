@@ -814,3 +814,40 @@ generated one would have to be wrapped for anyway.
 `node_modules` for development. Polling instead of a push channel: a request a second for each
 unfinished job. No linter means style is not checked. The hand-made router knows nothing about
 scroll position or nested routes.
+
+## 30. The evaluation dashboard reads EvalBench's files with EvalBench's own reader (2026-11-26)
+
+**The problem.** The service has to show an administrator what the evaluation runs say: the
+expert score with its limits, the controls, the provisional figures, retrieval, time and cost,
+and two runs side by side. It must never show a number that the result file does not hold.
+
+**The simpler choice.** Read the JSON files in the service with code of its own. That keeps a
+rule step 17 wrote down and tested: "the service imports neither `patentflow` nor `evalbench`".
+But two things would then exist twice. First, the knowledge of where each figure sits in a
+result file, which `evalbench.compare.metrics_of` already has for both tiers. Second, the
+comparison: whether a difference between two runs is bigger than the noise is worked out by
+`evalbench.compare.compare` (a bootstrap over questions, the exact McNemar test, the ranges of
+the repeats). A second copy in the service is a second place where a number can come out
+differently. A dashboard with no reading at all would show two numbers side by side and leave
+the reader to decide that 9 is more than 5, which is the mistake `evalbench compare` exists to
+prevent.
+
+**Taken.** One file of the service, `src/prooflayer_cloud/dashboard.py`, imports
+`evalbench.compare`, `evalbench.registry`, `evalbench.io`, `evalbench.report` (two constants)
+and `evalbench.runner` (one error class). It holds no arithmetic: a test reads its source and
+fails on any arithmetic operator, on `round`, `sum`, `min`, `max`, and on an import of `math` or
+`statistics`. Another test checks that every number in a response is a number in the result file.
+
+**What this changes.** The rule of step 17 now has one exception, and the test that held it
+was edited to say so: `dashboard.py` may import `evalbench`, every other file of the service
+imports neither, and no file imports `patentflow`. A new test loads the service in a fresh
+process and checks that `patentflow` is not loaded. No new package: `evalbench` is in this
+repository and in the same wheel.
+
+**The price.** The service's container (step 22) carries the `evalbench` package, and loading
+the service loads EvalBench's reader (0.12 s on this machine, measured once). A change to the
+layout of a result file must be followed in `evalbench.compare`, as before, and nowhere else.
+
+**What would change the decision.** If the service were ever shipped without the evaluation
+code, the three routes would move to a small service of their own, or EvalBench would write a
+"what to show" file beside each result and the service would read only that.

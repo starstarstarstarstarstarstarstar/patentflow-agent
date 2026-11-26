@@ -619,6 +619,125 @@
         "title": "ClaimsOut",
         "type": "object"
       },
+      "ComparisonOut": {
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/SideOut"
+          },
+          "b": {
+            "$ref": "#/components/schemas/SideOut"
+          },
+          "how_read": {
+            "items": {
+              "$ref": "#/components/schemas/RuleOut"
+            },
+            "title": "How Read",
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RowOut"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "settings_that_differ": {
+            "items": {
+              "$ref": "#/components/schemas/SettingOut"
+            },
+            "title": "Settings That Differ",
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "warnings",
+          "settings_that_differ",
+          "rows",
+          "how_read"
+        ],
+        "title": "ComparisonOut",
+        "type": "object"
+      },
+      "ControlsOut": {
+        "properties": {
+          "clean_failed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Clean Failed",
+            "type": "array"
+          },
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Figures",
+            "type": "array"
+          },
+          "measured_against": {
+            "title": "Measured Against",
+            "type": "string"
+          },
+          "planted_passed": {
+            "description": "Planted faults the system let through",
+            "items": {
+              "type": "string"
+            },
+            "title": "Planted Passed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "measured_against",
+          "figures",
+          "planted_passed",
+          "clean_failed"
+        ],
+        "title": "ControlsOut",
+        "type": "object"
+      },
+      "DatasetRuns": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/RunLine"
+            },
+            "title": "Runs",
+            "type": "array"
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version"
+          }
+        },
+        "required": [
+          "name",
+          "version",
+          "runs"
+        ],
+        "title": "DatasetRuns",
+        "type": "object"
+      },
       "DocumentOut": {
         "properties": {
           "chunks": {
@@ -923,6 +1042,236 @@
         "title": "EvidenceOut",
         "type": "object"
       },
+      "ExpertOut": {
+        "properties": {
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Figures",
+            "type": "array"
+          },
+          "labelled_items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Labelled Items"
+          },
+          "limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LimitsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "description": "The result file's own word: scored, awaiting expert labels",
+            "title": "Status",
+            "type": "string"
+          },
+          "withheld": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Set when the file holds an expert score that is NOT shown, with why",
+            "title": "Withheld"
+          }
+        },
+        "required": [
+          "status",
+          "labelled_items",
+          "figures",
+          "limits"
+        ],
+        "title": "ExpertOut",
+        "type": "object"
+      },
+      "FigureOut": {
+        "description": "One figure of one run. Rule 2 lives here: a value, or words, never neither.",
+        "properties": {
+          "fmt": {
+            "enum": [
+              "share",
+              "count",
+              "seconds",
+              "number",
+              "usd"
+            ],
+            "title": "Fmt",
+            "type": "string"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "hits": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "For a share: the count on top (40 in 40 of 41)",
+            "title": "Hits"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "measured_against": {
+            "enum": [
+              "expert",
+              "by construction",
+              "provisional AI",
+              "provisional",
+              "measured"
+            ],
+            "title": "Measured Against",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A caveat that must stay beside the figure",
+            "title": "Note"
+          },
+          "of": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The total a count or a share is out of",
+            "title": "Of"
+          },
+          "range_is": {
+            "anyOf": [
+              {
+                "enum": [
+                  "95% interval",
+                  "lowest to highest repeat"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range Is"
+          },
+          "repeats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Recorded runs: how many repeats were measured",
+            "title": "Repeats"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "values": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Each repeat's own value",
+            "title": "Values"
+          },
+          "words": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why there is no value, in words",
+            "title": "Words"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "measured_against",
+          "fmt"
+        ],
+        "title": "FigureOut",
+        "type": "object"
+      },
       "Health": {
         "properties": {
           "migration": {
@@ -1068,6 +1417,147 @@
         "title": "JobOut",
         "type": "object"
       },
+      "JudgeOut": {
+        "properties": {
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Figures",
+            "type": "array"
+          },
+          "kappa_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kappa Min"
+          },
+          "provisional": {
+            "const": true,
+            "default": true,
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "rule_fixed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rule Fixed"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "PASS or FAIL of the calibration rule, as recorded",
+            "title": "Verdict"
+          }
+        },
+        "required": [
+          "status",
+          "reason",
+          "verdict",
+          "kappa_min",
+          "rule_fixed",
+          "figures"
+        ],
+        "title": "JudgeOut",
+        "type": "object"
+      },
+      "LimitsOut": {
+        "description": "What the result file records beside the expert score. Sent whole or not at all.",
+        "properties": {
+          "ai_led": {
+            "$ref": "#/components/schemas/FigureOut",
+            "description": "Labels where the labeller asked an AI first"
+          },
+          "attention": {
+            "description": "The labeller on the same planted faults",
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Attention",
+            "type": "array"
+          },
+          "controls": {
+            "description": "The system on faults planted on purpose",
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Controls",
+            "type": "array"
+          },
+          "known_wrong_labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Known Wrong Labels",
+            "type": "array"
+          },
+          "limits": {
+            "description": "The limits of the expert labels, in words",
+            "minLength": 1,
+            "title": "Limits",
+            "type": "string"
+          },
+          "not_counted": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Not Counted",
+            "type": "object"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "written": {
+            "title": "Written",
+            "type": "string"
+          }
+        },
+        "required": [
+          "limits",
+          "source",
+          "written",
+          "controls",
+          "attention",
+          "ai_led",
+          "known_wrong_labels",
+          "not_counted"
+        ],
+        "title": "LimitsOut",
+        "type": "object"
+      },
       "PassageOut": {
         "properties": {
           "chunk_id": {
@@ -1159,6 +1649,49 @@
         "title": "PassageOut",
         "type": "object"
       },
+      "ProvisionalOut": {
+        "properties": {
+          "ai_labels": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Ai Labels",
+            "type": "array"
+          },
+          "ai_labels_status": {
+            "title": "Ai Labels Status",
+            "type": "string"
+          },
+          "judge": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/JudgeOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provisional": {
+            "const": true,
+            "default": true,
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "warning": {
+            "title": "Warning",
+            "type": "string"
+          }
+        },
+        "required": [
+          "warning",
+          "judge",
+          "ai_labels_status",
+          "ai_labels"
+        ],
+        "title": "ProvisionalOut",
+        "type": "object"
+      },
       "QuoteOut": {
         "additionalProperties": true,
         "properties": {
@@ -1201,6 +1734,832 @@
           "spans"
         ],
         "title": "QuoteOut",
+        "type": "object"
+      },
+      "RecordedOut": {
+        "properties": {
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "cost": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Cost",
+            "type": "array"
+          },
+          "cost_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Note"
+          },
+          "is_result": {
+            "title": "Is Result",
+            "type": "boolean"
+          },
+          "latency": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Latency",
+            "type": "array"
+          },
+          "matcher_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matcher Note"
+          },
+          "prices": {
+            "title": "Prices",
+            "type": "string"
+          },
+          "quality": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Quality",
+            "type": "array"
+          },
+          "questions_in_dataset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions In Dataset"
+          },
+          "questions_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions Note"
+          },
+          "questions_run": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions Run"
+          },
+          "repeats_requested": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeats Requested"
+          },
+          "usage": {
+            "items": {
+              "$ref": "#/components/schemas/FigureOut"
+            },
+            "title": "Usage",
+            "type": "array"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "is_result",
+          "warning",
+          "complete",
+          "repeats_requested",
+          "questions_run",
+          "questions_in_dataset",
+          "questions_note",
+          "matcher_note",
+          "cost_note",
+          "prices",
+          "quality",
+          "latency",
+          "usage",
+          "cost"
+        ],
+        "title": "RecordedOut",
+        "type": "object"
+      },
+      "RetrievalBlockOut": {
+        "properties": {
+          "definition": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Definition"
+          },
+          "judge_calibration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judge Calibration"
+          },
+          "k": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "K"
+          },
+          "measured_against": {
+            "enum": [
+              "expert",
+              "by construction",
+              "provisional AI",
+              "provisional",
+              "measured"
+            ],
+            "title": "Measured Against",
+            "type": "string"
+          },
+          "pairs_judged": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FigureOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provisional": {
+            "title": "Provisional",
+            "type": "boolean"
+          },
+          "questions_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions Note"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "retrievers": {
+            "items": {
+              "$ref": "#/components/schemas/RetrieverOut"
+            },
+            "title": "Retrievers",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning"
+          }
+        },
+        "required": [
+          "measured_against",
+          "provisional",
+          "status",
+          "reason",
+          "warning",
+          "questions_note",
+          "k",
+          "definition",
+          "judge_calibration",
+          "pairs_judged",
+          "retrievers"
+        ],
+        "title": "RetrievalBlockOut",
+        "type": "object"
+      },
+      "RetrievalOut": {
+        "properties": {
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetrievalBlockOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provisional": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetrievalBlockOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "expert",
+          "provisional"
+        ],
+        "title": "RetrievalOut",
+        "type": "object"
+      },
+      "RetrieverOut": {
+        "properties": {
+          "comparable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comparable"
+          },
+          "judged_share": {
+            "$ref": "#/components/schemas/FigureOut"
+          },
+          "method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Method"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "not_fully_judged": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Not Fully Judged"
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
+          },
+          "recall": {
+            "$ref": "#/components/schemas/FigureOut"
+          },
+          "scored": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scored"
+          }
+        },
+        "required": [
+          "name",
+          "method",
+          "recall",
+          "judged_share",
+          "questions",
+          "scored",
+          "not_fully_judged",
+          "comparable"
+        ],
+        "title": "RetrieverOut",
+        "type": "object"
+      },
+      "RowOut": {
+        "properties": {
+          "a": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FigureOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "b": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FigureOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The rule the reading used",
+            "title": "Basis"
+          },
+          "difference": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "B minus A, as `evalbench compare` gives it",
+            "title": "Difference"
+          },
+          "difference_interval": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difference Interval"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "measured_against": {
+            "enum": [
+              "expert",
+              "by construction",
+              "provisional AI",
+              "provisional",
+              "measured"
+            ],
+            "title": "Measured Against",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "reading": {
+            "description": "no difference, inside the noise, outside the noise, ...",
+            "title": "Reading",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "measured_against",
+          "a",
+          "b",
+          "note",
+          "difference",
+          "difference_interval",
+          "reading",
+          "basis"
+        ],
+        "title": "RowOut",
+        "type": "object"
+      },
+      "RuleOut": {
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Keys",
+            "type": "array"
+          },
+          "rule": {
+            "title": "Rule",
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "keys"
+        ],
+        "title": "RuleOut",
+        "type": "object"
+      },
+      "RunLine": {
+        "description": "One run as the registry describes it. The registry copies no score, so neither does this.",
+        "properties": {
+          "adapter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Adapter"
+          },
+          "complete": {
+            "title": "Complete",
+            "type": "boolean"
+          },
+          "dataset": {
+            "title": "Dataset",
+            "type": "string"
+          },
+          "dataset_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dataset Version"
+          },
+          "file": {
+            "enum": [
+              "ok",
+              "gone",
+              "changed",
+              "unreadable"
+            ],
+            "title": "File",
+            "type": "string"
+          },
+          "file_words": {
+            "title": "File Words",
+            "type": "string"
+          },
+          "git_commit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Commit"
+          },
+          "git_dirty": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Dirty"
+          },
+          "is_result": {
+            "description": "False: a mock model was used, the figures are no results",
+            "title": "Is Result",
+            "type": "boolean"
+          },
+          "model": {
+            "title": "Model",
+            "type": "string"
+          },
+          "repeats": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeats"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "settings_that_differ": {
+            "additionalProperties": true,
+            "description": "Only the settings that are not the same in every run of its tier",
+            "title": "Settings That Differ",
+            "type": "object"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "tier": {
+            "enum": [
+              "reproducible",
+              "recorded"
+            ],
+            "title": "Tier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "tier",
+          "dataset",
+          "dataset_version",
+          "adapter",
+          "model",
+          "started_at",
+          "complete",
+          "repeats",
+          "is_result",
+          "git_commit",
+          "git_dirty",
+          "file",
+          "file_words",
+          "settings_that_differ"
+        ],
+        "title": "RunLine",
+        "type": "object"
+      },
+      "RunOut": {
+        "properties": {
+          "config": {
+            "additionalProperties": true,
+            "title": "Config",
+            "type": "object"
+          },
+          "controls": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ControlsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ExpertOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          },
+          "provisional": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProvisionalOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "recorded": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RecordedOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retrieval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RetrievalOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "run": {
+            "$ref": "#/components/schemas/RunLine"
+          }
+        },
+        "required": [
+          "run",
+          "config",
+          "notes",
+          "expert",
+          "controls",
+          "provisional",
+          "retrieval",
+          "recorded"
+        ],
+        "title": "RunOut",
+        "type": "object"
+      },
+      "RunsOut": {
+        "properties": {
+          "configured": {
+            "title": "Configured",
+            "type": "boolean"
+          },
+          "datasets": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetRuns"
+            },
+            "title": "Datasets",
+            "type": "array"
+          },
+          "not_listed": {
+            "description": "Registry lines this service refused, in words",
+            "items": {
+              "type": "string"
+            },
+            "title": "Not Listed",
+            "type": "array"
+          },
+          "words": {
+            "title": "Words",
+            "type": "string"
+          }
+        },
+        "required": [
+          "configured",
+          "words",
+          "datasets",
+          "not_listed"
+        ],
+        "title": "RunsOut",
+        "type": "object"
+      },
+      "SettingOut": {
+        "properties": {
+          "a": {
+            "title": "A"
+          },
+          "b": {
+            "title": "B"
+          },
+          "what": {
+            "title": "What",
+            "type": "string"
+          }
+        },
+        "required": [
+          "what",
+          "a",
+          "b"
+        ],
+        "title": "SettingOut",
+        "type": "object"
+      },
+      "SideOut": {
+        "properties": {
+          "expert_withheld": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expert Withheld"
+          },
+          "limits": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LimitsOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retriever": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retriever"
+          },
+          "run": {
+            "$ref": "#/components/schemas/RunLine"
+          }
+        },
+        "required": [
+          "run",
+          "retriever",
+          "limits",
+          "expert_withheld"
+        ],
+        "title": "SideOut",
         "type": "object"
       },
       "SignInIn": {
@@ -1796,6 +3155,302 @@
           }
         ],
         "summary": "Admin Document",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/eval/compare": {
+      "get": {
+        "operationId": "eval_compare_v1_admin_eval_compare_get",
+        "parameters": [
+          {
+            "description": "An EvalBench run id",
+            "in": "query",
+            "name": "a",
+            "required": true,
+            "schema": {
+              "description": "An EvalBench run id",
+              "pattern": "^(rep|rec)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$",
+              "title": "A",
+              "type": "string"
+            }
+          },
+          {
+            "description": "An EvalBench run id",
+            "in": "query",
+            "name": "b",
+            "required": true,
+            "schema": {
+              "description": "An EvalBench run id",
+              "pattern": "^(rep|rec)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$",
+              "title": "B",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Compare this retriever of the run",
+            "in": "query",
+            "name": "retriever_a",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9_.-]{1,80}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Compare this retriever of the run",
+              "title": "Retriever A"
+            }
+          },
+          {
+            "description": "Compare this retriever of the run",
+            "in": "query",
+            "name": "retriever_b",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9_.-]{1,80}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Compare this retriever of the run",
+              "title": "Retriever B"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparisonOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not signed in, or the token ran out"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Signed in, but not allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Nothing of yours has that id"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "The request conflicts with what is stored"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "A field failed validation"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Eval Compare",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/eval/runs": {
+      "get": {
+        "operationId": "eval_runs_v1_admin_eval_runs_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunsOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not signed in, or the token ran out"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Signed in, but not allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "The request conflicts with what is stored"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "A field failed validation"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Eval Runs",
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/v1/admin/eval/runs/{run_id}": {
+      "get": {
+        "operationId": "eval_run_v1_admin_eval_runs__run_id__get",
+        "parameters": [
+          {
+            "description": "An EvalBench run id",
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "description": "An EvalBench run id",
+              "pattern": "^(rep|rec)-[0-9]{8}T[0-9]{6}Z-[0-9a-f]{6}$",
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not signed in, or the token ran out"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Signed in, but not allowed"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Nothing of yours has that id"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "The request conflicts with what is stored"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "A field failed validation"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Eval Run",
         "tags": [
           "admin"
         ]

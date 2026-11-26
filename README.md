@@ -384,7 +384,8 @@ docs/evalbench/        EvalBench README, SPEC, debugging notes
 src/prooflayer_cloud/   web service: sign-in, roles, ownership, rate limits, uploads, a job queue and its
                        worker (docs/cloud/SPEC.md, docs/cloud/JOBS.md)
 cloud/web/              the front end: React + TypeScript, typed against the service's OpenAPI schema;
-                       sign in, upload, ask, evidence inspector (docs/cloud/WEB.md)
+                       sign in, upload, ask, evidence inspector (docs/cloud/WEB.md); for an admin,
+                       the evaluation dashboard (docs/cloud/DASHBOARD.md)
 examples/outputs/      offline demo, a real landscape report, a real prosecution report
 ```
 

@@ -59,6 +59,7 @@ There is no linter beyond the type checker.
 | `/documents/{id}` | A document's facts and its text, passage by passage with page numbers, 20 at a time | "Loading the document", then "The document is being read (stage)" | "No text was found" | 404: "You have no document with this id"; else a red box |
 | `/ask` | The question form, and earlier questions | "Loading your documents" | "There is nothing to ask yet" with a link to upload | A red box with "Try again" |
 | `/answers/{id}` | The claims, the withheld claims, the evidence inspector | "Working on it: (stage)" | "No answer was given" with the reason | The job's error, or a red box |
+| `/evaluation`, `/evaluation/runs/{run id}`, `/evaluation/compare?a=&b=` | Administrators only: the evaluation dashboard (`DASHBOARD.md`) | "Loading the evaluation runs" | The service's words ("No folder is configured...") | A red box; for anybody else "The evaluation pages are for administrators" |
 
 Status comes from polling: once a second the page asks `GET /v1/documents/{id}/status` for each
 document that is not finished, and `GET /v1/jobs/{id}` plus `GET /v1/answers/{id}` for a question
@@ -205,6 +206,6 @@ CC BY 4.0; the claims are the script's, not a model's):
 - No page image of the PDF: the inspector shows the passage as text with a page number, not the
   place on the page. The boxes are in the engine's data; no route serves them.
 - No cancel button for a running job, no file download, no password change or reset, no admin
-  screens, no dashboard (step 20).
+  screens for users, documents or jobs. The evaluation dashboard exists (`DASHBOARD.md`).
 - The document view pages by 20 with "Show more"; it cannot jump to a passage.
 - Two tabs: guarded by Web Locks where the browser has them, untested.

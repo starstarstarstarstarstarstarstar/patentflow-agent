@@ -31,6 +31,7 @@ import prooflayer_cloud
 from prooflayer.api.app import RequestIdMiddleware, read_limited
 from prooflayer.api.service import ACCEPTED_CONTENT, clean_source_name, detect_media_type
 from prooflayer.ids import document_id_for, sha256_hex
+from prooflayer_cloud import dashboard as d
 from prooflayer_cloud import schemas as s
 from prooflayer_cloud.db import CloudDb, Principal, RefreshRefused, head_revision
 from prooflayer_cloud.errors import (
@@ -73,6 +74,12 @@ Every error has one body: `{"error": {"code", "message", "details", "request_id"
 """
 
 IdPath = Annotated[str, Path(pattern=s.ID_PATTERN, description="32 hexadecimal characters")]
+RunId = Annotated[str, Path(pattern=d.RUN_ID_PATTERN, description="An EvalBench run id")]
+RunIdQuery = Annotated[str, Query(pattern=d.RUN_ID_PATTERN, description="An EvalBench run id")]
+RetrieverQuery = Annotated[
+    str | None,
+    Query(pattern=d.RETRIEVER_PATTERN, description="Compare this retriever of the run"),
+]
 Limit = Annotated[int, Query(ge=1, le=PAGE_SIZE_MAX, description="How many to return")]
 Offset = Annotated[int, Query(ge=0, le=OFFSET_MAX, description="How many to skip")]
 
@@ -120,6 +127,7 @@ def create_app(
     app.state.db = db
     app.state.settings = settings
     app.state.engine_store = None
+    eval_folder = d.EvalFolder(settings.eval_dir)
     engine_store_lock = threading.Lock()
 
     def engine_store() -> Any:
@@ -737,6 +745,33 @@ def create_app(
     @admin.get("/jobs/{job_id}", response_model=s.AdminJobOut, responses=error_responses(404))
     def admin_job(job_id: IdPath, who: Admin) -> dict[str, Any]:
         return admin_item("job", job_id, who)
+
+    # ---- the evaluation dashboard: admin only, read only, nothing of any user's ----
+    # These three routes read EvalBench's result files, never the database. They are under
+    # /v1/admin because the files say how well the system does, which is the operator's to see.
+
+    @admin.get("/eval/runs", response_model=d.RunsOut, responses=error_responses(409))
+    def eval_runs(who: Admin) -> d.RunsOut:
+        audit.info("admin list admin=%s what=%s", who.user_id, "eval runs")
+        return d.list_runs(eval_folder)
+
+    @admin.get("/eval/runs/{run_id}", response_model=d.RunOut, responses=error_responses(404, 409))
+    def eval_run(run_id: RunId, who: Admin) -> d.RunOut:
+        audit.info("admin read admin=%s eval_run=%s", who.user_id, run_id)
+        return d.read_run(eval_folder, run_id)
+
+    @admin.get(
+        "/eval/compare", response_model=d.ComparisonOut, responses=error_responses(404, 409, 422)
+    )
+    def eval_compare(
+        a: RunIdQuery,
+        b: RunIdQuery,
+        who: Admin,
+        retriever_a: RetrieverQuery = None,
+        retriever_b: RetrieverQuery = None,
+    ) -> d.ComparisonOut:
+        audit.info("admin read admin=%s eval_compare=%s,%s", who.user_id, a, b)
+        return d.compare_runs(eval_folder, a, b, retriever_a, retriever_b)
 
     app.include_router(public)
     app.include_router(signed)

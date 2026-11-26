@@ -363,3 +363,69 @@ service really sends.
 - `web_tour.sh` died with "unexpected end of file": an apostrophe inside
   `"${NAME:-the engine's address}"` opens a quoted string in bash, even between double quotes.
   `bash -n script.sh` finds this without running anything.
+
+## 25. An expert figure that the withholding rule did not know about (2026-11-26, found on the real files)
+
+**In plain words.** The dashboard has a rule: a figure measured against the expert labels is
+shown only with the limits the result file records beside it. The code withheld the expert
+SCORE when a file had no limits. It forgot that a result holds a second figure measured against
+the same labels: the LLM judge's agreement with the expert (kappa). A system with no checker of
+its own (a retriever) has no expert score, so its result records no limits, but the judge's
+kappa is still in the file. Three of the 26 registered runs are like that.
+
+**Where.** `src/prooflayer_cloud/dashboard.py`, function `_provisional`, which passed only "was
+the expert score withheld" on to `_judge`.
+
+**How it showed.** Not as a wrong page. The response model `RunOut` has a check of its own
+(`_refuse_expert_without_limits`) that refuses to build a body with an expert figure and no
+limits. A loop over every registered run failed on three of them with "expert figure(s) without
+the limits beside them: judge.kappa.all_expert_labels, ...". Over HTTP that would have been a 500.
+The tests on the tiny dataset had all passed: it has no judge labels.
+
+**The failing test.** `tests/test_cloud_dashboard.py`,
+`test_the_judges_agreement_with_the_expert_is_an_expert_figure_too`. It failed with the same
+error. Its two result files are a real run with two blocks rewritten by hand to the shape of
+the real files; the docstring says so.
+
+**The fix.** `judge_withheld`: the kappa is shown only when `limits_of(result)` finds limits.
+Otherwise it is the words "not shown: nothing recorded to read beside it (reason)".
+
+**Exercise.** The check in the model turned a wrong page into an error. Why is a rule written
+twice (once where the data is prepared, once where the answer is built) worth the extra code here?
+
+## 26. "This run has no such figure", about a figure the run has (2026-11-26, seen in a screenshot)
+
+**In plain words.** In a comparison, the side whose expert score is withheld showed the reason
+in the first row and "this run has no such figure" in the next two (precision and recall). The
+file has those figures. They are withheld. The page said something false.
+
+**Where.** `src/prooflayer_cloud/dashboard.py`, `compare_runs`. The withheld copy of a result
+holds one expert line (the reason), so `evalbench.compare` found nothing for the other rows.
+
+**How it showed.** In picture `09-compare-one-side-withheld.png` of the tour
+(`benchmarks/cloud/dashboard_tour.sh`).
+
+**The failing test.** `test_a_comparison_withholds_the_expert_figure_of_the_side_that_has_no_limits`
+now asserts that all three expert rows of that side carry the words. With the fix taken out it fails.
+
+**The fix.** `half(...)` in `compare_runs` fills an empty expert cell of a withheld side with
+the withheld words.
+
+**Exercise.** "Absent" and "not shown" look the same in a table cell. Find another place in
+this project where the two must not be confused.
+
+## 27. Three smaller ones from the dashboard's pictures
+
+- The list of runs was cut off at the right edge: a setting value is a long path with no space
+  to break at, and the table grew wider than its card. The settings are now folded away
+  (`<details>`, "3 setting(s)") and wrap anywhere (`EvaluationScreen.tsx`, `Settings`).
+- A run id was broken over three lines. It is one word: `white-space: nowrap`.
+- In a comparison, the table "What was different between the two runs" ran out of its card: a
+  checksum of 64 characters has no place to break. The two comparison pictures were 1381 and
+  1431 pixels wide in a window of 1360, which is how it was noticed before it was seen. Fixed
+  columns and `overflow-wrap: anywhere` (`.settings-table`).
+- "Items with an expert label: 0" on a run of a retriever read as "the dataset has no labels".
+  The number in the file is how many items THIS RUN scored against a label. The line now says so.
+- `evalbench run` without `--label-facts` still finds the facts file (it has a default path). The
+  tour's "run without limits" therefore had limits, and the picture named "withheld" showed a
+  score. The tour now makes that run through the library, `run(dataset, adapter)`.

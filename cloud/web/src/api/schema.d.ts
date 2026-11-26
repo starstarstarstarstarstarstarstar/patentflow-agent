@@ -89,6 +89,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/eval/compare": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eval Compare */
+        get: operations["eval_compare_v1_admin_eval_compare_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/eval/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eval Runs */
+        get: operations["eval_runs_v1_admin_eval_runs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/eval/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Eval Run */
+        get: operations["eval_run_v1_admin_eval_runs__run_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/jobs": {
         parameters: {
             query?: never;
@@ -748,6 +799,42 @@ export interface components {
             /** Text */
             text: string;
         };
+        /** ComparisonOut */
+        ComparisonOut: {
+            a: components["schemas"]["SideOut"];
+            b: components["schemas"]["SideOut"];
+            /** How Read */
+            how_read: components["schemas"]["RuleOut"][];
+            /** Rows */
+            rows: components["schemas"]["RowOut"][];
+            /** Settings That Differ */
+            settings_that_differ: components["schemas"]["SettingOut"][];
+            /** Warnings */
+            warnings: string[];
+        };
+        /** ControlsOut */
+        ControlsOut: {
+            /** Clean Failed */
+            clean_failed: string[];
+            /** Figures */
+            figures: components["schemas"]["FigureOut"][];
+            /** Measured Against */
+            measured_against: string;
+            /**
+             * Planted Passed
+             * @description Planted faults the system let through
+             */
+            planted_passed: string[];
+        };
+        /** DatasetRuns */
+        DatasetRuns: {
+            /** Name */
+            name: string;
+            /** Runs */
+            runs: components["schemas"]["RunLine"][];
+            /** Version */
+            version: string | null;
+        };
         /** DocumentOut */
         DocumentOut: {
             /** Chunks */
@@ -887,6 +974,82 @@ export interface components {
             /** Passages */
             passages: components["schemas"]["PassageOut"][];
         };
+        /** ExpertOut */
+        ExpertOut: {
+            /** Figures */
+            figures: components["schemas"]["FigureOut"][];
+            /** Labelled Items */
+            labelled_items: number | null;
+            limits: components["schemas"]["LimitsOut"] | null;
+            /**
+             * Status
+             * @description The result file's own word: scored, awaiting expert labels
+             */
+            status: string;
+            /**
+             * Withheld
+             * @description Set when the file holds an expert score that is NOT shown, with why
+             */
+            withheld?: string | null;
+        };
+        /**
+         * FigureOut
+         * @description One figure of one run. Rule 2 lives here: a value, or words, never neither.
+         */
+        FigureOut: {
+            /**
+             * Fmt
+             * @enum {string}
+             */
+            fmt: "share" | "count" | "seconds" | "number" | "usd";
+            /** High */
+            high?: number | null;
+            /**
+             * Hits
+             * @description For a share: the count on top (40 in 40 of 41)
+             */
+            hits?: number | null;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /** Low */
+            low?: number | null;
+            /**
+             * Measured Against
+             * @enum {string}
+             */
+            measured_against: "expert" | "by construction" | "provisional AI" | "provisional" | "measured";
+            /**
+             * Note
+             * @description A caveat that must stay beside the figure
+             */
+            note?: string | null;
+            /**
+             * Of
+             * @description The total a count or a share is out of
+             */
+            of?: number | null;
+            /** Range Is */
+            range_is?: ("95% interval" | "lowest to highest repeat") | null;
+            /**
+             * Repeats
+             * @description Recorded runs: how many repeats were measured
+             */
+            repeats?: number | null;
+            /** Value */
+            value?: number | null;
+            /**
+             * Values
+             * @description Each repeat's own value
+             */
+            values?: (number | null)[] | null;
+            /**
+             * Words
+             * @description Why there is no value, in words
+             */
+            words?: string | null;
+        };
         /** Health */
         Health: {
             /** Migration */
@@ -955,6 +1118,63 @@ export interface components {
              */
             updated_at: string;
         };
+        /** JudgeOut */
+        JudgeOut: {
+            /** Figures */
+            figures: components["schemas"]["FigureOut"][];
+            /** Kappa Min */
+            kappa_min: number | null;
+            /**
+             * Provisional
+             * @default true
+             * @constant
+             */
+            provisional: true;
+            /** Reason */
+            reason: string | null;
+            /** Rule Fixed */
+            rule_fixed: string | null;
+            /** Status */
+            status: string;
+            /**
+             * Verdict
+             * @description PASS or FAIL of the calibration rule, as recorded
+             */
+            verdict: string | null;
+        };
+        /**
+         * LimitsOut
+         * @description What the result file records beside the expert score. Sent whole or not at all.
+         */
+        LimitsOut: {
+            /** @description Labels where the labeller asked an AI first */
+            ai_led: components["schemas"]["FigureOut"];
+            /**
+             * Attention
+             * @description The labeller on the same planted faults
+             */
+            attention: components["schemas"]["FigureOut"][];
+            /**
+             * Controls
+             * @description The system on faults planted on purpose
+             */
+            controls: components["schemas"]["FigureOut"][];
+            /** Known Wrong Labels */
+            known_wrong_labels: string[];
+            /**
+             * Limits
+             * @description The limits of the expert labels, in words
+             */
+            limits: string;
+            /** Not Counted */
+            not_counted: {
+                [key: string]: string;
+            };
+            /** Source */
+            source: string;
+            /** Written */
+            written: string;
+        };
         /** PassageOut */
         PassageOut: {
             /** Chunk Id */
@@ -991,6 +1211,22 @@ export interface components {
             /** Title */
             title: string | null;
         };
+        /** ProvisionalOut */
+        ProvisionalOut: {
+            /** Ai Labels */
+            ai_labels: components["schemas"]["FigureOut"][];
+            /** Ai Labels Status */
+            ai_labels_status: string;
+            judge: components["schemas"]["JudgeOut"] | null;
+            /**
+             * Provisional
+             * @default true
+             * @constant
+             */
+            provisional: true;
+            /** Warning */
+            warning: string;
+        };
         /** QuoteOut */
         QuoteOut: {
             /** Claim Id */
@@ -1013,6 +1249,223 @@ export interface components {
             support: string;
         } & {
             [key: string]: unknown;
+        };
+        /** RecordedOut */
+        RecordedOut: {
+            /** Complete */
+            complete: boolean;
+            /** Cost */
+            cost: components["schemas"]["FigureOut"][];
+            /** Cost Note */
+            cost_note: string | null;
+            /** Is Result */
+            is_result: boolean;
+            /** Latency */
+            latency: components["schemas"]["FigureOut"][];
+            /** Matcher Note */
+            matcher_note: string | null;
+            /** Prices */
+            prices: string;
+            /** Quality */
+            quality: components["schemas"]["FigureOut"][];
+            /** Questions In Dataset */
+            questions_in_dataset: number | null;
+            /** Questions Note */
+            questions_note: string | null;
+            /** Questions Run */
+            questions_run: number | null;
+            /** Repeats Requested */
+            repeats_requested: number | null;
+            /** Usage */
+            usage: components["schemas"]["FigureOut"][];
+            /** Warning */
+            warning: string | null;
+        };
+        /** RetrievalBlockOut */
+        RetrievalBlockOut: {
+            /** Definition */
+            definition: string | null;
+            /** Judge Calibration */
+            judge_calibration: string | null;
+            /** K */
+            k: number | null;
+            /**
+             * Measured Against
+             * @enum {string}
+             */
+            measured_against: "expert" | "by construction" | "provisional AI" | "provisional" | "measured";
+            pairs_judged: components["schemas"]["FigureOut"] | null;
+            /** Provisional */
+            provisional: boolean;
+            /** Questions Note */
+            questions_note: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Retrievers */
+            retrievers: components["schemas"]["RetrieverOut"][];
+            /** Status */
+            status: string;
+            /** Warning */
+            warning: string | null;
+        };
+        /** RetrievalOut */
+        RetrievalOut: {
+            expert: components["schemas"]["RetrievalBlockOut"] | null;
+            provisional: components["schemas"]["RetrievalBlockOut"] | null;
+        };
+        /** RetrieverOut */
+        RetrieverOut: {
+            /** Comparable */
+            comparable: boolean | null;
+            judged_share: components["schemas"]["FigureOut"];
+            /** Method */
+            method: string | null;
+            /** Name */
+            name: string;
+            /** Not Fully Judged */
+            not_fully_judged: number | null;
+            /** Questions */
+            questions: number | null;
+            recall: components["schemas"]["FigureOut"];
+            /** Scored */
+            scored: number | null;
+        };
+        /** RowOut */
+        RowOut: {
+            a: components["schemas"]["FigureOut"] | null;
+            b: components["schemas"]["FigureOut"] | null;
+            /**
+             * Basis
+             * @description The rule the reading used
+             */
+            basis: string | null;
+            /**
+             * Difference
+             * @description B minus A, as `evalbench compare` gives it
+             */
+            difference: number | null;
+            /** Difference Interval */
+            difference_interval: number[] | null;
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Measured Against
+             * @enum {string}
+             */
+            measured_against: "expert" | "by construction" | "provisional AI" | "provisional" | "measured";
+            /** Note */
+            note: string | null;
+            /**
+             * Reading
+             * @description no difference, inside the noise, outside the noise, ...
+             */
+            reading: string;
+        };
+        /** RuleOut */
+        RuleOut: {
+            /** Keys */
+            keys: string[];
+            /** Rule */
+            rule: string;
+        };
+        /**
+         * RunLine
+         * @description One run as the registry describes it. The registry copies no score, so neither does this.
+         */
+        RunLine: {
+            /** Adapter */
+            adapter: string | null;
+            /** Complete */
+            complete: boolean;
+            /** Dataset */
+            dataset: string;
+            /** Dataset Version */
+            dataset_version: string | null;
+            /**
+             * File
+             * @enum {string}
+             */
+            file: "ok" | "gone" | "changed" | "unreadable";
+            /** File Words */
+            file_words: string;
+            /** Git Commit */
+            git_commit: string | null;
+            /** Git Dirty */
+            git_dirty: boolean | null;
+            /**
+             * Is Result
+             * @description False: a mock model was used, the figures are no results
+             */
+            is_result: boolean;
+            /** Model */
+            model: string;
+            /** Repeats */
+            repeats: number | null;
+            /** Run Id */
+            run_id: string;
+            /**
+             * Settings That Differ
+             * @description Only the settings that are not the same in every run of its tier
+             */
+            settings_that_differ: {
+                [key: string]: unknown;
+            };
+            /** Started At */
+            started_at: string | null;
+            /**
+             * Tier
+             * @enum {string}
+             */
+            tier: "reproducible" | "recorded";
+        };
+        /** RunOut */
+        RunOut: {
+            /** Config */
+            config: {
+                [key: string]: unknown;
+            };
+            controls: components["schemas"]["ControlsOut"] | null;
+            expert: components["schemas"]["ExpertOut"] | null;
+            /** Notes */
+            notes: string[];
+            provisional: components["schemas"]["ProvisionalOut"] | null;
+            recorded: components["schemas"]["RecordedOut"] | null;
+            retrieval: components["schemas"]["RetrievalOut"] | null;
+            run: components["schemas"]["RunLine"];
+        };
+        /** RunsOut */
+        RunsOut: {
+            /** Configured */
+            configured: boolean;
+            /** Datasets */
+            datasets: components["schemas"]["DatasetRuns"][];
+            /**
+             * Not Listed
+             * @description Registry lines this service refused, in words
+             */
+            not_listed: string[];
+            /** Words */
+            words: string;
+        };
+        /** SettingOut */
+        SettingOut: {
+            /** A */
+            a: unknown;
+            /** B */
+            b: unknown;
+            /** What */
+            what: string;
+        };
+        /** SideOut */
+        SideOut: {
+            /** Expert Withheld */
+            expert_withheld: string | null;
+            limits: components["schemas"]["LimitsOut"] | null;
+            /** Retriever */
+            retriever: string | null;
+            run: components["schemas"]["RunLine"];
         };
         /** SignInIn */
         SignInIn: {
@@ -1350,6 +1803,204 @@ export interface operations {
             };
             /** @description Nothing of yours has that id */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field failed validation */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    eval_compare_v1_admin_eval_compare_get: {
+        parameters: {
+            query: {
+                /** @description An EvalBench run id */
+                a: string;
+                /** @description An EvalBench run id */
+                b: string;
+                /** @description Compare this retriever of the run */
+                retriever_a?: string | null;
+                /** @description Compare this retriever of the run */
+                retriever_b?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ComparisonOut"];
+                };
+            };
+            /** @description Not signed in, or the token ran out */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Signed in, but not allowed */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Nothing of yours has that id */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description The request conflicts with what is stored */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field failed validation */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    eval_runs_v1_admin_eval_runs_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunsOut"];
+                };
+            };
+            /** @description Not signed in, or the token ran out */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Signed in, but not allowed */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description The request conflicts with what is stored */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description A field failed validation */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    eval_run_v1_admin_eval_runs__run_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description An EvalBench run id */
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Not signed in, or the token ran out */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Signed in, but not allowed */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Nothing of yours has that id */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description The request conflicts with what is stored */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

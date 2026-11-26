@@ -378,11 +378,17 @@ def test_create_admin_makes_an_admin_who_can_sign_in(cloud):
         create_admin(cloud.settings, "weak@example.org", "short")
 
 
-def test_the_service_imports_no_application_and_no_harness():
+def test_the_service_imports_no_application_and_the_harness_in_one_file_only():
+    """Until step 20 this test read "no application and no harness". Step 20 made ONE
+    exception, on purpose (docs/DECISIONS.md entry 30): `dashboard.py` shows EvalBench's
+    result files and imports EvalBench's own reader and comparison for that, so that no
+    second copy of those rules exists. Every other file still imports neither, and no file
+    imports the application (`patentflow`).
+    """
     files = sorted(PACKAGE.rglob("*.py"))
     assert len(files) >= 9
-    bad = {p.name: imported_modules(p) & {"patentflow", "evalbench"} for p in files}
-    assert {name: found for name, found in bad.items() if found} == {}
+    found = {p.name: imported_modules(p) & {"patentflow", "evalbench"} for p in files}
+    assert {name: mods for name, mods in found.items() if mods} == {"dashboard.py": {"evalbench"}}
 
 
 def test_everything_the_service_imports_is_declared_in_pyproject():
@@ -393,9 +399,10 @@ def test_everything_the_service_imports_is_declared_in_pyproject():
         for r in [*project["dependencies"], *extras["prooflayer"], *extras["cloud"]]
     }
     used = set().union(*(imported_modules(p) for p in PACKAGE.rglob("*.py")))
-    third_party = (
-        used - set(sys.stdlib_module_names) - {"prooflayer", "prooflayer_cloud", "__future__"}
-    )
+    # `evalbench` is a package of this same repository and wheel (src/evalbench), like
+    # `prooflayer`. Since step 20 one file of the service imports it (see the test above).
+    first_party = {"prooflayer", "prooflayer_cloud", "evalbench", "__future__"}
+    third_party = used - set(sys.stdlib_module_names) - first_party
     assert "argon2" in third_party  # the scan sees the package this step added
     provided_by = packages_distributions()
     undeclared = {

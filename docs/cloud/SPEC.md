@@ -23,7 +23,7 @@ contract. "Built" means: code in the repository, tests run against the local Pos
 | Document upload and analysis | D7 | 18 | Built: `POST /v1/documents`, ingest by the worker. `JOBS.md` |
 | Background task processing, retries | D7 | 18 | Built: a queue table, a worker process, retries, a sweeper, cancel. `JOBS.md` |
 | React and TypeScript front end, evidence inspection | D1 | 19 | Not built |
-| Evaluation dashboard | D10 | 20 | Not built |
+| Evaluation dashboard | D10 | 20 | Built: three admin routes and a screen. `DASHBOARD.md` |
 | Logging, tracing, cost and latency | D9 | 21 | Not built. Audit lines go to the Python log as plain text |
 | Docker, CI/CD, deployment files | D1 | 22 | Not built. CI has no PostgreSQL, so these tests SKIP there |
 | pgvector | D2 | 18 | The worker writes vectors at ingest and searches them (hybrid) when the embedding model is installed |
@@ -44,10 +44,13 @@ contract. "Built" means: code in the repository, tests run against the local Pos
 | `worker.py` | `Worker`: takes jobs from the queue and runs ingest and ask through the engine |
 | `errors.py` | The engine's error body plus response headers (401, 429) |
 | `app.py` | `create_app(settings, clock=)`: three route groups (public, signed, admin) |
+| `dashboard.py` | The evaluation dashboard: reads EvalBench's registry and result files from one folder; works out no number |
 | `__main__.py` | `migrate`, `create-admin EMAIL`, `promote-admin EMAIL`, `serve`, `worker [--once]`, `sweep`; logging and server settings |
 
-The service imports `prooflayer` (request id middleware, error body, column types). It imports
-neither `patentflow` nor `evalbench`; a test checks it.
+The service imports `prooflayer` (request id middleware, error body, column types). It never
+imports `patentflow`. It imports `evalbench` in ONE file, `dashboard.py`, which shows EvalBench's
+result files with EvalBench's own reader (`docs/DECISIONS.md` entry 30; until step 20 the rule was
+"neither"). A test checks both halves.
 
 ## 3. Data
 
@@ -108,6 +111,9 @@ Admin only (role `admin`), any owner, every read (list or single row) written to
 | `GET /v1/admin/answers/{answer_id}` | One of any owner |
 | `GET /v1/admin/jobs` | All jobs |
 | `GET /v1/admin/jobs/{job_id}` | One of any owner |
+| `GET /v1/admin/eval/runs` | The evaluation dashboard: the runs EvalBench registered, by dataset. Reads files, not the database (`DASHBOARD.md`) |
+| `GET /v1/admin/eval/runs/{run_id}` | One run: the expert score with its limits, the controls, the provisional sections, retrieval, time and cost |
+| `GET /v1/admin/eval/compare` | Two runs side by side (`?a=&b=`), as `evalbench compare` reads them |
 
 An admin who calls `GET /v1/documents/{id}` with another user's id gets 404 like anybody else. Reading
 across users happens only under `/v1/admin`, where it is logged.

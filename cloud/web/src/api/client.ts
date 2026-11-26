@@ -27,6 +27,9 @@ import type {
   DocumentStatus,
   ErrorBody,
   Evidence,
+  EvalComparison,
+  EvalRun,
+  EvalRuns,
   Job,
   Token,
   Upload,
@@ -60,6 +63,9 @@ export const ROUTES = {
   claims: ["get", "/v1/answers/{answer_id}/claims"],
   evidence: ["get", "/v1/answers/{answer_id}/evidence"],
   job: ["get", "/v1/jobs/{job_id}"],
+  evalRuns: ["get", "/v1/admin/eval/runs"],
+  evalRun: ["get", "/v1/admin/eval/runs/{run_id}"],
+  evalCompare: ["get", "/v1/admin/eval/compare"],
 } as const satisfies Record<string, Route>;
 
 export class ApiError extends Error {
@@ -245,6 +251,21 @@ export class ApiClient {
 
   job(jobId: string): Promise<Job> {
     return this.call<Job>(ROUTES.job, { params: { job_id: jobId } });
+  }
+
+  // ------------------------------------------------- evaluation (admins only)
+
+  /** The runs EvalBench has registered. The service answers 403 to anybody but an admin. */
+  evalRuns(): Promise<EvalRuns> {
+    return this.call<EvalRuns>(ROUTES.evalRuns);
+  }
+
+  evalRun(runId: string): Promise<EvalRun> {
+    return this.call<EvalRun>(ROUTES.evalRun, { params: { run_id: runId } });
+  }
+
+  evalCompare(a: string, b: string): Promise<EvalComparison> {
+    return this.call<EvalComparison>(ROUTES.evalCompare, { query: { a, b } });
   }
 
   // ---------------------------------------------------------------- internals
