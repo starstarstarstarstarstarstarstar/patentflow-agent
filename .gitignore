@@ -34,3 +34,7 @@ data/samples/
 
 # PDFs fetched by benchmarks/papers/fetch_papers.py (the text is in datasets/papers-mini-v0, the files are not)
 data/papers/
+
+# what the browser tests write (pictures, traces): cloud/web/e2e
+cloud/web/test-results/
+cloud/web/playwright-report/

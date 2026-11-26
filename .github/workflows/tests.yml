@@ -1,5 +1,7 @@
 name: tests
 
+# Every push and every pull request. Nothing here deploys, pushes an image or reads a secret
+# (tests/test_deploy_files.py checks that). Deployment is its own workflow, started by hand.
 on:
   push:
   pull_request:
@@ -8,7 +10,25 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  # ------------------------------------------------------------------ lint
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install the linter only
+        run: pip install "ruff>=0.4"
+      - name: Lint
+        run: ruff check src tests ui benchmarks/evalbench
+      - name: Format check
+        run: ruff format --check src tests ui benchmarks/evalbench
+
+  # ------------------------------------------------------------------ unit
+  # No database here: the tests that need PostgreSQL SKIP in this job and RUN in the
+  # `integration` job below. A skip is not a pass, which is why that job exists.
+  unit:
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -20,17 +40,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install
         run: pip install -e ".[dev,prooflayer,cloud]"
-      - name: Lint
-        run: ruff check src tests ui
-      - name: Format check
-        run: ruff format --check src tests ui
       - name: Tests
         run: pytest
 
       # EvalBench, reproducible tier: no model, no key, no GPU.
       # These steps check that the dataset is intact and that a run completes and writes its
-      # two files. They do NOT gate on any score: no expert label exists yet, so there is no
-      # number a gate could defend (docs/evalbench/SPEC.md, decision 9).
+      # two files. They do NOT gate on any score (docs/evalbench/SPEC.md, decision 9).
       - name: EvalBench - dataset checks (schema, checksums, labels)
         run: evalbench validate --dataset datasets/patent-chem-v1
       - name: EvalBench - reproducible run (writes JSON, no performance gate)
@@ -43,3 +58,135 @@ jobs:
       # measurement of how good the verifier is.
       - name: Change detector on AI-written labels (provisional, not validated performance)
         run: python -m patentflow.evaluation.metrics --min-precision 0.85
+
+  # ------------------------------------------------------------------ integration
+  # The same test suite with a real PostgreSQL (pgvector included) beside it, so the store,
+  # the service, the job queue and the usage table are tested against the database they
+  # run on. The password below is for this throwaway container only.
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: prooflayer
+          POSTGRES_PASSWORD: prooflayer
+          POSTGRES_DB: prooflayer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U prooflayer -d prooflayer"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      PROOFLAYER_TEST_PG_URL: postgresql+psycopg://prooflayer:prooflayer@127.0.0.1:5432/prooflayer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e ".[dev,prooflayer,cloud]"
+      - name: Tests, with the reasons for every skip
+        run: pytest -rs | tee pytest.out
+      - name: Fail when a database test was skipped
+        # The fixture skips with "PostgreSQL is not reachable ..." when it cannot connect.
+        # In THIS job that would mean the database tests did not run at all.
+        run: |
+          if grep -q "PostgreSQL is not reachable" pytest.out; then
+            echo "::error::database tests were skipped: PostgreSQL is not reachable in the integration job"
+            exit 1
+          fi
+
+  # ------------------------------------------------------------------ web
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cloud/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: pnpm, the version package.json names
+        run: npm install --global pnpm@11.1.2
+      - name: Install exactly what the lock file says
+        run: pnpm install --frozen-lockfile
+      - name: The generated API types match the service's schema file
+        run: pnpm run check:api
+      - name: Type check
+        run: pnpm run typecheck
+      - name: Unit tests
+        run: pnpm run test
+      - name: Build
+        run: pnpm run build
+      - name: Search the built files for secrets
+        run: pnpm run check:bundle
+
+  # ------------------------------------------------------------------ images
+  # Builds every image and checks the files a deployment would use, without starting one.
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compose files are valid (local and end-to-end)
+        run: |
+          bash deploy/stack.sh config
+          bash deploy/stack.sh config --e2e
+      - name: Production compose file is valid, with the example values
+        run: |
+          sed 's/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=example/' deploy/prod.env.example > "$RUNNER_TEMP/prod.env"
+          PROOFLAYER_ENV_FILE="$RUNNER_TEMP/prod.env" bash deploy/stack.sh config --prod
+      - name: Build the images
+        run: docker compose --env-file var/deploy/local.env -f deploy/compose.yaml -f deploy/compose.e2e.yaml build
+      - name: No image runs as root
+        run: |
+          for image in prooflayer-service prooflayer-worker prooflayer-web prooflayer-fake-model; do
+            user="$(docker image inspect --format '{{.Config.User}}' "$image:local")"
+            echo "$image runs as: $user"
+            case "$user" in ""|0|0:*|root|root:*) echo "::error::$image would run as root"; exit 1 ;; esac
+          done
+      - name: The web server's configuration is valid, plain and with a domain name
+        run: |
+          docker run --rm prooflayer-web:local caddy validate --config /etc/caddy/Caddyfile
+          docker run --rm -e PROOFLAYER_SITE_ADDRESS=docs.example.org prooflayer-web:local caddy validate --config /etc/caddy/Caddyfile
+      - name: Sizes
+        run: docker images --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep '^prooflayer-'
+
+  # ------------------------------------------------------------------ e2e
+  # The containers, started the way a person starts them, and a real browser driven through
+  # them. The model is a fixed script (deploy/e2e/model.Dockerfile): this job shows the
+  # parts are connected. It says nothing about the quality of an answer.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [images]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start everything and wait until it is healthy
+        run: bash deploy/stack.sh up --e2e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: pnpm and the test runner's browser
+        working-directory: cloud/web
+        run: |
+          npm install --global pnpm@11.1.2
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: Browser tests, then the check that vectors were saved
+        run: bash deploy/e2e/run.sh
+      - name: Logs of the containers, when something failed
+        if: failure()
+        run: bash deploy/stack.sh logs
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-pictures
+          path: cloud/web/test-results/
+          if-no-files-found: ignore
+      - name: Stop and delete the data
+        if: always()
+        run: bash deploy/stack.sh destroy

@@ -1,0 +1,59 @@
+# The one door of ProofLayer Cloud: static files of the front end, and /v1/* and /health
+# passed on to the service. Checked without starting anything:
+#   docker run --rm -v ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro,z caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile
+{
+	# No admin API: nothing configures this server while it runs.
+	admin off
+	# Ports a user that is not root may open. Docker maps 80 and 443 onto them in production.
+	http_port 8080
+	https_port 8443
+}
+
+# On one machine: plain HTTP on 8080. In production PROOFLAYER_SITE_ADDRESS is a domain name
+# (for example docs.example.org); Caddy then obtains a certificate for it by itself and
+# redirects HTTP to HTTPS.
+{$PROOFLAYER_SITE_ADDRESS:http://:8080} {
+	encode zstd gzip
+	# Do not say which server software answers.
+	header -Server
+
+	# The largest upload the service accepts is 25 MiB; a larger body is refused here,
+	# before it reaches the service.
+	request_body {
+		max_size 26MB
+	}
+
+	@service path /v1/* /health
+	handle @service {
+		# Caddy puts the address of whoever connected to IT into X-Forwarded-For and
+		# throws away an X-Forwarded-For the caller typed (no proxy is trusted here). The
+		# service believes that header from this container only
+		# (PROOFLAYER_CLOUD_TRUSTED_PROXY), so the rate limits count real addresses.
+		# The service sets its own security headers on these replies.
+		reverse_proxy service:8641
+	}
+
+	handle {
+		# What the page may load: its own files and nothing else. No inline script, no
+		# other site, no plug-in, no frame around it. `connect-src 'self'` = the page may
+		# call this address only (the API is behind the same address).
+		header {
+			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+			X-Content-Type-Options nosniff
+			X-Frame-Options DENY
+			Referrer-Policy no-referrer
+			# A browser obeys this over HTTPS only and ignores it over plain HTTP.
+			Strict-Transport-Security "max-age=31536000"
+		}
+		root * /srv
+		# An address like /documents/abc is a screen of the page, not a file: answer
+		# with the page and let it choose the screen.
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# For the container's healthcheck only. Not published by any compose file.
+http://:8081 {
+	respond /healthz "ok" 200
+}

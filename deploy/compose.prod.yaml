@@ -1,0 +1,20 @@
+# Added on top of compose.yaml on the ONE production host (bash deploy/stack.sh up --prod).
+# Read docs/cloud/DEPLOY.md first. This file was checked with `docker compose config` and
+# never run: nothing has been deployed anywhere.
+#
+# What changes against one machine: the web server answers for a domain name on 80 and 443
+# (Caddy obtains the certificate by itself), and its certificates are kept in a volume.
+services:
+  web:
+    environment:
+      # A bare domain name, for example docs.example.org. With a name here Caddy serves
+      # HTTPS and redirects HTTP to it.
+      PROOFLAYER_SITE_ADDRESS: ${PROOFLAYER_DOMAIN:?set PROOFLAYER_DOMAIN}
+    ports: !override
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - caddy:/var/lib/caddy
+
+volumes:
+  caddy:

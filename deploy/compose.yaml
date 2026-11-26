@@ -1,0 +1,141 @@
+# ProofLayer Cloud on one machine: PostgreSQL with pgvector, the service, one worker, the web
+# server. Start it with ONE command (it also makes the passwords the first time):
+#
+#   bash deploy/stack.sh up          then open http://127.0.0.1:8650
+#   bash deploy/stack.sh down        stop (data stays)      bash deploy/stack.sh destroy   stop and delete the data
+#
+# Every value with `:?` MUST come from the environment file; compose refuses to start
+# without it. No password is written in this file (tests/test_deploy_files.py checks).
+# The only port opened on the machine is the web server's, and only on 127.0.0.1. The
+# database and the service are reachable from the other containers and from nowhere else.
+name: prooflayer
+
+# Settings the service, the worker and the start-up job share.
+x-app-environment: &app-environment
+  PROOFLAYER_CLOUD_DATABASE_URL: postgresql+psycopg://prooflayer:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/prooflayer
+  # The ONE address a browser opens. Refresh and sign-out are accepted from it only.
+  PROOFLAYER_CLOUD_CORS_ORIGIN: ${PROOFLAYER_PUBLIC_ORIGIN:?set PROOFLAYER_PUBLIC_ORIGIN}
+  # true = the refresh cookie is sent over HTTPS only. false is for plain HTTP on one machine.
+  PROOFLAYER_CLOUD_COOKIE_SECURE: ${PROOFLAYER_COOKIE_SECURE:-true}
+  # X-Forwarded-For is believed from the web container's address and from nobody else.
+  PROOFLAYER_CLOUD_TRUSTED_PROXY: 172.31.86.10
+  # Any server that speaks the OpenAI chat API. The default is LM Studio on the machine
+  # that runs Docker (it must be told to listen on the network, not only on 127.0.0.1).
+  PROOFLAYER_LLM_BASE_URL: ${PROOFLAYER_LLM_BASE_URL:-http://host.docker.internal:1234/v1}
+  PROOFLAYER_LLM_MODEL: ${PROOFLAYER_LLM_MODEL:-qwen/qwen3.5-9b}
+  PROOFLAYER_LLM_API_KEY: ${PROOFLAYER_LLM_API_KEY:-}
+  # Where traces go besides the log. Empty = the log only.
+  PROOFLAYER_CLOUD_OTLP_ENDPOINT: ${PROOFLAYER_CLOUD_OTLP_ENDPOINT:-}
+
+# What every one of our containers gets: it cannot gain rights it did not start with, and
+# it starts with none of the special ones (it opens no low port and owns no other user's files).
+x-locked-down: &locked-down
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prooflayer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: prooflayer
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -q -U prooflayer -d prooflayer"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [inside]
+
+  # Runs once and exits: both sets of tables, then the first admin (deploy/init.sh).
+  # The service and the worker wait until it has ended WITHOUT an error.
+  init:
+    <<: *locked-down
+    image: prooflayer-service:local
+    build:
+      context: ..
+      dockerfile: deploy/app.Dockerfile
+      target: service
+    restart: "no"
+    command: ["prooflayer-init"]
+    environment:
+      <<: *app-environment
+      PROOFLAYER_ADMIN_EMAIL: ${PROOFLAYER_ADMIN_EMAIL:-}
+      PROOFLAYER_CLOUD_ADMIN_PASSWORD: ${PROOFLAYER_CLOUD_ADMIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [inside]
+
+  service:
+    <<: *locked-down
+    image: prooflayer-service:local
+    build:
+      context: ..
+      dockerfile: deploy/app.Dockerfile
+      target: service
+    environment: *app-environment
+    # The image's files cannot be changed while it runs; uploads go to the volume.
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - uploads:/data
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    networks: [inside]
+
+  worker:
+    <<: *locked-down
+    image: prooflayer-worker:local
+    build:
+      context: ..
+      dockerfile: deploy/app.Dockerfile
+      target: worker
+    environment: *app-environment
+    volumes:
+      - uploads:/data
+    # So `host.docker.internal` (the default model address above) means the Docker machine on Linux too.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    # `docker stop` sends SIGTERM; the worker finishes the job in hand first.
+    stop_grace_period: 60s
+    networks: [inside]
+
+  web:
+    <<: *locked-down
+    image: prooflayer-web:local
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    environment:
+      PROOFLAYER_SITE_ADDRESS: ${PROOFLAYER_SITE_ADDRESS:-http://:8080}
+    ports:
+      - "127.0.0.1:8650:8080"
+    depends_on:
+      service:
+        condition: service_healthy
+    networks:
+      inside:
+        # A fixed address, because the service names it as the one proxy it believes.
+        ipv4_address: 172.31.86.10
+
+volumes:
+  pgdata:
+  uploads:
+
+networks:
+  inside:
+    ipam:
+      config:
+        - subnet: 172.31.86.0/24

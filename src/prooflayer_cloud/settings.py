@@ -7,6 +7,7 @@ There is no signing secret here: the tokens are random strings looked up in the 
 
 from __future__ import annotations
 
+import ipaddress
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -43,6 +44,13 @@ class CloudSettings(BaseSettings):
     # The interactive /docs page loads a script from another site, which the strict content
     # policy below would block. Off unless asked for; /openapi.json is always there.
     docs_enabled: bool = False
+    # Behind a proxy (the web container in deploy/compose.yaml) every caller arrives from the
+    # proxy's address, so the per-address rate limits would count all of them as one person.
+    # Name the proxy's address here and the server believes `X-Forwarded-For` from IT and
+    # from nobody else. Empty (the default) = believed from nobody. One address only: a
+    # range, a name or "*" is refused, because each could let a stranger choose the address
+    # the limits count.
+    trusted_proxy: str = ""
 
     # How long a token lives. The access token is sent with every request, so it is short;
     # the refresh token is sent to one path only and is replaced each time it is used.
@@ -144,6 +152,20 @@ class CloudSettings(BaseSettings):
         ):
             raise ValueError("cors_origin must be one origin such as https://app.example.org")
         return value.rstrip("/")
+
+    @field_validator("trusted_proxy")
+    @classmethod
+    def _one_address(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            return ""
+        try:
+            ipaddress.ip_address(value)
+        except ValueError:
+            raise ValueError(
+                "trusted_proxy must be ONE IP address such as 172.31.86.10 (no range, no name, no *)"
+            ) from None
+        return value
 
     @field_validator("database_url")
     @classmethod

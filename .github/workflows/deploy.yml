@@ -1,0 +1,69 @@
+name: deploy
+
+# Started BY HAND only (Actions tab, "Run workflow"). Never by a push, a pull request or a
+# clock. Without the four secrets below the job ends at its first step and does nothing.
+# docs/cloud/DEPLOY.md, section 7, says what each secret is. This workflow has never been run.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The commit or tag to put on the host"
+        required: true
+
+permissions:
+  contents: read
+
+# Two deployments at once would fight over the same containers: the second waits.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Secrets and the input reach the scripts through the ENVIRONMENT, never pasted into the
+    # script text: text pasted there would be run as shell code.
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      DEPLOY_REF: ${{ inputs.ref }}
+    steps:
+      - name: Stop here unless every secret is set
+        id: gate
+        run: |
+          missing=""
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS; do
+            if [ -z "${!name}" ]; then missing="$missing $name"; fi
+          done
+          if [ -n "$missing" ]; then
+            echo "::notice::Nothing was deployed. These secrets are not set:$missing"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The ref ends up in a command on the host, so only plain characters are allowed.
+          if ! printf '%s' "$DEPLOY_REF" | grep -Eq '^[A-Za-z0-9._/-]{1,100}$'; then
+            echo "::error::the ref may hold letters, digits, dot, underscore, slash and dash only"
+            exit 1
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Put that commit on the host and start it
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # The host's key was written down when the host was set up. A machine that
+          # answers with another key is refused (StrictHostKeyChecking=yes).
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" \
+            "cd /opt/prooflayer && git fetch --tags origin && git checkout --detach '$DEPLOY_REF' && bash deploy/stack.sh up --prod"
+
+      - name: Ask the host whether it answers
+        if: steps.gate.outputs.ready == 'true'
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "$DEPLOY_USER@$DEPLOY_HOST" "cd /opt/prooflayer && bash deploy/stack.sh status"

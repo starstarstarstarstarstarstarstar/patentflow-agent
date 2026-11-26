@@ -119,9 +119,11 @@ def server_config(app: Any, settings: CloudSettings) -> Any:
         # uvicorn's default is to believe `X-Forwarded-For` from any caller on this machine
         # and to put that value where the application reads the caller's address. Every
         # per-address rate limit could then be reset by typing a new header. Off: the
-        # address is the real peer. A deployment behind a proxy (step 22) has to switch it
-        # on for that proxy's address only.
-        proxy_headers=False,
+        # address is the real peer, UNLESS the settings name the one proxy this server sits
+        # behind (PROOFLAYER_CLOUD_TRUSTED_PROXY): then the header is believed when the
+        # connection comes from that address, and from no other.
+        proxy_headers=bool(settings.trusted_proxy),
+        forwarded_allow_ips=settings.trusted_proxy,
         # uvicorn's own log set-up is left out, so its lines go through OUR handler and come
         # out as JSON like the rest. Its access log is off: `TraceMiddleware` writes one
         # line per request itself, from inside the trace, so that line has the trace id.

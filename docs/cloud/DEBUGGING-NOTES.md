@@ -469,3 +469,48 @@ was wrong. "Exactly one" is a stronger check than "at least one".
 **Exercise.** In `create_app`, remove `telemetry={"tracing": False}` and run
 `.venv/bin/pytest tests/test_cloud_telemetry.py -k two_requests`. Read the four trace ids in the
 failure. Which two belong to our middleware, and why does the caller's id appear only once?
+
+## 29. The worker's container could not read its own model, and every browser test still passed (2026-11-26, found by looking inside the image)
+
+**What was wrong, in plain words.** The worker image holds the embedding model: the file that turns a
+passage into numbers so that search by meaning works. In the first image the worker's user could not
+open the folder the model was in. The engine treats "cannot find the model" as "no model installed", and
+the worker then carries on without it: it saves no vectors and searches by keyword only. Nothing failed.
+The document still turned to "done", the question was still answered, and 11 of 11 browser tests passed.
+
+**Where.** `deploy/app.Dockerfile`, stage `worker`, the two `ADD` lines (lines 84 and 88 today). They had `--chmod=0444`
+("everyone may read, nobody may write"). Docker put that mode on the files AND on every folder it had to
+create on the way. For a file, 0444 means readable. For a folder, reading its list of names is not
+enough: to open anything inside it you need the "enter" bit (the `x` in `drwxr-xr-x`), and 0444 does not
+have it. Not even the folder's owner gets in.
+
+**How it was found.** Not by a test. A command meant to measure the model folder's size printed
+`Permission denied` for `/home/app/.cache/huggingface`. Then:
+
+```
+$ docker run --rm prooflayer-worker:local ls -ld /home/app/.cache
+dr--r--r--. 1 app app 22 Nov 26 16:18 /home/app/.cache
+$ docker run --rm prooflayer-worker:local python -c "from prooflayer.retrieve.embedder import OnnxEmbedder; OnnxEmbedder()"
+prooflayer.retrieve.embedder.ModelNotInstalled: BAAI/bge-small-en-v1.5 is not in the Hugging Face cache
+```
+
+**The check that now fails when this comes back.** Two, because the tests in `tests/` cannot see inside
+an image:
+
+1. In the Dockerfile, as the worker's user: `RUN python -c "... OnnxEmbedder() ..."`. If the model cannot
+   be loaded the image cannot be built. The same command was seen failing on the old image (above).
+2. In `deploy/e2e/run.sh`, after the browser tests: the number of rows in `chunk_vectors` must be at
+   least 1. After the fix it printed `rows in chunk_vectors: 2`. This second check was NOT seen failing:
+   the old containers had been removed before it was written.
+
+**The fix.** No `--chmod` on the `ADD` lines. The folders get the usual mode, and `chown -R` hands them to
+the worker's user. Checked: the build printed "the embedding model loads", the tests passed again, and
+the worker's memory after the tests read 286 MiB on the old image and 526 MiB on the fixed one (one
+reading each), which fits a model now being loaded.
+
+**What it says about the tests.** "The page works" and "search by meaning works" are different claims.
+A fallback that keeps things running also keeps a missing part out of sight. The same holds outside
+containers: a worker started on a machine without the model behaves the same way.
+
+**Exercise.** In a scratch folder run `mkdir -p a/b && touch a/b/file && chmod 444 a && ls a ; cat a/b/file`.
+Which of the two commands works, and why? Then `chmod 555 a` and try again. (Clean up: `chmod 755 a && rm -r a`.)

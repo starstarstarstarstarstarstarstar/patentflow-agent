@@ -154,9 +154,10 @@ Not defended, on purpose or not yet. Each is a real limit:
   of a password against lists of leaked passwords.
 - The per-account sign-in limit lets anybody delay one person's sign-in by guessing on their email.
 - The limits are fixed windows: up to twice the allowance can pass across the edge of two windows.
-- `serve` does not believe `X-Forwarded-For`. Behind a proxy every caller therefore has the proxy's
-  address and shares one per-address allowance, until step 22 sets the proxy up. The app run another way
-  (plain `uvicorn`) gets uvicorn's default back, which believes that header from callers on this machine.
+- `serve` believes `X-Forwarded-For` from nobody, unless `PROOFLAYER_CLOUD_TRUSTED_PROXY` names ONE address
+  (step 22): then it is believed when the connection comes from that address. `deploy/compose.yaml` names the
+  web container. Without the setting, behind a proxy, every caller has the proxy's address and shares one
+  per-address allowance. The app run another way than `serve` must set this up itself.
 - Two tabs of one browser that refresh in the same instant end their own session: the price of having
   no grace period. The front end (step 19) has to refresh in one tab at a time.
 - The process speaks plain HTTP. TLS belongs to what stands in front of it (step 22).

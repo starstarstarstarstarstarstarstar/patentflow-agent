@@ -1,6 +1,6 @@
 """A pretend model server for looking at the front end. It is NOT a model.
 
-    .venv/bin/python benchmarks/cloud/fake_model.py [PORT]     (default 8612)
+    .venv/bin/python benchmarks/cloud/fake_model.py [PORT [HOST]]     (default 8612 127.0.0.1)
 
 It speaks the one route the engine's client calls (`POST /v1/chat/completions`) and answers
 by a fixed script, so that every state of the answer screen is certain to appear:
@@ -101,4 +101,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8612
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    # This machine only, unless a second argument says otherwise (the end-to-end container
+    # passes 0.0.0.0, because there the caller is another container).
+    host = sys.argv[2] if len(sys.argv) > 2 else "127.0.0.1"
+    ThreadingHTTPServer((host, port), Handler).serve_forever()

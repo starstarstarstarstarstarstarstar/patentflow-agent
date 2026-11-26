@@ -895,3 +895,40 @@ spans go can be set once per process, so the tests set it for the whole test run
 One row is written per request, in batches by a background thread; the health check is left out.
 Langfuse was NOT run: its address and sign-in are from its documentation, and a test only checks
 that the exporter is built with them.
+
+## 32. Deployment: Docker Compose on one host, Caddy as the one web server (2026-11-26)
+
+**The problem.** The service, the worker, PostgreSQL and the built front end have to start together, in
+the right order, the same way on a laptop, in CI and on a server, and a server needs HTTPS.
+
+**The simpler choice** was a shell script that starts four processes, as the tours in `benchmarks/cloud/`
+do. It needs Python, Node and PostgreSQL installed on every machine in matching versions, and it gives no
+isolation between the parts.
+
+**What was chosen.** Three images (`deploy/app.Dockerfile` with the targets `service` and `worker`,
+`deploy/web.Dockerfile`) and one compose file. Compose is already on the machine with Docker; it is not a
+new service. One new piece of software runs: **Caddy**, as the web server in the `web` image. It was
+chosen over nginx for one reason: given a domain name it obtains and renews the TLS certificate by
+itself, so the production host needs no certificate job. It also serves the files and passes `/v1/*` on,
+which is all the development server did. Kubernetes and a hosted platform were not chosen
+(`docs/cloud/DEPLOY.md` section 6): one host, one worker, nothing to schedule.
+
+**What it costs.** Images of 1.3 GB and 1.8 GB (one package list for both, not split). A second proxy
+would be needed if anything else had to share ports 80 and 443 on the host. TLS through Caddy was never
+run: no deployment was made.
+
+## 33. Browser tests: `@playwright/test`, beside the `playwright-core` already there (2026-11-26)
+
+**The problem.** The end-to-end tests need assertions that wait, a list of named tests with a pass or
+fail each, and an exit code CI can read.
+
+**The simpler choice** was another plain script on `playwright-core`, like `cloud/web/scripts/tour.mjs`.
+A tour takes pictures and stops at the first surprise; it has no test names and no report.
+
+**What was chosen.** `@playwright/test` 1.65.1, a development dependency of `cloud/web` only, the same
+version as the `playwright-core` that was installed, so it drives the same browsers. It is the test
+runner made by the same project; nothing else was added. The tests start nothing themselves: they need
+the containers up (`bash deploy/stack.sh up --e2e`).
+
+**What it costs.** It wants its own browser build (1255 for this version); CI downloads it, and this
+machine ran the tests with the Chromium it already had (`E2E_CHROME`).

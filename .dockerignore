@@ -1,0 +1,16 @@
+# What `docker build` may read from this folder. Everything is left out first, then the few
+# things an image is built from are let back in. So a file with a secret in it (var/, a key,
+# the session card) cannot end up inside an image by accident.
+*
+!pyproject.toml
+!README.md
+!src
+!cloud/web
+!deploy
+!benchmarks/cloud/fake_model.py
+cloud/web/node_modules
+cloud/web/dist
+cloud/web/test-results
+cloud/web/playwright-report
+**/__pycache__
+**/*.pyc

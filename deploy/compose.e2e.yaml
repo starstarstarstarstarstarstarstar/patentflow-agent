@@ -1,0 +1,22 @@
+# Added on top of compose.yaml for the end-to-end tests (bash deploy/stack.sh up --e2e):
+# the worker talks to a scripted stand-in instead of a model, so the tests need no GPU and
+# give the same screens every time. NOT a model; see deploy/e2e/model.Dockerfile.
+services:
+  model:
+    image: prooflayer-fake-model:local
+    build:
+      context: ..
+      dockerfile: deploy/e2e/model.Dockerfile
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks: [inside]
+
+  worker:
+    environment:
+      PROOFLAYER_LLM_BASE_URL: http://model:8612/v1
+    depends_on:
+      model:
+        condition: service_healthy
