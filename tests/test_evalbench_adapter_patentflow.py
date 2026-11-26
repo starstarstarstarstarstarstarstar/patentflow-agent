@@ -242,6 +242,6 @@ def test_the_adapter_states_the_settings_a_full_run_depends_on():
     )
     settings = a.run_settings()
     assert settings["max_documents"] == 7 and settings["llm_max_tokens"] == 6000
-    assert {"passages_per_document", "llm_context_length", "llm_structured_output"} <= set(settings)
+    assert {"passages_per_document", "llm_context_length", "llm_timeout_s"} <= set(settings)
     # Nothing secret and nothing that names a person or a machine goes into a manifest.
     assert not any("key" in name or "url" in name for name in settings)

@@ -548,6 +548,9 @@ class PatentFlowAdapter(Adapter):
             "passages_per_document": settings.passages_per_document,
             "llm_max_tokens": settings.llm_max_tokens,
             "llm_context_length": settings.llm_context_length,
+            # How long one model call may take. Too short, and a slow moment on a shared
+            # graphics card turns into a failed question, so it is part of the record.
+            "llm_timeout_s": settings.llm_timeout_s,
             "llm_structured_output": settings.llm_structured_output,
             "llm_json_retries": settings.llm_json_retries,
             "stage_max_retries": settings.stage_max_retries,

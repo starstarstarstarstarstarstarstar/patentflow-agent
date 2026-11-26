@@ -37,6 +37,11 @@ export PATENTFLOW_LLM_BACKEND=openai_compatible
 export PATENTFLOW_MAX_DOCUMENTS=10
 export PATENTFLOW_PASSAGES_PER_DOCUMENT=15
 export PATENTFLOW_LLM_MAX_TOKENS=6000
+# One model call may take 600 s instead of the default 120 s. An extraction answer of 6000
+# tokens takes about 100 s on this card when it has the card alone, and twice that when
+# another job shares it. A longer wait changes no answer; it only stops a slow moment from
+# being recorded as a failed question.
+export PATENTFLOW_LLM_TIMEOUT_S=600
 
 # Why `bash -c 'echo $$ ...; exec ...'`: the pidfile must hold the number of the Python
 # process itself. `$$` is this inner shell's number and `exec` turns that same process into
