@@ -46,7 +46,7 @@ Every number in these pages is one of three kinds, and the kind is always named:
 | Planted faults in patent items the checker rejects | 18 of 20 | by construction |
 | Planted faults in scientific-paper items the checker rejects, rules version 4 | 79 of 125: number 24 of 24, negation 30 of 30, added condition 25 of 30, **unit 0 of 13, name 0 of 28** | by construction |
 | The same after the fix (rules version 5), on the half of the papers the rule was not shaped on, scored once | unit 6 of 6, name 12 of 12; number 12 of 12, negation 14 of 14, added condition 10 of 14; clean passed 58 of 58 | by construction; one script planted the faults of both halves |
-| The LLM support judge, against the same 72 labels | kappa 0.562; the bar set in advance was 0.70. **It failed** and scores nothing | expert, same limits |
+| The LLM support judge, against the same 72 labels | version 1: kappa 0.562, bar 0.70, **failed**. Version 2, scored once on 37 held-out items: kappa 0.898 (0.740 to 1.000), 0.783 on the 26 not AI-led (0.465 to 1.000), **passed**, a point estimate. Neither scores anything | expert, same limits |
 | Mean pooled Recall@10 over 12 questions: PatentFlow keyword 0.858, engine hybrid 0.897 | no engine retriever could be told apart from a PatentFlow one | provisional AI |
 | Required facts matched, of 50: PatentFlow's pipeline 15, the engine's plain pipeline 5, the engine's agent 9 | **the engine lost on recall**; it used 77 s and 263 s against 2,009 s | provisional AI, matcher not audited |
 

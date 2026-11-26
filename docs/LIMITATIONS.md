@@ -54,9 +54,17 @@ Detail: [evalbench/LABEL-LOG.md](evalbench/LABEL-LOG.md).
   an upper bound.
 - **12 questions is few.** Most differences between systems are inside the noise; where one is
   outside, it is one look among several.
-- **The LLM support judge failed its calibration** (kappa 0.562 on 72, 0.426 on the 56 labels
-  that are not AI-led; 0.70 was needed on both). Its labels score nothing
-  ([evalbench/JUDGE.md](evalbench/JUDGE.md)).
+- **The LLM support judge: version 1 failed its calibration, version 2 passed on a held-out
+  half, and neither scores anything.** Version 1: kappa 0.562 on 72, 0.426 on the 56 labels
+  that are not AI-led; 0.70 was needed on both. Version 2 (2026-11-26) was shaped on 35 of the
+  labelled items and scored once on the other 37: kappa 0.898 (interval 0.740 to 1.000), and
+  0.783 on the 26 not AI-led (interval 0.465 to 1.000). On those same 37 items version 1 scored
+  0.668 and 0.605. What stands beside the pass: it is a point estimate on few items against
+  one labeller with a measured miss rate; 11 of the 37 labels are AI-led; on the half it was
+  shaped on it scores 0.624; the held-out half was the easier half for version 1 as well; it
+  lets through 2 of 20 planted faults (version 1: 1 of 20); it calls 152 of 200 items
+  `supported` where version 1 called 130, and 15 of the 22 that moved have no expert label.
+  Its labels score nothing ([evalbench/JUDGE.md](evalbench/JUDGE.md)).
 
 ## 4. The datasets
 

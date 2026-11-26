@@ -183,6 +183,8 @@ Measured, written up, not fixed. Detail and more in [LIMITATIONS.md](LIMITATIONS
    (provisional). More chunks did not help. The agent reached 9 for 5.8 times the model calls.
 3. **The LLM judge failed its calibration** (kappa 0.562, 0.70 needed). No model-graded figure
    may be used as a score.
+   *Note, 2026-11-26, after this report: a second version of the judge passed the same mark on
+   a held-out half, with wide intervals. Its labels still score nothing. See section 12.*
 4. **No engine retriever was told apart from PatentFlow's**, and the reranker leaned to a loss.
 5. **The PDF parser has no accuracy figure.** Tables, formulas and page headers come out wrong
    in known ways.
@@ -489,3 +491,52 @@ is given as `--dataset datasets/patent-chem-v1`.
 Commits da87302 (the split), a2ed54c, 8f64326 (the rule), 62ec101 (the one scoring and the
 write-up). Tests: 1231 pass with PostgreSQL up. Detail:
 [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).
+
+## 12. After the report: the LLM judge, before and after (2026-11-26)
+
+Section 4, item 3 said the judge failed: it agreed with the labeller at kappa 0.562 where 0.70
+was needed. (Kappa is agreement beyond chance: 1 is perfect, 0 is chance.) In plain words,
+what was done:
+
+- The 72 labelled items were split in two by source document, 35 for development and 37 held
+  out, before any item was read. The pass mark stayed at 0.70 and was written down again
+  before the held-out run.
+- Why version 1 disagreed, on the 35 development items (11 disagreements): in 6 the judge was
+  wrong by the guide (it faulted a statement for saying less than its quote, or wanted the
+  subject inside the quote); in 3 the label is doubtful or known wrong (two planted unit
+  swaps the labeller accepted); in 2 the quote is two pieces joined with the middle cut out,
+  which the guide has no rule for.
+- Version 2 no longer lets the model pick a label. The model answers five yes-or-no questions,
+  the guide's reasons in the guide's order, and code works out the label. The model is
+  `qwen/qwen3.6-27b`, chosen on development items and made-up probes. Nothing was done to
+  make the judge agree with the labels known to be wrong.
+- The held-out half was judged and scored one time.
+
+| What was counted | Before (judge version 1) | After (judge version 2) |
+|---|---|---|
+| Held out, all 37 items: kappa | 0.668 | 0.898 (interval 0.740 to 1.000) |
+| Held out, all 37 items: same label as the labeller | 30 of 37 | 35 of 37 |
+| Held out, the 26 labels not AI-led: kappa | 0.605 | 0.783 (interval 0.465 to 1.000) |
+| Held out, the 26 labels not AI-led: same label | 22 of 26 | 24 of 26 |
+| Development half (shaped on, not evidence): kappa | 0.432 | 0.624 |
+| All 40 constructed items: clean accepted (by construction) | 18 of 20 | 20 of 20 |
+| All 40 constructed items: planted faults rejected (by construction) | 19 of 20 | 18 of 20 |
+| Items called `supported`, of 200 | 130 | 152 |
+
+By the rule written beforehand, version 2 passes. What that pass does not show:
+
+- It is a point estimate on 37 items. The interval for the 26 labels not AI-led reaches down
+  to 0.465; two more disagreements among them would have failed.
+- The held-out half was the easier half: version 1 scored 0.668 on it and 0.432 on the other.
+  Version 2 scores 0.624 on the half it was shaped on, below the mark.
+- The yardstick is one labeller with a measured miss rate, and 11 of the 37 held-out labels
+  are AI-led. One of the two held-out disagreements is a label known to be wrong.
+- Version 2 is more lenient. It accepts one planted fault more than version 1 did, and it
+  moved 22 items to `supported`; 15 of those have no expert label and nobody has checked them.
+- The judge is a Qwen model, the same family as the model that wrote the statements.
+
+The judge's labels still score nothing: no expert figure contains them. The held-out kappas
+and the counts of 152 and 130 were recomputed by the main session from the label files with
+separate code and match. `evalbench run` now prints a `judge v2  PASS (provisional AI, scores
+nothing)` line after the version 1 line. Commits 86ef12d (the split), 4235994 (version 2
+frozen with its rule), 210c631 (the one run). Detail: [evalbench/JUDGE.md](evalbench/JUDGE.md).

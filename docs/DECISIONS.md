@@ -932,3 +932,15 @@ the containers up (`bash deploy/stack.sh up --e2e`).
 
 **What it costs.** It wants its own browser build (1255 for this version); CI downloads it, and this
 machine ran the tests with the Chromium it already had (`E2E_CHROME`).
+
+## 34. The version 2 judge prompt lives in EvalBench, not in the engine (2026-11-26)
+
+Entry 8 says there is one judge prompt and it is kept in the engine. Version 2 of the support
+judge (`src/evalbench/judge_v2.py`) departs from that: its prompt and its five yes-or-no
+questions live in EvalBench. The reason is that the engine's optional second opinion
+(`prooflayer.verify.judge`) was measured with version 1, and its figures in
+`docs/prooflayer/EVAL.md` section 2 are about version 1. Moving version 2 into the engine
+would change what those figures describe without a new measurement. The simpler choice, one
+prompt in one place, comes back when version 2 is tried as the engine's second opinion and
+measured. That has not been done.
+
