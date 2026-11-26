@@ -142,3 +142,47 @@ the reason step, undo, and resuming in a new browser session. `evalbench validat
 - A recheck pair is not used for Cohen's kappa. Only a first pass and a retest make a pair.
 
 **Status when this was written: 0 of 20 rechecked.**
+
+## Recheck 1: what came back (2026-11-25, commit 2425a8b)
+
+20 of 20 rechecked in 4.8 minutes (median 15 seconds between answers, 5 under 5 seconds).
+Before selecting Recheck the labeller also labelled 12 new first-pass items (positions 61 to 72,
+all system outputs), so the file now holds 72 labelled items in 93 records.
+
+| Group on the list | n | Label changed | Result |
+|---|---|---|---|
+| Planted faults missed in the first pass | 6 | 3 | `con-E022`, `con-E023`, `con-E028` now `partial`, `wrong_number`. `con-E025` (K against °C), `con-E027` (Wh/kg against mAh/g) and `con-E030` (nm against μm) are `supported` a second time. |
+| System outputs where label and checker differed | 7 | 1 | `sys-01f158ebbcdc` now `partial`, `over_generalised`. Six are `supported` a second time. |
+| Items where label and checker agreed | 7 | 1 | `sys-14cf794a7734` from `unsupported` to `partial`. Six unchanged. |
+
+**Attention check, final.** Of the 8 planted faults the labeller met alone: 2 the page announces,
+caught; 6 that only reading finds, 0 caught in the first pass and 3 after the second look. The
+three still missed are all a changed unit with the number left as it was. Those three labels are
+known to be wrong: the fault is in the item by construction.
+
+**What `evalbench run` prints now.** n = 72, accuracy 0.611 (Wilson 95%: 0.496 to 0.715). For
+`supported`: precision 37 of 37 (0.906 to 1.000), recall 37 of 50 (0.604 to 0.841).
+
+Read as supported against not supported:
+
+- The checker never passed an item the labeller rejected: 0 of 22.
+- The checker rejected 13 of the 50 items the labeller accepted. Three of the 13 are the known
+  wrong labels above (the checker was right). The other 10 are system outputs: 6 accepted twice
+  by the labeller, 4 from positions 61 to 72 looked at once.
+- On system outputs alone (n = 32): the labeller accepts 25, and the checker passes 15 of those.
+
+**What can be said, and what cannot.**
+
+- Independent of any human label: on the 40 constructed items the checker passes 20 of 20 clean
+  ones and rejects 18 of 20 with a planted fault. The two it passes are `con-E036` and
+  `con-E037`, statements of the form "Material: X", which the labeller also accepted.
+- With these labels: the checker did not pass anything the labeller rejected.
+- Not established: whether the checker is too strict on real outputs. It rejects 10 the labeller
+  accepts, but this labeller accepted 3 of 6 planted faults after two looks, so "accepted by the
+  labeller" is not yet proof that a statement is supported. The 10 items need their checker rule
+  read, one by one, before either side is called wrong.
+- Still on file as recorded: 16 AI-led labels; reason and label that do not belong together on
+  `con-E038`, `sys-14cf794a7734`, `sys-0ac5b1c26efc`, `sys-256602db1132`.
+
+**Status: usable with the limits above stated beside every figure. No further labelling is
+planned for this version.**
