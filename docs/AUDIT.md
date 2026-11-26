@@ -83,7 +83,7 @@ sentence around it; negation must agree. In version 4 a formula that is the subj
 statement may also come from the sentence around the quote. Verdicts: supported, partial, unsupported,
 invalid_citation.
 
-**What the verifier cannot do**, by its own documentation (`docs/architecture.md`): catch an
+**What the verifier cannot do**, by its own documentation (`docs/patentflow/PIPELINE.md`): catch an
 error of meaning where the words all match, for example a value from a background section
 attributed to the invention.
 

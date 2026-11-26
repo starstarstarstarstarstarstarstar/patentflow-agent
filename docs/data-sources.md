@@ -14,7 +14,7 @@ material. Office actions are read only from the public file wrapper served by th
   `PATENTFLOW_PGPUB_PRODUCT=APPDT` only if you need it. Grants are `PTGRXML` (`ipgYYMMDD.zip`).
   The parser handles all three.
 - Format: USPTO "Red Book" XML, ST.36-based DTD `us-patent-application-v46-2022-02-17` for current
-  applications. ST.96 is supported by a second parser (see architecture.md for its status).
+  applications. ST.96 is supported by a second parser (see patentflow/PIPELINE.md for its status).
 - Download through the Open Data Portal datasets API:
   - `GET https://api.uspto.gov/api/v1/datasets/products/appxml?includeFiles=true&fileDataFromDate=YYYY-MM-DD&fileDataToDate=YYYY-MM-DD`
   - `GET https://api.uspto.gov/api/v1/datasets/products/files/APPXML/{year}/{ipaYYMMDD.zip}`

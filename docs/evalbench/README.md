@@ -33,7 +33,9 @@ DeepEval, Inspect or promptfoo.
 > not carry them (`evalbench run --label-facts`, default
 > [label-log-facts.json](label-log-facts.json)) shows no expert figure at all.
 
-The plan of record, with every decision and its reason, is [SPEC.md](SPEC.md).
+The plan of record, with every decision and its reason, is [SPEC.md](SPEC.md). Back to the
+[front page](../../README.md); how the harness sits beside the engine and the service:
+[ARCHITECTURE.md](../ARCHITECTURE.md), section 6.
 
 ## Run it locally
 
@@ -47,7 +49,7 @@ python3 -m venv .venv
 .venv/bin/evalbench run                 # reproducible run -> var/evalbench/patent-chem-v1-0.1.0.reproducible.json
 .venv/bin/evalbench report var/evalbench/patent-chem-v1-0.1.0.reproducible.json
                                         # -> one self-contained HTML page next to the JSON
-.venv/bin/pytest                        # every test, about 20 seconds
+.venv/bin/pytest                        # every test of the repository, about 2 minutes
 ```
 
 Exit codes are the same for every command: 0 = done, 1 = refused or problems found, 2 = could
@@ -217,6 +219,24 @@ and the hand-worked numbers its tests expect. Copy it to start.
 
 Not built: no second adapter exists, so "one adapter is enough" is shown for the dummy only.
 
+### Financial filings: what a third kind of document would need (not built)
+
+Nothing below exists in this repository; it is the list of work, so nobody takes the paragraph
+for a feature. The source would be company filings on SEC EDGAR, which are public, but EDGAR's
+access rules ask each client to say who it is and to keep to a request limit, so that has to be
+read and decided before the first download. Filings are HTML with tagged numbers (inline XBRL),
+not PDF, so the engine would need an HTML parser that fills the same `Document` model, and most
+of the content is tables: a figure means nothing without its row label, its column header, the
+period ("2023" against "2022") and the scale line ("in millions"). The tags would give something
+neither patents nor papers have: for each number, a machine-readable value, unit, period and
+scale, so support items could be made by construction with faults that matter in finance (the
+right number from the wrong year, thousands for millions, a loss printed in brackets read as a
+gain). The checker would need all of that first. Today it compares numbers as printed, knows
+eleven units from battery chemistry, and has no idea of a period or a scale; and the papers
+dataset has already shown that it lets a swapped name through in a long sentence, which in a
+filing is the wrong company or the wrong line item. Until that is built and measured, no claim
+about financial documents is made here.
+
 ## Limitations
 
 Read these before quoting anything.
@@ -229,8 +249,8 @@ Read these before quoting anything.
 - The 40 provisional labels were written by an AI, and two of the verifier's checks were added
   after looking at those same 40 items. Scores against them (precision 0.909, recall 1.000,
   accuracy 0.925) are provisional, pending expert verification, and optimistic by construction.
-- There will be one labeller. The retest measures that person against themselves, not against
-  a second expert.
+- There is one labeller and labelling is closed. No second expert and no retest exists, so
+  neither agreement between experts nor the labeller's agreement with themselves was measured.
 - Intervals treat every item as independent. They are not weighted back to the strata the
   items were drawn from and are not adjusted for several items coming from one document. Both
   corrections are owed before a headline number.
@@ -267,7 +287,8 @@ Read these before quoting anything.
 - Vector search and planned-terms search need files that exist only on the owner's machine. In
   CI they are skipped by design and tested with stand-ins; a pool built without them is called
   a "partial pool" everywhere it appears.
-- Adding a later retriever's nominations to an existing pool is not built.
+- A later retriever's nominations are added to an existing pool with `evalbench top-up-pools`
+  and are graded by the same uncalibrated judge before that retriever is compared.
 - Pooled recall of the documents a full run read is not computed.
 - The check that no table runs off the page lives in `benchmarks/evalbench/report_shots.py`,
   not in the tests: CI will not catch it.
@@ -286,10 +307,11 @@ Read these before quoting anything.
   the MVP").
 
 **Before any public release, two gates are still closed** (SPEC decision 8): the
-redistribution check and a deny-list scan of the full git history on the day of release. A
-third gate, a question to the owner's agency ethics office, was dropped by the owner on
-2026-11-26: this is a personal project on public data, and that question is no longer a gate
-or a step anywhere in these documents. The repository is private.
+redistribution check and a deny-list scan of the full git history on the day of release.
+The repository is private.
+
+Every weakness of the whole repository, this project's included, is collected in
+[../LIMITATIONS.md](../LIMITATIONS.md).
 
 ## Stage A check (SPEC decision 9, line by line)
 

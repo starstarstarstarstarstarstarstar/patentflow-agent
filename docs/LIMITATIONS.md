@@ -1,0 +1,195 @@
+# Limitations: every known weakness in one place
+
+This page collects what is weak, what was measured against weak ground, and what was never run.
+Each line points to the page that has the detail. If a claim elsewhere in this repository
+seems stronger than a line here, this page is the one to believe.
+
+Back to the [front page](../README.md).
+
+## 1. Who wrote and who checked
+
+- **An AI coding agent wrote almost all of the code and the documents**, under the owner's
+  direction, most of it in one unattended run of 23 steps on 2026-11-26
+  ([BUILD-REPORT.md](BUILD-REPORT.md)). The owner is a patent expert who is learning Python.
+- **No person reviewed the code of the web service, its security, or any picture of a page.**
+  Two parts of the service were read a second time by an AI, which found 15 faults; that is
+  evidence that a first version has faults, not evidence that the second has none.
+- **"Tested" means a named test passed.** Nowhere in these pages does it mean secure, reliable
+  or correct in general.
+
+## 2. The labels (the ground everything expert stands on)
+
+Detail: [evalbench/LABEL-LOG.md](evalbench/LABEL-LOG.md).
+
+- **72 labels, one labeller.** No second expert, so no agreement between experts was measured.
+  No retest exists, so the labeller's agreement with themselves was not measured either.
+  Labelling is closed; these will not improve.
+- **The labeller missed planted faults.** Of 6 planted faults that only reading finds, 0 were
+  caught in the first pass and 3 after a second look. Three labels known to be wrong are still
+  in the key the scores use (con-E025, con-E027, con-E030).
+- **16 of the 72 labels follow an answer the labeller asked an AI for.** They are an AI's
+  reading confirmed by the expert, not a blind judgment.
+- **The checker's current rules were designed on seven of the documents the labelled items
+  come from.** The expert figure is therefore partly a score on material the rules were shaped
+  on.
+- **So: accuracy 0.653 (0.538 to 0.752), precision 40 of 41 and recall 40 of 50 are a pilot
+  reading.** They say how often the checker agrees with this labeller. They are not a validated
+  accuracy.
+- Intervals treat every item as independent. They are not adjusted for several items coming
+  from one document and not weighted back to the strata the items were drawn from.
+- 5 label records made before the reason rule pair a label with a reason that does not belong
+  to it. They are kept as recorded; `evalbench validate` prints them as a note.
+
+## 3. The questions and everything built on them
+
+- **The 12 questions and their 50 required facts were written by an AI and frozen without
+  item-by-item expert review**, on the owner's instruction. No figure built on them is an
+  expert figure.
+- **No expert relevance judgment exists and none will.** Every retrieval figure rests on a
+  model judge that is not calibrated and cannot be. The expert retrieval cells read "awaiting
+  expert labels", which means unknown, not zero.
+- **Pooled recall is not recall over the corpus.** A relevant document no retriever nominated
+  is invisible to it.
+- **The required-fact matcher is rule-based and nobody audited it.** It is neither a lower nor
+  an upper bound.
+- **12 questions is few.** Most differences between systems are inside the noise; where one is
+  outside, it is one look among several.
+- **The LLM support judge failed its calibration** (kappa 0.562 on 72, 0.426 on the 56 labels
+  that are not AI-led; 0.70 was needed on both). Its labels score nothing
+  ([evalbench/JUDGE.md](evalbench/JUDGE.md)).
+
+## 4. The datasets
+
+- `patent-chem-v1`: 325 applications from three publication weeks of January 2021 in six
+  chemistry classes. Nothing here says how a system behaves on other fields.
+- The 160 drawn support items come from runs on a 2024 publication week; their documents are
+  not in the corpus, and each item carries its own passage text.
+- The 40 constructed items probe chosen failure modes and are easier than real output. Their
+  statements have a median of 2.5 content words, which is why they never showed the checker's
+  blind spots (section 5).
+- Redistribution: two points in the dataset's `REDISTRIBUTION.md` are marked UNVERIFIED.
+- `papers-mini-v0`: 15 arXiv papers. **By construction only.** No label exists, none may be
+  added, and no figure on it may be called accuracy.
+- One of the 15 papers (2503.01022, public, CC BY) carries the word "CONFIDENTIAL" in a page
+  header of its PDF, and that word is in the corpus text. Kept; for the owner to decide.
+- **Financial filings: nothing is built.** One paragraph describes the work
+  ([evalbench/README.md](evalbench/README.md)).
+
+## 5. The checker
+
+Detail: [prooflayer/VERIFY.md](prooflayer/VERIFY.md), [prooflayer/EVAL.md](prooflayer/EVAL.md) section 7.
+
+- **It lets a swapped name through: 0 of 28 caught. It lets a swapped unit through: 0 of 13.**
+  A statement passes when 8 in 10 of its words are in the quote, and the checker knows 11
+  units, all from battery chemistry. In a sentence-long statement one wrong word is inside that
+  margin.
+- 5 of 30 added conditions pass as supported, and 10 more pass as "partial".
+- 2 of 20 planted faults in the patent controls pass (con-E036, con-E037).
+- It holds back true statements. Recall for "supported" against the labeller is 40 of 50.
+- The word check is literal: "adding" and "Added" are different words to it.
+- **None of this was fixed.** A fix has to be shaped on half the papers and scored on the other
+  half, and it needs a new rules version.
+- The optional model judge beside the rules is off and was never run with a model.
+
+## 6. The engine
+
+- **PDF parsing has no accuracy figure.** Three papers were parsed and the output read by an
+  AI: 5 of 7 tables found in one paper, with merged rows; formulas in fragments; page numbers
+  and figure words kept; page headers inside sentences; no References heading found in 6 of 15
+  papers ([prooflayer/INGEST-LIMITS.md](prooflayer/INGEST-LIMITS.md)).
+- **OCR was run on one made page.** No real scan.
+- Chunk size and overlap were never compared. The cuts were judged by nobody.
+- "Found first 188 of 203" (SQLite) and "180 of 203" (PostgreSQL) in the storage page are a
+  self-check with the query cut out of the chunk. They are not retrieval quality.
+- PostgreSQL keyword ranking is `ts_rank`, not BM25; it scored lower than SQLite's BM25 on the
+  provisional figures (0.778 against 0.818).
+- pgvector's approximate search (HNSW) was never compared with exact search.
+- The reranker leaned to a loss on the provisional figures and is off.
+- **The plain answer pipeline matched 5 of 50 required facts** where PatentFlow's pipeline
+  matched 15. More chunks did not help. The evidence quote was inside the shown chunks for only
+  12, 23 and 34 of 50 facts at 8, 24 and 80 chunks.
+- **The agent matched 9 of 50** for about 3.4 times the time and 5.8 times the model calls.
+  Better on 3 of 12 questions, the same on 9. 10 of 13 extra rounds added no fact. The control
+  "extra rounds with no rewrite" was not run, so "the rewrite helped" is a guess.
+- The engine's own API has no sign-in, no rate limit and keeps ingest records in memory.
+- **On a new machine vector search does not work until one script is run**
+  (`benchmarks/prooflayer/fetch_embedder.py`): the engine never downloads a model. Seen in a
+  clean clone on 2026-11-26.
+- The engine looks for its models in `~/.cache/huggingface/hub` only. It does not follow the
+  `HF_HOME` variable, so a model kept in another folder is reported as not installed. Seen in
+  the same clean clone; not changed.
+- Speed: no figure anywhere is a benchmark. Every time given is one observation on one machine.
+- PyMuPDF is under the AGPL or a paid licence; two of its dependencies state no licence, not
+  verified ([DECISIONS.md](DECISIONS.md), entry 9).
+
+## 7. PatentFlow on the engine
+
+- The engine path is the default by a rule written before the results, not because it was
+  shown better: 7 of 17 required facts in every arm, on 4 questions and 1 repeat.
+- By construction, at 15 passages a document the engine path kept the evidence passage for 24
+  of 50 facts against 25 on the old path (a loss); at 40 passages, 47 against 42.
+- All 12 questions with 3 repeats were never run on the engine path.
+- PatentFlow's own published figures ([patentflow/README.md](patentflow/README.md)) were graded
+  by a second model, not by an expert, and its page lists what they do not show.
+
+## 8. The web service
+
+Detail: [cloud/SECURITY.md](cloud/SECURITY.md) section 11, [cloud/SPEC.md](cloud/SPEC.md) section 5.
+
+- **Not deployed. Never behind a real domain.** HTTPS, the redirect to it and the secure cookie
+  were never run. No certificate was ever obtained.
+- **No review by a person. No penetration test. No load test.**
+- No password reset, no email confirmation, no way to change a password, no second factor.
+- **The parser runs unsandboxed inside the worker**, which holds the database password and can
+  read every user's uploads. A PDF that breaks the parser breaks out into that.
+- Two fixes in the job queue have no test: the lock order, and the retry of a duplicate upload
+  against a delete.
+- Several worker processes under load, and a kill during a database write, were never run.
+- The service believes `X-Forwarded-For` from one fixed address on the Docker network.
+- The database container is the stock image and runs as root inside the container.
+- The cost table only grows; nothing deletes old rows. Tracing overhead was not measured.
+- **Langfuse and an OTLP collector were never sent anything.** A test builds the exporters;
+  there was no account and no collector to send to.
+- No metrics (counters, histograms), only traces and logs.
+- Cost: only a local model was ever called. No API model has a price in the price file, so no
+  dollar figure for a paid model exists here.
+- The dashboard module is said to do no arithmetic and a test holds that for `+ - * /` and the
+  usual functions; it does count two lists with `len()`.
+- One service file imports `evalbench`, on purpose ([DECISIONS.md](DECISIONS.md), entry 30).
+
+## 9. The page
+
+- **Looked at by an AI only**, in one browser at one window size. No person, no phone, no
+  second browser, no screen reader.
+- **The real model was never driven through the page.** Every picture and every browser test
+  used a script in the model's place.
+- The browser test files are not type-checked.
+- One unit test of the page failed once and passed in every later run, unexplained.
+
+## 10. Containers, CI and deployment
+
+Detail: [cloud/DEPLOY.md](cloud/DEPLOY.md) sections 8 and 9.
+
+- **Both GitHub workflows have never run on GitHub.** They pass a linter. The branch was never
+  pushed. A first run may fail on something a linter cannot see.
+- The deploy job has never run. The production compose file was parsed, never started.
+- Images are 1.3 GB and 1.8 GB. Package versions are lower bounds, not pinned; base images are
+  named by tag, not by digest. No image was scanned for known vulnerabilities.
+- No reboot test, no restore from a backup, no full disk, no arm64 build.
+- The server prices in the deployment page were read by a tool on 2026-11-26 and checked by no
+  person. The model's cost is not in them.
+- The worker's healthcheck shows that it reaches the database, not that it takes jobs.
+
+## 11. What the final check did and did not cover
+
+On 2026-11-26 the branch was cloned into an empty folder and run with an empty home folder:
+install, 1179 tests passed and 7 skipped, `evalbench validate`, `run`, `report`, the page's 57
+tests and build, the containers, the 11 browser tests ([BUILD-REPORT.md](BUILD-REPORT.md)).
+
+- It ran on the same machine that built everything: same operating system, same Docker, same
+  Python 3.13, a warm package cache and already-built image layers. Python 3.11 and 3.12 are
+  named in CI and were not run in that check.
+- The 7 skipped tests did not run there: 3 need model files, 4 need private or large files.
+- It checked that things run. It did not check that any answer is right.
+- It tested the commit before these front pages were written; the pages themselves were then
+  covered by the test run in the working folder.

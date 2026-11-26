@@ -73,7 +73,8 @@ All of this is one machine, one run each unless it says otherwise. None of it is
 - `caddy validate` said "Valid configuration" for the plain setting and with a domain name
   (`PROOFLAYER_SITE_ADDRESS=docs.example.org`); with the domain the adapted configuration listens on 8443
   for that host name.
-- `bash deploy/stack.sh config --prod` with the example values: valid; the only published ports are the
+- `bash deploy/stack.sh config --prod` with the example values and a database password filled in (the
+  example file leaves that line empty on purpose, and the command refuses it empty): valid; the only published ports are the
   web server's 80 and 443.
 - `bash deploy/stack.sh destroy` removed the containers, both volumes and the network.
 
