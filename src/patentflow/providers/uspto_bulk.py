@@ -237,8 +237,8 @@ class UsptoBulkXmlProvider(PatentProvider):
 
     name = "uspto_bulk_xml"
 
-    def __init__(self, index_path: Path | str):
-        self.index = CorpusIndex(index_path)
+    def __init__(self, index_path: Path | str, *, compact: bool = False):
+        self.index = CorpusIndex(index_path, compact=compact)
 
     def ingest(self, paths: list[Path], keep: str | None = None) -> int:
         """Index documents. `keep` optionally restricts to docs whose text matches a regex."""

@@ -282,7 +282,8 @@ def cmd_ingest_bulk(a: argparse.Namespace) -> int:
     from patentflow.providers.uspto_bulk import UsptoBulkXmlProvider
 
     index = Path(a.index) if a.index else get_settings().bulk_index_path
-    n = UsptoBulkXmlProvider(index).ingest([Path(p) for p in a.paths], keep=a.keep)
+    provider = UsptoBulkXmlProvider(index, compact=a.compact)
+    n = provider.ingest([Path(p) for p in a.paths], keep=a.keep)
     print(f"indexed {n} document(s) into {index}")
     return 0
 
@@ -553,6 +554,11 @@ def build_parser() -> argparse.ArgumentParser:
     ib.add_argument("paths", nargs="+")
     ib.add_argument("--keep", help="only index documents whose text matches this regex")
     ib.add_argument("--index", help="index path (default from settings)")
+    ib.add_argument(
+        "--compact",
+        action="store_true",
+        help="new index only: smaller file, same search results (for many weeks)",
+    )
     ib.set_defaults(fn=cmd_ingest_bulk)
 
     ins = sub.add_parser("inspect-bulk", help="print the first parsed documents of a bulk file")

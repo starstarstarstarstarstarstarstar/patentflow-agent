@@ -35,11 +35,39 @@ def build_match(any_terms: list[str], all_terms: list[str]) -> str | None:
     return " AND ".join(parts) if parts else None
 
 
+# The compact layout, for many weeks of bulk text. The full layout stores each document's text
+# three times (the JSON, the document search table, the passage search table): about 3.1 GB for
+# one weekly file. Compact stores the JSON once, keeps only the search index for documents
+# (`content=''`) and has no passage table. An FTS5 table without content cannot give back the
+# publication number, so its rows are matched to `documents` by a number we declare ourselves
+# (`id INTEGER PRIMARY KEY`; SQLite may renumber an undeclared one).
+_COMPACT_SCHEMA = """
+    CREATE TABLE IF NOT EXISTS documents (
+      id INTEGER PRIMARY KEY,
+      publication_number TEXT NOT NULL UNIQUE,
+      doc_json TEXT NOT NULL
+    );
+    CREATE VIRTUAL TABLE IF NOT EXISTS doc_fts USING fts5(
+      publication_number UNINDEXED, title, body,
+      content = '', contentless_delete = 1,
+      tokenize = 'porter unicode61 remove_diacritics 2'
+    );
+"""
+
+
 class CorpusIndex:
-    def __init__(self, path: Path | str = ":memory:"):
+    def __init__(self, path: Path | str = ":memory:", *, compact: bool = False):
+        """`compact` only matters for a new file; an existing file keeps its own layout."""
         if path != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(path), check_same_thread=False)
+        row = self.db.execute("SELECT sql FROM sqlite_master WHERE name = 'doc_fts'").fetchone()
+        self.compact = compact if row is None else "contentless_delete" in row[0]
+        if compact and not self.compact:
+            raise ValueError(f"{path} already has the full layout; use a new file for compact")
+        if self.compact:
+            self.db.executescript(_COMPACT_SCHEMA)
+            return
         self.db.executescript(
             """
             CREATE TABLE IF NOT EXISTS documents (
@@ -59,6 +87,9 @@ class CorpusIndex:
 
     # ------------------------------------------------------------------ writes
     def add(self, doc: PatentDocument) -> None:
+        if self.compact:
+            self._add_compact(doc)
+            return
         pn = doc.publication_number
         cur = self.db.cursor()
         # FTS5 cannot index publication_number, so these DELETEs scan the whole table. Run them
@@ -76,6 +107,24 @@ class CorpusIndex:
         cur.executemany(
             "INSERT INTO passage_fts VALUES (?, ?, ?, ?)",
             [(p.passage_id, pn, p.section, p.text) for p in doc.passages],
+        )
+        self.db.commit()
+
+    def _add_compact(self, doc: PatentDocument) -> None:
+        pn = doc.publication_number
+        cur = self.db.cursor()
+        old = cur.execute("SELECT id FROM documents WHERE publication_number = ?", (pn,)).fetchone()
+        if old:
+            cur.execute("DELETE FROM doc_fts WHERE rowid = ?", old)
+            cur.execute("DELETE FROM documents WHERE id = ?", old)
+        cur.execute(
+            "INSERT INTO documents (publication_number, doc_json) VALUES (?, ?)",
+            (pn, doc.model_dump_json()),
+        )
+        body = " ".join(p.text for p in doc.passages)
+        cur.execute(
+            "INSERT INTO doc_fts (rowid, publication_number, title, body) VALUES (?, ?, ?, ?)",
+            (cur.lastrowid, pn, doc.title, body),
         )
         self.db.commit()
 
@@ -98,9 +147,14 @@ class CorpusIndex:
         match = build_match(q.any_terms, q.all_terms)
         if not match:
             return []
+        on = (
+            "d.id = doc_fts.rowid"
+            if self.compact
+            else "d.publication_number = doc_fts.publication_number"
+        )
         rows = self.db.execute(
-            """SELECT d.doc_json, bm25(doc_fts, 0.0, 3.0, 1.0) AS score
-               FROM doc_fts JOIN documents d USING (publication_number)
+            f"""SELECT d.doc_json, bm25(doc_fts, 0.0, 3.0, 1.0) AS score
+               FROM doc_fts JOIN documents d ON {on}
                WHERE doc_fts MATCH ? ORDER BY score LIMIT ?""",
             (match, max(q.limit * 5, 50)),
         ).fetchall()
@@ -123,6 +177,13 @@ class CorpusIndex:
         match = build_match(terms, [])
         if not match:
             return []
+        if self.compact:  # no passage table on disk: rank this one document in memory
+            doc = self.get(publication_number)
+            if doc is None:
+                return []
+            one = CorpusIndex()
+            one.add(doc)
+            return one.rank_passages(publication_number, terms, limit)
         rows = self.db.execute(
             """SELECT passage_id FROM passage_fts
                WHERE passage_fts MATCH ? AND publication_number = ?

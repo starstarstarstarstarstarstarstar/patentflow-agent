@@ -29,6 +29,11 @@ material. Office actions are read only from the public file wrapper served by th
 - Use `--keep "regex"` when ingesting to index only documents in your field, and keep the zips
   outside the repo (`data/uspto_bulk/` is git-ignored). An unfiltered week is about 8,000
   applications and a 3 GB index.
+- For many weeks, add `--compact` (a new index file only). It stores each document once instead of three
+  times: for `ipa241226` the file is 1.09 GB instead of 3.09 GB. On that week it gave the same 640
+  results, in the same order with the same scores, for the 16 benchmark questions' saved search terms
+  (`benchmarks/retrieval_round2/layout_check.json`). It has no passage table; ranking passages inside
+  one document then builds a small index in memory.
 
 ## 2. USPTO Open Data Portal search (secondary)
 

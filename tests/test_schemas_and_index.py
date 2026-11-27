@@ -74,3 +74,45 @@ def test_fixture_is_labelled_and_verbatim(fixture_docs):
     assert docs["WO2015019922A1"].machine_translation
     assert docs["US9742027B2"].passages == []
     assert all(p.partial for d in docs.values() for p in d.passages)
+
+
+def _compact_corpus():
+    return [
+        _doc("US1A1", "Hard carbon anode", "hard carbon for sodium-ion anodes", date(2020, 1, 1)),
+        _doc("US2A1", "Lawn mower", "a blade", date(2021, 1, 1)),
+        _doc("US3A1", "Silicon anode", "silicon anode for lithium batteries", date(2015, 1, 1)),
+        _doc("US4A1", "Cathode", "an anode and a cathode, " * 5, date(2022, 1, 1)),
+    ]
+
+
+def test_compact_index_returns_the_same_results_as_the_full_one(tmp_path):
+    full = CorpusIndex(tmp_path / "full.sqlite3")
+    small = CorpusIndex(tmp_path / "small.sqlite3", compact=True)
+    full.add_many(_compact_corpus())
+    small.add_many(_compact_corpus())
+    for terms in (["anode"], ["hard carbon", "silicon"], ["blade"], ["absent word"]):
+        q = SearchQuery(any_terms=terms, limit=10)
+        got = [(d.publication_number, d.relevance) for d in small.search(q)]
+        assert got == [(d.publication_number, d.relevance) for d in full.search(q)]
+    assert small.get("US3A1").title == "Silicon anode"
+    assert small.rank_passages("US3A1", ["silicon"], 5) == ["US3A1:1"]
+    assert small.rank_passages("US9A1", ["silicon"], 5) == []
+
+
+def test_compact_index_is_recognised_on_reopen_and_replaces(tmp_path):
+    path = tmp_path / "small.sqlite3"
+    CorpusIndex(path, compact=True).add_many(_compact_corpus())
+    again = CorpusIndex(path)  # no flag: the layout is read from the file
+    assert again.compact
+    again.add(_doc("US1A1", "Replaced", "tungsten only", date(2020, 1, 1)))
+    assert again.count() == 4
+    found = again.search(SearchQuery(any_terms=["tungsten"], limit=10))
+    assert [d.publication_number for d in found] == ["US1A1"]
+    assert again.search(SearchQuery(any_terms=["hard carbon"], limit=10)) == []
+
+
+def test_compact_flag_does_not_convert_an_existing_full_index(tmp_path):
+    path = tmp_path / "full.sqlite3"
+    CorpusIndex(path).add_many(_compact_corpus())
+    with pytest.raises(ValueError, match="full layout"):
+        CorpusIndex(path, compact=True)
