@@ -59,3 +59,18 @@ The table and totals use verifier version 3, applied to the stored facts without
 - Settings: PATENTFLOW_PROVIDER=uspto_bulk_xml, PATENTFLOW_LLM_BACKEND=openai_compatible, PATENTFLOW_MAX_DOCUMENTS=10, PATENTFLOW_PASSAGES_PER_DOCUMENT=15, PATENTFLOW_LLM_MAX_TOKENS=6000
 - 'On-class' = the document has at least one CPC code starting with a prefix listed for that query in `benchmarks/queries.json`. It is a relevance proxy: it misses relevant documents classed elsewhere.
 - 'Quote found' re-checks every extracted quote against its cited passage with a separate normaliser (case, whitespace, dashes), independent of the pipeline's verifier.
+
+## Round 2 (2026-11-27): 11 weekly files instead of 1
+
+Added by hand. `run_benchmark.py --summarize-only` rebuilds this file from `results/` and would remove
+this section; the round 2 files live in `retrieval_round2/`. Full write-up:
+[docs/patentflow/RETRIEVAL-ROUND-2.md](../docs/patentflow/RETRIEVAL-ROUND-2.md).
+
+- Corpus: 89,880 applications from `ipa241121` to `ipa250130` (11 weeks), against 8,116 above.
+- Model-free control (`retrieval_round2/replay_plans.py`): each run's stored search plan, replayed through
+  the same retrieval code. Old index: the same ten documents for 16 of 16 questions, 128/160 on-class.
+  New index: **151/160** on-class (counted by script, CPC prefix). CMP 3 to 10 of 10, ceramics 4 to 9 of 10.
+  Worse: Q16, 8 to 7.
+- The stored facts above checked again with checker version 5 (no model): 2,280 of 2,576 supported (88.5%),
+  against 2,232 under version 3.
+- Live rerun with the model: results in `retrieval_round2/results/`, table by `retrieval_round2/compare.py`.
