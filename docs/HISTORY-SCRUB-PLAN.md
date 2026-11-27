@@ -184,3 +184,17 @@ git log --all -p | grep -ci -E "art unit's|examiner's classes"          # 0
 
 Measured on this repository today: `evalbench.denylist --history` says `history scanned; findings: 2`, both in
 commit `83b46c3`, the two lines of section 1. A clean result on the published copy is the pass mark.
+
+### Also in history: the author address (found by step 08 of round 2)
+
+Every commit made on this machine records the git `user.email` as its author and committer. That address is a personal
+one. Before the step 08 push it was on 86 of the 92 commits reachable from `origin/portfolio-build` and 7 of the 13 on
+`origin/main`. The deny-list does not read
+author fields, so the checks above do not see it. Option B would keep it unless the rewrite also maps the author
+(`git filter-repo --mailmap`). Option A drops it only if the one new commit is made with a different address, for
+example GitHub's noreply address set for that commit alone:
+
+```bash
+git -c user.email=<id>+<login>@users.noreply.github.com commit -m "..."
+git log --all --format='%ae %ce' | sort -u      # must show only the noreply address
+```
