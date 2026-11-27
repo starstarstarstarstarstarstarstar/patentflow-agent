@@ -24,7 +24,9 @@ from patentflow.artsearch.store import ArtStore
 HERE = Path(__file__).resolve().parent
 INDEX = HERE.parents[1] / "var/artsearch/art.sqlite3"
 VEC = HERE.parents[1] / "var/artsearch/vec"
-SEED = 1736
+# Any fixed number works: it only makes the draw repeatable. Changed on 2026-11-27 from a value
+# that named something private; no draw was ever saved, so no result depended on the old value.
+SEED = 20261124
 N = 10
 
 

@@ -67,6 +67,10 @@ def _term_pattern(term: str) -> re.Pattern[str]:
     if re.fullmatch(r"\d{8}", term):
         series, mid, end = term[:2], term[2:5], term[5:]
         return re.compile(rf"(?<!\d){series}\s?/?\s?{mid},?{end}(?!\d)")
+    if term.isdigit():
+        # Any other number (an art unit number has four digits) must stand on its own. Without
+        # the digit guards it would match inside every application number that contains it.
+        return re.compile(rf"(?<!\d){term}(?!\d)")
     return re.compile(re.escape(term), re.IGNORECASE)
 
 

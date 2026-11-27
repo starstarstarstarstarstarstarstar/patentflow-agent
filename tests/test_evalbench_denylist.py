@@ -63,6 +63,17 @@ def test_a_longer_number_that_contains_it_does_not_match(tmp_path):
     assert scan_tree(tmp_path, ["data.json"], terms) == []
 
 
+def test_a_short_number_matches_only_on_its_own(tmp_path):
+    # A four-digit term (the shape of an art unit number) must be caught when it stands alone,
+    # and must NOT fire inside a longer number such as an application number that happens to
+    # contain the same four digits. A plain substring match would flag every such application.
+    terms = private_list(tmp_path, "9876")
+    (tmp_path / "a.py").write_text("SEED = 9876\n(the unit 9876).\n")
+    (tmp_path / "b.json").write_text('{"application": "19876543", "n": 98765}\n')
+    assert [f.where for f in scan_tree(tmp_path, ["a.py"], terms)] == ["a.py:1", "a.py:2"]
+    assert scan_tree(tmp_path, ["b.json"], terms) == []
+
+
 def test_private_note_markers_in_text_are_caught(tmp_path):
     (tmp_path / "readme.md").write_text("files are in ~/Documents/patent-docket/\n")
     found = scan_tree(tmp_path, ["readme.md"], None)

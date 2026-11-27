@@ -1,4 +1,4 @@
-"""CPC scope of the art-search index (the examiner's classes, art unit 1736).
+"""CPC scope of the art-search index (a fixed set of inorganic chemistry and separation classes).
 
 A document is in scope when ANY of its CPC codes (inventive or additional) falls in:
   C01B (incl. C01B 3 hydrogen, C01B 32 carbon, C01B 39 zeolites), C01G, C02F, C25B,

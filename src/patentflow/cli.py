@@ -568,7 +568,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     ah = sub.add_parser(
         "art-harvest",
-        help="download weekly USPTO full text, keep the art unit's CPC classes, index, delete",
+        help="download weekly USPTO full text, keep the in-scope CPC classes, index, delete",
     )
     ah.add_argument("--products", default="APPXML,PTGRXML")
     ah.add_argument("--from", dest="date_from", type=_date, default=date(2020, 1, 1))
