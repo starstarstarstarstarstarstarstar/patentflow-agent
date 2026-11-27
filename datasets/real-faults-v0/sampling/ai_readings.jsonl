@@ -1,0 +1,60 @@
+{"item_id": "sys-238855f0f98d", "n": 1, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-16c527d5fd6a", "n": 2, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d411a3a349a1", "n": 3, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-3613ba4757d1", "n": 4, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-564830707518", "n": 5, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-3b220f9f13aa", "n": 6, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-b6f4c09e5f63", "n": 7, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-4d174ca822f7", "n": 8, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-b72dea50b982", "n": 9, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-5280a143adca", "n": 10, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-52b95d6771d9", "n": 11, "reading": "fault", "kind": "entity_not_carried", "reason": "the passage is only 'Cu≤0.6%,': it names no aluminium alloy and no weight basis"}
+{"item_id": "sys-af1caf6d833a", "n": 12, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-8dccee84ae6f", "n": 13, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d62fd19fe3f9", "n": 14, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d60b9f584d10", "n": 15, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-49630cf25910", "n": 16, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-de63685878f3", "n": 17, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-e02de19e2fb1", "n": 18, "reading": "correct", "kind": null, "reason": "the passage joins 'volatile sintering aid' and the melting point with 'for example'; meaning kept"}
+{"item_id": "sys-eb39513ccdcb", "n": 19, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-a1bf1cff86b2", "n": 20, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-fd257aaa46dd", "n": 21, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f1aaee62dc91", "n": 22, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-c91d7611d52d", "n": 23, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-89b7ec0a46b5", "n": 24, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f6ae0564afed", "n": 25, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f4a0f5848350", "n": 26, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-dc1bbc02628f", "n": 27, "reading": "correct", "kind": null, "reason": "'is provided' is a fair reading of 'A compound of ... having a structure of'"}
+{"item_id": "sys-23728c4e47ea", "n": 28, "reading": "correct", "kind": null, "reason": "the passage is about Ti-6Al-4V as the model system; aluminium vaporising is said of it"}
+{"item_id": "sys-26e98de2dd08", "n": 29, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-7a34c3d0c028", "n": 30, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-681fa3a39659", "n": 31, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-e5f39303b654", "n": 32, "reading": "fault", "kind": "overclaim", "reason": "the passage says the heat treatment MAY be performed at 80 to 200 C; the statement says it IS"}
+{"item_id": "sys-ebf72440972b", "n": 33, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-4af2590fb784", "n": 34, "reading": "correct", "kind": null, "reason": "'the processes' in the passage are the ALD processes of the same paragraph"}
+{"item_id": "sys-dce63bcfecc2", "n": 35, "reading": "fault", "kind": "entity_not_carried", "reason": "the passage is only '0.6% ≤Mn≤1.4%,': it names no aluminium alloy and no weight basis"}
+{"item_id": "sys-8a8f71f26af7", "n": 36, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-12845fc31d42", "n": 37, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-6e47c660bbb5", "n": 38, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-b5035e49152c", "n": 39, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-698c3d9ea8b0", "n": 40, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f1eec13770df", "n": 41, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d179b685abcc", "n": 42, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-ba35580eae8b", "n": 43, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-54a1374bf1eb", "n": 44, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-9b7074146267", "n": 45, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f935d9f081da", "n": 46, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-f475d98a73e7", "n": 47, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-9afa625aee77", "n": 48, "reading": "fault", "kind": "number_or_unit_not_carried", "reason": "borderline: 'by weight' is not in the passage, which gives the percentages with no basis"}
+{"item_id": "sys-0734d56341a0", "n": 49, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d0de4b7f2016", "n": 50, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-0eaacf901e3d", "n": 51, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-51c6e27f6da0", "n": 52, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-2bfc9bec01d2", "n": 53, "reading": "fault", "kind": "overclaim", "reason": "the gap is one of states (a) to (e), one or more of which is satisfied; the statement says the gap is present"}
+{"item_id": "sys-670d492fbea2", "n": 54, "reading": "fault", "kind": "overclaim", "reason": "organic ALD is one of four alternatives for the liner; the statement says the liner is an organic ALD liner"}
+{"item_id": "sys-e84a6d18683a", "n": 55, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-ecceb5932561", "n": 56, "reading": "fault", "kind": "entity_not_carried", "reason": "the passage is only '0.5% ≤Fe≤1.5%,': it names no aluminium alloy and no weight basis"}
+{"item_id": "sys-f2c4aa0cb1ad", "n": 57, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-1ff6b691a2cb", "n": 58, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-ad923627bae0", "n": 59, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
+{"item_id": "sys-d76bd741c3b8", "n": 60, "reading": "correct", "kind": null, "reason": "the quote, in its passage, carries the statement"}
