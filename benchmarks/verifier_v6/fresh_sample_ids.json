@@ -1,0 +1,202 @@
+[
+ {
+  "fact_id": "F_412c0dff593c",
+  "source": "benchmarks/prosecution/unseen/results/18400543.json",
+  "document": "APP18400543-CLM-2025-04-01"
+ },
+ {
+  "fact_id": "F_02d9a9c21a8c",
+  "source": "benchmarks/prosecution/unseen/results/18397004.json",
+  "document": "APP18397004-NOA-2026-06-10"
+ },
+ {
+  "fact_id": "F_203228364c20",
+  "source": "benchmarks/results/Q07.json",
+  "document": "US20240427246A1"
+ },
+ {
+  "fact_id": "F_1f0daef3ddf0",
+  "source": "benchmarks/retrieval_round2/results/Q03.json",
+  "document": "US20240387169A1"
+ },
+ {
+  "fact_id": "F_2a732d404edb",
+  "source": "benchmarks/prosecution/unseen/results/18396920.json",
+  "document": "APP18396920-CLM-2026-03-02"
+ },
+ {
+  "fact_id": "F_89684dfa52a3",
+  "source": "benchmarks/prosecution/unseen/results/18396920.json",
+  "document": "APP18396920-CLM-2026-03-02"
+ },
+ {
+  "fact_id": "F_d42678419c33",
+  "source": "benchmarks/prosecution/unseen/results/18575361.json",
+  "document": "APP18575361-CLM-2026-06-16"
+ },
+ {
+  "fact_id": "F_fe3474df6f50",
+  "source": "benchmarks/results/Q02.json",
+  "document": "US20240429091A1"
+ },
+ {
+  "fact_id": "F_ef5502423341",
+  "source": "benchmarks/results/Q09.json",
+  "document": "US20240425946A1"
+ },
+ {
+  "fact_id": "F_f36ce9f656dc",
+  "source": "benchmarks/prosecution/unseen/results/18401484.json",
+  "document": "APP18401484-NOA-2024-11-18"
+ },
+ {
+  "fact_id": "F_c9f8cdba6262",
+  "source": "benchmarks/prosecution/unseen/results/18400782.json",
+  "document": "APP18400782-CLM-2025-03-26"
+ },
+ {
+  "fact_id": "F_8c9940f5c947",
+  "source": "benchmarks/retrieval_round2/results/Q05.json",
+  "document": "US20240405265A1"
+ },
+ {
+  "fact_id": "F_98d886c50363",
+  "source": "benchmarks/prosecution/unseen/results/18399685.json",
+  "document": "APP18399685-REM-2026-05-04"
+ },
+ {
+  "fact_id": "F_12332a49572a",
+  "source": "benchmarks/results/Q02.json",
+  "document": "US20240431111A1"
+ },
+ {
+  "fact_id": "F_308c45a9914f",
+  "source": "benchmarks/prosecution/unseen/results/18575692.json",
+  "document": "APP18575692-CLM-2026-03-17"
+ },
+ {
+  "fact_id": "F_e4ad4bebf5c9",
+  "source": "benchmarks/results/Q06.json",
+  "document": "US20240429435A1"
+ },
+ {
+  "fact_id": "F_925860601071",
+  "source": "benchmarks/results/Q09.json",
+  "document": "US20240425952A2"
+ },
+ {
+  "fact_id": "F_6aa4c6c0c9af",
+  "source": "benchmarks/results/Q09.json",
+  "document": "US20240425944A1"
+ },
+ {
+  "fact_id": "F_2b4b486f3099",
+  "source": "benchmarks/retrieval_round2/results/Q02.json",
+  "document": "US20240429091A1"
+ },
+ {
+  "fact_id": "F_1906ed295e09",
+  "source": "benchmarks/results/Q10.json",
+  "document": "US20240424572A1"
+ },
+ {
+  "fact_id": "F_7ecccf85f6cf",
+  "source": "benchmarks/results/Q04.json",
+  "document": "US20240429435A1"
+ },
+ {
+  "fact_id": "F_829da452744f",
+  "source": "benchmarks/results/Q13.json",
+  "document": "US20240429338A1"
+ },
+ {
+  "fact_id": "F_65436b24fa2e",
+  "source": "benchmarks/results/Q11.json",
+  "document": "US20240425418A1"
+ },
+ {
+  "fact_id": "F_2ca7785457b8",
+  "source": "benchmarks/results/Q02.json",
+  "document": "US20240429091A1"
+ },
+ {
+  "fact_id": "F_f27188238508",
+  "source": "benchmarks/prosecution/unseen/results/18400048.json",
+  "document": "APP18400048-CTNF-2024-10-24"
+ },
+ {
+  "fact_id": "F_494c88df7dba",
+  "source": "benchmarks/results/Q09.json",
+  "document": "US20240424595A1"
+ },
+ {
+  "fact_id": "F_a6b521004377",
+  "source": "benchmarks/prosecution/unseen/results/18575692.json",
+  "document": "APP18575692-REM-2026-03-17"
+ },
+ {
+  "fact_id": "F_af740ac694f2",
+  "source": "benchmarks/retrieval_round2/results/Q05.json",
+  "document": "US20250038272A1"
+ },
+ {
+  "fact_id": "F_7e7b03fcb121",
+  "source": "benchmarks/prosecution/unseen/results/18573597.json",
+  "document": "APP18573597-REM-2025-12-09"
+ },
+ {
+  "fact_id": "F_e6eeb4cbee66",
+  "source": "benchmarks/prosecution/unseen/results/18400932.json",
+  "document": "APP18400932-CTRS-2026-04-23"
+ },
+ {
+  "fact_id": "F_b3c70204b922",
+  "source": "benchmarks/results/Q11.json",
+  "document": "US20240425418A1"
+ },
+ {
+  "fact_id": "F_3ab1d957cb6e",
+  "source": "benchmarks/prosecution/unseen/results/18401204.json",
+  "document": "APP18401204-CLM-2025-02-19"
+ },
+ {
+  "fact_id": "F_1c856cd8ae8a",
+  "source": "benchmarks/prosecution/unseen/results/18530622.json",
+  "document": "APP18530622-CLM-2024-02-12"
+ },
+ {
+  "fact_id": "F_be0bf9c173a1",
+  "source": "benchmarks/results/Q01.json",
+  "document": "US20240429102A1"
+ },
+ {
+  "fact_id": "F_67f7d1c665ef",
+  "source": "benchmarks/retrieval_round2/results/Q05.json",
+  "document": "US20240405368A1"
+ },
+ {
+  "fact_id": "F_678e0a714bd3",
+  "source": "benchmarks/retrieval_round2/results/Q05.json",
+  "document": "US20250038364A1"
+ },
+ {
+  "fact_id": "F_2a84f7501a86",
+  "source": "benchmarks/retrieval_round2/results/Q01.json",
+  "document": "US20240387286A1"
+ },
+ {
+  "fact_id": "F_75b5df5797db",
+  "source": "benchmarks/results/Q05.json",
+  "document": "US20240429391A1"
+ },
+ {
+  "fact_id": "F_9868d2ef0585",
+  "source": "benchmarks/prosecution/unseen/results/18400275.json",
+  "document": "APP18400275-CLM-2024-07-19"
+ },
+ {
+  "fact_id": "F_97c392a2d2e9",
+  "source": "benchmarks/results/Q09.json",
+  "document": "US20240425961A1"
+ }
+]

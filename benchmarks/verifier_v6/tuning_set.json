@@ -1,0 +1,130 @@
+[
+ {
+  "fact_id": "F_5b671053ed04",
+  "source": "Q12",
+  "kind": "landscape",
+  "document": "US20240424643A1",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_75d2e872006b",
+  "source": "Q07",
+  "kind": "landscape",
+  "document": "US20240429051A1",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_1b70db5fac87",
+  "source": "Q13",
+  "kind": "landscape",
+  "document": "US20240429332A1",
+  "grade_at_195a71f": "partly",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_e12255f20913",
+  "source": "Q05",
+  "kind": "landscape",
+  "document": "US20240429439A1",
+  "grade_at_195a71f": "partly",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_c86f862e24a0",
+  "source": "Q14",
+  "kind": "landscape",
+  "document": "US20240431130A1",
+  "grade_at_195a71f": "wrong",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_6364b5aca97f",
+  "source": "Q15",
+  "kind": "landscape",
+  "document": "US20240425991A1",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "partial"
+ },
+ {
+  "fact_id": "F_36623199a2f3",
+  "source": "Q01",
+  "kind": "landscape",
+  "document": "US20240429285A1",
+  "grade_at_195a71f": "wrong",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_604bee88dd2f",
+  "source": "Q03",
+  "kind": "landscape",
+  "document": "US20240429104A1",
+  "grade_at_195a71f": "partly",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_d341284173d4",
+  "source": "Q08",
+  "kind": "landscape",
+  "document": "US20240429399A1",
+  "grade_at_195a71f": "partly",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_e705e2fddc71",
+  "source": "Q10",
+  "kind": "landscape",
+  "document": "US20240424573A1",
+  "grade_at_195a71f": "partly",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_c2ab62a5163c",
+  "source": "Q02",
+  "kind": "landscape",
+  "document": "US20240429126A1",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "partial"
+ },
+ {
+  "fact_id": "F_aa8719408a92",
+  "source": "18522056",
+  "kind": "prosecution",
+  "document": "APP18522056-NOA-2025-03-10",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_208974257fec",
+  "source": "18522056",
+  "kind": "prosecution",
+  "document": "APP18522056-CLM-2025-02-14",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "partial"
+ },
+ {
+  "fact_id": "F_857b3526b5b5",
+  "source": "19049395",
+  "kind": "prosecution",
+  "document": "APP19049395-CLM-2025-09-04",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "partial"
+ },
+ {
+  "fact_id": "F_46dc7e7a5240",
+  "source": "18519290",
+  "kind": "prosecution",
+  "document": "APP18519290-REM-2025-02-13",
+  "grade_at_195a71f": "wrong",
+  "verdict_at_195a71f": "unsupported"
+ },
+ {
+  "fact_id": "F_85513f46ddb6",
+  "source": "19049395",
+  "kind": "prosecution",
+  "document": "APP19049395-REM-2025-02-10",
+  "grade_at_195a71f": "correct",
+  "verdict_at_195a71f": "partial"
+ }
+]
