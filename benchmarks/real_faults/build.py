@@ -23,6 +23,7 @@ It sits outside the `evalbench` package because it imports PatentFlow, which the
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import re
@@ -39,9 +40,7 @@ SUPPORT_DIR = ROOT / "datasets" / "patent-chem-v1"
 # Not in the repository: the documents the support draw left out for privacy. Same rule here.
 EXCLUDED = Path.home() / ".config" / "patentflow" / "evalbench_support_excluded.json"
 # The 4 system-output labels made after the labeller asked an AI (docs/evalbench/LABEL-LOG.md 1).
-AI_LED = frozenset(
-    {"sys-1ce75a6200ef", "sys-484dc4041dea", "sys-7435bac96441", "sys-3ad01ac67860"}
-)
+AI_LED = frozenset({"sys-1ce75a6200ef", "sys-484dc4041dea", "sys-7435bac96441", "sys-3ad01ac67860"})
 SEED = "real-faults-v0/ai-reading/1"  # benchmarks/real_faults/AI-READING-RULE.md
 PER_STRATUM = 30
 FAULT_LABELS = {"partial", "unsupported", "invalid_citation"}
@@ -95,13 +94,11 @@ _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 def _forms(token: str) -> set[str]:
     """Every way a number token may be read: "1,200" is 1200, "1,2" in a chemical name is 1 and 2."""
-    forms = {token}
-    for whole in (token.replace(",", ""),):
-        forms.add(whole)
-        try:
-            forms.add(str(Decimal(whole).normalize()))  # "0.50" and "0.5" are the same value
-        except InvalidOperation:
-            pass
+    whole = token.replace(",", "")
+    forms = {token, whole}
+    # "0.50" and "0.5" are the same value. A token that is not a number cannot be normalised.
+    with contextlib.suppress(InvalidOperation):
+        forms.add(str(Decimal(whole).normalize()))
     return forms
 
 
@@ -120,6 +117,19 @@ def numbers_missing(statement: str, passage: str) -> list[str]:
             continue
         missing.append(token)
     return missing
+
+
+def punctuation_only(quote: str, passage: str) -> bool:
+    """True when the quote IS in the passage once punctuation is also taken out.
+
+    Then the script's proof is only about a bracket, comma or full stop, not about words: a
+    reader would not call it a different quote. Marked, not dropped, so the count stays honest.
+    """
+
+    def bare(text: str) -> str:
+        return "".join(ch for ch in squash(text) if ch.isalnum())
+
+    return bare(quote) in bare(passage)
 
 
 def script_fault(statement: str, quote: str, passage: str) -> tuple[str, str] | None:
@@ -217,7 +227,9 @@ def expert_rows() -> list[dict]:
                 truth="fault" if label in FAULT_LABELS else "correct",
                 fault_kind=label if label in FAULT_LABELS else None,
                 expert_label=label,
-                reason=str(reason.value if hasattr(reason, "value") else reason) if reason else None,
+                reason=str(reason.value if hasattr(reason, "value") else reason)
+                if reason
+                else None,
                 ai_led=item_id in AI_LED,
             )
         )
@@ -234,7 +246,16 @@ def cmd_build() -> None:
             continue
         found = script_fault(item.statement, item.quote, item.passage_text or "")
         if found:
-            script.append(row(item, source="script", truth="fault", fault_kind=found[0], reason=found[1]))
+            script.append(
+                row(
+                    item,
+                    source="script",
+                    truth="fault",
+                    fault_kind=found[0],
+                    reason=found[1],
+                    punctuation_only=punctuation_only(item.quote, item.passage_text or ""),
+                )
+            )
     write_jsonl(OUT / "expert.jsonl", expert)
     write_jsonl(OUT / "script.jsonl", script)
     # The frame is the list the draw is made from: ids and stratum only, no text.
@@ -282,7 +303,9 @@ def cmd_draw() -> None:
             for n, i in enumerate(chosen, 1)
         ],
     )
-    print(f"drew {len(chosen)}: " + ", ".join(f"{s} {len(v)}" for s, v in sorted(by_stratum.items())))
+    print(
+        f"drew {len(chosen)}: " + ", ".join(f"{s} {len(v)}" for s, v in sorted(by_stratum.items()))
+    )
 
 
 def cmd_join() -> None:
@@ -293,7 +316,9 @@ def cmd_join() -> None:
     ]
     sample = [
         json.loads(x)
-        for x in (OUT / "sampling" / "ai_reading_sample.jsonl").read_text(encoding="utf-8").splitlines()
+        for x in (OUT / "sampling" / "ai_reading_sample.jsonl")
+        .read_text(encoding="utf-8")
+        .splitlines()
     ]
     if sorted(r["item_id"] for r in readings) != sorted(s["item_id"] for s in sample):
         raise SystemExit("every sampled item needs exactly one reading, and nothing else")

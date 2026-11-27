@@ -1,0 +1,628 @@
+{
+ "ai_reading": {
+  "by_stratum": {
+   "accepted": {
+    "v5": {
+     "by_fault_kind": {
+      "overclaim": {
+       "hits": 0,
+       "n": 2,
+       "wilson_95": [
+        0.0,
+        0.658
+       ]
+      }
+     },
+     "correct_passed": {
+      "hits": 28,
+      "n": 28,
+      "wilson_95": [
+       0.879,
+       1.0
+      ]
+     },
+     "faults_caught": {
+      "hits": 0,
+      "n": 2,
+      "wilson_95": [
+       0.0,
+       0.658
+      ]
+     }
+    },
+    "v6": {
+     "by_fault_kind": {
+      "overclaim": {
+       "hits": 0,
+       "n": 2,
+       "wilson_95": [
+        0.0,
+        0.658
+       ]
+      }
+     },
+     "correct_passed": {
+      "hits": 28,
+      "n": 28,
+      "wilson_95": [
+       0.879,
+       1.0
+      ]
+     },
+     "faults_caught": {
+      "hits": 0,
+      "n": 2,
+      "wilson_95": [
+       0.0,
+       0.658
+      ]
+     }
+    }
+   },
+   "held": {
+    "v5": {
+     "by_fault_kind": {
+      "entity_not_carried": {
+       "hits": 3,
+       "n": 3,
+       "wilson_95": [
+        0.439,
+        1.0
+       ]
+      },
+      "number_or_unit_not_carried": {
+       "hits": 1,
+       "n": 1,
+       "wilson_95": [
+        0.207,
+        1.0
+       ]
+      },
+      "overclaim": {
+       "hits": 1,
+       "n": 1,
+       "wilson_95": [
+        0.207,
+        1.0
+       ]
+      }
+     },
+     "correct_passed": {
+      "hits": 0,
+      "n": 25,
+      "wilson_95": [
+       0.0,
+       0.133
+      ]
+     },
+     "faults_caught": {
+      "hits": 5,
+      "n": 5,
+      "wilson_95": [
+       0.566,
+       1.0
+      ]
+     }
+    },
+    "v6": {
+     "by_fault_kind": {
+      "entity_not_carried": {
+       "hits": 3,
+       "n": 3,
+       "wilson_95": [
+        0.439,
+        1.0
+       ]
+      },
+      "number_or_unit_not_carried": {
+       "hits": 1,
+       "n": 1,
+       "wilson_95": [
+        0.207,
+        1.0
+       ]
+      },
+      "overclaim": {
+       "hits": 1,
+       "n": 1,
+       "wilson_95": [
+        0.207,
+        1.0
+       ]
+      }
+     },
+     "correct_passed": {
+      "hits": 1,
+      "n": 25,
+      "wilson_95": [
+       0.007,
+       0.195
+      ]
+     },
+     "faults_caught": {
+      "hits": 5,
+      "n": 5,
+      "wilson_95": [
+       0.566,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "raw": {
+   "v5": {
+    "by_fault_kind": {
+     "entity_not_carried": {
+      "hits": 3,
+      "n": 3,
+      "wilson_95": [
+       0.439,
+       1.0
+      ]
+     },
+     "number_or_unit_not_carried": {
+      "hits": 1,
+      "n": 1,
+      "wilson_95": [
+       0.207,
+       1.0
+      ]
+     },
+     "overclaim": {
+      "hits": 1,
+      "n": 3,
+      "wilson_95": [
+       0.061,
+       0.792
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 28,
+     "n": 53,
+     "wilson_95": [
+      0.397,
+      0.656
+     ]
+    },
+    "faults_caught": {
+     "hits": 5,
+     "n": 7,
+     "wilson_95": [
+      0.359,
+      0.918
+     ]
+    }
+   },
+   "v6": {
+    "by_fault_kind": {
+     "entity_not_carried": {
+      "hits": 3,
+      "n": 3,
+      "wilson_95": [
+       0.439,
+       1.0
+      ]
+     },
+     "number_or_unit_not_carried": {
+      "hits": 1,
+      "n": 1,
+      "wilson_95": [
+       0.207,
+       1.0
+      ]
+     },
+     "overclaim": {
+      "hits": 1,
+      "n": 3,
+      "wilson_95": [
+       0.061,
+       0.792
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 29,
+     "n": 53,
+     "wilson_95": [
+      0.415,
+      0.673
+     ]
+    },
+    "faults_caught": {
+     "hits": 5,
+     "n": 7,
+     "wilson_95": [
+      0.359,
+      0.918
+     ]
+    }
+   }
+  },
+  "stratum_sizes_in_frame": {
+   "accepted": 2209,
+   "held": 73
+  },
+  "weighted_estimate": {
+   "v5": {
+    "estimated_catch_rate": 0.076,
+    "estimated_faults_in_frame": 159.4,
+    "estimated_pass_rate_on_correct": 0.971
+   },
+   "v6": {
+    "estimated_catch_rate": 0.076,
+    "estimated_faults_in_frame": 159.4,
+    "estimated_pass_rate_on_correct": 0.972
+   }
+  }
+ },
+ "checkers": [
+  "v5",
+  "v6"
+ ],
+ "expert": {
+  "ai_led_count": 4,
+  "all": {
+   "v5": {
+    "by_fault_kind": {
+     "invalid_citation": {
+      "hits": 3,
+      "n": 3,
+      "wilson_95": [
+       0.439,
+       1.0
+      ]
+     },
+     "partial": {
+      "hits": 3,
+      "n": 4,
+      "wilson_95": [
+       0.301,
+       0.954
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 18,
+     "n": 25,
+     "wilson_95": [
+      0.524,
+      0.857
+     ]
+    },
+    "faults_caught": {
+     "hits": 6,
+     "n": 7,
+     "wilson_95": [
+      0.487,
+      0.974
+     ]
+    }
+   },
+   "v6": {
+    "by_fault_kind": {
+     "invalid_citation": {
+      "hits": 3,
+      "n": 3,
+      "wilson_95": [
+       0.439,
+       1.0
+      ]
+     },
+     "partial": {
+      "hits": 3,
+      "n": 4,
+      "wilson_95": [
+       0.301,
+       0.954
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 18,
+     "n": 25,
+     "wilson_95": [
+      0.524,
+      0.857
+     ]
+    },
+    "faults_caught": {
+     "hits": 6,
+     "n": 7,
+     "wilson_95": [
+      0.487,
+      0.974
+     ]
+    }
+   }
+  },
+  "not_ai_led": {
+   "v5": {
+    "by_fault_kind": {
+     "invalid_citation": {
+      "hits": 1,
+      "n": 1,
+      "wilson_95": [
+       0.207,
+       1.0
+      ]
+     },
+     "partial": {
+      "hits": 3,
+      "n": 4,
+      "wilson_95": [
+       0.301,
+       0.954
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 16,
+     "n": 23,
+     "wilson_95": [
+      0.491,
+      0.844
+     ]
+    },
+    "faults_caught": {
+     "hits": 4,
+     "n": 5,
+     "wilson_95": [
+      0.376,
+      0.964
+     ]
+    }
+   },
+   "v6": {
+    "by_fault_kind": {
+     "invalid_citation": {
+      "hits": 1,
+      "n": 1,
+      "wilson_95": [
+       0.207,
+       1.0
+      ]
+     },
+     "partial": {
+      "hits": 3,
+      "n": 4,
+      "wilson_95": [
+       0.301,
+       0.954
+      ]
+     }
+    },
+    "correct_passed": {
+     "hits": 16,
+     "n": 23,
+     "wilson_95": [
+      0.491,
+      0.844
+     ]
+    },
+    "faults_caught": {
+     "hits": 4,
+     "n": 5,
+     "wilson_95": [
+      0.376,
+      0.964
+     ]
+    }
+   }
+  }
+ },
+ "measured_against": {
+  "ai_reading": "AI reading (Claude read a seeded sample; not accuracy, not a headline)",
+  "expert": "expert (labels on system outputs; limits in docs/evalbench/LABEL-LOG.md)",
+  "script": "counted by script (proven absence of the quote in the cited passage)"
+ },
+ "script": {
+  "v5": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 89,
+     "n": 89,
+     "wilson_95": [
+      0.959,
+      1.0
+     ]
+    },
+    "quote_spliced": {
+     "hits": 116,
+     "n": 116,
+     "wilson_95": [
+      0.968,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 205,
+    "n": 205,
+    "wilson_95": [
+     0.982,
+     1.0
+    ]
+   }
+  },
+  "v6": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 88,
+     "n": 89,
+     "wilson_95": [
+      0.939,
+      0.998
+     ]
+    },
+    "quote_spliced": {
+     "hits": 116,
+     "n": 116,
+     "wilson_95": [
+      0.968,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 204,
+    "n": 205,
+    "wilson_95": [
+     0.973,
+     0.999
+    ]
+   }
+  }
+ },
+ "script_punctuation_only": {
+  "v5": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 45,
+     "n": 45,
+     "wilson_95": [
+      0.921,
+      1.0
+     ]
+    },
+    "quote_spliced": {
+     "hits": 6,
+     "n": 6,
+     "wilson_95": [
+      0.61,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 51,
+    "n": 51,
+    "wilson_95": [
+     0.93,
+     1.0
+    ]
+   }
+  },
+  "v6": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 44,
+     "n": 45,
+     "wilson_95": [
+      0.884,
+      0.996
+     ]
+    },
+    "quote_spliced": {
+     "hits": 6,
+     "n": 6,
+     "wilson_95": [
+      0.61,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 50,
+    "n": 51,
+    "wilson_95": [
+     0.897,
+     0.997
+    ]
+   }
+  }
+ },
+ "script_words_differ": {
+  "v5": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 44,
+     "n": 44,
+     "wilson_95": [
+      0.92,
+      1.0
+     ]
+    },
+    "quote_spliced": {
+     "hits": 110,
+     "n": 110,
+     "wilson_95": [
+      0.966,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 154,
+    "n": 154,
+    "wilson_95": [
+     0.976,
+     1.0
+    ]
+   }
+  },
+  "v6": {
+   "by_fault_kind": {
+    "quote_not_in_passage": {
+     "hits": 44,
+     "n": 44,
+     "wilson_95": [
+      0.92,
+      1.0
+     ]
+    },
+    "quote_spliced": {
+     "hits": 110,
+     "n": 110,
+     "wilson_95": [
+      0.966,
+      1.0
+     ]
+    }
+   },
+   "correct_passed": {
+    "hits": 0,
+    "n": 0,
+    "wilson_95": null
+   },
+   "faults_caught": {
+    "hits": 154,
+    "n": 154,
+    "wilson_95": [
+     0.976,
+     1.0
+    ]
+   }
+  }
+ },
+ "verdict_changes_v5_to_disk": [
+  "sys-1ff6b691a2cb",
+  "sys-59dc9b5d99d2"
+ ]
+}
