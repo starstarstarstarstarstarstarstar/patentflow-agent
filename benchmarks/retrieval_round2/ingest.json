@@ -1,0 +1,90 @@
+{
+ "ipa241121": {
+  "index_bytes_after": 2145255424,
+  "new_documents": 7690,
+  "parsed": 7690,
+  "seconds": 283,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa241128": {
+  "index_bytes_after": 3238088704,
+  "new_documents": 8352,
+  "parsed": 8352,
+  "seconds": 216,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa241205": {
+  "index_bytes_after": 4548067328,
+  "new_documents": 9433,
+  "parsed": 9433,
+  "seconds": 299,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa241212": {
+  "index_bytes_after": 5582589952,
+  "new_documents": 7766,
+  "parsed": 7766,
+  "seconds": 232,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa241219": {
+  "index_bytes_after": 6600556544,
+  "new_documents": 8064,
+  "parsed": 8064,
+  "seconds": 325,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa241226": {
+  "index_bytes_after": 1090301952,
+  "new_documents": 8116,
+  "parsed": 8116,
+  "seconds": 169,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa250102": {
+  "index_bytes_after": 7745945600,
+  "new_documents": 8855,
+  "parsed": 8855,
+  "seconds": 292,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa250109": {
+  "index_bytes_after": 8839086080,
+  "new_documents": 8266,
+  "parsed": 8266,
+  "seconds": 254,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa250116": {
+  "index_bytes_after": 9809780736,
+  "new_documents": 7645,
+  "parsed": 7645,
+  "seconds": 216,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa250123": {
+  "index_bytes_after": 10720600064,
+  "new_documents": 6825,
+  "parsed": 6825,
+  "seconds": 212,
+  "status": "ok",
+  "unparseable": 0
+ },
+ "ipa250130": {
+  "index_bytes_after": 11933458432,
+  "new_documents": 8868,
+  "parsed": 8868,
+  "seconds": 211,
+  "status": "ok",
+  "unparseable": 0
+ }
+}
