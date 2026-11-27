@@ -83,6 +83,18 @@ def check_gpu(guard, wait_min: float, allow_slow: bool) -> float | None:
     return None
 
 
+def _cache_counts(run_id: str | None, enabled: bool) -> dict | None:
+    """Reply-cache hits and misses the run recorded; None when the cache was off."""
+    if not run_id or not enabled:
+        return None
+    from patentflow.cli import _service
+
+    run = _service().store.get(run_id)
+    if run is None:
+        return None
+    return {"hits": run.budget.cache_hits, "misses": run.budget.cache_misses}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*")
@@ -91,6 +103,25 @@ def main() -> int:
     ap.add_argument("--wait-gpu", type=float, default=0, help="minutes to wait for a free card")
     ap.add_argument(
         "--allow-slow-gpu", action="store_true", help="run anyway; results are marked slow"
+    )
+    # Speed options (2026-11-27, docs/patentflow/BENCHMARK-SPEED.md). Each is off unless given,
+    # so a run without them sends what the runs before sent.
+    ap.add_argument(
+        "--extract-concurrency",
+        type=int,
+        default=None,
+        help="extract requests at once; the server needs that many slots (lms load --parallel N)",
+    )
+    ap.add_argument("--llm-cache", type=Path, default=None, help="reply cache folder (turns it on)")
+    ap.add_argument("--early-stop", choices=["loop", "overcap"], default=None)
+    ap.add_argument(
+        "--call-log", action="store_true", help="write <out>/calls/<id>.jsonl, one line per call"
+    )
+    ap.add_argument(
+        "--llm-timeout",
+        type=float,
+        default=None,
+        help="seconds per model request (default 120); concurrent replies each take longer",
     )
     a = ap.parse_args()
     # Set before importing anything from patentflow: settings are read once and cached, and
@@ -104,6 +135,17 @@ def main() -> int:
 
     rb.ENV = {**rb.ENV, **ROUND2}  # run_query passes rb.ENV to each `patentflow run` process
     out_dir = a.out.resolve()
+    speed = {}
+    if a.extract_concurrency is not None:
+        speed["PATENTFLOW_EXTRACT_CONCURRENCY"] = str(a.extract_concurrency)
+    if a.llm_cache is not None:
+        speed["PATENTFLOW_LLM_CACHE"] = "on"
+        speed["PATENTFLOW_LLM_CACHE_DIR"] = str(a.llm_cache.resolve())
+    if a.early_stop is not None:
+        speed["PATENTFLOW_LLM_EARLY_STOP"] = a.early_stop
+    if a.llm_timeout is not None:
+        speed["PATENTFLOW_LLM_TIMEOUT_S"] = str(a.llm_timeout)
+    rb.ENV = {**rb.ENV, **speed}
     todo = []
     for q in json.loads((ROOT / "benchmarks/queries.json").read_text()):
         out = out_dir / f"{q['id']}.json"
@@ -119,10 +161,14 @@ def main() -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     for q, out in todo:
         print(f"[{time.strftime('%H:%M:%S')}] {q['id']} {q['question']}", flush=True)
+        if a.call_log:
+            (out_dir / "calls").mkdir(exist_ok=True)
+            rb.ENV["PATENTFLOW_LLM_CALL_LOG"] = str(out_dir / "calls" / f"{q['id']}.jsonl")
         with gpu_guard.Watch() as watch:
             base = rb.run_query(q, a.timeout)
         res = rb.measure(q, base)
-        res["settings"] = rb.ENV
+        res["settings"] = dict(rb.ENV)
+        res["cache"] = _cache_counts(base.get("run_id"), a.llm_cache is not None)
         rate = gpu_guard.effective_tok_s(res)
         shares = watch.shares()
         # Names of the other programs go to the log only: result files may be committed.

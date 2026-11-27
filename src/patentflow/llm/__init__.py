@@ -40,6 +40,10 @@ def get_llm(settings: Settings, backend: str | None = None, model: str | None = 
             timeout_s=settings.llm_timeout_s,
             strip_think=settings.llm_strip_thinking,
             structured_output=settings.llm_structured_output,
+            cache_dir=settings.llm_cache_dir if settings.llm_cache == "on" else None,
+            early_stop=settings.llm_early_stop,
+            call_log=settings.llm_call_log,
+            concurrency=settings.extract_concurrency,
         )
     raise LLMError(
         f"unknown model backend {backend!r}; choose one of {', '.join(BACKENDS)}", retryable=False

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from abc import ABC, abstractmethod
 from typing import TypeVar
 
@@ -34,6 +35,13 @@ class LLMClient(ABC):
         self.calls = 0
         self.prompt_tokens = 0
         self.completion_tokens = 0
+        # Replies answered from the reply cache (patentflow.llm.cache); they are also counted
+        # in `calls` and the token totals, so a cached run reports what the run needed.
+        self.cache_hits = 0
+        self.cache_misses = 0
+        # The extract stage may call `complete` from several threads at once
+        # (PATENTFLOW_EXTRACT_CONCURRENCY); the counters are updated under this lock.
+        self._count_lock = threading.Lock()
 
     @abstractmethod
     def _complete(
@@ -59,9 +67,10 @@ class LLMClient(ABC):
         resp = self._complete(
             system, user, max_tokens=max_tokens, temperature=temperature, **kwargs
         )
-        self.calls += 1
-        self.prompt_tokens += resp.prompt_tokens
-        self.completion_tokens += resp.completion_tokens
+        with self._count_lock:
+            self.calls += 1
+            self.prompt_tokens += resp.prompt_tokens
+            self.completion_tokens += resp.completion_tokens
         return resp
 
     def complete_json(

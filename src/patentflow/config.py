@@ -53,6 +53,31 @@ class Settings(BaseSettings):
         True, description="Send response_format json_schema so the server constrains output to JSON"
     )
     llm_json_retries: int = 2
+    # Speed options for the extract stage (2026-11-27). All off by default, so the default
+    # path sends exactly what it sent before. docs/patentflow/BENCHMARK-SPEED.md has the
+    # measurements that go with each.
+    extract_concurrency: int = Field(
+        1,
+        ge=1,
+        le=16,
+        description="extract requests in flight at once; 1 = one after another (default). "
+        "Needs a server with that many parallel slots (LM Studio: lms load --parallel N)",
+    )
+    llm_cache: Literal["off", "on"] = Field(
+        "off",
+        description="on = replies are stored under a hash of the full request and the loaded "
+        "model, and an identical request is answered from the store",
+    )
+    llm_cache_dir: Path = REPO_ROOT / "var/cache/llm"
+    llm_early_stop: Literal["off", "loop", "overcap"] = Field(
+        "off",
+        description="stop a streamed reply that is running away: loop = a field repeats a "
+        "block not found in the prompt; overcap = loop, or a field already longer than any "
+        "schema cap allows. off = no streaming, as before",
+    )
+    llm_call_log: Path | None = Field(
+        None, description="if set, one JSON line per model call is appended to this file"
+    )
     use_model_judge: bool = Field(
         False, description="Ask the model to second-check supported facts"
     )

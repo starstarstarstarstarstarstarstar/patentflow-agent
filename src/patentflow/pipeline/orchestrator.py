@@ -229,6 +229,8 @@ class ResearchOrchestrator:
         run.budget.llm_calls = self.llm.calls
         run.budget.prompt_tokens = self.llm.prompt_tokens
         run.budget.completion_tokens = self.llm.completion_tokens
+        run.budget.cache_hits = getattr(self.llm, "cache_hits", 0)
+        run.budget.cache_misses = getattr(self.llm, "cache_misses", 0)
 
     def _llm_guard(self) -> None:
         if self.llm.calls >= self.s.max_llm_calls:
@@ -352,21 +354,45 @@ class ResearchOrchestrator:
         assert run.plan is not None
         run.facts = []
         budget_chars = max(2000, int(self.s.llm_context_length * 2.0))
-        for doc in run.documents:
-            if not doc.passages:
-                continue
-            for batch in _batches(doc.passages, budget_chars):
-                self._extract_batch(run, doc, batch, budget_chars)
+        jobs = [
+            (doc, batch)
+            for doc in run.documents
+            if doc.passages
+            for batch in _batches(doc.passages, budget_chars)
+        ]
+        workers = min(self.s.extract_concurrency, len(jobs))
+        if workers <= 1:
+            for doc, batch in jobs:
+                self._apply_extracted(run, doc, self._extract_batch(run, doc, batch, budget_chars))
+            return
+        # PATENTFLOW_EXTRACT_CONCURRENCY > 1: the batches are sent at once, and their results
+        # are merged in the order the sequential loop above would have merged them, so the
+        # facts, their order and the warnings come out as they would one after another, for
+        # the same replies. (The replies themselves may differ: a server that batches
+        # concurrent requests does not always give the same text; BENCHMARK-SPEED.md.)
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="extract") as ex:
+            futures = [
+                ex.submit(self._extract_batch, run, doc, batch, budget_chars) for doc, batch in jobs
+            ]
+            # .result() re-raises a worker's error here, as the sequential loop would.
+            for (doc, _), fut in zip(jobs, futures, strict=True):
+                self._apply_extracted(run, doc, fut.result())
 
     def _extract_batch(
         self, run: ResearchRun, doc: PatentDocument, batch: list, budget_chars: int
-    ) -> None:
+    ) -> list[tuple[str, object]]:
         """Extract facts from one batch of passages; on a bad reply, split the batch and retry.
 
         Dense text (chemical names, alloy tables) can overflow the context window or make the
         model run to its token limit mid-answer. Halving the batch fixes both. A single passage
         that still fails is skipped with a warning: one passage must not fail the whole run.
         A server that is down is not handled here and still fails the stage.
+
+        Returns what the batch produced, in order, as ("facts", model output) and
+        ("warning", text) items; `_apply_extracted` adds them to the run. Nothing on `run` is
+        changed here, so batches can run in threads.
         """
         assert run.plan is not None
         self._llm_guard()
@@ -404,14 +430,28 @@ class ResearchOrchestrator:
                     doc.publication_number,
                     e.kind,
                 )
-                self._extract_batch(run, doc, batch[:mid], budget_chars)
-                self._extract_batch(run, doc, batch[mid:], budget_chars)
-                return
-            run.warnings.append(
-                f"{doc.publication_number}: no facts extracted from passage "
-                f"{batch[0].passage_id} (model reply unusable: {e.kind})"
-            )
-            return
+                return self._extract_batch(
+                    run, doc, batch[:mid], budget_chars
+                ) + self._extract_batch(run, doc, batch[mid:], budget_chars)
+            return [
+                (
+                    "warning",
+                    f"{doc.publication_number}: no facts extracted from passage "
+                    f"{batch[0].passage_id} (model reply unusable: {e.kind})",
+                )
+            ]
+        return [("facts", out)]
+
+    def _apply_extracted(
+        self, run: ResearchRun, doc: PatentDocument, results: list[tuple[str, object]]
+    ) -> None:
+        for kind, value in results:
+            if kind == "warning":
+                run.warnings.append(value)
+            else:
+                self._add_facts(run, doc, value)
+
+    def _add_facts(self, run: ResearchRun, doc: PatentDocument, out) -> None:
         seen = {(f.passage_id, f.statement.lower()) for f in run.facts}
         for item in out.facts:
             key = (item.passage_id, item.statement.lower())
