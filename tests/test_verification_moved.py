@@ -131,13 +131,29 @@ def test_the_frozen_version_4_gives_all_200_items_the_dump_taken_before_the_move
 
 
 def test_all_200_items_get_the_verdict_checks_and_warnings_recorded_for_version_5():
-    assert hashlib.sha256(_dump().encode()).hexdigest() == DUMP_VERSION_5
+    # Since version 6 the live checker is newer; the frozen copy of version 5 must still give
+    # exactly the dump recorded when version 5 was live.
+    version_5 = load_script("checker_versions").frozen(5)
+    assert hashlib.sha256(_dump(version_5).encode()).hexdigest() == DUMP_VERSION_5
+
+
+def test_version_6_moved_two_unlabelled_items_to_supported_and_nothing_else():
+    # Version 5 beside version 6 (benchmarks/VERIFIER-V6.md), item by item. Two system outputs
+    # nobody has labelled move from `partial` to `supported`: one through rule K ("exposed"
+    # matched by its verb form), one through rule J ("not limited to" is not a negation).
+    old = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(5))}
+    new = {r["id"]: r for r in _rows()}
+    moved = sorted((i, old[i]["status"], new[i]["status"]) for i in old if old[i] != new[i])
+    assert moved == [
+        ("sys-1ff6b691a2cb", "partial", "supported"),
+        ("sys-569d367719b3", "partial", "supported"),
+    ]
 
 
 def test_version_5_moved_no_verdict_on_the_200_patent_items_and_this_is_all_it_changed():
     # A hash only says "something moved". This says what, item by item, version 4 beside 5.
     old = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(4))}
-    new = {r["id"]: r for r in _rows()}
+    new = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(5))}
     assert [i for i in old if old[i]["status"] != new[i]["status"]] == []
     assert [i for i in old if old[i]["warnings"] != new[i]["warnings"]] == []
     # The new check (rule E) is one more row at the end. It fails on one item, a planted

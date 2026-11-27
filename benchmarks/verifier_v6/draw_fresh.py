@@ -47,7 +47,9 @@ def runs():
 
 def held_back(checker, run) -> list[str]:
     """Fact ids the checker does not call supported, in one run."""
-    from patentflow.pipeline.verification import PROSECUTION_LABEL_WORDS
+    from patentflow.pipeline.verification import (
+        PROSECUTION_LABEL_WORDS_V5 as PROSECUTION_LABEL_WORDS,
+    )
 
     docs = {d.publication_number: d for d in run.documents}
     labels = PROSECUTION_LABEL_WORDS if run.kind == "prosecution" else frozenset()

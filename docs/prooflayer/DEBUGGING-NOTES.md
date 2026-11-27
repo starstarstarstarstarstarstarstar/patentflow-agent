@@ -565,3 +565,30 @@ for every word, so that any exchanged word is rejected. Before running anything,
 one true statement that would now be rejected. Then find the test in
 `tests/test_verification_moved.py` that would tell you how many of the 200 patent items
 change their verdict, and say why you would want that number before keeping the change.
+
+## 17. A looser rule let a lone element symbol come from the sentence (2026-11-27, rules version 6)
+
+**In plain words.** Version 6 rule I lets the element of a formula come from the sentence
+around the quote: "The particles of MnO are aggregated ..." for the quote "and are aggregated
+...", where "MnO" is the subject of that sentence. The first version of the rule excused ANY
+element symbol of the statement that the sentence also wrote. In the made-up alloy passage of
+`tests/test_verification.py` the sentence lists both "Si" and "Fe", the quote is
+"0.1% <=Si<=0.5%", and the statement says "Fe at 0.1% to 0.5%". The first version excused
+"Fe" because "fe" is in the sentence, and the statement passed: the range of silicon was
+given to iron. That is exactly the error the element check exists to stop.
+
+**Where.** `src/prooflayer/verify/rules.py`, function `_symbols_named_in_sentence`, used in
+`check_support` where `stray_symbols` is computed.
+
+**How it showed.** The full suite: `test_context_never_supplies_the_wrong_element` failed
+(the statement came back `supported`). The new tests in `tests/test_verifier_v6.py` all passed,
+because none of them had a quote that names an element of its own.
+
+**The fix.** Three limits: the quote names no element symbol itself (when it does, the value
+may belong to that element); the excused word must be a formula longer than a bare symbol
+("MnO", never "Fe"); and it must stand in the sentence BEFORE the quote, where a subject
+stands. Both tests pass, and the tuning fact (the MnO particles) is still released.
+
+**Exercise.** The rule now looks only at the text before the quote. Write a made-up sentence
+where the formula comes AFTER the quote ("... are aggregated, which is typical of MnO") and
+say whether the statement "MnO particles are aggregated" should pass.

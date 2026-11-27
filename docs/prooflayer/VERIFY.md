@@ -157,16 +157,17 @@ Qwen 3.5 9B). So the effect can be worked out without calling a model:
 .venv/bin/python benchmarks/evalbench/second_opinion_effect.py
 ```
 
-Output on 2026-11-26, run again the same day under rules version 5. The first line of the
-block named version 4 when this page was first written; no other line changed, because no
-verdict on these 200 items moved between the two versions:
+Output on 2026-11-27 under rules version 6. Under version 5 the block was the same except two
+lines: the first named version 5, and `all 200 items: verdict supported` read 121 and 104.
+Version 6 passes two more of the 200 items (two unlabelled system outputs,
+`benchmarks/VERIFIER-V6.md`); the judge keeps both, so both columns move by 2:
 
 ```
 The second-opinion judge: rules alone against rules + judge
-  checker version 5; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
+  checker version 6; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
 
                                                  rules alone                  rules + judge
-  all 200 items: verdict `supported`             121                          104
+  all 200 items: verdict `supported`             123                          106
     dropped to `partial` by the judge                                         17
 
 By construction (the 40 constructed items; no human label involved)

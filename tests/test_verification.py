@@ -214,7 +214,7 @@ def _check(v, name):
     return next(c for c in v.checks if c.name == name)
 
 
-# The version itself is pinned once, further down: `test_verifier_version_is_5`.
+# The version itself is pinned once, further down: `test_verifier_version_is_6`.
 
 # ---- B: the sentence around the quote
 
@@ -481,10 +481,10 @@ PURITY = (
 )
 
 
-def test_verifier_version_is_5():
+def test_verifier_version_is_6():
     from patentflow.pipeline import verification
 
-    assert verification.VERIFIER_VERSION == 5
+    assert verification.VERIFIER_VERSION == 6
 
 
 def test_e_a_swapped_name_in_a_long_statement_is_unsupported():

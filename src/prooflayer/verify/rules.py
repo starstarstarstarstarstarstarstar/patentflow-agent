@@ -314,7 +314,7 @@ def formulas(text: str) -> list[str]:
 #    different word right after the same number, which is how a changed unit looks when the
 #    unit is not in `UNITS` (see `exchanged_words`). Nothing else changed.
 #    Measured old against new in docs/evalbench/CHECKER-V5.md.
-VERIFIER_VERSION = 5
+VERIFIER_VERSION = 6
 CONTEXT_CHARS = 600
 _SENTENCE_END = re.compile(r"[.!?]\s+")
 # Abbreviations that end in a full stop without ending a sentence. The text is already lower
@@ -326,6 +326,25 @@ _SENTENCE_END = re.compile(r"[.!?]\s+")
 _ABBREVIATION = re.compile(r"(?<![a-z0-9])(wt|vol|e\.g|i\.e|figs?|approx|vs|et al|ca|no)$")
 _ONLY_BEFORE_A_DIGIT = frozenset({"ca", "no"})
 _NEGATION = re.compile(r"\b(not|no|without|free of)\b")
+# Version 6, rule J. Fixed phrases that contain "not" or "without" but deny nothing: "include,
+# but are not limited to, A and B" says A and B are included; "cancelled without prejudice"
+# says they are cancelled. They are taken out before the negation test, on every side.
+_HEDGE = re.compile(
+    r"\b(?:but )?(?:are |is |being )?not (?:necessarily )?limited to\b"
+    r"|\bwithout (?:being )?limit(?:ed|ation|ing)\b(?: to)?"
+    r"|\bwithout prejudice\b"
+)
+
+
+def _negations(text_norm: str) -> list[str]:
+    """The negation words of a normalised text, leaving out the phrases of `_HEDGE`."""
+    return _NEGATION.findall(_HEDGE.sub(" ", text_norm))
+
+
+# Version 6, rule H. The start of a claim or a list: "A method of X, comprising: a; b; and c."
+_PREAMBLE_END = re.compile(r"\b(?:comprising|comprises|consisting of|consists of)\b")
+# Version 6, rule G. Brackets the model leaves out when it copies a sentence.
+_BRACKETS = re.compile(r"[()\[\]]")
 _SYMBOL = re.compile(r"(?<![A-Za-z])([A-Z][a-z])(?![a-z])")
 # Two-letter element symbols that are also ordinary capitalised English words.
 _SYMBOL_WORDS = {"In", "As", "At", "Be", "He", "No", "Am"}
@@ -379,7 +398,33 @@ def _term_in(term: str, haystack: str) -> bool:
     if term in haystack:
         return True
     stem = term[:6] if len(term) > 6 else term
-    return len(stem) >= 4 and stem in haystack
+    if len(stem) >= 4 and stem in haystack:
+        return True
+    # Version 6, rule K: "adding" and "added" are one word. Compared by their base.
+    base = _verb_base(term)
+    return base is not None and any(
+        _verb_base(w) == base for w in re.findall(r"[a-zα-ω][a-zα-ω0-9]*", haystack)
+    )
+
+
+def _verb_base(word: str) -> str | None:
+    """The word without "-ing" or "-ed" (or a final "e"): adding, added, add -> "add".
+
+    A doubled last letter is undone ("stopping" -> "stop") unless that leaves fewer than three
+    letters ("add" stays "add"). Bases shorter than three letters are not used: "red", "bed"
+    and "ring" are not verbs with an ending, and comparing "r" with "b" would mean nothing.
+    """
+    base = word
+    for ending in ("ing", "ed"):
+        if word.endswith(ending):
+            base = word[: -len(ending)]
+            if len(base) >= 4 and base[-1] == base[-2]:
+                base = base[:-1]
+            break
+    else:
+        if word.endswith("e"):
+            base = word[:-1]
+    return base if len(base) >= 3 else None
 
 
 # ---------------------------------------------------------------------------------------
@@ -526,6 +571,56 @@ class RuleResult(NamedTuple):
     quote_found: bool
 
 
+def _element_with_preamble(p_norm: str, q_norm: str, context: str, missing: list[str]) -> bool:
+    """Rule H (version 6): the quote is one whole element of a claim or list, and every word the
+    statement adds is in the preamble of that sentence ("A method of X, comprising:").
+
+    "A method of making a tile, comprising: mixing ...; pressing the mixture into a mould; and
+    firing ..." supports "A method of making a tile comprises pressing the mixture into a
+    mould": the claim says exactly that. Whole element means the quote starts right after ":"
+    or ";" and ends right before ";" or "." or the end of the passage, so a piece cut out of
+    an element does not count. Words from ANOTHER element do not count either: only the text
+    up to and including "comprising" is the preamble.
+    """
+    i = p_norm.find(q_norm)
+    if i < 0 or not missing:
+        return False
+    before = p_norm[:i].rstrip()
+    after = p_norm[i + len(q_norm) :].lstrip()
+    if not before.endswith((":", ";")) or not (after == "" or after.startswith((";", "."))):
+        return False
+    m = _PREAMBLE_END.search(context)
+    if m is None or context.find(q_norm) < m.end():
+        return False
+    preamble = context[: m.end()]
+    return all(_term_in(t, preamble) for t in missing)
+
+
+def _symbols_named_in_sentence(statement: str, quote: str, context: str) -> set[str]:
+    """Rule I (version 6): element symbols of a formula the sentence names as its subject.
+
+    "The particles of MnO are aggregated ..." for the quote "and are aggregated ...": "Mn" is
+    not in the quote, but "MnO", the formula it is part of, is written in the sentence BEFORE
+    the quote, where a subject stands. Such a symbol is not a stray one. Three limits keep the
+    meaning: the quote names no element of its own (otherwise the value may belong to that
+    element: "0.1% <= Si <= 0.5%" says nothing about Fe); the word must be a formula, not a
+    bare symbol ("Fe" alone is never excused); a formula the sentence does not write ("CuO"
+    for a sentence about ZnO) is still stray.
+    """
+    if not context or element_symbols(quote):
+        return set()
+    start = context.find(normalize(quote))
+    if start < 0:
+        return set()
+    words_before = set(re.findall(r"[a-z0-9]+", context[:start]))
+    out: set[str] = set()
+    for word in re.findall(r"[A-Za-z0-9]+", unicodedata.normalize("NFKC", statement)):
+        symbols = element_symbols(word)
+        if symbols and len(word) > 2 and word.lower() in words_before:
+            out |= symbols
+    return out
+
+
 def check_support(
     statement: str,
     quote: str,
@@ -543,13 +638,23 @@ def check_support(
 
     p_norm, q_norm = normalize(passage_text), normalize(quote)
     quote_ok = bool(q_norm) and q_norm in p_norm
+    quote_detail = "exact match after whitespace/Unicode normalization"
+    if not quote_ok:
+        # Rule G (version 6). A copied sentence that differs from the source only by a bracket
+        # ("... or rotary stencil)." copied as "... or rotary stencil.") says the same thing.
+        # Only brackets are ignored: a full stop where the source goes on with ";" is still a
+        # different quote, because it presents a part of a sentence as the whole of it.
+        p_bare = _WS.sub(" ", _BRACKETS.sub("", p_norm))
+        q_bare = _WS.sub(" ", _BRACKETS.sub("", q_norm)).strip()
+        if len(q_bare) >= 20 and q_bare in p_bare:
+            quote_ok, p_norm, q_norm = True, p_bare, q_bare
+            quote_detail = "found when brackets are ignored"
+            warnings.append("the quote differs from the passage by a bracket; read the passage")
     checks.append(
         CheckResult(
             name="quote_in_passage",
             passed=quote_ok,
-            detail="exact match after whitespace/Unicode normalization"
-            if quote_ok
-            else "quote text does not occur in the cited passage",
+            detail=quote_detail if quote_ok else "quote text does not occur in the cited passage",
         )
     )
 
@@ -604,8 +709,16 @@ def check_support(
         # quote, but only if the quote still anchors the statement (its numbers, or at least
         # half its words) and names every element symbol the statement names.
         in_context = [t for t in terms if t not in found and _term_in(t, context)]
-        anchored = bool(stmt_nums) or quote_ratio >= 0.5
-        stray_symbols = sorted(element_symbols(statement) - element_symbols(quote))
+        anchored = (
+            bool(stmt_nums)
+            or quote_ratio >= 0.5
+            or _element_with_preamble(p_norm, q_norm, context, [t for t in terms if t not in found])
+        )
+        stray_symbols = sorted(
+            element_symbols(statement)
+            - element_symbols(quote)
+            - _symbols_named_in_sentence(statement, q_norm, context)
+        )
         if in_context and anchored and not stray_symbols:
             ratio = (len(found) + len(in_context)) / len(terms)
             via_context = ratio >= 0.8
@@ -651,19 +764,16 @@ def check_support(
         )
     missing_nums += bad_formulas
 
-    stmt_neg_words = set(_NEGATION.findall(normalize(statement)))
+    stmt_neg_words = set(_negations(normalize(statement)))
     stmt_neg = bool(stmt_neg_words)
-    quote_neg = bool(_NEGATION.search(q_norm))
+    quote_neg = bool(_negations(q_norm))
     # Version 4: the statement has a negation and the quote has none. If every negation word of
     # the statement is written in the sentence that holds the quote, the statement copied more
     # of that sentence than the quote covers: `partial` at most. If one is not there, the
     # statement added it: `unsupported`, as before. This is a keyword test. It does not know
     # what the word negates, which is why the best verdict it allows is `partial`.
     neg_from_sentence = (
-        stmt_neg
-        and not quote_neg
-        and bool(context)
-        and stmt_neg_words <= set(_NEGATION.findall(context))
+        stmt_neg and not quote_neg and bool(context) and stmt_neg_words <= set(_negations(context))
     )
     negation_added = stmt_neg and not quote_neg and not neg_from_sentence
     if stmt_neg != quote_neg:

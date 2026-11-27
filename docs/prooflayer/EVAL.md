@@ -58,6 +58,9 @@ of the EvalBench judge (provisional AI, Qwen 3.5 9B, one run); no model was call
 | expert, n=72 | labeller-supported items that pass | 40 of 50 (0.670 to 0.888) | 35 of 50 (0.562 to 0.809) |
 | expert, n=72 | same label as the labeller, four labels | 47 of 72 (0.538 to 0.752) | 43 of 72 (0.482 to 0.703) |
 
+Under rules version 6 (`benchmarks/VERIFIER-V6.md`) the first row reads 123 and 106: two
+unlabelled system outputs moved from `partial` to `supported`. Every other row is unchanged.
+
 Of the 17 statements the judge would drop, the answer is known for 6: 2 right drops, 4 wrong
 drops. 11 are unlabelled.
 

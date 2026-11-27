@@ -71,9 +71,13 @@ from prooflayer.verify.rules import (  # noqa: F401  (imported to be importable 
 
 # In a prosecution run the document type already says who is speaking, so these words label
 # the speaker and need not appear in the quote ("The examiner rejected claims 1-5 ...").
-PROSECUTION_LABEL_WORDS = frozenset(
+PROSECUTION_LABEL_WORDS_V5 = frozenset(
     {"examiner", "applicant", "applicants", "office", "action", "uspto", "reply", "response"}
 )
+# Version 6 (rule L): in a file wrapper the numbers of an amendment or a rejection count claims,
+# so "Claims 1-30 were canceled" is supported by the listing "1. - 30. (Canceled)". The numbers
+# still have to match. The version 5 set is kept so the frozen version 5 rules can be rerun.
+PROSECUTION_LABEL_WORDS = PROSECUTION_LABEL_WORDS_V5 | {"claim", "claims"}
 
 
 def check_fact_with(

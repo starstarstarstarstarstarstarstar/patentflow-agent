@@ -58,7 +58,7 @@ def check(claim: Claim, name: str):
 def test_it_fits_the_verifier_interface_and_names_its_version():
     verifier = RuleVerifier()
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/5"
+    assert verifier.name == "rules/6"
 
 
 def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page():
@@ -69,7 +69,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
     )
     checked = RuleVerifier().verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/5"
+    assert checked.verifier == "rules/6"
     (span,) = checked.evidence[0].spans
     # The span points at the ORIGINAL characters, line break and extra spaces included.
     assert document.span_text(span) == "stirred for 2 hours\nand   filtered"

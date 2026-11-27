@@ -46,7 +46,7 @@ def test_it_is_an_adapter_and_names_the_three_planned_retrievers(adapter):
     assert all(why.startswith("skipped: ") for why in adapter.retrievers_not_built().values())
     with pytest.raises(AdapterError, match="no retriever 'nonsense'"):
         adapter.retrieve(tiny_questions()[0], "nonsense", 10)
-    assert adapter.describe()["verifier_version"] == 5
+    assert adapter.describe()["verifier_version"] == 6
 
 
 def test_question_terms_by_hand():
@@ -158,9 +158,11 @@ def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made
     # The same 160 items under the checker in use now. These three numbers are a change
     # detector, not a score. From version 3 to 4, 19 items moved to `supported` and 1 from
     # `unsupported` to `partial` (docs/evalbench/CHECKER-V4.md). From version 4 to 5 none of
-    # the 160 moved (docs/evalbench/CHECKER-V5.md). If the checker changes again they may move.
-    assert now.get("supported") == 99
-    assert now.get("partial") == 18
+    # the 160 moved (docs/evalbench/CHECKER-V5.md). From version 5 to 6, 2 moved from `partial`
+    # to `supported` (benchmarks/VERIFIER-V6.md). If the checker
+    # changes again they may move.
+    assert now.get("supported") == 101
+    assert now.get("partial") == 16
     assert now.get("unsupported", 0) + now.get("invalid_citation", 0) == 43
 
 
