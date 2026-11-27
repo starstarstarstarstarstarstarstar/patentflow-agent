@@ -1,0 +1,79 @@
+## claim 1 | status 'Currently amended' | ins 7 del 1
+XML  : 1. (Currently Amended) A method, comprising:receiving, with a request for access to a wireless network offering at least a two different service levels based on user identities, a set of user credentials from a User Equipment (UE);forwarding, for authentication, the set of user credentials to an identity provider in an identity federation with the wireless network, wherein the identity provider is independent from the wireless network;in response to determining that the set of user credentials indicate a realm known to be associated with a given service level, providing network access to the UE according to the given service level; andin response to determining that the given service level is not a highest service level in the wireless network, transmitting a list of preferred realms to the [+UE, wherein each of the list of preferred realms +][-that are -][+is +]associated with [+one or more +]higher service levels than the given service level.
+PARSE: 1. (Currently Amended) A method, comprising: receiving, with a request for access to a wireless network offering at least a two different service levels based on user identities, a set of user credentials from a User Equipment (UE); forwarding, for authentication, the set of user credentials to an identity provider in an identity federation with the wireless network, wherein the identity provider is independent from the wireless network; in response to determining that the set of user credentials indicate a realm known to be associated with a given service level, providing network access to the UE according to the given service level; and in response to determining that the given service level is not a highest service level in the wireless network, transmitting a list of preferred realms to the UE, wherein each of the list of preferred realms is associated with one or more higher service levels than the given service level. [Claim 1 as amended by this paper. Added: UE, wherein each of the list of preferred realms | is | one or more. Deleted: that are]
+
+## claim 2 | status 'Original' | ins 0 del 0
+XML  : 2. (Original) The method of claim 1, further comprising:receiving a second set of user credentials from the UE; andin response to determining that the second set of user credentials are not associated with a given realm known to be associated with a particular service level, sending a query to a realm lookup server to identify additional realms associated with the given realm indicated in the second set of user credentials.
+PARSE: (no passage)
+
+## claim 3 | status 'Original' | ins 0 del 0
+XML  : 3. (Original) The method of claim 2, further comprising:in response to determining that the query has identified at least one additional realm associated with a known realm associated with a known service level, providing Page 2network access to the UE according to a higher of the given service level and the known service level.
+PARSE: (no passage)
+
+## claim 4 | status 'Original' | ins 0 del 0
+XML  : 4. (Original) The method of claim 2, further comprising:in response to determining that the query has not identified at least one additional realm associated with a known realm associated with a known service level, providing network access to the UE according to a higher of the given service level and a baseline service level for the wireless network.
+PARSE: (no passage)
+
+## claim 5 | status 'Original' | ins 0 del 0
+XML  : 5. (Original) The method of claim 2, wherein the query identifies related realms to the given realm indicated in the second set of user credentials based on registration data for the related realms indicating a shared entity with registration data for the given realm.
+PARSE: (no passage)
+
+## claim 6 | status 'Original' | ins 0 del 0
+XML  : 6. (Original) The method of claim 1, further comprising:providing network access to the UE according to a baseline service level, while awaiting confirmation of the set of user credentials via multifactor authentication.
+PARSE: (no passage)
+
+## claim 7 | status 'Original' | ins 0 del 0
+XML  : 7. (Original) The method of claim 6, further comprising:in response to detecting failure of the multifactor authentication, terminating network access to the UE.
+PARSE: (no passage)
+
+## claim 8 | status 'Original' | ins 0 del 0
+XML  : 8. (Original) The method of claim 1, wherein the wireless network associates the given service level with the realm based on a partnership agreement with a partner that is independent from the identity provider and the wireless network.
+PARSE: (no passage)
+
+## claim 9 | status 'Original' | ins 0 del 0
+XML  : 9. (Original) A method, comprising:transmitting, from a User Equipment (UE) to an Access Point (AP) in a wireless network offering at least a two different service levels based on user identities, an access request that includes a first set of user credentials including a first realm;gaining network access to the wireless network according to a first service level associated with the first realm;receiving, at the UE from the AP, a list of preferred realms that are associated with higher service levels than the first realm; andtransmitting, from the UE to the AP, a second set of user credentials including a second realm while accessing the wireless network according to the first service level associated with the first realm.
+PARSE: 9. (Original) A method, comprising: transmitting, from a User Equipment (UE) to an Access Point (AP) in a wireless network offering at least a two different service levels based on user identities, an access request that includes a first set of user credentials including a first realm; gaining network access to the wireless network according to a first service level associated with the first realm; receiving, at the UE from the AP, a list of preferred realms that are associated with higher service levels than the first realm; and transmitting, from the UE to the AP, a second set of user credentials including a second realm while accessing the wireless network according to the first service level associated with the first realm.
+
+## claim 10 | status 'Original' | ins 0 del 0
+XML  : 10. (Original) The method of claim 9, wherein the second realm is not included in the list of preferred realms, wherein the UE identifies that the second realm is a related realm to at least one realm included in the list of preferred realms.
+PARSE: (no passage)
+
+## claim 11 | status 'Original' | ins 0 del 0
+XML  : 11. (Original) The method of claim 9, wherein the first realm is unknown to the wireless network, wherein the list of preferred realms that are associated with higher service levels than the first realm is received in response to the AP identifying that the first realm is not related to any realm included in the list of preferred realms.
+PARSE: (no passage)
+
+## claim 12 | status 'Original' | ins 0 del 0
+XML  : 12. (Original) The method of claim 9, further comprising:receiving, at the AP, a multifactor authentication query associated with the first set of user credentials;transmitting, from the UE, a multifactor authentication response to an identity provider;accessing the wireless network according to a baseline service level before the identity provider indicates acceptance of the multifactor authentication response to the wireless network; andwherein gaining access to the wireless network according the first service level is performed in response to the wireless network accepting the multifactor authentication response from the identity provider.
+PARSE: (no passage)
+
+## claim 13 | status 'Currently amended' | ins 4 del 1
+XML  : 13. (Currently Amended) A system, comprising:a processor;a memory storing instructions that when executed by the processor enable the processor to perform operations comprising:receiving, with a request for access to a wireless network offering at least a two different service levels based on user identities, a set of user credentials from a User Equipment (UE);forwarding, for authentication, the set of user credentials to an identity provider in an identity federation with the wireless network, wherein the identity provider is independent from the wireless network;in response to determining that the set of user credentials indicate a realm known to be associated with a given service level, providing network access to the UE according to the given service level; andin response to determining that the given service level is not a highest service level in the wireless network, transmitting a list of preferred realms to the[+UE, wherein each of the list of preferred realms +][-that are -][+is+]associated with [+one or more +]higher service levels than the given service level.
+PARSE: 13. (Currently Amended) A system, comprising: a processor; a memory storing instructions that when executed by the processor enable the processor to perform operations comprising: receiving, with a request for access to a wireless network offering at least a two different service levels based on user identities, a set of user credentials from a User Equipment (UE); forwarding, for authentication, the set of user credentials to an identity provider in an identity federation with the wireless network, wherein the identity provider is independent from the wireless network; in response to determining that the set of user credentials indicate a realm known to be associated with a given service level, providing network access to the UE according to the given service level; and in response to determining that the given service level is not a highest service level in the wireless network, transmitting a list of preferred realms to theUE, wherein each of the list of preferred realms isassociated with one or more higher service levels than the given service level. [Claim 13 as amended by this paper. Added: UE, wherein each of the list of preferred realms | is | one or more. Deleted: that are]
+
+## claim 14 | status 'Original' | ins 0 del 0
+XML  : 14. (Original) The system of claim 13, wherein the operations further comprise:receiving a second set of user credentials from the UE; andin response to determining that the second set of user credentials are not associated with a given realm known to be associated with a particular service level, sending a whois query to a realm lookup server to identify additional realms associated with the given realm indicated in the second set of user credentials.
+PARSE: (no passage)
+
+## claim 15 | status 'Original' | ins 0 del 0
+XML  : 15. (Original) The system of claim 14, wherein the operations further comprise:in response to determining that the whois query has identified at least one additional realm associated with a known realm associated with a known service level, providing network access to the UE according to a higher of the given service level and the known service level.
+PARSE: (no passage)
+
+## claim 16 | status 'Original' | ins 0 del 0
+XML  : 16. (Original) The system of claim 14, wherein the operations further comprise:in response to determining that the whois query has not identified at least one additional realm associated with a known realm associated with a known service level, providing network access to the UE according to a higher of the given service level and a baseline service level for the wireless network.
+PARSE: (no passage)
+
+## claim 17 | status 'Original' | ins 0 del 0
+XML  : 17. (Original) The system of claim 14, wherein the whois query identifies related realms to the given realm indicated in the second set of user credentials based on registration data for the related realms indicating a shared entity with registration data for the given realm.
+PARSE: (no passage)
+
+## claim 18 | status 'Original' | ins 0 del 0
+XML  : 18. (Original) The system of claim 13, wherein the operations further comprise:providing network access to the UE according to a baseline service level, while awaiting confirmation of the set of user credentials via multifactor authentication.
+PARSE: (no passage)
+
+## claim 19 | status 'Original' | ins 0 del 0
+XML  : 19. (Original) The system of claim 18, wherein the operations further comprise:in response to detecting failure of the multifactor authentication, terminating network access to the UE.
+PARSE: (no passage)
+
+## claim 20 | status 'Original' | ins 0 del 0
+XML  : 20. (Original) The system of claim 13, wherein the wireless network associates the given service level with the realm based on a partnership agreement with a partner that is independent from the identity provider and the wireless network.
+PARSE: (no passage)

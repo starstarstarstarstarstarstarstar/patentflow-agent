@@ -1,0 +1,146 @@
+[
+ {
+  "area": "M",
+  "application": "17305198",
+  "filed": "2021-07-01",
+  "title": "PRESSURE ADJUSTMENT METHOD FOR CPAP MACHINE",
+  "amendment_document": "LG5II9OMGREENX5",
+  "amendment_date": "2023-04-06",
+  "why": "rule: area M, candidate 2 in filing order, qualifying pick 1"
+ },
+ {
+  "area": "M",
+  "application": "17364948",
+  "filed": "2021-07-01",
+  "title": "HOLLOW GRASPERS",
+  "amendment_document": "LLLAJ9NNXBLUEX0",
+  "amendment_date": "2023-08-21",
+  "why": "rule: area M, candidate 3 in filing order, qualifying pick 2"
+ },
+ {
+  "area": "M",
+  "application": "17364981",
+  "filed": "2021-07-01",
+  "title": "SYSTEMS, METHODS, AND APPARATUS FOR ATTACHING AN OTOSCOPE",
+  "amendment_document": "M6R3MGWOWFYBX93",
+  "amendment_date": "2025-02-04",
+  "why": "rule: area M, candidate 4 in filing order, qualifying pick 3"
+ },
+ {
+  "area": "M",
+  "application": "17365014",
+  "filed": "2021-07-01",
+  "title": "Abscess Irrigation Systems",
+  "amendment_document": "LMLYGDIBBLUEM11",
+  "amendment_date": "2024-06-13",
+  "why": "rule: area M, candidate 5 in filing order, qualifying pick 4"
+ },
+ {
+  "area": "M",
+  "application": "17365032",
+  "filed": "2021-07-01",
+  "title": "RAPID MAPPING OF LANGUAGE FUNCTION AND MOTOR FUNCTION WITHOUT SUBJECT PARTICIPATION",
+  "amendment_document": "LK1AISI5GREENX3",
+  "amendment_date": "2023-07-13",
+  "why": "rule: area M, candidate 6 in filing order, qualifying pick 5"
+ },
+ {
+  "area": "M",
+  "application": "17365116",
+  "filed": "2021-07-01",
+  "title": "METHOD FOR BONE ADJUSTMENT WITH ANCHORING FUNCTION",
+  "amendment_document": "LVMTHVU9BLUEM23",
+  "amendment_date": "2024-04-29",
+  "why": "rule: area M, candidate 8 in filing order, qualifying pick 6"
+ },
+ {
+  "area": "M",
+  "application": "17365125",
+  "filed": "2021-07-01",
+  "title": "FORCE SENSOR FOR SURGICAL DEVICES",
+  "amendment_document": "LF8WWV66XBLUEX4",
+  "amendment_date": "2023-03-14",
+  "why": "rule: area M, candidate 9 in filing order, qualifying pick 7"
+ },
+ {
+  "area": "M",
+  "application": "17365134",
+  "filed": "2021-07-01",
+  "title": "IMAGING COMPOSITION COMPRISING POROUS SILICON MICRO-PARTICLES",
+  "amendment_document": "LXKJ4N00BLUEX12",
+  "amendment_date": "2024-06-18",
+  "why": "rule: area M, candidate 10 in filing order, qualifying pick 8"
+ },
+ {
+  "area": "T",
+  "application": "17305176",
+  "filed": "2021-07-01",
+  "title": "SECURE DECENTRALIZED SYSTEM UTILIZING SMART CONTRACTS, A BLOCKCHAIN, AND/OR A DISTRIBUTED FILE SYSTEM",
+  "amendment_document": "LIYUVZ9GXBLUEX3",
+  "amendment_date": "2023-06-16",
+  "why": "rule: area T, candidate 1 in filing order, qualifying pick 1"
+ },
+ {
+  "area": "T",
+  "application": "17305193",
+  "filed": "2021-07-01",
+  "title": "METHOD OF STORING ELECTRONIC DATA, RESOURCE RESERVATION SYSTEM, AND TERMINAL APPARATUS",
+  "amendment_document": "LT4PZA5KXBLUEX2",
+  "amendment_date": "2024-02-27",
+  "why": "rule: area T, candidate 3 in filing order, qualifying pick 2"
+ },
+ {
+  "area": "T",
+  "application": "17305204",
+  "filed": "2021-07-01",
+  "title": "APPLYING AMPLITUDE DROOPING FOR ADJACENT BANDS",
+  "amendment_document": "LJG0CSK0GREENX5",
+  "amendment_date": "2023-06-28",
+  "why": "rule: area T, candidate 4 in filing order, qualifying pick 3"
+ },
+ {
+  "area": "T",
+  "application": "17305228",
+  "filed": "2021-07-01",
+  "title": "SECURE MESSAGING SYSTEM WITH CONSTRAINED USER ACTIONS FOR ENSURED COMPLIANT TRANSMISSION OF MEDICAL INFORMATION",
+  "amendment_document": "LBZ6E21QXBLUEX4",
+  "amendment_date": "2022-12-21",
+  "why": "rule: area T, candidate 5 in filing order, qualifying pick 4"
+ },
+ {
+  "area": "T",
+  "application": "17305234",
+  "filed": "2021-07-01",
+  "title": "SYSTEMS AND METHODS OF IDENTITY PROTECTION AND MANAGEMENT",
+  "amendment_document": "LALN9OENGREENX1",
+  "amendment_date": "2022-11-17",
+  "why": "rule: area T, candidate 6 in filing order, qualifying pick 5"
+ },
+ {
+  "area": "T",
+  "application": "17305235",
+  "filed": "2021-07-01",
+  "title": "DIFFERENTIATED SERVICE IN A FEDERATION-BASED ACCESS NETWORK",
+  "amendment_document": "LPK4L9OWGREENM2",
+  "amendment_date": "2023-11-27",
+  "why": "rule: area T, candidate 7 in filing order, qualifying pick 6"
+ },
+ {
+  "area": "T",
+  "application": "17309931",
+  "filed": "2021-07-01",
+  "title": "METHOD FOR DECODING LOW DENSITY PARITY CHECK (LDPC)-CODED SIGNAL, AND TERMINAL THEREFOR",
+  "amendment_document": "L51EJR8UXBLUEX0",
+  "amendment_date": "2022-06-30",
+  "why": "rule: area T, candidate 8 in filing order, qualifying pick 7"
+ },
+ {
+  "area": "T",
+  "application": "17309933",
+  "filed": "2021-07-01",
+  "title": "EFFICIENT SQUARING WITH LOOP EQUALIZATION IN ARITHMETIC LOGIC UNITS",
+  "amendment_document": "LKJSTEA0GREENM3",
+  "amendment_date": "2023-07-24",
+  "why": "rule: area T, candidate 9 in filing order, qualifying pick 8"
+ }
+]

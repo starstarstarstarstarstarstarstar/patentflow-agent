@@ -1,0 +1,115 @@
+## claim 1 | status 'Canceled' | ins 0 del 0
+XML  : 1-51. (Cancelled)
+PARSE: 1-51. (Cancelled)
+
+## claim 51 | status 'Canceled' | ins 0 del 0
+XML  : 
+PARSE: (no passage)
+
+## claim 52 | status 'Currently amended' | ins 1 del 1
+XML  : 52. (Currently Amended) A method for mapping a neural area involved in speech processing comprising:applying a plurality of recording electrodes to a surface of a cortex of a human subject;presenting a plurality of auditory stimuli to the subject wherein at least one of the plurality of auditory stimuli comprises a non-scrambled speech sound and at least one of the plurality of auditory stimuli comprises a scrambled speech sound;recording from at least one brain area a first brain activity and a second brain activity, wherein the first brain activity comprises a change during the presenting of the non-scrambled speech sound and the second brain activity comprises a change during the presenting of the scrambled speech sound; andidentifying one or more of the at least one brain area wherein the change during the presenting of the non-scrambled speech sound is greater than the change during the presenting of the scrambled speech sound;wherein the human subject [-does not speak -][+is unconscious +]during the presenting and the recording.
+PARSE: 52. (Currently Amended) A method for mapping a neural area involved in speech processing comprising: applying a plurality of recording electrodes to a surface of a cortex of a human subject; presenting a plurality of auditory stimuli to the subject wherein at least one of the plurality of auditory stimuli comprises a non-scrambled speech sound and at least one of the plurality of auditory stimuli comprises a scrambled speech sound; recording from at least one brain area a first brain activity and a second brain activity, wherein the first brain activity comprises a change during the presenting of the non-scrambled speech sound and the second brain activity comprises a change during the presenting of the scrambled speech sound; and identifying one or more of the at least one brain area wherein the change during the presenting of the non-scrambled speech sound is greater than the change during the presenting of the scrambled speech sound; wherein the human subject is unconscious during the presenting and the recording. [Claim 52 as amended by this paper. Added: is unconscious. Deleted: does not speak]
+
+## claim 53 | status 'Canceled' | ins 0 del 0
+XML  : 53-54. (Cancelled)
+PARSE: 53-54. (Cancelled)
+
+## claim 54 | status 'Canceled' | ins 0 del 0
+XML  : 
+PARSE: (no passage)
+
+## claim 55 | status 'Currently amended' | ins 1 del 1
+XML  : 55. (Currently Amended) The method of claim[+52+][- 54-], wherein the human subject is anesthetized during the presenting and the recording.
+PARSE: 55. (Currently Amended) The method of claim52, wherein the human subject is anesthetized during the presenting and the recording. [Claim 55 as amended by this paper. Added: 52. Deleted: 54]
+
+## claim 56 | status 'Previously presented' | ins 0 del 0
+XML  : 56. (Previously Presented) The method of claim 52, further comprising mapping a neural area involved in speech production, wherein applying the plurality of recording electrodes comprises applying at least one of the plurality of electrodes to a surface of a frontal cortex of the human subject.Attorney Docket No.: 0332.060B
+PARSE: (no passage)
+
+## claim 57 | status 'Previously presented' | ins 0 del 0
+XML  : 57. (Previously Presented) The method of claim 52, further comprising mapping a neural area involved in speech reception, wherein applying the plurality of recording electrodes comprises applying at least one of the plurality of electrodes to a surface of a temporal cortex of the human subject.
+PARSE: (no passage)
+
+## claim 58 | status 'Previously presented' | ins 0 del 0
+XML  : 58. (Previously Presented) The method of claim 52, wherein one or more of the plurality of recording electrodes includes a diameter of an exposed surface of less than approximately 2.5 mm.
+PARSE: (no passage)
+
+## claim 59 | status 'Previously presented' | ins 0 del 0
+XML  : 59. (Previously Presented) The method of claim 58, wherein one or more of the plurality of recording electrodes includes a diameter of an exposed surface of approximately 1 mm.
+PARSE: (no passage)
+
+## claim 60 | status 'Previously presented' | ins 0 del 0
+XML  : 60. (Previously Presented) The method of claim 52, wherein applying the plurality of recording electrodes comprises applying with an inter-electrode distance of 1 cm or less.
+PARSE: (no passage)
+
+## claim 61 | status 'Previously presented' | ins 0 del 0
+XML  : 61. (Previously Presented) The method of claim 60, wherein applying the plurality of recording electrodes comprises applying with an inter-electrode distance of 3 mm or less.
+PARSE: (no passage)
+
+## claim 62 | status 'Previously presented' | ins 0 del 0
+XML  : 62. (Previously Presented) The method of claim 52, wherein one or more change during the presenting in one or more of the at least one brain area occurs within between 100-1000 ms after an onset of the presenting of one or both of the non-scrambled speech sound and the scrambled speech sound.
+PARSE: (no passage)
+
+## claim 63 | status 'Previously presented' | ins 0 del 0
+XML  : 63. (Previously Presented) The method of claim 62, wherein one or more change during the presenting in one or more of the at least one brain area occurs within between 250-750 ms after an onset of the presenting of one or both of the non-scrambled speech sound and the scrambled speech sound.
+PARSE: (no passage)
+
+## claim 64 | status 'Previously presented' | ins 0 del 0
+XML  : 64. (Previously Presented) The method of claim 52, wherein the change during the presenting of the non-scrambled speech sound in one or more of the at least one brain areaAttorney Docket No.: 0332.060B occurs for a duration that is shorter than a duration of the presenting of the non-scrambled speech sound.
+PARSE: (no passage)
+
+## claim 65 | status 'Previously presented' | ins 0 del 0
+XML  : 65. (Previously Presented) The method of claim 64, wherein the duration of the presenting of the non-scrambled speech sound is more than 1000 ms.
+PARSE: (no passage)
+
+## claim 66 | status 'Previously presented' | ins 0 del 0
+XML  : 66. (Previously Presented) The method of claim 52, wherein the change during the presenting of the non-scrambled speech sound in one or more of the at least one brain area occurs for substantially all of a duration of the presenting of the non-scrambled speech sound.
+PARSE: (no passage)
+
+## claim 67 | status 'Previously presented' | ins 0 del 0
+XML  : 67. (Previously Presented) The method of claim 52, wherein recording comprises recording broadband gamma waves.
+PARSE: (no passage)
+
+## claim 68 | status 'Previously presented' | ins 0 del 0
+XML  : 68. (Previously Presented) The method of claim 52, wherein recording the first brain activity and the second brain activity comprises recording oscillatory activity and the oscillatory activity is one or more of theta, alpha, or beta activity.
+PARSE: (no passage)
+
+## claim 69 | status 'Previously presented' | ins 0 del 0
+XML  : 69. (Previously Presented) The method of claim 52, wherein recording the first brain activity and the second brain activity comprises recording evoked potential activity.
+PARSE: (no passage)
+
+## claim 70 | status 'Previously presented' | ins 0 del 0
+XML  : 70. (Previously Presented) The method of claim 52, wherein recording comprises making an analog recording and identifying comprises converting the analog recording to a digital recording.
+PARSE: (no passage)
+
+## claim 71 | status 'Previously presented' | ins 0 del 0
+XML  : 71. (Previously Presented) The method of claim 67, wherein identifying comprises identifying one or more of the at least one brain area wherein power of the broadband gamma waves changes more during the presenting of the non-scrambled speech sound than it does during the presenting of the scrambled speech sound.Attorney Docket No.: 0332.060B
+PARSE: (no passage)
+
+## claim 72 | status 'Previously presented' | ins 0 del 0
+XML  : 72. (Previously Presented) The method of claim 55, wherein one or more of the plurality of recording electrodes includes a diameter of an exposed surface of approximately 1 cm.
+PARSE: (no passage)
+
+## claim 73 | status 'Previously presented' | ins 0 del 0
+XML  : 73. (Previously Presented) The method of claim 55, wherein one or more change during the presenting in one or more of the at least one brain area occurs within between 250-750 ms after an onset of the presenting of one or both of the non-scrambled speech sound and the scrambled speech sound.
+PARSE: (no passage)
+
+## claim 74 | status 'Previously presented' | ins 0 del 0
+XML  : 74. (Previously Presented) The method of claim 55, wherein recording comprises making an analog recording and identifying comprises converting the analog recording to a digital recording and identifying one or more of the at least one brain area wherein power of the broadband gamma waves changes more after the presenting of the non-scrambled speech sound than it does after the presenting of the scrambled speech sound.
+PARSE: (no passage)
+
+## claim 75 | status 'Previously presented' | ins 0 del 0
+XML  : 75. (Previously Presented) The method of claim 70, further comprising using a hardware processor to control the time of onset of the plurality of auditory stimuli and to measure the first brain activity and the second brain activity.
+PARSE: (no passage)
+
+## claim 76 | status 'Previously presented' | ins 0 del 0
+XML  : 76. (Previously Presented) The method of claim 75, wherein identifying comprises identifying one or more of the at least one brain area wherein power of the broadband gamma waves of one or more of the at least one brain area changes more after the presenting of the non- scrambled speech sound than it does after the presenting of the scrambled speech sound.
+PARSE: (no passage)
+
+## claim 77 | status 'Currently amended' | ins 1 del 1
+XML  : 77. (Currently Amended) A method for mapping a neural area involved in speech production comprising:applying a plurality of recording electrodes to a surface of a cortex of a human subject;presenting a plurality of auditory stimuli to the subject wherein at least one of the plurality of auditory stimuli comprises a non-scrambled speech sound and at least one of the plurality of auditory stimuli comprises a scrambled speech sound;recording from at least one brain area a first brain activity and a second brain activity,Attorney Docket No.: 0332.060B wherein the first brain activity comprises a change during the presenting of the non-scrambled speech sound and the second brain activity comprises a change during the presenting of the scrambled speech sound; andidentifying one or more of the at least one brain area wherein the change during the presenting of the non-scrambled speech sound is greater than the change during the presenting of the scrambled speech sound;wherein the human subject [-does not speak -][+is unconscious +]during the presenting and the recording.
+PARSE: 77. (Currently Amended) A method for mapping a neural area involved in speech production comprising: applying a plurality of recording electrodes to a surface of a cortex of a human subject; presenting a plurality of auditory stimuli to the subject wherein at least one of the plurality of auditory stimuli comprises a non-scrambled speech sound and at least one of the plurality of auditory stimuli comprises a scrambled speech sound; recording from at least one brain area a first brain activity and a second brain activity, Attorney Docket No.: 0332.060B wherein the first brain activity comprises a change during the presenting of the non-scrambled speech sound and the second brain activity comprises a change during the presenting of the scrambled speech sound; and identifying one or more of the at least one brain area wherein the change during the presenting of the non-scrambled speech sound is greater than the change during the presenting of the scrambled speech sound; wherein the human subject is unconscious during the presenting and the recording. [Claim 77 as amended by this paper. Added: is unconscious. Deleted: does not speak]
+
+## claim 78 | status 'New' | ins 0 del 0
+XML  : 78. (New) The method of claim 65, wherein the duration of the presenting of the non- scrambled speech sound ranges from about 1000 ms to about 50,000 ms.
+PARSE: 78. (New) The method of claim 65, wherein the duration of the presenting of the non- scrambled speech sound ranges from about 1000 ms to about 50,000 ms. [Claim 78 is a new claim added by this paper]

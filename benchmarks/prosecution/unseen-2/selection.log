@@ -1,0 +1,24 @@
+area M: page offset 0, 50 rows, total count 7775
+area M: page offset 50, 50 rows, total count 7775
+area M #1 17305189: does not qualify
+area M #2 17305198: picked (1)
+area M #3 17364948: picked (2)
+area M #4 17364981: picked (3)
+area M #5 17365014: picked (4)
+area M #6 17365032: picked (5)
+area M #7 17365059: does not qualify
+area M #8 17365116: picked (6)
+area M #9 17365125: picked (7)
+area M #10 17365134: picked (8)
+area T: page offset 0, 50 rows, total count 18240
+area T: page offset 50, 50 rows, total count 18240
+area T #1 17305176: picked (1)
+area T #2 17305179: does not qualify
+area T #3 17305193: picked (2)
+area T #4 17305204: picked (3)
+area T #5 17305228: picked (4)
+area T #6 17305234: picked (5)
+area T #7 17305235: picked (6)
+area T #8 17309931: picked (7)
+area T #9 17309933: picked (8)
+requests made: 23

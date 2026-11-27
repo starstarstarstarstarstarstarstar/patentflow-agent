@@ -1,0 +1,99 @@
+## claim 1 | status 'Currently amended' | ins 15 del 1
+XML  : 1. (Currently amended) A surgical grasper comprising:a handle assembly including a first handle and a second handle;an inner shaft assembly including an inner shaft defining a lumen for passage of a surgical instrument and an engaging portion peripherally arranged with a distal portion of the inner shaft such that the engaging portion conforms to a contour of the inner shaft, a proximal portion of the inner shaft pivotably coupled to the first handle;an outer shaft slidably disposed about the inner shaft, the outer shaft including a proximal portion fixedly secured to the second handle, and a distal portion including supporting fingers,[+ each of the supporting fingers defining bores;+] anda grasper assembly operatively coupled to the supporting fingers of the outer shaft, the grasper assembly including [+a first jaw and a second jaw, the first +][-jaws, each j-]aw including a [+first+] grasping portion and a[[n]] [+first pair of +]extension members extending proximally from the [+first+] grasping portion such that the [+first pair of +]extension members selectively engage[[s]] the engaging portion of the inner shaft assembly, [+the second jaw including a second grasping portion and a second pair of extension members extending proximally from the second grasping portion such that the second pair of extension members selectively engage the engaging portion of the inner shaft assembly, +]wherein[+ the first pair of extension members and the second pair of extension members define bores dimensioned to receive pins extending through the bores of the supporting fingers such that +]axial displacement of the inner shaft transitions the grasper assembly between an approximated configuration and a spaced apart configuration.
+PARSE: 1. (Currently amended) A surgical grasper comprising: a handle assembly including a first handle and a second handle; an inner shaft assembly including an inner shaft defining a lumen for passage of a surgical instrument and an engaging portion peripherally arranged with a distal portion of the inner shaft such that the engaging portion conforms to a contour of the inner shaft, a proximal portion of the inner shaft pivotably coupled to the first handle; an outer shaft slidably disposed about the inner shaft, the outer shaft including a proximal portion fixedly secured to the second handle, and a distal portion including supporting fingers, each of the supporting fingers defining bores; and a grasper assembly operatively coupled to the supporting fingers of the outer shaft, the grasper assembly including a first jaw and a second jaw, the first aw including a first grasping portion and a[[n]] first pair of extension members extending proximally from the first grasping portion such that the first pair of extension members selectively engage[[s]] the engaging portion of the inner shaft assembly, the second jaw including a second grasping portion and a second pair of extension members extending proximally from the second grasping portion such that the second pair of extension members selectively engage the engaging portion of the inner shaft assembly, wherein the first pair of extension members and the second pair of extension members define bores dimensioned to receive pins extending through the bores of the supporting fingers such that axial displacement of the inner shaft transitions the grasper assembly between an approximated configuration and a spaced apart configuration. [Claim 1 as amended by this paper. Added: each of the supporting fingers defining bores | a first jaw and a second jaw, the first | first | first pair of | first | first pair of | the second jaw including a second grasping portion and a second pair of extension members extending proximally from the second grasping portion such that the second pair of extension members selectively engage the engaging portion of the inner shaft assembly | the first pair of extension members and the second pair of extension members define bores dimensioned to receive pins extending through the bores of the supporting fingers such that. Deleted: jaws, each j]
+
+## claim 2 | status 'Currently amended' | ins 2 del 0
+XML  : 2. (Currently amended) The surgical grasper according to claim 1, wherein when the inner shaft is in a distal-most position, the engaging portion of the inner shaft assembly engages central portions of the[+ first pair of +]extension members[+ and the second pair of extension members +]of the grasper assembly to transition the grasper assembly to the spaced apart configuration.
+PARSE: 2. (Currently amended) The surgical grasper according to claim 1, wherein when the inner shaft is in a distal-most position, the engaging portion of the inner shaft assembly engages central portions of the first pair of extension members and the second pair of extension members of the grasper assembly to transition the grasper assembly to the spaced apart configuration. [Claim 2 as amended by this paper. Added: first pair of | and the second pair of extension members]
+
+## claim 3 | status 'Currently amended' | ins 2 del 0
+XML  : 3. (Currently amended) The surgical grasper according to claim 1, wherein when the inner shaft is in a proximal-most position, the engaging portion of the inner shaft assembly engagesproximal end portions of the[+ first pair of +]extension members[+ and the second pair of extension members +]of the grasper assembly to transition the grasper assembly to the approximated configuration.
+PARSE: 3. (Currently amended) The surgical grasper according to claim 1, wherein when the inner shaft is in a proximal-most position, the engaging portion of the inner shaft assembly engages proximal end portions of the first pair of extension members and the second pair of extension members of the grasper assembly to transition the grasper assembly to the approximated configuration. [Claim 3 as amended by this paper. Added: first pair of | and the second pair of extension members]
+
+## claim 4 | status 'Original' | ins 0 del 0
+XML  : 4. (Original) The surgical grasper according to claim 1, wherein the supporting fingers of the outer shaft extend distally from an outer surface of the outer shaft.
+PARSE: (no passage)
+
+## claim 5 | status 'Canceled' | ins 0 del 0
+XML  : 5-6. (Canceled)
+PARSE: 5-6. (Canceled)
+
+## claim 6 | status 'Canceled' | ins 0 del 0
+XML  : 
+PARSE: (no passage)
+
+## claim 7 | status 'Currently amended' | ins 2 del 1
+XML  : 7. (Currently amended) The surgical grasper according to claim 1, wherein at least one of the[+ first pair of +]extension members[+ or the second pair of extension members+][- of the jaws -]defines an acute angle with respect to a longitudinal axis defined by the corresponding grasping portion of the grasper assembly.
+PARSE: 7. (Currently amended) The surgical grasper according to claim 1, wherein at least one of the first pair of extension members or the second pair of extension membersdefines an acute angle with respect to a longitudinal axis defined by the corresponding grasping portion of the grasper assembly. [Claim 7 as amended by this paper. Added: first pair of | or the second pair of extension members. Deleted: of the jaws]
+
+## claim 8 | status 'Currently amended' | ins 2 del 0
+XML  : 8. (Currently amended) The surgical grasper according to claim 1, wherein the engaging portion of the inner shaft assembly includes teeth to engage the[+ first pair of +]extension members[+ or the second pair of extension members.+]
+PARSE: 8. (Currently amended) The surgical grasper according to claim 1, wherein the engaging portion of the inner shaft assembly includes teeth to engage the first pair of extension members or the second pair of extension members. [Claim 8 as amended by this paper. Added: first pair of | or the second pair of extension members]
+
+## claim 9 | status 'Previously presented' | ins 0 del 0
+XML  : 9. (Previously presented) The surgical grasper according to claim 1, wherein the first handle and the second handle of the handle assembly are biased away from each other.
+PARSE: (no passage)
+
+## claim 10 | status 'Original' | ins 0 del 0
+XML  : 10. (Original) The surgical grasper according to claim 1, wherein the first handle is axially movable relative to the second handle.
+PARSE: (no passage)
+
+## claim 11 | status 'Currently amended' | ins 7 del 2
+XML  : 11. (Currently amended) The surgical grasper according to claim 1, wherein[+ the first+][- each jaw includes a p-]air of extension members[+ defines+][- defining -]a[+first+]gap[+ and the second pair of extension members defines a second gap.+]
+PARSE: 11. (Currently amended) The surgical grasper according to claim 1, wherein the firstair of extension members definesafirstgap and the second pair of extension members defines a second gap. [Claim 11 as amended by this paper. Added: the first | defines | first | and the second pair of extension members defines a second gap. Deleted: each jaw includes a p | defining]
+
+## claim 12 | status 'Currently amended' | ins 3 del 1
+XML  : 12. (Currently amended) The surgical grasper according to claim 11, wherein the [+first gap or the second +][-gap defined by the pair of extension members -]is substantially identical to a diameter of the lumen defined by the inner shaft.
+PARSE: 12. (Currently amended) The surgical grasper according to claim 11, wherein the first gap or the second is substantially identical to a diameter of the lumen defined by the inner shaft. [Claim 12 as amended by this paper. Added: first gap or the second. Deleted: gap defined by the pair of extension members]
+
+## claim 13 | status 'Canceled' | ins 0 del 0
+XML  : 13-16. (Canceled)
+PARSE: 13-16. (Canceled)
+
+## claim 16 | status 'Canceled' | ins 0 del 0
+XML  : 
+PARSE: (no passage)
+
+## claim 17 | status 'Currently amended' | ins 14 del 1
+XML  : 17. (Currently amended) A surgical grasper comprising:an inner shaft assembly including an inner shaft defining a lumen for passage of a surgical instrument and an engaging portion peripherally arranged with the inner shaft such that the engaging portion conforms to a contour of the inner shaft;an outer shaft slidably disposed about the inner shaft, the outer shaft including opposing supporting [+fingers, the supporting fingers including bores;+][[and]] a grasper assembly operatively coupled to the opposing supporting fingers of the outer shaft, the grasper assembly including[+ a first jaw and a second jaw+][- opposing jaws-], [+[[each]]the first+] jaw including a [+first +]grasping portion and a[[n]][+ first+]extension member extending proximally from the [+first +]grasping portion such that the [+first +]extension member selectively engages the inner shaft, [+the second jaw including a second grasping portion and a second extension member extending proximally from the second grasping portion such that the second extension member selectively engages the inner shaft, each of the first extension member and the second extension member including a bore, +]wherein axial displacement of the inner shaft transitions the grasper assembly between an approximated configuration and a spaced apart configuration;[+ andpins extending through the bores of the first extension member, the second extension member, and the supporting fingers thereby coupling the first extension member, the second extension member, and the supporting fingers.+]
+PARSE: 17. (Currently amended) A surgical grasper comprising: an inner shaft assembly including an inner shaft defining a lumen for passage of a surgical instrument and an engaging portion peripherally arranged with the inner shaft such that the engaging portion conforms to a contour of the inner shaft; an outer shaft slidably disposed about the inner shaft, the outer shaft including opposing supporting fingers, the supporting fingers including bores;[[and]] a grasper assembly operatively coupled to the opposing supporting fingers of the outer shaft, the grasper assembly including a first jaw and a second jaw, [[each]]the first jaw including a first grasping portion and a[[n]] firstextension member extending proximally from the first grasping portion such that the first extension member selectively engages the inner shaft, the second jaw including a second grasping portion and a second extension member extending proximally from the second grasping portion such that the second extension member selectively engages the inner shaft, each of the first extension member and the second extension member including a bore, wherein axial displacement of the inner shaft transitions the grasper assembly between an approximated configuration and a spaced apart configuration; and pins extending through the bores of the first extension member, the second extension member, and the supporting fingers thereby coupling the first extension member, the second extension member, and the supporting fingers. [Claim 17 as amended by this paper. Added: fingers, the supporting fingers including bores | a first jaw and a second jaw | [[each]]the first | first | first | first | first | the second jaw including a second grasping portion and a second extension member extending proximally from the second grasping portion such that the second extension member selectively engages the inner shaft, each of the first extension member and the second extension member including a bore | and pins extending through the bores of the first extension member, the second extension member, and the supporting fingers thereby coupling the first extension member, the second extension member, and the supporting fingers. Deleted: opposing jaws]
+
+## claim 18 | status 'Previously presented' | ins 0 del 0
+XML  : 18. (Previously presented) The surgical grasper according to claim 17, wherein the outer shaft defines a lumen to receive the inner shaft.
+PARSE: (no passage)
+
+## claim 19 | status 'Original' | ins 0 del 0
+XML  : 19. (Original) The surgical grasper according to claim 17, wherein the lumen of the inner shaft has a uniform diameter.
+PARSE: (no passage)
+
+## claim 20 | status 'Original' | ins 0 del 0
+XML  : 20. (Original) The surgical grasper according to claim 17, wherein each extension member has a thickness smaller than or equal to a thickness of the outer shaft.
+PARSE: (no passage)
+
+## claim 21 | status 'Currently amended' | ins 2 del 0
+XML  : 21. (Currently amended) A surgical grasper comprising:a first handle;a second handle pivotably coupled to the first handle;an outer shaft coupled to the first handle, the outer shaft including fingers extending from a distal end of the outer [+shaft, the fingers including bores;+]an inner shaft slidably disposed in the outer shaft and operably coupled to the first handle, the inner shaft having teeth disposed at a distal end of the inner shaft; anda grasping assembly having a first jaw and a second jaw, the first jaw and the second jaw pivotably coupled to the fingers of the outer shaft such that the first jaw and the second jaw are transitionable between an approximated configuration and a spaced apart configuration, the first jaw having a first extension and the second jaw having a second extension, the first extension and the second extension operably engaged with the teeth of the inner shaft such that axial movement of the inner shaft relative to the outer shaft transitions the first jaw and the second jaw between the approximated configuration and the spaced apart [+configuration, wherein the fingers, the first extension, and the second extension define bores that are dimensioned to receive pins thereby operably coupling the first extension and the second extension to the fingers.+]
+PARSE: 21. (Currently amended) A surgical grasper comprising: a first handle; a second handle pivotably coupled to the first handle; an outer shaft coupled to the first handle, the outer shaft including fingers extending from a distal end of the outer shaft, the fingers including bores; an inner shaft slidably disposed in the outer shaft and operably coupled to the first handle, the inner shaft having teeth disposed at a distal end of the inner shaft; and a grasping assembly having a first jaw and a second jaw, the first jaw and the second jaw pivotably coupled to the fingers of the outer shaft such that the first jaw and the second jaw are transitionable between an approximated configuration and a spaced apart configuration, the first jaw having a first extension and the second jaw having a second extension, the first extension and the second extension operably engaged with the teeth of the inner shaft such that axial movement of the inner shaft relative to the outer shaft transitions the first jaw and the second jaw between the approximated configuration and the spaced apart configuration, wherein the fingers, the first extension, and the second extension define bores that are dimensioned to receive pins thereby operably coupling the first extension and the second extension to the fingers. [Claim 21 as amended by this paper. Added: shaft, the fingers including bores | configuration, wherein the fingers, the first extension, and the second extension define bores that are dimensioned to receive pins thereby operably coupling the first extension and the second extension to the fingers]
+
+## claim 22 | status 'Previously presented' | ins 0 del 0
+XML  : 22. (Previously presented) The surgical grasper according to claim 21, wherein when the inner shaft is in a distal position relative to the outer shaft, the teeth of the inner shaft engage central portions of the first extension and the second extension thereby defining the spaced apart configuration of the first jaw and the second jaw.
+PARSE: (no passage)
+
+## claim 23 | status 'Previously presented' | ins 0 del 0
+XML  : 23. (Previously presented) The surgical grasper according to claim 21, wherein when the inner shaft is in a proximal position relative to the outer shaft, the teeth of the inner shaft engage proximal ends of the first extension and the second extension thereby defining the approximated configuration of the first jaw and the second jaw.
+PARSE: (no passage)
+
+## claim 24 | status 'Canceled' | ins 0 del 0
+XML  : 24. (Canceled)
+PARSE: 24. (Canceled)
+
+## claim 25 | status 'New' | ins 0 del 0
+XML  : 25. (New) The surgical grasper according to claim 1, wherein the first pair of extension members pivot about a first axis and the second pair of extension members pivot about a second axis different from the first axis.
+PARSE: 25. (New) The surgical grasper according to claim 1, wherein the first pair of extension members pivot about a first axis and the second pair of extension members pivot about a second axis different from the first axis. [Claim 25 is a new claim added by this paper]
+
+## claim 26 | status 'New' | ins 0 del 0
+XML  : 26. (New) The surgical grasper according to claim 17, wherein the first extension member pivots about a first axis and the second extension member pivots about a second axis different from the first axis.
+PARSE: 26. (New) The surgical grasper according to claim 17, wherein the first extension member pivots about a first axis and the second extension member pivots about a second axis different from the first axis. [Claim 26 is a new claim added by this paper]
+
+## claim 27 | status 'New' | ins 0 del 0
+XML  : 27. (New) The surgical grasper according to claim 21, wherein the first extension pivots about a first axis and the second extension pivots about a second axis different from the first axis.
+PARSE: 27. (New) The surgical grasper according to claim 21, wherein the first extension pivots about a first axis and the second extension pivots about a second axis different from the first axis. [Claim 27 is a new claim added by this paper]
