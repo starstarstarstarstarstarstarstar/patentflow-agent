@@ -2,7 +2,7 @@
 document list (codes, dates, formats); no claim text is fetched here.
 
     USPTO_ODP_API_KEY="$(cat ~/.config/patentflow/uspto_odp_key)" \
-        .venv/bin/python benchmarks/prosecution/unseen-2/select.py
+        .venv/bin/python benchmarks/prosecution/unseen-2/choose.py
 """
 
 from __future__ import annotations
