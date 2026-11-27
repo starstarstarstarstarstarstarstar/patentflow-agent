@@ -1,0 +1,107 @@
+{
+ "id": "Q02",
+ "tech": "Semiconductor fab",
+ "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_2e7ca414eac9",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 530.1,
+ "log_tail": "dropped extracted item from US20240395541A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method of depositing a...out 25\u00b0 C. to 600\u00b0 C.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:09:28,561 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250011924A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method for depositing ... to C described herein.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:10:32,828 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250003067A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='step i) of vaporizing th...amber using a purge gas', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:10:32,828 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250003067A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='step i) of vaporizing a ...amber using a purge gas', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 207,
+ "verification": {
+  "supported": 190,
+  "partial": 6,
+  "unsupported": 11
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 201,
+ "quote_accuracy": 0.971,
+ "report_facts": 190,
+ "unsupported_claims": 11,
+ "partial_claims": 6,
+ "summary_sentences_dropped": 3,
+ "themes": [
+  "Processes and methods",
+  "Semiconductor substrate",
+  "Process conditions",
+  "Materials and compositions",
+  "Process temperature",
+  "Precursor",
+  "Dielectric thin film",
+  "Deposition method",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 64748,
+ "completion_tokens": 36636,
+ "stage_seconds": {
+  "plan": 7.7,
+  "retrieve": 1.4,
+  "extract": 440.2,
+  "verify": 0.0,
+  "synthesize": 80.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_7037599b8896",
+   "publication_number": "US20240387653A1",
+   "passage_id": "US20240387653A1:[0034]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "gate dielectric layer 112A can include a layer of silicon oxide, silicon nitride, and/or silicon oxynitride formed by CVD, atomic layer deposition (ALD), physical vapor deposition (PVD), e-beam evaporation, or any other suitable deposition process.",
+   "quote": "gate dielectric layer 112A can include (i) a layer of silicon oxide, silicon nitride, and/or silicon oxynitride formed by CVD, atomic layer deposition (ALD), physical vapor deposition (PVD), e-beam evaporation, or any other suitable deposition process.",
+   "passage_text": "Each gate structure 112 can include a gate dielectric layer 112A disposed on semiconductor layers 122 and a gate electrode 112B disposed on gate dielectric layer 112A. Gate dielectric layer 112A can be wrapped around each semiconductor layer 122, and thus electrically isolate semiconductor layers 122 from each other and from conductive gate electrode 112B to prevent electric shorts between gate structures 112 and S/D regions during operation of finFETs 102A-102D. In some embodiments, gate dielectric layer 112A can include (i) a layer of silicon oxide, silicon nitride, and/or silicon oxynitride formed by CVD, atomic layer deposition (ALD), physical vapor deposition (PVD), e-beam evaporation, or any other suitable deposition process., (ii) a high-k dielectric material, such as HfO2, titanium oxide (TiO2), tantalum oxide (Ta2O3), HfSiO4, zirconium oxide (ZrO2), and zirconium silicate (ZrSiO2), (iii) a high-k dielectric material having oxides of lithium (Li), beryllium (Be), magnesium (Mg), Ca, Sr, Sc, Y, Zr, Al, La, Ce, praseodymium (Pr), neodymium (Nd), samarium (Sm), europium (Eu), Gd, terbium (Tb), Dy, holmium (Ho), Er, thulium (Tm), ytterbium (Yb), lutetium (Lu), or (v) a combination thereof. High-k dielectric layers can be formed by ALD or by any other suitable deposition process."
+  },
+  {
+   "fact_id": "F_4193d3b77194",
+   "publication_number": "US20250003067A1",
+   "passage_id": "US20250003067A1:[0103]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "argon gas was supplied thereto at 5,000 sccm for 2 seconds",
+   "quote": "argon gas was supplied thereto at 5,000 sccm for 2 seconds",
+   "passage_text": "The compounds shown in Table 1 were prepared as film quality improvers, and TiCl4 was prepared as a thin film precursor compound. The prepared film quality improver was placed in a canister and supplied to a vaporizer heated to 150\u00b0 C. at a flow rate of 0.05 g/min using a liquid mass flow controller (LMFC) at room temperature. The film quality improver vaporized in the vaporizer was fed into a deposition chamber loaded with a substrate for 1 second, and then argon gas was supplied thereto at 5,000 sccm for 2 seconds to perform argon purging. At this time, the pressure in the reaction chamber was controlled to 2.5 torr. Next, the prepared TiCl4 was placed in a separate canister and supplied to a separate vaporizer heated to 150\u00b0 C. at a flow rate of 0.05 g/min using a liquid mass flow controller (LMFC) at room temperature. The TiCl4 vaporized in the vaporizer was fed into the deposition chamber for 1 second, and then argon gas was supplied thereto at 5,000 sccm for 2 seconds to perform argon purging. At this time, the pressure in the reaction chamber was controlled to 2.5 torr. Next, after introducing ammonia as a reactive gas into the reaction chamber at 1,000 sccm for 3 seconds, argon purging was performed for 3 seconds. At this time, the substrate on which a metal thin film is to be formed was heated to 460\u00b0 C. This process was repeated 200 to 400 times to form a 10 nm-thick TiN thin film as a self-limiting atomic layer."
+  },
+  {
+   "fact_id": "F_3c639722f458",
+   "publication_number": "US20250011924A1",
+   "passage_id": "US20250011924A1:[0007]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "SiNx thin films deposited at 250-350\u00b0 C. were focused on for analyses.",
+   "quote": "SiNx thin films deposited at 250-350\u00b0 C. were focused on for analyses.",
+   "passage_text": "Jang, W., et al., \u201cTemperature dependence of silicon nitride deposited by remote plasma atomic layer deposition,\u201d Physica Status Solidi (A) Applications and Materials Science 211: 2166 (2014) discloses the characteristics of silicon nitride thin films deposited by remote plasma atomic layer deposition (RPALD) using trisilyamine (TSA) and ammonia (NH3) plasma at low temperatures. SiNx thin films deposited at 250-350\u00b0 C. were focused on for analyses. All of the SiNx films were nearly stoichiometric, regardless of the deposition temperature. As the deposition temperature increased, the RI increased, while the hydrogen content decreased. The defect density also changed at higher deposition temperatures; as the deposition temperature increased, all of the trap densities increased because of the low-hydrogen content in the SiNx thin films. The characteristics of the SiNx thin film deposited by RPALD could be controlled to adjust the defect density for charge trap flash memory applications by changing the deposition temperature."
+  },
+  {
+   "fact_id": "F_5fbff9bdb040",
+   "publication_number": "US20250003067A1",
+   "passage_id": "US20250003067A1:[0103]",
+   "verifier": "partial",
+   "category": "condition",
+   "statement": "the TiCl4 vaporized in the vaporizer was fed into the deposition chamber for 1 second",
+   "quote": "fed into the deposition chamber for 1 second",
+   "passage_text": "The compounds shown in Table 1 were prepared as film quality improvers, and TiCl4 was prepared as a thin film precursor compound. The prepared film quality improver was placed in a canister and supplied to a vaporizer heated to 150\u00b0 C. at a flow rate of 0.05 g/min using a liquid mass flow controller (LMFC) at room temperature. The film quality improver vaporized in the vaporizer was fed into a deposition chamber loaded with a substrate for 1 second, and then argon gas was supplied thereto at 5,000 sccm for 2 seconds to perform argon purging. At this time, the pressure in the reaction chamber was controlled to 2.5 torr. Next, the prepared TiCl4 was placed in a separate canister and supplied to a separate vaporizer heated to 150\u00b0 C. at a flow rate of 0.05 g/min using a liquid mass flow controller (LMFC) at room temperature. The TiCl4 vaporized in the vaporizer was fed into the deposition chamber for 1 second, and then argon gas was supplied thereto at 5,000 sccm for 2 seconds to perform argon purging. At this time, the pressure in the reaction chamber was controlled to 2.5 torr. Next, after introducing ammonia as a reactive gas into the reaction chamber at 1,000 sccm for 3 seconds, argon purging was performed for 3 seconds. At this time, the substrate on which a metal thin film is to be formed was heated to 460\u00b0 C. This process was repeated 200 to 400 times to form a 10 nm-thick TiN thin film as a self-limiting atomic layer."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

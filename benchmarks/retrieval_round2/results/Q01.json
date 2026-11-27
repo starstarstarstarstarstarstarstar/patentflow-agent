@@ -1,0 +1,102 @@
+{
+ "id": "Q01",
+ "tech": "Semiconductor fab",
+ "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_5047df39e10f",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 236.4,
+ "log_tail": "run run_5047df39e10f: awaiting_review\n  warning: US20240387286A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 86  verification: {'supported': 77, 'unsupported': 9}\n  model calls: 17  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5047df39e10f.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5047df39e10f.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5047df39e10f.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5047df39e10f.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5047df39e10f_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5047df39e10f\n2026-11-27 03:00:31,119 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240387286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='depositing the interfaci...nd n-type dipole layer.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 86,
+ "verification": {
+  "supported": 77,
+  "unsupported": 9
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 78,
+ "quote_accuracy": 0.907,
+ "report_facts": 77,
+ "unsupported_claims": 9,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Processes and methods",
+  "ALD",
+  "High-k dielectric",
+  "Process conditions",
+  "Structures and devices"
+ ],
+ "llm_calls": 17,
+ "prompt_tokens": 44749,
+ "completion_tokens": 16275,
+ "stage_seconds": {
+  "plan": 7.9,
+  "retrieve": 0.9,
+  "extract": 184.5,
+  "verify": 0.0,
+  "synthesize": 42.5
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_fe0822bd15e2",
+   "publication_number": "US20240387704A1",
+   "passage_id": "US20240387704A1:[0026]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The high-k layer 166 comprises HfO2 doped with Al, Zr, Si, and/or La.",
+   "quote": "In an embodiment, the high-k layer 166 comprises HfO2 doped with Al, Zr, Si, and/or La.",
+   "passage_text": "In FIG. 8, a high-k layer 166 is deposited over the fins 52, filling the trenches 76 between the fins 52. In some embodiments, the high-k layer 166 may comprise the same material as the high-k layer 162. In other embodiments, the high-k layer 166 may comprise different materials from the high-k layer 162. The high-k layer 166 may comprise HfO2. In an embodiment, the high-k layer 166 comprises HfO2 doped with Al, Zr, Si, and/or La. The high-k layer 166 may be formed by an ALD process. The ALD process may be performed for a period of time between about 0.5 s and about 60 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C. In an exemplary embodiment, the ALD process is performed for a period of about 10 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C."
+  },
+  {
+   "fact_id": "F_44c00dcf764a",
+   "publication_number": "US20240410855A1",
+   "passage_id": "US20240410855A1:[0039]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "Examples of high-k materials include hafnium silicate, hafnium oxide, zirconium oxide, aluminum oxide, tantalum pentoxide, hafnium dioxide-alumina (HfO2\u2014Al2O3) alloy, or combinations thereof.",
+   "quote": "Examples of high-k materials include hafnium silicate, hafnium oxide, zirconium oxide, aluminum oxide, tantalum pentoxide, hafnium dioxide-alumina (HfO2\u2014Al2O3) alloy, or combinations thereof.",
+   "passage_text": "The method then proceeds to step 304 where a transistor structure is formed on the substrate. The transistor structure (i.e., the FET) may include a gate structure, a source region, a drain region, and a channel region interposing the source and drain regions. As shown in the example in FIG. 4, the source, drain, and/or channel region of the FET 210 may be formed on an active region in the semiconductor layer 208. The FET 210 may be an n-type FET (nFET) or a p-type FET (pFET). For example, the source/drain regions may comprise n-type dopants or p-type dopants depending on the FET configuration. The gate structure may include a gate dielectric layer, a gate electrode layer, and/or other suitable layers. In an embodiment, the gate electrode is polysilicon. Other exemplary gate electrodes include metal gate electrodes including material such as, Cu, W, Ti, Ta, Cr, Pt, Ag, Au; suitable metallic compounds like TiN, TaN, NiSi, CoSi; combinations thereof; and/or other suitable conductive materials. In an embodiment, the gate dielectric is silicon oxide. Other exemplary gate dielectrics include silicon nitride, silicon oxynitride, a dielectric with a high dielectric constant (high-k), and/or combinations thereof. Examples of high-k materials include hafnium silicate, hafnium oxide, zirconium oxide, aluminum oxide, tantalum pentoxide, hafnium dioxide-alumina (HfO2\u2014Al2O3) alloy, or combinations thereof. The FET 210 may be formed using typical CMOS processes such as, photolithography; ion implantation; diffusion; deposition including physical vapor deposition (PVD), metal evaporation or sputtering, chemical vapor deposition (CVD), plasma-enhanced chemical vapor deposition (PECVD), atmospheric pressure chemical vapor deposition (APCVD), low-pressure CVD (LPCVD), high density plasma CVD (HDPCVD), atomic layer deposition (ALD), spin on coating; etching including wet etching, dry etching, and plasma etching; and/or other suitable CMOS processes."
+  },
+  {
+   "fact_id": "F_5960f3eeaa15",
+   "publication_number": "US20250018395A1",
+   "passage_id": "US20250018395A1:[0046]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The final thickness of aluminum oxide or a hafnium oxide is typically between 9 nm and 80 nm thick",
+   "quote": "The final thickness of aluminum oxide or a hafnium oxide is typically between 9 nm and 80 nm thick",
+   "passage_text": "In the initial step of ALD, a substrate is provided upon which the dielectric stack will be coated. The substrate is often cleaned prior to coating, for example with ethanol or isopropyl alcohol. The substrate may be any material, provided that the material is stable during the atomic layer deposition (ALD) and sputtering steps described below. For example, the substrate may be a printed circuit board, coated glass, such as ITO-coated glass, or an active matrix TFT backplane microfabricated on glass or other substrate material. The next step is to deposit the first layer upon the substrate using atomic layer deposition, typically plasma-assisted ALD or (thermal) water-vapor assisted ALD. For example, a first layer of aluminum oxide may be fabricated using trimethylaluminum (Al(CH3)3) or Ta[(N(CH3)2)3NC(CH3)3] in conjunction with oxygen plasma at around 180\u00b0 C. substrate temperature and low pressure (less than 100 mbar). Alternatively, a layer of aluminum oxide may be deposited using a trimethylaluminum-water process. The atomic layer deposition may be done at a rate of greater than 0.1 nm/min, e.g., 0.2 nm/min or greater. The final thickness of aluminum oxide or a hafnium oxide is typically between 9 nm and 80 nm thick. Details of these ALD process are described by Bent and co-workers in \u201cA brief review of atomic layer deposition: from fundamentals to applications,\u201d Materials Today, (2014), vol. 17, No. 5, p. 236-46, which is incorporated by reference in its entirety herein."
+  },
+  {
+   "fact_id": "F_2a84f7501a86",
+   "publication_number": "US20240387286A1",
+   "passage_id": "US20240387286A1:[0120]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "the temperature is in a range of from 600\u00b0 C. to 1000\u00b0 C.",
+   "quote": "the temperature is in a range of from 600\u00b0 C. to 1000\u00b0 C.",
+   "passage_text": "In some embodiments, at operation 50, the method 100 comprises annealing the semiconductor substrate 202 at a temperature of less than or equal to 950\u00b0 C. In some embodiments, the temperature is in a range of from 500\u00b0 C. to 1000\u00b0 C., including in a range of from 600\u00b0 C. to 1000\u00b0 C., in a range of from 700\u00b0 C. to 1000\u00b0 C., in a range of from 750\u00b0 C. to 950\u00b0 C., or in a range of from 800\u00b0 C. to 900\u00b0 C."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

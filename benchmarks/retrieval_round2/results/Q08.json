@@ -1,0 +1,105 @@
+{
+ "id": "Q08",
+ "tech": "CMP",
+ "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+ "cpc": [
+  "C09G",
+  "C09K",
+  "H01L",
+  "B24B"
+ ],
+ "run_id": "run_5ff987a989ea",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 417.0,
+ "log_tail": "ects/patentflow-agent/var/reports/patentflow_run_5ff987a989ea.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5ff987a989ea.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5ff987a989ea_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5ff987a989ea\n2026-11-27 03:51:56,887 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250019568A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the soluble activator co...te, KClO4, KBrO4, KMnO4', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:53:04,064 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240395558A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The organic polymer cont...hem are hydrogen atoms.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:55:51,002 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250026960A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The organic acid compris..., and an ascorbic acid.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 135,
+ "verification": {
+  "supported": 129,
+  "unsupported": 6
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 129,
+ "quote_accuracy": 0.956,
+ "report_facts": 129,
+ "unsupported_claims": 6,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Chemical mechanical polishing",
+  "Materials and compositions",
+  "Slurry",
+  "Abrasive",
+  "Process conditions",
+  "PH",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 60407,
+ "completion_tokens": 29059,
+ "stage_seconds": {
+  "plan": 6.0,
+  "retrieve": 0.7,
+  "extract": 344.9,
+  "verify": 0.0,
+  "synthesize": 64.9
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_53e5a3944c77",
+   "publication_number": "US20250019568A1",
+   "passage_id": "US20250019568A1:[0149]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %.",
+   "quote": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %.",
+   "passage_text": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %."
+  },
+  {
+   "fact_id": "F_ed733629f9e2",
+   "publication_number": "US20250019567A1",
+   "passage_id": "US20250019567A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %",
+   "quote": "wherein the amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %",
+   "passage_text": "6. The chemical mechanical polishing composition of claim 1, wherein the amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %."
+  },
+  {
+   "fact_id": "F_b06f24072382",
+   "publication_number": "US20250019567A1",
+   "passage_id": "US20250019567A1:claim9",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm",
+   "quote": "wherein the bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm",
+   "passage_text": "9. The chemical mechanical polishing composition of claim 1, wherein the bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm."
+  },
+  {
+   "fact_id": "F_9c407648b90e",
+   "publication_number": "US20240417593A1",
+   "passage_id": "US20240417593A1:[0075]",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "The slurry composition for CMP may include a very small amount of an inorganic abrasive material, wherein a content of the inorganic abrasive material may be less than about 0.1 wt %, for example less than about 0.08 wt %, for example less than about 0.05 wt %, for example less than about 0.03 wt %, for example less than about 0.01 wt %, for example less than about 0.008 wt %, for example less than about 0.005 wt %, for example less than about 0.003 wt %, or for example less than about 0.0001 wt % based on a total amount of the slurry composition for CMP.",
+   "quote": "The slurry composition for CMP according to some embodiments may include a very small amount of an inorganic abrasive material, wherein a content of the inorganic abrasive material may be less than about 0.1 wt %, for example less than about 0.08 wt %, for example less than about 0.05 wt %, for example less than about 0.03 wt %, for example less than about 0.01 wt %, for example less than about 0.008 wt %, for example less than about 0.005 wt %, for example less than about 0.003 wt %, or for example less than about 0.0001 wt % based on a total amount of the slurry composition for CMP.",
+   "passage_text": "The slurry composition for CMP according to some embodiments may include a very small amount of an inorganic abrasive material, wherein a content of the inorganic abrasive material may be less than about 0.1 wt %, for example less than about 0.08 wt %, for example less than about 0.05 wt %, for example less than about 0.03 wt %, for example less than about 0.01 wt %, for example less than about 0.008 wt %, for example less than about 0.005 wt %, for example less than about 0.003 wt %, for example less than about 0.001 wt %, for example less than about 0.0008 wt %, for example less than about 0.0005 wt %, for example less than about 0.0003 wt %, or for example less than about 0.0001 wt % based on a total amount of the slurry composition for CMP. The slurry composition for CMP according to some embodiments may include a very small amount of the inorganic abrasive material and has a very excellent effect of reducing various defects (e.g., particulate defect, scratch, etc.) due to the inorganic abrasive material and compared with a conventional slurry composition for CMP, excellent selectivity of a metal, particularly, tungsten to oxide. Furthermore, there may be almost no possibility of various problems in terms of process/management caused by inorganic particles (e.g., quality deterioration due to agglomeration of the inorganic abrasive material particles, slurry filter replacement cost, clogging of wastewater pipelines, complexity of wastewater treatment process, etc.)"
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

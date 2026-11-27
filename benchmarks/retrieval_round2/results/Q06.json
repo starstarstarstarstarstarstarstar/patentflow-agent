@@ -1,0 +1,102 @@
+{
+ "id": "Q06",
+ "tech": "Battery anodes",
+ "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+ "cpc": [
+  "H01M",
+  "C01",
+  "C08"
+ ],
+ "run_id": "run_189d72e2f8d8",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 629.0,
+ "log_tail": "opped extracted item from US20240405286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the particles may compri...orous silicon particle.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:43:32,246 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='An electrolyte, comprisi...rbonate (FEC) or x/y>4.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:43:32,246 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the nonaqueous solvent c...ny combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:43:32,246 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the additive comprises e...ny combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 148,
+ "verification": {
+  "supported": 142,
+  "unsupported": 5,
+  "partial": 1
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 147,
+ "quote_accuracy": 0.993,
+ "report_facts": 142,
+ "unsupported_claims": 5,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Anode material",
+  "Structures and devices",
+  "Lithium-ion battery",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 54830,
+ "completion_tokens": 44198,
+ "stage_seconds": {
+  "plan": 6.2,
+  "retrieve": 0.8,
+  "extract": 599.7,
+  "verify": 0.0,
+  "synthesize": 21.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_8b0f4c0285e3",
+   "publication_number": "US20240413330A1",
+   "passage_id": "US20240413330A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "viscosity of the anode dispersion is in a range of about 1 cP to about 10,000 cP",
+   "quote": "viscosity of the anode dispersion is in a range of about 1 cP to about 10,000 cP",
+   "passage_text": "1. An anode dispersion, comprising: primary anode active particles (PAAPs) that each comprise silicon (Si) and carbon (C); functionalized pre-lithiation particles (FPLiPs) comprising lithium (Li); and a solvent composition in which the PAAPs and FPLiPs are dispersed; wherein: a mass ratio of the PAAPs to the FPLiPs is in a range of about 10:1 to about 200:1; each of the FPLiPs comprises a core and an outer protective coating around the core, the outer protective coating comprising an oligomeric dispersant and/or a polymeric dispersant; and a viscosity of the anode dispersion is in a range of about 1 cP to about 10,000 cP."
+  },
+  {
+   "fact_id": "F_40ce498a953b",
+   "publication_number": "US20240429391A1",
+   "passage_id": "US20240429391A1:[0150]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "OIPC composite ratio of 50 wt %",
+   "quote": "OIPC composite ratio of 50 wt %",
+   "passage_text": "The positive effect of preferred OIPC binders on charge/discharge rate capability and cycle life is demonstrated for a solid-state cell comprising that the OIPC/graphite composite anodes. In particular, the cell performance of solid-state cells comprising the OIPC/graphite composite anodes of the invention has been compared to a cell comprising a graphite anode (without OIPC) with a liquid electrolyte. The highest charge capacity ratio was measured for the graphite/OIPC composite anode with an OIPC composite ratio of 50 wt % (89.5%, 295.7 mAh/g at 2 C charge), which was almost the same charge capacity ratio as that of the graphite anode but using a liquid electrolyte (85.7%, 295.9 mAh/g at 2 C charge), i.e., not a solid-state cell format. For the system tested herein, it was found that more favorable lithium-ion conduction pathways were resolved for the preferred anodes with higher OIPC amounts or OIPC/Li salt composite amounts up to 50 wt % of the total electrode material. In some embodiments, the transport ion salt is not directly included in the electrode, but the cell can be designed with an excess of alkali (lithium) ions e.g., in the electrolyte or opposing electrode, such that on cycling, the lithium becomes incorporated within the electrode in the desired amounts. However, for the particular graphite electrode composition studied herein, an excess amount of OIPC composite binder (50 wt %+) caused fluctuations in long-term cyclability. Indeed, the most stable discharge capacity retention was obtained using the graphite composite anode with 30 wt % OIPC composite (102.7%, 257.4 mAh/g at the 100th cycle). Furthermore, the lithiation/delithiation process of the preferred solid-state graphite-[C2mpyr][FSI] composite anode of the invention was evaluated to be stable and reversible."
+  },
+  {
+   "fact_id": "F_90e6e902113a",
+   "publication_number": "US20240429391A1",
+   "passage_id": "US20240429391A1:[0168]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "solid-state graphite-[C2mpyr][FSI] composite anode with 15 wt % OIPC composite",
+   "quote": "solid-state graphite-[C2mpyr][FSI] composite anode with 15 wt % OIPC composite",
+   "passage_text": "Notably, the first Coulombic efficiency depends on the OIPC composite ratio inside a graphite anode. As the inside OIPC composite ratio increases from 0 to 30 wt %, the first Coulombic efficiency decreases, but a further increase in the OIPC composite ratio (to 50 wt %) improves the first Coulombic efficiency. As for the discharge capacity, while the graphite anode with the liquid electrolyte indicates 338.1 mAh/g at the third cycle, lower third discharge capacities are measured for the solid-state graphite-[C2mpyr][FSI] composite anodes, which depends on the OIPC composite ratio as well. The solid-state graphite-[C2mpyr][FSI] composite anode with 15 wt % OIPC composite shows the lowest third discharge capacity (161.8 mAh/g). In contrast, the highest third discharge capacity is found for the anode with 50 wt % OIPC composite (320.5 mAh/g). Dependency on the OIPC composite ratio inside a graphite anode can be explained as follows: Firstly, small additions of the OIPC composite into a graphite anode would generate disturbance layers between graphite particles. The layers are the OIPC composite grains that are separated from the bulk OIPC composite (in the anode and the PVdF fiber) and hamper Li+ diffusion from one graphite particle to another via the separated OIPC composite grains. Because the solid-state graphite anode without the OIPC composite shows a higher capacity than that with a small amount of the OIPC composite (15 wt %), it can be said that Li+ diffusion between graphite particles is more favorable than that through the two interfaces of graphite |[C2mpyr][FSI]+LiFSI (90:10 mol %)| graphite. Therefore, a small addition of the OIPC composite might impose unfavorable Li+ conduction paths on some graphite particles and make them inactive during cycling, decreasing the achievable capacity of the solid-state graphite-[C2mpyr][FSI] composite anode. Secondly, further addition of the OIPC composite would connect separated OIPC composite grains to the bulk one and, thus, reduces the amount of inactivated graphite particles. This effect appears as the improvement of the capacity after addition of the OIPC composite from 15 to 30 wt %. Thirdly, the discharge capacity improvement can be enhanced by an additional increase in the OIPC composite ratio from 30 to 50 wt %. Most of all graphite particles might be accessible with an extra amount of the OIPC composite inside the anode, where OIPC composite grains are connected well with each other and provide graphi"
+  },
+  {
+   "fact_id": "F_16c4620218db",
+   "publication_number": "US20250006890A1",
+   "passage_id": "US20250006890A1:claim1",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "Anode electrode composition comprises from about 0.5 to about 15% by weight of a conductive material.",
+   "quote": "from about 0.5 to about 15% by weight of a conductive material",
+   "passage_text": "1. An anode electrode composition comprising: from about 75 to about 90% by weight of an anode active material comprising a carbon-silicon composite having a BET surface area by N2 adsorption in a range from about 3 to about 75 m2/g; from about 2 to about 20% by weight of a binder material selected from the group consisting of styrene-butadiene rubber, acrylated styrene-butadiene rubber, acrylonitrile copolymer, acrylonitrile-butadiene rubber, nitrile butadiene rubber, acrylonitrile-styrene-butadiene copolymer, acryl rubber, butyl rubber, fluorine rubber, polytetrafluoroethylene, polyethylene, polypropylene, ethylene/propylene copolymers, polybutadiene, polyethylene oxide, chlorosulfonated polyethylene, polyvinylpyrrolidone, polyvinylpyridine, polyvinyl alcohol, polyvinyl acetate, polyepichlorohydrin, polyphosphazene, polyacrylonitrile, polystyrene, latex, acrylic resins, phenolic resins, epoxy resins, polyester, polyamide, polyether, polyimide, polycarboxylate, polycarboxylic acid, polyacrylic acid, lithiated polyacrylic acid, ammonia polyacrylic acid, polyacrylate, polymethacrylic acid, polymethacrylate, polyacrylamide, polyurethane, cyanoethylsucrose, fluorinated polymer, chlorinated polymer, a salt of alginic acid, polyvinylidene fluoride, poly(vinylidene fluoride)-hexafluoropropene, and combinations thereof; and from about 0.5 to about 15% by weight of a conductive material; wherein all percent by weight values are on a dry weight basis and are based on the total weight of the composition."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

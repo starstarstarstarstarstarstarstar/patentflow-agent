@@ -1,0 +1,103 @@
+{
+ "id": "Q03",
+ "tech": "Oxide semiconductors",
+ "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+ "cpc": [
+  "H01L",
+  "H10"
+ ],
+ "run_id": "run_0f6624b23841",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 246.3,
+ "log_tail": "xide, oxide semiconductor, sol-gel, spin coating, sputtering. Check relevance.\n  warning: US20250008720A1: available text does not mention thin film transistor, channel; kept because it matches ald, atomic layer deposition, channel layer, chemical vapor deposition, cvd, deposition, igzo, indium gallium zinc oxide. Check relevance.\n  warning: US20250038124A1: available text does not mention thin film transistor, channel; kept because it matches ald, atomic layer deposition, chemical vapor deposition, cvd, deposition, evaporation, igzo, oxide semiconductor, spin coating, sputtering. Check relevance.\n  warning: US20240387626A1: available text does not mention thin film transistor, channel; kept because it matches ald, atomic layer deposition, chemical vapor deposition, cvd, deposition, evaporation, igzo, indium gallium zinc oxide, sputtering. Check relevance.\n  documents: 10  facts: 80  verification: {'supported': 74, 'unsupported': 6}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0f6624b23841.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0f6624b23841.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0f6624b23841.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0f6624b23841.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_0f6624b23841_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_0f6624b23841\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 80,
+ "verification": {
+  "supported": 74,
+  "unsupported": 6
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 74,
+ "quote_accuracy": 0.925,
+ "report_facts": 74,
+ "unsupported_claims": 6,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Deposition",
+  "Processes and methods",
+  "Channel",
+  "Process conditions",
+  "IGZO",
+  "Metal oxide semiconductor",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 52543,
+ "completion_tokens": 16784,
+ "stage_seconds": {
+  "plan": 6.6,
+  "retrieve": 1.7,
+  "extract": 172.4,
+  "verify": 0.1,
+  "synthesize": 65.1
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_ea3bc661be7a",
+   "publication_number": "US20240414924A1",
+   "passage_id": "US20240414924A1:abs1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the capping layer includes one or more of CeOx, BeOx, InOx, GaOx, AlOx, SnOx, VOx, WOx, TiOx, ZrOx, NbOx, HfOx, SiOx, TaOx, a binary metal oxide based on any combination of the preceding metal oxides, or a ternary metal oxide based on any combination of the preceding metal oxides",
+   "quote": "wherein the capping layer includes one or more of CeOx, BeOx, InOx, GaOx, AlOx, SnOx, VOx, WOx, TiOx, ZrOx, NbOx, HfOx, SiOx, TaOx, a binary metal oxide based on any combination of the preceding metal oxides, or a ternary metal oxide based on any combination of the preceding metal oxides",
+   "passage_text": "Embodiments of the present disclosure provide a method including forming a gate electrode over a substrate, forming a ferroelectric layer over the gate electrode, forming a channel layer over the ferroelectric layer, forming a capping layer over the channel layer, wherein the capping layer includes one or more of CeOx, BeOx, InOx, GaOx, AlOx, SnOx, VOx, WOx, TiOx, ZrOx, NbOx, HfOx, SiOx, TaOx, a binary metal oxide based on any combination of the preceding metal oxides, or a ternary metal oxide based on any combination of the preceding metal oxides, annealing, after forming the capping layer, at a temperature less than 350\u00b0 C., forming a dielectric layer over the capping layer, and forming a source contact and a drain contact in the dielectric layer."
+  },
+  {
+   "fact_id": "F_af217383eb90",
+   "publication_number": "US20240389334A1",
+   "passage_id": "US20240389334A1:[0056]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The material of the semiconductor layer 132 may be formed by an acceptable deposition process such as ALD, CVD, PVD, or the like.",
+   "quote": "The material of the semiconductor layer 132 may be formed by an acceptable deposition process such as ALD, CVD, PVD, or the like.",
+   "passage_text": "In FIGS. 14A and 14B, a semiconductor layer 132 is conformally deposited in the openings 130 and on the topmost dielectric layers 106/word lines 114, the isolation regions 118, and the bit lines 120B/source lines 120S. The semiconductor layer 132 will be subsequently patterned to form semiconductor strips that include channel regions of the TFTs. The semiconductor layer 132 is formed of an acceptable material for providing channel regions for the TFTs, such as indium gallium zinc oxide (IGZO), indium tin oxide (ITO), indium gallium zinc tin oxide (IGZTO), zinc oxide (ZnO), polysilicon, amorphous silicon, or the like. The material of the semiconductor layer 132 may be formed by an acceptable deposition process such as ALD, CVD, PVD, or the like. In some embodiments, the semiconductor layer 132 is IGZTO deposited by ALD. The semiconductor layer 132 can have a thickness in the range of about 9 nm to about 11 nm."
+  },
+  {
+   "fact_id": "F_2797b9c0da03",
+   "publication_number": "US20240387169A1",
+   "passage_id": "US20240387169A1:[0041]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "feeding pulses lasted for about 0.3-10 seconds",
+   "quote": "feeding pulses lasted for about 0.3-10 seconds",
+   "passage_text": "FIG. 4 is a flow diagram of steps for forming the layer of the first metal oxide material in Process 220 in accordance with some embodiments of the disclosure. In some embodiments, using an atomic layer deposition (ALD) process as an example, and Process 220 includes performing sequential steps of: (i) step 222: supplying/feeding a first precursor including first elements (such as an indium precursor) from the first reactant source 108 into the inner space 103 of the deposition chamber 102; (ii) step 224: purging the inner space 103 of the deposition chamber 102 with a purge gas; and (iii) step 226: supplying/feeding an oxygen-containing gas (such as O2, O3 or H2O) from the third reactant source 112 into the inner space 103 of the deposition chamber 102; and (iv) step 228: purging the inner space 103 of the deposition chamber 102 with the purge gas. In some embodiments, step 226 further includes performing an energy treatment (such as a plasma treatment or a thermal process) while supplying the oxygen-containing gas, which provides energy for assisting the formation of the layer of the first metal oxide material. In some embodiments, when step 226 further includes performing a plasma treatment, the ALD process may be a plasma-enhance ALD (PEALD) process. In some embodiments, the first precursor comprises metal particles, such as indium particles. In some embodiments, for the ALD process, the flow rate of the feeding first precursor ranges from about 100 standard cubic centimeter (sccm) to about 1,000 sccm, the pressure of the deposition chamber 102 ranges from 0.01 to 20 torr, the reaction temperature is below 300\u00b0 C. and the power is below 200 watts, steps 222 and 226 are performed as feeding pulses lasted for about 0.3-10 seconds, and steps 224 and 228 are performed as purge pulses lasted for about 0.5-10 seconds. In some embodiments, for the PEALD process, the flow rate of the feeding first precursor ranges from about 100 sccm to about 5000 sccm, the pressure of the deposition chamber 102 ranges from 0.01 to 20 torr, the power is less than 200 watts, the reaction temperature is below 200\u00b0 C., steps 222 and 226 are performed as feeding pulses lasted for about 0.3-10 seconds, and steps 224 and 228 are performed as purge pulses lasted for about 0.5-10 seconds."
+  },
+  {
+   "fact_id": "F_56f97c1ed739",
+   "publication_number": "US20240387169A1",
+   "passage_id": "US20240387169A1:abs1",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "the crystalline metal oxide semiconductor film contains the first, second and third metal elements, wherein the second metal element and the third metal element are different and each being independently selected from Group 12 elements, Group 13 elements, and Group 15 elements",
+   "quote": "the crystalline metal oxide semiconductor film containing the first, second and third metal elements, wherein the second metal element and the third metal element are different and each being independently selected from Group 12 elements, Group 13 elements, and Group 15 elements",
+   "passage_text": "A method for forming a semiconductor device is provided. The method includes providing a substrate; supplying a first precursor including a first metal element; forming a first layer of a first metal oxide material containing the first metal element over the substrate, wherein the first metal element includes a Group 13 element; supplying a second precursor including a second metal element and a third metal element; forming a second layer of a second metal oxide material that contains the second metal element and the third metal element directly on the first layer to form a crystalline metal oxide semiconductor film containing the first, second and third metal elements, wherein the second metal element and the third metal element are different and each being independently selected from Group 12 elements, Group 13 elements, and Group 15 elements, and the second and third metal elements contained in the second metal oxide material are aligned with the first metal element contained in the first metal oxide material along a vertical crystalline axis direction to form the crystalline metal oxide semiconductor film; forming a source terminal and a drain terminal respectively on and in contact with the crystalline metal oxide semiconductor film; forming a dielectric layer over the substrate; and forming a gate layer on the dielectric layer."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

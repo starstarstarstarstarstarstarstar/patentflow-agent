@@ -1,0 +1,103 @@
+{
+ "id": "Q05",
+ "tech": "Solid electrolytes",
+ "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_9ed7c6400396",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 480.9,
+ "log_tail": "opped extracted item from US20240405296A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The polymer hybrid separ... a combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:30:52,142 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240387942A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the composite separator ...r a combination thereof', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:33:14,585 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405368A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The separator further co... a combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 03:33:14,585 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405368A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The lithium salt is sele...on group, x=0-1, y=1-4.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 152,
+ "verification": {
+  "supported": 107,
+  "unsupported": 43,
+  "partial": 2
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 134,
+ "quote_accuracy": 0.882,
+ "report_facts": 107,
+ "unsupported_claims": 43,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Solid electrolyte",
+  "Lithium battery",
+  "Properties and performance",
+  "Ionic conductivity",
+  "Structures and devices",
+  "Process conditions"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 58272,
+ "completion_tokens": 33641,
+ "stage_seconds": {
+  "plan": 7.6,
+  "retrieve": 0.9,
+  "extract": 409.2,
+  "verify": 0.0,
+  "synthesize": 62.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_0078923bb53b",
+   "publication_number": "US20240429435A1",
+   "passage_id": "US20240429435A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the composite particulates comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte",
+   "quote": "comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte",
+   "passage_text": "1. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are embedded or dispersed in or bonded by said polymer electrolyte, wherein said polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm and wherein said active material primary particles have a diameter or thickness from 1 nm to 20 \u03bcm and occupy a weight fraction from 5% to 98% based on the total weight of the composite particulate; (c) particles of an inorganic material having a diameter or thickness from 2 nm to 20 \u03bcm and occupying a weight fraction from 0% to 30% based on the total weight of the composite particulate; and (d) an electron-conducting additive having a weight fraction of 0% to 30% based on the total weight of the composite particulate."
+  },
+  {
+   "fact_id": "F_d7bee78c5e86",
+   "publication_number": "US20240405265A1",
+   "passage_id": "US20240405265A1:[0006]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "oxide-sulfide composite that included a mixture of lithium-stuffed garnet powder with lithium phosphorous sulfide (LPS) powder",
+   "quote": "oxide-sulfide composite that included a mixture of lithium-stuffed garnet powder with lithium phosphorous sulfide (LPS) powder",
+   "passage_text": "Some researchers have attempted to include more than one type of solid-state electrolyte in solid-state electrochemical cells. For example, some researchers prepared an oxide-sulfide composite of a lithium superionic conductor. See J. Mater. Chem. A, 2014,2, 4111-4116 DOI:10.1039/C3TA15223E, which reports an oxide-sulfide composite that included a mixture of lithium-stuffed garnet powder with lithium phosphorous sulfide (LPS) powder. See also http://ma.ecsdl.org/content/MA2016-01/2/264.abstract, which sets forth results of an electrochemical cell having a metallic Li anode, a solid oxide electrolyte (LLZO), and a composite cathode consisting of an 75Li2S:25P2S5 sulfide electrolyte and TiS2. See also Y. Kato, et al. DOI:10.1038/NENERGY.2016.30, which reports cycling data for an electrochemical cell having LiNbO3-coated LiCoO2 positive electrode active materials and certain sulfide solid-state electrolytes (Li9.6P3S12, Li10GeP2S12, Li9.54Si1.74P1.44S11.7Cl0.3). See also Suzuki, et al., Journal of Power Sources 359 (2017) 97-103, which sets forth a solid-state cell. These reported results suffer from a variety of deficiencies, including low capacity and capacity fade over time."
+  },
+  {
+   "fact_id": "F_1878a7ab5b61",
+   "publication_number": "US20240405368A1",
+   "passage_id": "US20240405368A1:claim7",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The ceramic is selected from aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof.",
+   "quote": "wherein said ceramic is selected from aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof",
+   "passage_text": "7. The hybrid separator of claim 1, wherein said ceramic is selected from aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof and the first thermally stable polymer comprises poly(ether imide), polyacrylonitrile, or aromatic polyamide."
+  },
+  {
+   "fact_id": "F_41b3f80354aa",
+   "publication_number": "US20240396077A1",
+   "passage_id": "US20240396077A1:[0045]",
+   "verifier": "partial",
+   "category": "performance",
+   "statement": "Li9.54Si1.74P1.44S11.7Cl0.3 has an ionic conductivity of 25 mS/cm",
+   "quote": "Li9.54Si1.74P1.44S11.7Cl0.3(25 mS/cm)",
+   "passage_text": "Examples, of sulfide-based solid electrolyte include Li2S\u2014P2S5 system, Li2S\u2014P2S5\u2014MOx system, Li2S\u2014P2S5\u2014MSx system, LGPS (Li10GeP2S12), thio-LISICON (Li3.25Ge0.25P0.75S4), Li3.4Si0.4P0.6S4, Li10GeP2S11.7O0.3, lithium argyrodite Li6PS5X (X=Cl, Br, or I), Li9.54Si1.74P1.44S11.7Cl0.3(25 mS/cm), Li9.6P3S12, Li7P3S11, Li9P3S9O3, Li10.35Ge1.35P1.65S12, Li10.35Si1.35P1.65S12, Li9.81Sn0.81P2.19S12, Li10(Si0.5Ge0.5)P2S12, Li10(Ge0.5Sn0.5)P2S12, Li10(Si0.5Sn0.5)P2S12, Li3.833Sn0.833As0.166S4, Lil-Li4SnS4, and/or Li4SnS4."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}
