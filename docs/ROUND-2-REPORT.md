@@ -204,6 +204,11 @@ push, and add it to `docs/HISTORY-SCRUB-PLAN.md` (new last section) because it m
 
 Repository visibility checked before the push: PRIVATE.
 
+Pushed: `git push origin portfolio-build`, a70361d..b9d6d07, no force, no other branch, no pull request.
+GitHub checks on b9d6d07 (run 45991751668, workflow `tests`): lint, unit 3.11, unit 3.12, unit 3.13, integration, web,
+images and e2e all success. The manual deploy workflow was not run. The commit that adds this paragraph was pushed
+after it (documentation only).
+
 ## 9. Never run in this round
 
 - No person read any new item. Every new "correct" or "wrong" is an AI reading or a script count.
