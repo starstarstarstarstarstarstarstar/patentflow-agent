@@ -18,6 +18,8 @@ FRONT_PAGES = [
     "docs/ARCHITECTURE.md",
     "docs/LIMITATIONS.md",
     "docs/BUILD-REPORT.md",
+    "docs/CASE-STUDY.md",
+    "docs/HISTORY-SCRUB-PLAN.md",
     "docs/evalbench/README.md",
     "docs/prooflayer/README.md",
     "docs/cloud/README.md",

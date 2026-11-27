@@ -49,6 +49,11 @@ Every number in these pages is one of three kinds, and the kind is always named:
 | The LLM support judge, against the same 72 labels | version 1: kappa 0.562, bar 0.70, **failed**. Version 2, scored once on 37 held-out items: kappa 0.898 (0.740 to 1.000), 0.783 on the 26 not AI-led (0.465 to 1.000), **passed**, a point estimate. Neither scores anything | expert, same limits |
 | Mean pooled Recall@10 over 12 questions: PatentFlow keyword 0.858, engine hybrid 0.897 | no engine retriever could be told apart from a PatentFlow one | provisional AI |
 | Required facts matched, of 50: PatentFlow's pipeline 15, the engine's plain pipeline 5, the engine's agent 9 | **the engine lost on recall**; it used 77 s and 263 s against 2,009 s | provisional AI, matcher not audited |
+| Round 2: on-topic documents over 16 questions, 1 week of applications against 11 weeks | 128 of 160 to 151 of 160; CMP 3 to 10, ceramics 4 to 9, **nanomaterials 8 to 7**; checker rate lower on 6 of 16 questions | counted by script (CPC prefix) |
+| Round 2: checker version 6 on a fresh sample of 40 held-back facts, scored once | correct released 6 of 34, wrong or partly right released 0 of 5; controls, papers and 47 of 72 unchanged | AI reading; controls by construction; expert |
+| Round 2: the checker on real model mistakes with the quote in the passage | overclaim caught 1 of 3; expert faults 4 of 5, correct passed 16 of 23 (AI-led labels out) | AI reading; expert, cells of 1 to 23 |
+| Round 2: judge version 2 on 200 constructed items | kappa 0.887 (0.828 to 0.939); never added to the 37 | by construction |
+| Round 2: claim parser on 16 unseen public file wrappers | parsed 16 of 16, amendment notes 83 of 83, **claim numbers continuous 8 of 16** | counted by script |
 
 The rows that say the most are the losses. The checker of the build (rules version 4) let a
 swapped name or a swapped unit through in a sentence-long statement, and the engine's own
@@ -60,6 +65,10 @@ checked on one half and scored once on the other
 ([docs/evalbench/CHECKER-V5.md](docs/evalbench/CHECKER-V5.md)). That figure shows the rule
 holds across papers. It does not show it catches the mistakes a real model makes, because one
 script planted every fault. The second loss was not fixed.
+
+Round 2 (2026-11-27) added the rows marked "Round 2". Each figure with its source, before and after, and
+everything still weak: [docs/CASE-STUDY.md](docs/CASE-STUDY.md). The art unit number is still in git history;
+the plan to remove it before anything goes public: [docs/HISTORY-SCRUB-PLAN.md](docs/HISTORY-SCRUB-PLAN.md).
 
 ## Run each in under ten minutes
 

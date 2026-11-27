@@ -127,10 +127,11 @@ Detail: [prooflayer/VERIFY.md](prooflayer/VERIFY.md), [prooflayer/EVAL.md](proof
 - 5 of 30 added conditions pass as supported, and 10 more pass as "partial".
 - 2 of 20 planted faults in the patent controls pass (con-E036, con-E037).
 - It holds back true statements. Recall for "supported" against the labeller is 40 of 50.
-- The word check is literal: "adding" and "Added" are different words to it.
-- The name and unit gap was closed in rules version 5 (above). **Nothing else in this list
-  was fixed**: added conditions, the two patent controls, recall and the literal word check
-  are as they were.
+- The word check is literal. Rules version 6 (round 2) folds -ing, -ed and a final e ("adding" and "Added"),
+  nothing more: other forms of a word are still different words to it.
+- The name and unit gap was closed in rules version 5 (above). Rules version 6 (round 2) released 6 of
+  34 correct held-back facts in a fresh sample (AI reading). **Nothing else in this list was fixed**:
+  added conditions, the two patent controls and recall against the labeller (40 of 50) are as they were.
 - The optional model judge beside the rules is off and was never run with a model.
 
 ## 6. The engine
@@ -236,3 +237,23 @@ tests and build, the containers, the 11 browser tests ([BUILD-REPORT.md](BUILD-R
 - The full check (with the containers) tested the commit before these front pages were written.
   The commit that holds the pages was then cloned the same way and passed its tests (1185 passed,
   7 skipped); the containers were not started a second time.
+
+## 12. Round 2 (2026-11-27)
+
+Every figure with its source: [CASE-STUDY.md](CASE-STUDY.md). The weak points, in short:
+
+- Retrieval: on-topic 151 of 160 is a CPC proxy, counted by script, one run per question. Q16 lost one on-topic
+  document; 6 of 16 questions have a lower checker rate after (Q05 89.2% to 70.4%); not studied.
+  [patentflow/RETRIEVAL-ROUND-2.md](patentflow/RETRIEVAL-ROUND-2.md).
+- Checker version 6: 28 of 34 correct fresh facts still held back; the fresh audit is one AI reading of 40; the bound
+  on wrong facts released (0 of 5) reaches 0.43. [../benchmarks/VERIFIER-V6.md](../benchmarks/VERIFIER-V6.md).
+- Real faults: overclaim caught 1 of 3, and not for its fault; expert cells of 1 to 23; the frame is the runs
+  version 6 was tuned on; expert and AI reader disagree on bare alloy lines.
+  [evalbench/REAL-FAULTS.md](evalbench/REAL-FAULTS.md).
+- Judge growth: the 200 constructed items are easy and the planting script mislabels 8 of them; the 162 real faults
+  never reached the model; the judge still scores nothing. [evalbench/JUDGE.md](evalbench/JUDGE.md) Part 3.
+- Parser on 16 unseen file wrappers: claim numbers continuous in only 8 of 16; double-bracket deletions not read
+  (32 claims); all picks filed on one day; no fix made.
+  [../benchmarks/prosecution/unseen-2/RESULTS.md](../benchmarks/prosecution/unseen-2/RESULTS.md).
+- History: the art unit number is in 92 of 108 commits and on two pushed branches; the tree is clean. Nothing was
+  rewritten. [HISTORY-SCRUB-PLAN.md](HISTORY-SCRUB-PLAN.md).
