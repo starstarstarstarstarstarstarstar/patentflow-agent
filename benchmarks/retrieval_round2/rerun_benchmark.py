@@ -2,6 +2,15 @@
 
     .venv/bin/python benchmarks/retrieval_round2/rerun_benchmark.py          # all questions without a result yet
     .venv/bin/python benchmarks/retrieval_round2/rerun_benchmark.py --only Q08
+    .venv/bin/python benchmarks/retrieval_round2/rerun_benchmark.py --out <new folder> --wait-gpu 45
+
+How long it takes: the 16 questions made 552,506 completion tokens, one request at a time. At the
+about 130 tokens a second seen on a free card that is about 71 minutes of generation alone, so
+a 60 minute limit is too short for this run. It also has to have the card: before the first
+question a fixed request is timed, and below `gpu_guard.FLOOR_TOK_S` the run does not start
+(exit code 3). Each result file records its speed and how much of the card others used.
+Load the model first, so the check does not make the server load it with its own defaults:
+    ~/.lmstudio/bin/lms load qwen/qwen3.5-9b --context-length 16384 --gpu max
 
 Why a wrapper and not `benchmarks/run_benchmark.py` itself: that script writes into
 `benchmarks/results/` and rebuilds `benchmarks/RESULTS.md`, and both hold the BEFORE run, which
@@ -35,10 +44,54 @@ ROUND2 = {
 }
 
 
+def _top(shares: dict[str, float]) -> str:
+    return ", ".join(f"{n} {v}%" for n, v in list(shares.items())[:3]) or "none seen"
+
+
+def check_gpu(guard, wait_min: float, allow_slow: bool) -> float | None:
+    """Time the fixed request before any question. None means: do not start."""
+    from patentflow.config import get_settings
+
+    s = get_settings()
+
+    def note(rate: float) -> None:
+        with guard.Watch(every_s=0.5) as watch:
+            time.sleep(4)
+        print(
+            f"[{time.strftime('%H:%M:%S')}] GPU check: {rate} tok/s, under "
+            f"{guard.FLOOR_TOK_S:.0f}. Other GPU users: {_top(watch.shares())}",
+            flush=True,
+        )
+
+    ok, rate = guard.wait_for_speed(
+        lambda: guard.probe_tok_s(s.llm_base_url, s.llm_model),
+        guard.FLOOR_TOK_S,
+        wait_min * 60,
+        every_s=180,  # each check loads the card for a while, so not often
+        note=note,
+    )
+    if ok:
+        print(f"[{time.strftime('%H:%M:%S')}] GPU check passed: {rate} tok/s", flush=True)
+        return rate
+    if allow_slow:
+        print("GPU check failed; running anyway (--allow-slow-gpu)", flush=True)
+        return rate
+    print(
+        "GPU_BUSY: not starting. Close what is using the card, or pass --allow-slow-gpu.",
+        flush=True,
+    )
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--timeout", type=int, default=1800)
+    ap.add_argument("--out", type=Path, default=OUT, help="folder for the result files")
+    ap.add_argument("--wait-gpu", type=float, default=0, help="minutes to wait for a free card")
+    ap.add_argument(
+        "--allow-slow-gpu", action="store_true", help="run anyway; results are marked slow"
+    )
     a = ap.parse_args()
     # Set before importing anything from patentflow: settings are read once and cached, and
     # `measure` reads the run back through the same settings (same run database).
@@ -46,19 +99,49 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "benchmarks"))
     import run_benchmark as rb
 
+    sys.path.insert(0, str(HERE))
+    import gpu_guard
+
     rb.ENV = {**rb.ENV, **ROUND2}  # run_query passes rb.ENV to each `patentflow run` process
-    OUT.mkdir(parents=True, exist_ok=True)
+    out_dir = a.out.resolve()
+    todo = []
     for q in json.loads((ROOT / "benchmarks/queries.json").read_text()):
-        out = OUT / f"{q['id']}.json"
+        out = out_dir / f"{q['id']}.json"
         if (a.only and q["id"] not in a.only) or (not a.only and out.exists()):
             continue
+        todo.append((q, out))
+    if not todo:
+        print("nothing to run: every result file is already there\nRERUN_DONE", flush=True)
+        return 0
+    probe_rate = check_gpu(gpu_guard, a.wait_gpu, a.allow_slow_gpu)
+    if probe_rate is None:
+        return 3
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for q, out in todo:
         print(f"[{time.strftime('%H:%M:%S')}] {q['id']} {q['question']}", flush=True)
-        res = rb.measure(q, rb.run_query(q, a.timeout))
+        with gpu_guard.Watch() as watch:
+            base = rb.run_query(q, a.timeout)
+        res = rb.measure(q, base)
         res["settings"] = rb.ENV
+        rate = gpu_guard.effective_tok_s(res)
+        shares = watch.shares()
+        # Names of the other programs go to the log only: result files may be committed.
+        res["gpu"] = {
+            "probe_tok_s_before_run": probe_rate,
+            "effective_tok_s": rate,
+            "slow": rate is not None and rate < gpu_guard.FLOOR_TOK_S,
+            "other_processes_shader_pct": round(sum(shares.values()), 1) if watch.samples else None,
+            "samples": watch.samples,
+        }
         out.write_text(json.dumps(res, indent=1, default=str))
         print(
             f"  -> {res['status']} {res['wall_s']}s facts={res.get('facts')} "
             f"verif={res.get('verification')} on_class={res.get('documents_on_class')}/{res.get('documents')}",
+            flush=True,
+        )
+        print(
+            f"  -> {rate} tok/s{' SLOW' if res['gpu']['slow'] else ''}; "
+            f"other GPU users: {_top(shares)}",
             flush=True,
         )
     print("RERUN_DONE", flush=True)

@@ -97,7 +97,22 @@ All 16 questions, each compared with the same question BEFORE:
 - Worse on the version 5 rate, 6 of 16 questions: Q05 solid electrolytes 89.2% to 70.4% (43 of 152 unsupported),
   Q16 nanomaterials 94.9% to 83.0% (35 unsupported), Q04 cathodes 87.1% to 81.9% (38), Q12 polymers 94.7% to
   88.5% (25), Q15 electrocatalysis 99.1% to 94.1%, Q01 90.7% to 89.5%. Why they fell was not studied.
-- Time: 7,894 s for the 16 live runs against 4,485 s before (1.8 times). Not studied either.
+- Time: 7,894 s for the 16 live runs against 4,485 s before (1.8 times). Studied on 2026-11-27:
+  - Stage totals, before and after: extract 3,678.8 s and 6,660.2 s; synthesize 613.1 s and 1,086.5 s; plan 71.4 s
+    and 117.4 s; retrieve 114.9 s and 21.4 s. The new 11.93 GB index is not the cause.
+  - The model made 5.8% more completion tokens (552,506 against 521,966), and made them more slowly: 71.3 against
+    121.6 tokens a second (completion tokens over extract plus synthesize time). The server log for the rerun shows
+    313 calls one after another, none overlapping, and 70 to 76 tokens a second on the long ones.
+  - A live run of Q01 took 243 s (rerun 236 s, before 115 s). Its first calls ran at 108 to 132 tokens a second and
+    its later ones at 58 to 67, while a game shared the graphics card. The same fixed request, repeated, ran at 69 to
+    79 with and without the JSON grammar, with the game taking 24% to 47% of shader time. So the grammar is not the
+    difference, and sharing the card is enough to cause a slowdown of this size. Which program, if any, shared the
+    card during the rerun was not recorded, so the cause of that particular run is not proven.
+  - Even on a free card the run is longer than 60 minutes: 552,506 tokens at 130 a second is about 71 minutes.
+  - Change: `rerun_benchmark.py` now times a fixed request first, does not start below 100 tokens a second, and
+    records each question's speed and the other programs' share of the card (`gpu_guard.py`). This makes a slow
+    run visible; it does not make generation faster, and what is sent to the model is unchanged. No full rerun has
+    been made with it yet.
 - Each question ran once, temperature 0. The model writes a new plan, so the live after differs from the
   replay by plan as well as by corpus.
 
