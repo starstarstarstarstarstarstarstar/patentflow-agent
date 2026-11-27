@@ -11,7 +11,7 @@ How each figure was measured is named beside it:
 
 ## 1. Retrieval: more USPTO weeks, 16-question benchmark rerun
 
-What changed: 11 more weeks of published applications (ipa241121 to ipa250130, 89,880 applications) were indexed into a
+What changed: 10 more weeks of published applications were added, 11 in total (ipa241121 to ipa250130, 89,880 applications), indexed into a
 new file `var/bulk_index_r2.sqlite3` (11.93 GB) with the existing downloader. The old index was left alone. The
 16 questions were run again live with the local model qwen3.5-9b, engine off, the same as the BEFORE runs.
 
@@ -195,11 +195,11 @@ disk figure, the replay figures, the run times.
 | `evalbench.denylist --history` | findings: 2, both in the one old commit of section 5, by design |
 | front-end tests | not run: nothing under `cloud/web` changed since the last push |
 
-Secret scan of the 19 commits not yet on origin (104 files, 18,020 added lines): no secret-shaped file name; 0 token
+Secret scan of the 19 commits not yet on origin (104 files, 17,904 added lines): no secret-shaped file name; 0 token
 shapes (GitHub, OpenAI style, AWS, Slack, private key blocks, Google, JWT, Hugging Face); the ODP key value 0 times in
 lines and messages; the owner's email address 0 times in lines; no `password=`-style value.
-One finding: every commit's AUTHOR field holds the git `user.email`, a personal address. It is already on 86 commits on
-`origin/portfolio-build` and 7 on `origin/main`, so the push adds no new exposure to a private repository. Decision:
+One finding: every commit's AUTHOR field holds the git `user.email`, a personal address. At the time of the scan it was already on 86 commits on
+`origin/portfolio-build` and 7 on `origin/main` (the pushed branch had 107 commits carrying it before this correction), so the push adds no new exposure to a private repository. Decision:
 push, and add it to `docs/HISTORY-SCRUB-PLAN.md` (new last section) because it matters before anything goes public.
 
 Repository visibility checked before the push: PRIVATE.
