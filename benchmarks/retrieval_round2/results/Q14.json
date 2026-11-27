@@ -1,0 +1,106 @@
+{
+ "id": "Q14",
+ "tech": "OLED",
+ "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+ "cpc": [
+  "H10K",
+  "C09K",
+  "C07"
+ ],
+ "run_id": "run_d78047213821",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 742.7,
+ "log_tail": "https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 04:53:09,486 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-27 04:54:33,947 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-27 04:54:33,947 WARNING patentflow.pipeline.orchestrator: extract batch of 15 passages from US20240383925A1 failed (output); splitting\n2026-11-27 04:55:48,434 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240383925A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The OLED may exhibit the...er types defined above.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 04:55:48,434 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240383925A1: 2 validation errors for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The organic molecule com...enzo-fused ring system.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\nquote\n  String should have at most 2000 characters [type=string_too_long, input_value='1. An organic molecule, ...enzo-fused ring system.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 208,
+ "verification": {
+  "supported": 194,
+  "unsupported": 14
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 195,
+ "quote_accuracy": 0.938,
+ "report_facts": 194,
+ "unsupported_claims": 14,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Emissive layer",
+  "Structures and devices",
+  "Properties and performance",
+  "Charge injection layer",
+  "Electron transport layer",
+  "Cathode material",
+  "Process conditions",
+  "Hole transport layer",
+  "Processes and methods"
+ ],
+ "llm_calls": 24,
+ "prompt_tokens": 79797,
+ "completion_tokens": 52243,
+ "stage_seconds": {
+  "plan": 9.4,
+  "retrieve": 2.1,
+  "extract": 634.4,
+  "verify": 0.0,
+  "synthesize": 96.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_6a70bcac3266",
+   "publication_number": "US20250008764A1",
+   "passage_id": "US20250008764A1:[0062]",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "Cathode 160 is a compound cathode having a first conductive layer 162 and a second conductive layer 164.",
+   "quote": "Cathode 160 is a compound cathode having a first conductive layer 162 and a second conductive layer 164.",
+   "passage_text": "FIG. 1 shows an organic light emitting device 100. The figures are not necessarily drawn to scale. Device 100 may include a substrate 110, an anode 115, a hole injection layer 120, a hole transport layer 125, an electron blocking layer 130, an emissive layer 135, a hole blocking layer 140, an electron transport layer 145, an electron injection layer 150, a protective layer 155, a cathode 160, and a barrier layer 170. Cathode 160 is a compound cathode having a first conductive layer 162 and a second conductive layer 164. Device 100 may be fabricated by depositing the layers described, in order. The properties and functions of these various layers, as well as example materials, are described in more detail in U.S. Pat. No. 7,279,704 at cols. 6-10, which are incorporated by reference."
+  },
+  {
+   "fact_id": "F_1a42ed1730c9",
+   "publication_number": "US20250024696A1",
+   "passage_id": "US20250024696A1:claim9",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "At least one sub-pixel has an emissive layer with a different thickness.",
+   "quote": "9. The device of claim 1, wherein at least one sub-pixel that is selected from a group consisting of: the plurality of sub-pixels having the first configuration, and the plurality of sub-pixels having the second configuration has an emissive layer with a different thickness.",
+   "passage_text": "9. The device of claim 1, wherein at least one sub-pixel that is selected from a group consisting of: the plurality of sub-pixels having the first configuration, and the plurality of sub-pixels having the second configuration has an emissive layer with a different thickness."
+  },
+  {
+   "fact_id": "F_b48fdd81c6f0",
+   "publication_number": "US20250031514A1",
+   "passage_id": "US20250031514A1:[0147]",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "the organic layer includes at least a light emitting layer.",
+   "quote": "the organic layer includes at least a light emitting layer.",
+   "passage_text": "In some embodiments, the organic photoluminescent device comprises at least one light emitting layer. In some embodiments, the organic electroluminescent device includes at least an anode, a cathode, and an organic layer between the anode and the cathode. In some embodiments, the organic layer includes at least a light emitting layer. In some embodiments, the organic layer includes only a light emitting layer. In some embodiments, the organic layer includes one or more organic layers in addition to the light emitting layer. Examples of the organic layer include a hole transporting layer, a hole injection layer, an electron barrier layer, a hole barrier layer, an electron injection layer, an electron transporting layer and an exciton barrier layer. In some embodiments, the hole transporting layer can be a hole injection and transporting layer having a hole injection function, and the electron transporting layer can be an electron injection and transporting layer having an electron injection function."
+  },
+  {
+   "fact_id": "F_c365360bb250",
+   "publication_number": "US20240431130A1",
+   "passage_id": "US20240431130A1:claim7",
+   "verifier": "unsupported",
+   "category": "structure",
+   "statement": "The electron-transport layer is in contact with the light-emitting layer.",
+   "quote": "the electron-transport layer is in contact with the light-emitting layer",
+   "passage_text": "7. The light-emitting element according to claim 1, further comprising: a hole-transport layer in contact with the light-emitting layer, wherein the hole-transport layer comprises a second material, and wherein a LUMO level of the second material is higher than the LUMO level of the host material."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

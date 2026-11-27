@@ -1,0 +1,105 @@
+{
+ "id": "Q16",
+ "tech": "Nanomaterials",
+ "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+ "cpc": [
+  "C01B",
+  "B82",
+  "C08K",
+  "H01M"
+ ],
+ "run_id": "run_1ba100125052",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 494.2,
+ "log_tail": " it matches arc discharge, carbon nanotube, chemical vapor deposition, laser ablation, multi-walled carbon nanotube, reduction, single-walled carbon nanotube. Check relevance.\n  warning: US20250002351A1: available text does not mention carbon nanotube, graphene; kept because it matches carbon nanotube, multi-walled carbon nanotube, nanotube dispersion, reduction, single-walled carbon nanotube. Check relevance.\n  warning: US20240400393A1: available text does not mention carbon nanotube, graphene; kept because it matches carbon nanotube, multi-walled carbon nanotube, nanotube dispersion, reduction, single-walled carbon nanotube. Check relevance.\n  warning: US20250031349A1: available text does not mention carbon nanotube, graphene; kept because it matches carbon nanotube, chemical vapor deposition, nanotube growth, reduction. Check relevance.\n  documents: 10  facts: 212  verification: {'supported': 176, 'unsupported': 35, 'partial': 1}\n  model calls: 18  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1ba100125052.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1ba100125052.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1ba100125052.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1ba100125052.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1ba100125052_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_1ba100125052\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 7,
+ "retrieval_precision": 0.7,
+ "facts": 212,
+ "verification": {
+  "supported": 176,
+  "unsupported": 35,
+  "partial": 1
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 185,
+ "quote_accuracy": 0.873,
+ "report_facts": 176,
+ "unsupported_claims": 35,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Carbon nanotube",
+  "Materials and compositions",
+  "Process conditions",
+  "Processes and methods",
+  "Graphene",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 49075,
+ "completion_tokens": 34858,
+ "stage_seconds": {
+  "plan": 6.5,
+  "retrieve": 2.0,
+  "extract": 399.4,
+  "verify": 0.0,
+  "synthesize": 85.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_7f3cc389f50d",
+   "publication_number": "US20240382924A1",
+   "passage_id": "US20240382924A1:[0066]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "the temperature of the CVD reactor was heated to 1,400\u00b0 C.",
+   "quote": "the temperature of the CVD reactor was heated to 1,400\u00b0 C.",
+   "passage_text": "Carbon nanotubes were obtained in the same manner as in Example 1, except that the mixture having a FeS content of 20 wt % was used as the catalyst raw material, the temperature of the CVD reactor was heated to 1,400\u00b0 C., and the methane gas was injected into the CVD reactor at a flow rate of 3 lpm and the hydrogen gas at a flow rate of 9.5 lpm."
+  },
+  {
+   "fact_id": "F_32b83e8083f6",
+   "publication_number": "US20250024692A1",
+   "passage_id": "US20250024692A1:claim6",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "the adsorption layer contains a compound that does not have an anionic group",
+   "quote": "the adsorption layer contains a compound that does not have an anionic group",
+   "passage_text": "6. The semiconductor element according to claim 1, further comprising an adsorption layer that is disposed between the semiconductor layer and the gate insulating layer and is in contact with the semiconductor layer and the gate insulating layer, wherein the adsorption layer contains a compound that does not have an anionic group."
+  },
+  {
+   "fact_id": "F_cb5e5dd3faf3",
+   "publication_number": "US20250002349A1",
+   "passage_id": "US20250002349A1:abs1",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The production method of the present disclosure can make the synthesized carbon nanotubes have high crystallinity.",
+   "quote": "The production method of the present disclosure can make the synthesized carbon nanotubes have high crystallinity",
+   "passage_text": "A method for synthesizing carbon nanotubes using a nanoparticle catalyst prepared by vaporizing a catalyst raw material using plasma and then condensing the vaporized catalyst raw material is disclosed. The production method of the present disclosure can make the synthesized carbon nanotubes have high crystallinity; and facilitate their mass synthesis."
+  },
+  {
+   "fact_id": "F_11913c964d26",
+   "publication_number": "US20250024692A1",
+   "passage_id": "US20250024692A1:[0063]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "The temperature of the atmosphere is more preferably 220\u00b0 C. or less",
+   "quote": "The temperature of the atmosphere is more preferably 220\u00b0 C. or less",
+   "passage_text": "The semiconductor layer 5\u2032 is formed by performing drying treatment on the coating film 15 cleaned as described above to volatilize the dispersion medium. The drying treatment is performed by, for example, placing the stack in an atmosphere set at a predetermined temperature. The temperature of the atmosphere is preferably 50\u00b0 C. or more, more preferably 80\u00b0 C. or more, even more preferably 100\u00b0 C. or more, and preferably 250\u00b0 C. or less, more preferably 220\u00b0 C. or less, and even more preferably 200\u00b0 C. or less. The drying time is preferably 5 minute or more, more preferably 10 minutes or more, even more preferably 20 minutes or more, and further more preferably 30 minutes or more, and preferably 240 minutes or less, more preferably 180 minutes or less, even more preferably 120 minutes or less, and further preferably 90 minutes or less."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

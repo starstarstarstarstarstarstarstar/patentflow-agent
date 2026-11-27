@@ -1,0 +1,108 @@
+{
+ "id": "Q13",
+ "tech": "Photovoltaics",
+ "question": "What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?",
+ "cpc": [
+  "H10K",
+  "H10F",
+  "H01L",
+  "H02S"
+ ],
+ "run_id": "run_f86f2633e466",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 689.2,
+ "log_tail": ": dropped extracted item from US20250008754A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The electron transport l... atoms (C70 fullerene).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 04:35:42,356 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250008754A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The perovskite layer com...<y\u22641, and 0.75\u2264z<1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 04:35:42,356 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250008754A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A fabrication method of ...n the perovskite layer.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 04:41:27,302 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250040257A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The removal caused by et...asing etching duration.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 274,
+ "verification": {
+  "supported": 260,
+  "unsupported": 13,
+  "partial": 1
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 263,
+ "quote_accuracy": 0.96,
+ "report_facts": 260,
+ "unsupported_claims": 13,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Layer",
+  "Fabrication",
+  "Perovskite solar cell",
+  "Materials and compositions",
+  "Processes and methods",
+  "Structures and devices",
+  "Process conditions",
+  "Material",
+  "Properties and performance",
+  "Silicon solar cell"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 75139,
+ "completion_tokens": 48333,
+ "stage_seconds": {
+  "plan": 8.1,
+  "retrieve": 1.8,
+  "extract": 587.6,
+  "verify": 0.1,
+  "synthesize": 91.1
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_5386be33096e",
+   "publication_number": "US20250040257A1",
+   "passage_id": "US20250040257A1:[0040]",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "A conductive recombination layer 14 is generally arranged between the solar cell structures 10 and 12.",
+   "quote": "A conductive recombination layer 14 is generally arranged between the solar cell structures 10 and 12.",
+   "passage_text": "FIG. 1 shows in a purely schematic way an example of a tandem solar cell concept to which examples of the present disclosure are applicable. FIG. 1 shows a cross-section of a tandem solar cell with a lower solar cell structure 10, which is usually also referred to as a bottom cell, and an upper solar cell structure 12, which is usually also referred to as a top cell. In examples, the lower solar cell structure 10 is a solar cell based on crystalline silicon (c-Si). In examples, the upper solar cell structure 12 disposed above the lower solar cell structure 10 is a perovskite solar cell deposited using, for example, vapor-based or solution-based coating or deposition processes as described above. In further examples, further solar cell structures (not shown) may be arranged below and/or above the solar cell structures 10, 12. The lower solar cell structure 10 has a hole transport layer 22, which is p-doped, and an electron transport layer 24, which is n-doped. The upper solar cell structure 12 has a hole transport layer 26, which is p-doped, and an electron transport layer 28, which is n-doped. A conductive recombination layer 14 is generally arranged between the solar cell structures 10 and 12. First connection electrodes 18 are formed on the bottom side of the lower solar cell structure 10 and second connection electrodes 20 are formed on the top side of the upper solar cell structure 12. This tandem solar cell concept is purely exemplary, wherein, for example, the arrangement of the individual layers (n and p) can also be reversed, and wherein, for example, a recombination layer can be omitted and instead the top cell and bottom cell are contacted separately and on both sides."
+  },
+  {
+   "fact_id": "F_e53838253125",
+   "publication_number": "US20250024751A1",
+   "passage_id": "US20250024751A1:[0030]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "A mixture of perovskite solution (1.5 M) composed of mixed cations (Pb, Cs, FA, and MA) was dissolved in a mixed solvent (dimethylformamide (DMF)/dimethylsulfoxide (DMSO) with 4/1 ratio).",
+   "quote": "A mixture of perovskite solution (1.5 M) composed of mixed cations (Pb, Cs, FA, and MA) was dissolved in a mixed solvent (dimethylformamide (DMF)/dimethylsulfoxide (DMSO) with 4/1 ratio)",
+   "passage_text": "A method for making the solar cell 100 is now discussed with regard to FIG. 2. In step 200, the ITO layer 104 was deposited on the glass substrate 102. The ITO/glass was sequentially cleaned with acetone and IPA for 15 min, respectively. Before use, the ITO/glass substrates were cleaned with ultraviolet ozone for 15 min. Then, in step 202, the ITO/glass substrates were spin-coated with a thin layer 106 of a self-assembled monolayer (SAM) 2PACz at 5,000 r.p.m. for 30 s followed by a step 204 of annealing at 100\u00b0 C. for 10 min (0.5-1.0 mg/mL in Ethanol). A mixture of perovskite solution (1.5 M) composed of mixed cations (Pb, Cs, FA, and MA) was dissolved in a mixed solvent (dimethylformamide (DMF)/dimethylsulfoxide (DMSO) with 4/1 ratio) in step 206, according to a formula of Cs0.03(FA0.90MA0.10)0.97PbI3. A two-step spin-coating procedure with 2,000 r.p.m. for 40 s and 6,000 r.p.m. for 10 s was adopted to prepare the 3D perovskite film 110. Anisole (300 \u03bcl) was dropped on the spinning substrate during the last 10 s of the second spin-coating step. Subsequently, the sample was annealed in step 208 at 100\u00b0 C. for 30 to 60 min. After cooling down, the 2DP passivation by solution post-treatment was carried in step 210. Olaylammonium iodide (OLAI) molecules 300 (see FIGS. 1 and 3) were dissolved in chloroform with concentrations ranging from 0.5 to 2.5 mg/mL. Then, this 2D ligand solution (100 \u03bcmL) including the OLAI molecules 300 was spin-coated onto the as-prepared 3D perovskite film 110 at 5,000 r.p.m. for 25 s, to form the 2DPP layer 112. The inventors found that the \u2014NH3 group of the OLAI molecule interacts with the Pb and I atoms of the perovskite material of the layer 110 and that the binding energy is about \u22121.55 eV. Then the treated perovskite films 110 developed the 2DPP layer 112 and this layer 112 was annealed in step 212 at 100\u00b0 C. for 10 min to obtain 2DPP-TA-based samples, i.e., 2D perovskite layers that have n=1. An additional or alternate step 214 may be performed at room temperature to obtain the 2DPP-RT-based samples, and thus these samples were the stored overnight at room temperature. The room temperature is defined in this application as being any temperature between 35 and 15\u00b0 C. In one embodiment, the room temperature is defined to be 25\u00b0 C.+/\u221210%. This step (room temperature annealing instead of TA annealing) is used to obtain values of n equal to or larger than 2 and also to obtain plural sub-layers of the 2D perovskite material forming "
+  },
+  {
+   "fact_id": "F_edd27a7ab685",
+   "publication_number": "US20250008830A1",
+   "passage_id": "US20250008830A1:[0203]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "Form lead iodide and cesium bromide on the electron transport layer by using the vacuum evaporation process",
+   "quote": "Form lead iodide and cesium bromide on the electron transport layer by using the vacuum evaporation process",
+   "passage_text": "A method for manufacturing a perovskite-n-type-silicon-based laminated solar cell provided in an embodiment of this application specifically includes the following steps: Step 1: Provide a commercial-grade n-type silicon wafer with a resistivity of 3 \u03a9\u00b7cm, a thickness of 180 \u03bcm, and a textured size of 4 \u03bcm; and sequentially perform texturizing and cleaning on the silicon wafer, to form an n-type monocrystalline silicon substrate having a textured structure. Step 2: Deposit intrinsic amorphous silicon passivation layers (thickness: 5 nm) on two sides of the n-type monocrystalline silicon substrate by using a PECVD device, to form a first passivation layer located on a front side of the n-type monocrystalline silicon substrate, and a second passivation layer located on a back side of the n-type monocrystalline silicon substrate. Step 3: Deposit an n-type phosphorus-doped (doping concentration: 1020 cm\u22123) amorphous silicon layer (thickness: 10 nm) on the first passivation layer by using the PECVD device, to form a front-side emitter electrode. Step 4: Deposit a p-type boron-doped (doping concentration: 1019 cm\u22123) amorphous silicon layer (thickness: 10 nm) on the second passivation layer by using the PECVD device, to form a back-field structure. Step 5: Prepare a first transparent conductive layer (thickness: 100 nm) with a material of ITO on the p-type amorphous silicon layer by using a magnetron sputtering process. Step 6: Sequentially deposit an n-type doped microcrystalline silicon layer and a p-type doped microcrystalline silicon layer on the n-type amorphous silicon layer by using the PECVD device, to form a tunneling composite layer (thickness: 8 nm). Step 7: Prepare an electron transport layer (thickness: 15 nm) with a material of C60 on the tunneling composite layer by using a vacuum evaporation process, where an evaporation rate is 0.2 A/s. Step 8: Form lead iodide and cesium bromide on the electron transport layer by using the vacuum evaporation process, where a rate of cesium bromide (CsBr) is 0.2 A/s, a rate of lead iodide (PbI2) is 10 A/s, and a total thickness is 1000 nm; configure a mixed solution of FAI and FABr, where a molar concentration ratio of FAI to FABr is 3:1, and a solvent is ethanol or isopropanol; take 90 \u03bcL of the mixed solution of FAI and FABr, spin-coat it on lead iodide and cesium bromide layers, and perform reaction; and then perform annealing on the first perovskite layer at 200\u00b0 C. for 5 min, to form a first perovskite layer"
+  },
+  {
+   "fact_id": "F_6a3cd5bd1179",
+   "publication_number": "US20250008754A1",
+   "passage_id": "US20250008754A1:[0112]",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "The transparent electrically-conductive oxide can include 90 wt % to 100 wt % of ITO, FTO, or AZO.",
+   "quote": "The transparent electrically-conductive oxide can include 90 wt % to 100 wt % of ITO, FTO, or AZO.",
+   "passage_text": "In the present application, the substrate may be a transparent or translucent electrically-conductive material. For example, the substrate is obtained by producing a transparent electrically-conductive oxide on a transparent glass. The transparent electrically-conductive oxide is selected from the group consisting of an indium tin oxide (ITO), a zinc oxide, a doped tin oxide, and a doped zinc oxide, such as ITO, a fluorine-doped tin oxide (FTO), or an aluminum-doped tin oxide (AZO), etc, and preferably ITO. The transparent electrically-conductive oxide can include 90 wt % to 100 wt % of ITO, FTO, or AZO, and in some cases, the transparent electrically-conductive oxide can be composed primarily of ITO, FTO, or AZO. Typically, a thickness of the transparent electrically-conductive oxide is 50 nm to 600 nm, such as 100 nm, 200 nm, 30) nm, 400 nm, or 500 nm. The transparent electrically-conductive oxide can be used to form a bottom electrode layer of a perovskite solar cell. Thus, a glass with an ITO layer can be the substrate."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

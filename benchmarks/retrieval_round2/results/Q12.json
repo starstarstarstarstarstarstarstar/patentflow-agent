@@ -1,0 +1,105 @@
+{
+ "id": "Q12",
+ "tech": "Polymers",
+ "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+ "cpc": [
+  "C08",
+  "C09D",
+  "B32B"
+ ],
+ "run_id": "run_b156c0f17cd7",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 488.1,
+ "log_tail": "ng: US20250011559A1: available text does not mention film, coating; kept because it matches curing agent, polymer coating, thermoplastic, thermoset. Check relevance.\n  warning: US20250001725A1: available text does not mention film, coating; kept because it matches crosslinking, curing agent, drying, resin composition, thermoplastic. Check relevance.\n  warning: US20240425707A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 218  verification: {'supported': 193, 'unsupported': 25}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b156c0f17cd7.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b156c0f17cd7.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b156c0f17cd7.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b156c0f17cd7.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_b156c0f17cd7_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_b156c0f17cd7\n2026-11-27 04:32:25,344 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240425707A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The base article/substra...afluoroethylene (PTFE).', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 218,
+ "verification": {
+  "supported": 193,
+  "unsupported": 25
+ },
+ "verifier_version": 5,
+ "quote_in_cited_passage": 197,
+ "quote_accuracy": 0.904,
+ "report_facts": 193,
+ "unsupported_claims": 25,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Film",
+  "Polymer resin composition",
+  "Processes and methods",
+  "Properties and performance",
+  "Curing conditions",
+  "Process conditions",
+  "Coating",
+  "Structures and devices"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 52876,
+ "completion_tokens": 34521,
+ "stage_seconds": {
+  "plan": 6.8,
+  "retrieve": 1.5,
+  "extract": 405.8,
+  "verify": 0.0,
+  "synthesize": 73.4
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_685f68fab1cc",
+   "publication_number": "US20250026957A1",
+   "passage_id": "US20250026957A1:[0005]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "a content of the inorganic filler is 20 to 80 parts by mass with respect to 100 parts by mass of the styrene-based polymer",
+   "quote": "a content of the inorganic filler is 20 to 80 parts by mass with respect to 100 parts by mass of the styrene-based polymer",
+   "passage_text": "As a resin composition for following and adhering to a circuit board in the related art, for example, JP2019-199612A discloses a resin composition including a styrene-based polymer, an inorganic filler, and a curing agent, in which the styrene-based polymer is an acid-modified styrene-based polymer having a carboxyl group, the inorganic filler is silica and/or aluminum hydroxide, a particle diameter of the inorganic filler is 1 \u03bcm or less, a content of the inorganic filler is 20 to 80 parts by mass with respect to 100 parts by mass of the styrene-based polymer, and the resin composition satisfies Expression (A) and Expression (B) in a form of a film having a thickness of 25 \u03bcm."
+  },
+  {
+   "fact_id": "F_443496960883",
+   "publication_number": "US20250026928A1",
+   "passage_id": "US20250026928A1:abs1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "crosslinkable resin composition which can form a cured product having a phase-separated structure formed of a continuous phase and a discontinuous phase and in which discontinuous phase has higher tensile elastic modulus than continuous phase, and continuous phase containing a reversible bond",
+   "quote": "crosslinkable resin composition which can form a cured product having a phase-separated structure formed of a continuous phase and a discontinuous phase and in which discontinuous phase has higher tensile elastic modulus than continuous phase, and continuous phase containing a reversible bond",
+   "passage_text": "An object is to provide a crosslinkable resin composition having mechanical strength and capable of exhibiting flexibility, repairability, and remoldability in a low-temperature region including room temperature and contributing to prolongation of the life of cured product itself and a decrease in waste. Specifically, used is a crosslinkable resin composition which can form a cured product having a phase-separated structure formed of a continuous phase and a discontinuous phase and in which discontinuous phase has higher tensile elastic modulus than continuous phase, and continuous phase containing a reversible bond. In particular, in crosslinkable resin composition, preferably, the continuous phase contains reaction product of a resin component A containing the reversible bond with a curing agent, the discontinuous phase contains the reaction product of a resin component B with the curing agent, and phase-separated structure contains the reaction product of continuous phase and discontinuous phase with curing agent."
+  },
+  {
+   "fact_id": "F_c8c9b6e2a8f6",
+   "publication_number": "US20250010575A1",
+   "passage_id": "US20250010575A1:claim1",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The window covering reflects more than 30% of total impinging solar radiation",
+   "quote": "the window covering reflects more than 30% of total impinging solar radiation",
+   "passage_text": "1. A window covering comprising: a strand; an inner coating covering the strand, the inner coating being formed of a first plastisol that includes a first polyvinyl chloride, a first non-phthalate plasticizer, a first lubricant, a first stabilizer, a first viscosity reducing agent, and a first non-white infrared transparent pigment at a first concentration, wherein the inner coating is free of titanium dioxide; an outer coating covering the inner coating, the outer coating being formed of a second plastisol that includes a second polyvinyl chloride, a second non-phthalate plasticizer, a second lubricant, a second stabilizer, a second viscosity reducing agent, and a second non-white infrared transparent pigment at a second concentration, wherein the outer coating is free of titanium dioxide, wherein the second concentration is greater than the first concentration; and wherein the window covering reflects more than 30% of total impinging solar radiation, the window covering reflects more than 50% of the impinging solar radiation having a wavelength between about 700 nm and about 2500 nm, and the textile has a CIELAB L* value of about 50 or less."
+  },
+  {
+   "fact_id": "F_9c0dd988d329",
+   "publication_number": "US20250019489A1",
+   "passage_id": "US20250019489A1:[0000]",
+   "verifier": "unsupported",
+   "category": "performance",
+   "statement": "Storage modulus (E\u2032) @200\u00b0 C. of cured product of resin component is 5.8E+9 Pa",
+   "quote": "Storage modulus (E\u2032) @200\u00b0 C. of cured product of resin component 5.8E+9 Pa",
+   "passage_text": "TABLE 2 Comparative Example 5 Example 6 Example 6 Inorganic filler A 100 100 100 Inorganic filler B 38 38 38 Resin component 1 12 12 12 Resin component 2 19 19 19 Resin component 3 9.4 9.4 9.4 Resin component 4 6.5 Resin component 5 6.5 Curing agent 1 6.5 Curing catalyst 1 0.5 0.5 0.5 Curing catalyst 2 0.5 0.5 0.5 Proportion (% by mass) of boron nitride agglomerated particles 54.14 54.14 54.14 with respect to 100% by mass of the total solid content of the thermosetting resin composition Proportion (% by mass) of benzoxazine compound with respect 3.53 0 3.53 to 100% by mass of the total solid content of the thermosetting resin composition Boron nitride agglomerated particles/benzoxazine compound 15.3 \u2014 15.3 Polymer/benzoxazine compound 1.77 \u2014 1.77 Epoxy/benzoxazine compound 4.32 \u2014 4.32 Benzoxazine compound/epoxy 0.23 \u2014 0.23 Sheet appearance \u25ef \u25ef \u25ef Film forming properties \u25ef \u25ef \u25ef Curing conditions (for E\u2032 and \u03bb) 175\u00b0 C. 30 min 175\u00b0 C. 30 min 175\u00b0 C. 30 min 200\u00b0 C. 30 min 200\u00b0 C. 120 min 200\u00b0 C. 120 min Storage modulus (E\u2032) @200\u00b0 C. of cured product of resin 4.6E+9 Pa 5.8E+9 Pa 5.0E+9 Pa component \u25ef \u25ef \u25ef Glass transition temperature (Tg) 150.2\u00b0 C. Thermal conductivity \u25ef \u25ef \u25ef Curing conditions for peel strength test 120\u00b0 C. 30 min 120\u00b0 C. 30 min 120\u00b0 C. 30 min 175\u00b0 C. 30 min 175\u00b0 C. 30 min 175\u00b0 C. 30 min 200\u00b0 C. 30 min 200\u00b0 C. 30 min 200\u00b0 C. 10 min Peel strength \u229a X \u25ef"
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ }
+}

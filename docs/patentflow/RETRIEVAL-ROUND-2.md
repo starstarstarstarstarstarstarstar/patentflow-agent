@@ -62,39 +62,42 @@ alone.
 ## 4. Live rerun (model writes its own plan)
 
 Runner: `benchmarks/retrieval_round2/rerun_benchmark.py` (the BEFORE runner's own `run_query` and `measure`,
-output to `benchmarks/retrieval_round2/results/`). Comparison table: `benchmarks/retrieval_round2/compare.py`.
+output to `benchmarks/retrieval_round2/results/`). Comparison table: `benchmarks/retrieval_round2/compare.py`
+(writes `compare.json`). All 16 questions finished (log `RERUN_DONE`); the table was rebuilt 2026-11-27 in step 07.
+Version 5 is read from its frozen copy (`benchmarks/evalbench/frozen/rules_v5.py`), because the engine has run
+version 6 since step 03; the version 6 columns are the current checker on the same stored facts.
 
-PARTIAL: 10 of 16 questions had run when this was written (2026-11-27 04:25 local). The run continues;
-Q11 to Q16 show `-/-` until `compare.py` is run again and this section is redone. Numbers below are for the
-10 finished questions only, each compared with the same 10 questions BEFORE.
+| ID | Area | on-topic before | after (live) | after (old plan, replay) | quote found before | after | checker v3 before | v5 before | v5 after | v6 before | v6 after |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Q01 | Semiconductor fab | 9/10 | 9/10 | 9/10 | 51/54 | 78/86 | 49/54 | 49/54 | 77/86 | 50/54 | 77/86 |
+| Q02 | Semiconductor fab | 10/10 | 10/10 | 10/10 | 167/176 | 201/207 | 152/176 | 152/176 | 190/207 | 157/176 | 192/207 |
+| Q03 | Oxide semiconductors | 9/10 | 10/10 | 10/10 | 119/128 | 74/80 | 118/128 | 118/128 | 74/80 | 118/128 | 74/80 |
+| Q04 | Li-ion cathodes | 10/10 | 10/10 | 10/10 | 152/171 | 179/216 | 149/171 | 149/171 | 177/216 | 149/171 | 177/216 |
+| Q05 | Solid electrolytes | 10/10 | 10/10 | 10/10 | 101/111 | 134/152 | 99/111 | 99/111 | 107/152 | 99/111 | 108/152 |
+| Q06 | Battery anodes | 10/10 | 10/10 | 10/10 | 108/123 | 147/148 | 108/123 | 108/123 | 142/148 | 108/123 | 142/148 |
+| Q07 | Lithography | 8/10 | 9/10 | 9/10 | 124/137 | 154/162 | 116/137 | 119/137 | 145/162 | 121/137 | 145/162 |
+| Q08 | CMP | 3/10 | 10/10 | 10/10 | 105/139 | 129/135 | 104/139 | 104/139 | 129/135 | 104/139 | 130/135 |
+| Q09 | Metallurgy | 7/10 | 9/10 | 9/10 | 233/252 | 166/167 | 173/252 | 204/252 | 166/167 | 204/252 | 166/167 |
+| Q10 | Additive manufacturing | 8/10 | 9/10 | 9/10 | 142/163 | 219/222 | 141/163 | 142/163 | 204/222 | 142/163 | 204/222 |
+| Q11 | Ceramics | 4/10 | 9/10 | 9/10 | 123/142 | 157/165 | 108/142 | 113/142 | 154/165 | 113/142 | 154/165 |
+| Q12 | Polymers | 5/10 | 9/10 | 9/10 | 162/170 | 197/218 | 161/170 | 161/170 | 193/218 | 163/170 | 193/218 |
+| Q13 | Photovoltaics | 9/10 | 10/10 | 10/10 | 266/279 | 263/274 | 259/279 | 260/279 | 260/274 | 261/279 | 260/274 |
+| Q14 | OLED | 10/10 | 10/10 | 10/10 | 242/261 | 195/208 | 234/261 | 241/261 | 194/208 | 241/261 | 194/208 |
+| Q15 | Electrocatalysis | 8/10 | 10/10 | 10/10 | 114/114 | 131/135 | 113/114 | 113/114 | 127/135 | 114/114 | 127/135 |
+| Q16 | Nanomaterials | 8/10 | 7/10 | 7/10 | 151/156 | 185/212 | 148/156 | 148/156 | 176/212 | 148/156 | 176/212 |
 
-| ID | Area | on-topic before | after (live) | after (old plan, replay) | quote found before | after | checker v3 before | v5 before | v5 after |
-|---|---|---|---|---|---|---|---|---|---|
-| Q01 | Semiconductor fab | 9/10 | 9/10 | 9/10 | 51/54 | 78/86 | 49/54 | 49/54 | 77/86 |
-| Q02 | Semiconductor fab | 10/10 | 10/10 | 10/10 | 167/176 | 201/207 | 152/176 | 152/176 | 190/207 |
-| Q03 | Oxide semiconductors | 9/10 | 10/10 | 10/10 | 119/128 | 74/80 | 118/128 | 118/128 | 74/80 |
-| Q04 | Li-ion cathodes | 10/10 | 10/10 | 10/10 | 152/171 | 179/216 | 149/171 | 149/171 | 177/216 |
-| Q05 | Solid electrolytes | 10/10 | 10/10 | 10/10 | 101/111 | 134/152 | 99/111 | 99/111 | 107/152 |
-| Q06 | Battery anodes | 10/10 | 10/10 | 10/10 | 108/123 | 147/148 | 108/123 | 108/123 | 142/148 |
-| Q07 | Lithography | 8/10 | 9/10 | 9/10 | 124/137 | 154/162 | 116/137 | 119/137 | 145/162 |
-| Q08 | CMP | 3/10 | 10/10 | 10/10 | 105/139 | 129/135 | 104/139 | 104/139 | 129/135 |
-| Q09 | Metallurgy | 7/10 | 9/10 | 9/10 | 233/252 | 166/167 | 173/252 | 204/252 | 166/167 |
-| Q10 | Additive manufacturing | 8/10 | 9/10 | 9/10 | 142/163 | 219/222 | 141/163 | 142/163 | 204/222 |
-| Q11 | Ceramics | 4/10 | -/- | 9/10 | 123/142 | -/- | 108/142 | 113/142 | -/- |
-| Q12 | Polymers | 5/10 | -/- | 9/10 | 162/170 | -/- | 161/170 | 161/170 | -/- |
-| Q13 | Photovoltaics | 9/10 | -/- | 10/10 | 266/279 | -/- | 259/279 | 260/279 | -/- |
-| Q14 | OLED | 10/10 | -/- | 10/10 | 242/261 | -/- | 234/261 | 241/261 | -/- |
-| Q15 | Electrocatalysis | 8/10 | -/- | 10/10 | 114/114 | -/- | 113/114 | 113/114 | -/- |
-| Q16 | Nanomaterials | 8/10 | -/- | 7/10 | 151/156 | -/- | 148/156 | 148/156 | -/- |
-
-On the same 10 questions (Q01 to Q10):
-- On-topic (counted by script, CPC prefix, same rule both sides): 84/100 before, **96/100** after the live
-  rerun. The model-free replay gives the same 96 on these 10.
-- CMP (Q08): 3 to 10 of 10. Ceramics (Q11): not yet run live (replay 9 of 10).
-- Quote found (`run_benchmark.norm`): after 1,481 of 1,575 (94.0%).
-- Checker version 5, both sides: 1,244 of 1,454 (85.6%) before, 1,411 of 1,575 (89.6%) after.
-- Worse on the checker rate: Q05 solid electrolytes 89.2% to 70.4% (43 of 152 unsupported), Q04 cathodes
-  87.1% to 81.9%, Q01 90.7% to 89.5%. No question lost an on-topic document live.
+All 16 questions, each compared with the same question BEFORE:
+- On-topic (counted by script, CPC prefix, same rule both sides): 128/160 before, **151/160** after the live
+  rerun. The model-free replay of the old plans also gives 151/160, question by question the same.
+- CMP (Q08): 3 to 10 of 10. Ceramics (Q11): 4 to 9 of 10. Polymers (Q12): 5 to 9.
+- Worse on-topic: Q16 nanomaterials, 8 to 7. No other question lost an on-topic document.
+- Quote found (`run_benchmark.norm`, not the checker): 2,360 of 2,576 (91.6%) before, 2,609 of 2,787 (93.6%) after.
+- Checker version 5, both sides: 2,280 of 2,576 (88.5%) before, 2,515 of 2,787 (90.2%) after.
+  Checker version 6, both sides: 2,292 of 2,576 (89.0%) before, 2,519 of 2,787 (90.4%) after.
+- Worse on the version 5 rate, 6 of 16 questions: Q05 solid electrolytes 89.2% to 70.4% (43 of 152 unsupported),
+  Q16 nanomaterials 94.9% to 83.0% (35 unsupported), Q04 cathodes 87.1% to 81.9% (38), Q12 polymers 94.7% to
+  88.5% (25), Q15 electrocatalysis 99.1% to 94.1%, Q01 90.7% to 89.5%. Why they fell was not studied.
+- Time: 7,894 s for the 16 live runs against 4,485 s before (1.8 times). Not studied either.
 - Each question ran once, temperature 0. The model writes a new plan, so the live after differs from the
   replay by plan as well as by corpus.
 

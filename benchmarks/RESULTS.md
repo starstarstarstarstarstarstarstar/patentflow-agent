@@ -74,5 +74,7 @@ this section; the round 2 files live in `retrieval_round2/`. Full write-up:
 - The stored facts above checked again with checker version 5 (no model): 2,280 of 2,576 supported (88.5%),
   against 2,232 under version 3.
 - Live rerun with the model: results in `retrieval_round2/results/`, table by `retrieval_round2/compare.py`.
-  PARTIAL, 10 of 16 questions run so far (Q01 to Q10): on-class 84/100 before, 96/100 after; CMP 3 to 10;
-  checker version 5 supported 1,244/1,454 (85.6%) before, 1,411/1,575 (89.6%) after; Q05 fell 89.2% to 70.4%.
+  All 16 questions: on-class 128/160 before, **151/160** after; CMP 3 to 10, ceramics 4 to 9; Q16 8 to 7.
+  Checker version 5 (frozen copy) supported 2,280/2,576 (88.5%) before, 2,515/2,787 (90.2%) after; version 6
+  2,292/2,576 (89.0%) and 2,519/2,787 (90.4%). Quote found 2,609/2,787 (93.6%) after. Six questions have a lower
+  version 5 rate after; Q05 fell 89.2% to 70.4%, Q16 94.9% to 83.0%.
