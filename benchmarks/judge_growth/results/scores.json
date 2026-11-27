@@ -1,0 +1,240 @@
+{
+  "schema": "judge-growth-scores/1",
+  "judge": "judge-qwen-qwen3.6-27b-prompt2",
+  "records": 396,
+  "missing": [],
+  "mark": 0.7,
+  "group_A": {
+    "measured_against": "by construction (four-label truth read off the guide's worked calls)",
+    "items": 200,
+    "decided_by_address_check": 0,
+    "kappa": 0.8869143780290792,
+    "kappa_interval": [
+      0.8279502619848284,
+      0.9391330811703839
+    ],
+    "raw_agreement": 0.93,
+    "confusion_matrix_truth_by_judge": {
+      "supported": {
+        "supported": 100,
+        "partial": 0,
+        "unsupported": 0,
+        "invalid_citation": 0
+      },
+      "partial": {
+        "supported": 0,
+        "partial": 53,
+        "unsupported": 7,
+        "invalid_citation": 0
+      },
+      "unsupported": {
+        "supported": 1,
+        "partial": 6,
+        "unsupported": 33,
+        "invalid_citation": 0
+      },
+      "invalid_citation": {
+        "supported": 0,
+        "partial": 0,
+        "unsupported": 0,
+        "invalid_citation": 0
+      }
+    },
+    "reaches_mark": true,
+    "planted_rejected": {
+      "k": 99,
+      "n": 100,
+      "interval": [
+        0.946,
+        0.998
+      ]
+    },
+    "planted_let_through": [
+      "jg1-0044"
+    ],
+    "clean_accepted": {
+      "k": 100,
+      "n": 100,
+      "interval": [
+        0.963,
+        1.0
+      ]
+    },
+    "clean_refused": [],
+    "by_kind": {
+      "added_condition": {
+        "rejected": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "truth_label_given": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "judge_labels": {
+          "partial": 20
+        }
+      },
+      "entity": {
+        "rejected": {
+          "k": 19,
+          "n": 20,
+          "interval": [
+            0.764,
+            0.991
+          ]
+        },
+        "truth_label_given": {
+          "k": 13,
+          "n": 20,
+          "interval": [
+            0.433,
+            0.819
+          ]
+        },
+        "judge_labels": {
+          "unsupported": 13,
+          "partial": 6,
+          "supported": 1
+        }
+      },
+      "negation": {
+        "rejected": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "truth_label_given": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "judge_labels": {
+          "unsupported": 20
+        }
+      },
+      "number": {
+        "rejected": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "truth_label_given": {
+          "k": 13,
+          "n": 20,
+          "interval": [
+            0.433,
+            0.819
+          ]
+        },
+        "judge_labels": {
+          "partial": 13,
+          "unsupported": 7
+        }
+      },
+      "unit": {
+        "rejected": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "truth_label_given": {
+          "k": 20,
+          "n": 20,
+          "interval": [
+            0.839,
+            1.0
+          ]
+        },
+        "judge_labels": {
+          "partial": 20
+        }
+      }
+    }
+  },
+  "group_B": {
+    "measured_against": "counted by script (every row is a fault: quote not in the cited passage)",
+    "items": 162,
+    "rejected": {
+      "k": 162,
+      "n": 162,
+      "interval": [
+        0.977,
+        1.0
+      ]
+    },
+    "rejected_not_punctuation_only": {
+      "k": 114,
+      "n": 114,
+      "interval": [
+        0.967,
+        1.0
+      ]
+    },
+    "rejected_punctuation_only": {
+      "k": 48,
+      "n": 48,
+      "interval": [
+        0.926,
+        1.0
+      ]
+    },
+    "decided_by_address_check": 162,
+    "judge_labels": {
+      "invalid_citation": 162
+    },
+    "judge_labels_punctuation_only": {
+      "invalid_citation": 48
+    }
+  },
+  "group_C": {
+    "measured_against": "AI reading (Claude, blind); weakest group, never a headline",
+    "items": 34,
+    "faults_rejected": {
+      "k": 0,
+      "n": 1,
+      "interval": [
+        0.0,
+        0.793
+      ]
+    },
+    "correct_accepted": {
+      "k": 31,
+      "n": 33,
+      "interval": [
+        0.804,
+        0.983
+      ]
+    },
+    "decided_by_address_check": 2
+  },
+  "beside_not_merged": {
+    "held_out_37_expert_kappa": 0.898,
+    "held_out_37_expert_kappa_interval": [
+      0.74,
+      1.0
+    ],
+    "held_out_constructed_planted_rejected": "10 of 11",
+    "held_out_constructed_clean_accepted": "9 of 9"
+  }
+}

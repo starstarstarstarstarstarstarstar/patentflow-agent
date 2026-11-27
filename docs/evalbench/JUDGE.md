@@ -11,6 +11,10 @@ Written 2026-11-26. Two parts, in the order things happened.
   0.783 on the 26 of them that were not AI-led, 0.70 needed on both. The second interval runs
   from 0.465 to 1.000. A pass on 37 items is a point estimate, not a proof, and every limit in
   Part 2 stands beside it.
+- **Part 3, a larger set with no expert label (2026-11-27).** Version 2, unchanged, run once
+  on 396 new items whose truth needs no labeller. On 200 constructed items (by construction,
+  four labels): kappa 0.887 (0.828 to 0.939), 99 of 100 planted faults rejected, 100 of 100
+  clean items accepted. This is NOT an expert figure and is never added to the 37.
 
 Neither version scores anything. The labels of both are provisional AI labels: no expert
 figure in any EvalBench report is computed with them.
@@ -612,3 +616,119 @@ for each, with no model needed.
   dependent claim may be stated of the material as such.
 - A judge from another model family that does as well on the development half.
 - Whether the engine's second opinion should move to version 2, measured as its own step.
+
+## Part 3. A larger set with no expert label (2026-11-27)
+
+The 72 expert labels are used up (35 shaped version 2, 37 scored it once) and the owner has
+closed labelling. So the set was grown with items whose truth needs nobody. The selection rule
+and the pass mark were committed before the judge ran (`benchmarks/judge_growth/RULE.md`,
+commit 00ec28c). Version 2 was run once, unchanged: prompt version 2, `qwen/qwen3.6-27b`
+(Q4_K_M, context 16384), temperature 0, seed 0, 396 items in 799 seconds, no item failed.
+Labels: `benchmarks/judge_growth/results/judge_v2_labels.jsonl`. Figures:
+`benchmarks/judge_growth/results/scores.json`, written by `score.py`; a test fails if they stop
+matching the label file (`tests/test_judge_growth.py`).
+
+None of these figures is `expert`. They stand beside the 37-item figure and are never merged
+with it.
+
+### The three groups
+
+| Group | Items | Truth from | Reaches the model |
+|---|---|---|---|
+| A: constructed | 200 (100 clean, 100 planted, 20 per kind) | by construction | 200 |
+| B: real model faults, quote not in passage | 162 | counted by script | 0 (the code's address check decides) |
+| C: real model output, read by an AI | 34 (1 fault, 33 correct) | AI reading (Claude) | 32 |
+
+- **Group A.** Sentences of `datasets/patent-chem-v1/corpus.jsonl.gz` (325 documents, none of
+  which holds any of the 200 support items the judge has seen, so none of its 34 documents),
+  drawn by a checksum rank per kind, at most one sentence per document per kind. The planting
+  script is `evalbench.planted`, unchanged, with all five kinds: number, unit, entity, negation
+  (can add a word) and added condition (adds a clause). A clean item is the sentence itself.
+  The four-label truth is read off the guide's worked calls: number and unit `partial`, added
+  condition `partial`, entity `unsupported`, negation `unsupported`.
+- **Group B.** Source (b) of `datasets/real-faults-v0` (step 04), minus 18 rows that are already
+  support items and 25 from development documents: 162 of 205. 48 of them are
+  `punctuation_only`.
+- **Group C.** Source (c), same exclusions: 34 of 60. The exclusions left only 1 fault.
+- Source (a) (the 32 expert-labelled system outputs) adds nothing: all 32 are among the 72.
+
+### Result
+
+**Group A, by construction, four labels: kappa 0.887 (95% interval 0.828 to 0.939), 186 of 200
+the same label. The mark of 0.70 is reached.** Beside it, not merged: kappa 0.898 (0.740 to
+1.000) on the 37 held-out expert labels. Version 2 does about as well here as on the 37; the
+interval is less than half as wide.
+
+| Group A, two outcomes | Version 2 (95% interval) | Beside it: the 37 held out (constructed part) |
+|---|---|---|
+| Planted faults rejected | 99 of 100 (0.946 to 0.998) | 10 of 11 |
+| Clean items accepted | 100 of 100 (0.963 to 1.000) | 9 of 9 |
+
+By kind (20 planted items each):
+
+| Kind | Rejected | Given the truth label | Judge labels |
+|---|---|---|---|
+| unit | 20 | 20 | partial 20 |
+| added condition | 20 | 20 | partial 20 |
+| negation | 20 | 20 | unsupported 20 |
+| number | 20 | 13 | partial 13, unsupported 7 |
+| entity | 19 | 13 | unsupported 13, partial 6, supported 1 |
+
+Confusion matrix (rows: truth by construction, columns: judge):
+
+| Truth \ Judge | supported | partial | unsupported | invalid citation |
+|---|---|---|---|---|
+| supported | 100 | 0 | 0 | 0 |
+| partial | 0 | 53 | 7 | 0 |
+| unsupported | 1 | 6 | 33 | 0 |
+
+The 14 disagreements, read after the score:
+
+- **7 number items called `unsupported`, reason `wrong_entity`.** In all 7 the planting script
+  bumped a reference numeral ("element 100" to "element 101", "sheet 12" to "sheet 13",
+  "Embodiment 1" to "Embodiment 2"). The planted number then names another part, and the judge
+  says so. The guide's worked call C (a number is `partial`) was written for values, not for
+  part numbers. These count against the judge, as RULE.md said they would.
+- **6 entity items called `partial`** (4 `wrong_number`, 1 `over_generalised`, 1 `other`). The
+  fault is still rejected; only the label differs.
+- **1 entity fault let through: `jg1-0044`, "LEDs" changed to "LEDS".** The script's swap made a
+  case change. A reader would call it harmless; by construction it is a fault, and it counts.
+
+**Group B, counted by script: 162 of 162 rejected (0.977 to 1.000), all as `invalid_citation`,
+48 of 48 of the punctuation-only rows too.** All 162 were decided by the judge's address check
+in code (the quote is not found in the passage), so the model was asked about none of them.
+This group tests a string comparison, not the model. It says the address check is at least as
+strict as the script that found these faults, including on a dropped bracket or full stop.
+
+**Group C, AI reading, the weakest figure: 31 of 33 read correct were accepted (0.804 to
+0.983); the 1 item read as a fault was accepted (0 of 1).** Two items went to the address check.
+One fault is no evidence either way.
+
+### Limits of Part 3
+
+- **Easy items.** A clean item is a sentence quoted whole; a planted item differs from its quote
+  by one change. Real model statements paraphrase and shorten. 100 of 100 clean accepted says
+  nothing about paraphrases, and group C, which has them, holds 33 correct items and 1 fault.
+- **The truth mapping and the judge share a source.** Version 2 turns its five yes-or-no answers
+  into a label with the same worked calls the truth was read off. The four-label kappa mostly
+  asks whether the model finds the right fault, not whether the mapping is right.
+- **The planting script has blind spots that the judge exposed.** Reference numerals are planted
+  as number faults; a case change is planted as an entity fault. Those 8 items are counted
+  against the judge and left in.
+- **Group B adds no evidence about the model.** It is 162 items only by count.
+- **Same family.** The model is still a Qwen; the statements of groups B and C were written by
+  `qwen/qwen3.5-9b`.
+- **One run, one machine, one quantisation.** The 396 items are now seen; a new judge needs a
+  new set.
+- **It still scores nothing.** The 396 labels are provisional AI labels in their own file.
+
+### Run Part 3 again
+
+```bash
+.venv/bin/python benchmarks/judge_growth/build.py --check   # the items, by the rule (needs no model)
+~/.lmstudio/bin/lms load qwen/qwen3.6-27b --context-length 16384 --gpu max
+.venv/bin/python benchmarks/judge_growth/run.py judge       # work file under var/judge_growth/
+.venv/bin/python benchmarks/judge_growth/run.py publish     # refuses when the published file exists
+.venv/bin/python benchmarks/judge_growth/score.py --check   # the figures above, no model needed
+~/.lmstudio/bin/lms unload --all
+```

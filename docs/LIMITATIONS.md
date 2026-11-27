@@ -64,6 +64,10 @@ Detail: [evalbench/LABEL-LOG.md](evalbench/LABEL-LOG.md).
   shaped on it scores 0.624; the held-out half was the easier half for version 1 as well; it
   lets through 2 of 20 planted faults (version 1: 1 of 20); it calls 152 of 200 items
   `supported` where version 1 called 130, and 15 of the 22 that moved have no expert label.
+  On 200 new constructed items (2026-11-27, by construction, not expert, never added to the
+  37) it scores kappa 0.887 (0.828 to 0.939), 99 of 100 planted faults rejected and 100 of 100
+  clean accepted; but those items are easy (whole-sentence quotes, one change each), and the
+  162 real faults counted by script were all decided by its address check, not by the model.
   Its labels score nothing ([evalbench/JUDGE.md](evalbench/JUDGE.md)).
 
 ## 4. The datasets

@@ -103,3 +103,24 @@ def test_corpus_is_disjoint_from_the_judged_documents() -> None:
         corpus = {json.loads(line)["doc_id"] for line in fh}
     support = {i.doc_id for i in read_jsonl(PATENT / "support_items.jsonl", SupportItem)}
     assert not corpus & support
+
+
+SCORES = GROWTH / "results" / "scores.json"
+
+
+@pytest.mark.skipif(not SCORES.is_file(), reason="judge not run yet")
+def test_published_scores_match_the_label_file() -> None:
+    """The figures quoted in docs/evalbench/JUDGE.md Part 3 come from this file and this file only."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("jg_score", GROWTH / "score.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    now = module.scores()
+    assert now == json.loads(SCORES.read_text(encoding="utf-8"))
+    a = now["group_A"]
+    assert now["missing"] == [] and now["records"] == 396
+    assert round(a["kappa"], 3) == 0.887 and a["reaches_mark"]
+    assert (a["planted_rejected"]["k"], a["clean_accepted"]["k"]) == (99, 100)
+    # Group B is decided by the judge's address check in code: the model never sees it.
+    assert now["group_B"]["decided_by_address_check"] == now["group_B"]["items"] == 162
