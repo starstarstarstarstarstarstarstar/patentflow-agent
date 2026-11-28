@@ -1,0 +1,109 @@
+{
+ "id": "Q01",
+ "tech": "Semiconductor fab",
+ "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_5aef25215d93",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 116.0,
+ "log_tail": "run run_5aef25215d93: awaiting_review\n  warning: US20240387286A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 62  verification: {'supported': 54, 'unsupported': 8}\n  model calls: 16  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5aef25215d93.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5aef25215d93.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5aef25215d93.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5aef25215d93.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5aef25215d93_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5aef25215d93\n2026-11-27 22:28:21,379 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240387286A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='depositing the interfaci...nd n-type dipole layer.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 62,
+ "verification": {
+  "supported": 54,
+  "unsupported": 8
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 55,
+ "quote_accuracy": 0.887,
+ "report_facts": 54,
+ "unsupported_claims": 8,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "ALD",
+  "Materials and compositions",
+  "Processes and methods",
+  "Process conditions",
+  "High-k dielectric"
+ ],
+ "llm_calls": 16,
+ "prompt_tokens": 41504,
+ "completion_tokens": 13047,
+ "stage_seconds": {
+  "plan": 4.9,
+  "retrieve": 0.7,
+  "extract": 90.8,
+  "verify": 0.0,
+  "synthesize": 19.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_fe0eebf55eda",
+   "publication_number": "US20240387704A1",
+   "passage_id": "US20240387704A1:[0022]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "In an exemplary embodiment, the ALD process is performed for a period of about 10 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C.",
+   "quote": "In an exemplary embodiment, the ALD process is performed for a period of about 10 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C.",
+   "passage_text": "In FIG. 5, a high-k layer 162 is formed over the dielectric layer 54. The high-k layer 162 is formed in the trenches 70 between the fins 52 at a sufficient thinness to prevent merging of the high-k layer 162 on adjacent fins 52. While the precise mechanisms are not fully understood, it is believed that by avoiding this merging, fin bending of adjacent fins 52 towards each other by intermolecular forces between regions of the high-k material on adjacent fins 52 may be prevented. The high-k layer 162 may comprise HfO2. In an embodiment, the high-k layer 162 comprises HfO2 doped with Al, Zr, Si, and/or La. The high-k layer 162 may be formed by, for example, an atomic layer deposition (ALD) process or a pulsed laser deposition (PLD) process. The ALD process may be performed for a period of time between about 0.5 s and about 60 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C. In an exemplary embodiment, the ALD process is performed for a period of about 10 s at a temperature between about 200\u00b0 C. and about 500\u00b0 C. As shown in FIG. 5, the high-k layer may be formed with a thickness T2 between about 1 nm and about 10 nm. The ratio between the thickness T2 of the high-k layer 162 and the thickness T1 of the dielectric layer 54 may be between about 1:20 to about 3:1."
+  },
+  {
+   "fact_id": "F_4952549d08fa",
+   "publication_number": "US20240405093A1",
+   "passage_id": "US20240405093A1:claim6",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "the dopant comprises lutetium oxide, scandium oxide, yttrium oxide, thulium oxide, erbium oxide, gadolinium oxide, lanthanum oxide, zinc oxide, germanium oxide, aluminum oxide, titanium oxide, or vanadium oxide",
+   "quote": "the dopant comprises lutetium oxide, scandium oxide, yttrium oxide, thulium oxide, erbium oxide, gadolinium oxide, lanthanum oxide, zinc oxide, germanium oxide, aluminum oxide, titanium oxide, or vanadium oxide",
+   "passage_text": "6. The method of claim 1, wherein the dopant comprises lutetium oxide, scandium oxide, yttrium oxide, thulium oxide, erbium oxide, gadolinium oxide, lanthanum oxide, zinc oxide, germanium oxide, aluminum oxide, titanium oxide, or vanadium oxide."
+  },
+  {
+   "fact_id": "F_3a51b8807e47",
+   "publication_number": "US20250018395A1",
+   "passage_id": "US20250018395A1:claim1",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "a second dielectric pair comprising a second layer of alumina (Al2O3) and a second layer of hafnium oxide (HfO2)",
+   "quote": "a second dielectric pair comprising a second layer of alumina (Al2O3) and a second layer of hafnium oxide (HfO2)",
+   "passage_text": "1. An electrowetting system for performing droplet operations, the system including: a plurality of electrodes configured to manipulate droplets of fluid in a microfluidic space, wherein each electrode is coupled to circuitry operative to selectively apply a driving voltage to the electrode; and a dielectric stack comprising: a first dielectric pair comprising a layer of alumina (Al2O3) and a layer of hafnium oxide (HfO2); and a second dielectric pair comprising a second layer of alumina (Al2O3) and a second layer of hafnium oxide (HfO2); wherein: the ratio of the thickness of the hafnium oxide:alumina layers in the second dielectric pair is in the range from about 2:1 to about 8:1; and the total thickness of the second dielectric pair is thinner than the total thickness of the first dielectric pair."
+  },
+  {
+   "fact_id": "F_74623692c5e0",
+   "publication_number": "US20240387678A1",
+   "passage_id": "US20240387678A1:claim2",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "controlling a temperature of the substrate to between 200\u00b0 C. and 400\u00b0 C. during the exposing",
+   "quote": "controlling a temperature of the substrate to between 200\u00b0 C. and 400\u00b0 C. during the exposing",
+   "passage_text": "2. A method, comprising: forming a metal gate structure in a trench of an interlayer dielectric (ILD) layer on a substrate; exposing the metal gate structure to a reducing gas comprising hydrogen and nitrogen, wherein the reducing gas has a redox potential greater than a redox potential of suspensions diffused into the metal gate structure during a chemical mechanical polishing process and less than a redox potential of a metal material of the metal gate structure; controlling a temperature of the substrate to between 200\u00b0 C. and 400\u00b0\u00b0 C. during the exposing; etching back the metal gate structure after the exposing; and forming a dielectric cap layer over the etched-back metal gate structure."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 118.8,
+  "slow": false,
+  "other_processes_shader_pct": 3.1,
+  "samples": 23
+ }
+}

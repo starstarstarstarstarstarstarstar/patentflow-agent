@@ -1,0 +1,112 @@
+{
+ "id": "Q09",
+ "tech": "Metallurgy",
+ "question": "What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?",
+ "cpc": [
+  "C21",
+  "C22",
+  "B22F"
+ ],
+ "run_id": "run_8843158def0e",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 395.1,
+ "log_tail": ", annealing, heat treatment, precipitation hardening, quenching. Check relevance.\n  warning: US20240392423A1: available text does not mention aluminium, aluminum; kept because it matches alloy composition, alloying element, alloying elements, aluminum alloy, heat treatment. Check relevance.\n  warning: US20250019811A1: available text does not mention aluminium, aluminum; kept because it matches aging, alloy composition, alloying element, alloying elements, annealing, heat treatment, quenching, tempering. Check relevance.\n  warning: US20240384817A1: available text does not mention aluminium, aluminum; kept because it matches aging, alloy composition, alloying element, alloying elements, aluminum alloy. Check relevance.\n  documents: 10  facts: 167  verification: {'supported': 166, 'unsupported': 1}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8843158def0e.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8843158def0e.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8843158def0e.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8843158def0e.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_8843158def0e_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_8843158def0e\n2026-11-27 23:05:04,661 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 167,
+ "verification": {
+  "supported": 166,
+  "unsupported": 1
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 166,
+ "quote_accuracy": 0.994,
+ "report_facts": 166,
+ "unsupported_claims": 1,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Aluminium",
+  "Temperature",
+  "Processes and methods",
+  "Materials and compositions",
+  "Process conditions",
+  "Heat treatment",
+  "Steel",
+  "Composition"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 67638,
+ "completion_tokens": 47089,
+ "stage_seconds": {
+  "plan": 5.2,
+  "retrieve": 1.2,
+  "extract": 346.6,
+  "verify": 0.0,
+  "synthesize": 41.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_973605d986eb",
+   "publication_number": "US20250003043A1",
+   "passage_id": "US20250003043A1:claim1",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "A process for producing a heat treated aluminum alloy comprising: casting a metal strip; solutionizing the cast metal strip at a line speed to produce a solutionized metal strip; air cooling the solutionized metal strip to produce a cooled metal strip; thermally spiking the cooled metal strip at a temperature from 150\u00b0 C. to 320\u00b0 C. continuously at the line speed to produce a thermally spiked metal strip; and coiling the thermally spiked metal strip to produce a coiled metal strip.",
+   "quote": "A process for producing a heat treated aluminum alloy comprising: casting a metal strip; solutionizing the cast metal strip at a line speed to produce a solutionized metal strip; air cooling the solutionized metal strip to produce a cooled metal strip; thermally spiking the cooled metal strip at a temperature from 150\u00b0 C. to 320\u00b0 C. continuously at the line speed to produce a thermally spiked metal strip; and coiling the thermally spiked metal strip to produce a coiled metal strip.",
+   "passage_text": "1. A process for producing a heat treated aluminum alloy comprising: casting a metal strip; solutionizing the cast metal strip at a line speed to produce a solutionized metal strip; air cooling the solutionized metal strip to produce a cooled metal strip; thermally spiking the cooled metal strip at a temperature from 150\u00b0 C. to 320\u00b0 C. continuously at the line speed to produce a thermally spiked metal strip; and coiling the thermally spiked metal strip to produce a coiled metal strip."
+  },
+  {
+   "fact_id": "F_4fe680ae2f7b",
+   "publication_number": "US20240424541A1",
+   "passage_id": "US20240424541A1:[0207]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "These solution heat treatments were all followed by a water quenching to 80\u00b0 C.",
+   "quote": "These solution heat treatments were all followed by a water quenching to 80\u00b0 C.",
+   "passage_text": "Shorter solution heat treatment times in the fluidized bed furnace at 570\u00b0 C. were used to obtain an incomplete solution heat treatment of the alloys. These solution heat treatments were all followed by a water quenching to 80\u00b0 C. and a pre-ageing treatment of 8 hours at 80\u00b0 C. After these different solution heat treatments, followed by quenching then pre-ageing, the samples were annealed for 2 hours at 205\u00b0 C. in an oil bath in order to attain the temper T6."
+  },
+  {
+   "fact_id": "F_877b262f409c",
+   "publication_number": "US20250027188A1",
+   "passage_id": "US20250027188A1:claim35",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "a 6xxx alloy comprising, in wt. %: Si: 1.30-1.40 Fe: 0.10-0.20 Cu: \u22640.09 Mn: 0.05-0.10 Mg: 0.30-0.35 Cr: \u22640.02 Ni: \u22640.03 Zn: \u22640.10 Ti: 0.01-0.04 other elements: <0.05 each and <0.15 in total rest aluminium",
+   "quote": "A 6xxx alloy according to claim 31, comprises, in wt. %: Si: 1.30-1.40 Fe: 0.10-0.20 Cu: \u22640.09 Mn: 0.05-0.10 Mg: 0.30-0.35 Cr: \u22640.02 Ni: \u22640.03 Zn: \u22640.10 Ti: 0.01-0.04 other elements: <0.05 each and <0.15 in total rest aluminium.",
+   "passage_text": "35. A 6xxx alloy according to claim 31, comprises, in wt. %: Si: 1.30-1.40 Fe: 0.10-0.20 Cu: \u22640.09 Mn: 0.05-0.10 Mg: 0.30-0.35 Cr: \u22640.02 Ni: \u22640.03 Zn: \u22640.10 Ti: 0.01-0.04 other elements: <0.05 each and <0.15 in total rest aluminium."
+  },
+  {
+   "fact_id": "F_89bb73d3a9ec",
+   "publication_number": "US20240425961A1",
+   "passage_id": "US20240425961A1:claim1",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "the titanium alloy ingot comprises 5 wt % to 8 wt % aluminum; 2.5 wt % to 5.5 wt % vanadium; 0.1 wt % to 2 wt % of one or more elements selected from the group consisting of iron and molybdenum; 0.01 wt % to 0.2 wt % carbon; up to 0.3 wt % oxygen; at least one of silicon or copper; and titanium.",
+   "quote": "wherein the titanium alloy ingot comprises 5 wt % to 8 wt % aluminum; 2.5 wt % to 5.5 wt % vanadium; 0.1 wt % to 2 wt % of one or more elements selected from the group consisting of iron and molybdenum; 0.01 wt % to 0.2 wt % carbon; up to 0.3 wt % oxygen; at least one of silicon or copper; and titanium.",
+   "passage_text": "1. A method for forming an alloy component having a beta transus temperature, the method comprising: hot working a titanium alloy ingot at a temperature that is above the beta transus temperature, wherein the titanium alloy ingot comprises 5 wt % to 8 wt % aluminum; 2.5 wt % to 5.5 wt % vanadium; 0.1 wt % to 2 wt % of one or more elements selected from the group consisting of iron and molybdenum; 0.01 wt % to 0.2 wt % carbon; up to 0.3 wt % oxygen; at least one of silicon or copper; and titanium; hot working the titanium alloy ingot at a temperature that is below the beta transus temperature of the alloy; hot working the titanium alloy ingot at a temperature that is above the beta transus temperature of the alloy; hot working the titanium alloy ingot at a temperature that is below the beta transus temperature of the alloy, thereby forming a billet; hot working the billet at a temperature that is below the beta transus temperature of the alloy to form a forging that has a cross-sectional size that is larger than 1 inch; solution heat treating the forging at a temperature below the beta transus temperature of the alloy; and thereafter, cooling the forging to produce a post-solution cooled article."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 121.3,
+  "slow": false,
+  "other_processes_shader_pct": 3.8,
+  "samples": 79
+ }
+}

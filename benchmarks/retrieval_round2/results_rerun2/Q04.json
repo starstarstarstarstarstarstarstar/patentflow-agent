@@ -1,0 +1,112 @@
+{
+ "id": "Q04",
+ "tech": "Li-ion cathodes",
+ "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_eda195e76f5c",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 360.3,
+ "log_tail": "matches calcination, calcination temperature, calcination time, preparation method, synthesis. Check relevance.\n  warning: US20240400446A1: available text does not mention cathode, lithium; kept because it matches calcination, calcination temperature, calcination time, heat treatment, sintering. Check relevance.\n  warning: US20240417259A1: available text does not mention cathode, lithium; kept because it matches calcination, positive electrode material, preparation method, sintering, synthesis. Check relevance.\n  warning: US20250025862A1: available text does not mention cathode, lithium; kept because it matches calcination, calcination temperature, calcination time, preparation method. Check relevance.\n  documents: 10  facts: 216  verification: {'supported': 177, 'unsupported': 38, 'partial': 1}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_eda195e76f5c.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_eda195e76f5c.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_eda195e76f5c.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_eda195e76f5c.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_eda195e76f5c_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_eda195e76f5c\n2026-11-27 22:40:43,264 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 216,
+ "verification": {
+  "supported": 177,
+  "unsupported": 38,
+  "partial": 1
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 179,
+ "quote_accuracy": 0.829,
+ "report_facts": 177,
+ "unsupported_claims": 38,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Cathode active material",
+  "Synthesis",
+  "Materials and compositions",
+  "Process conditions",
+  "Processes and methods",
+  "Calcination",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 67079,
+ "completion_tokens": 43505,
+ "stage_seconds": {
+  "plan": 3.2,
+  "retrieve": 1.0,
+  "extract": 316.3,
+  "verify": 0.1,
+  "synthesize": 39.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_564e1b6033de",
+   "publication_number": "US20240417270A1",
+   "passage_id": "US20240417270A1:[0111]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The powder was then calcined in a tube furnace under a stream of argon gas.",
+   "quote": "The powder was then calcined in a tube furnace under a stream of argon gas.",
+   "passage_text": "Lithium iron phosphate Synthesis 3 (wet-processing method): Mix 14.439 g of 85% H3PO4 solution with 2.53 g citric acid and 6.34 g oxalic acid in a 250 ml 3-neck reactor followed by adding 10 g of Fe2O3 powders in the acid mixtures. The reactants are kept at 40\u00b0 C. for 1 hr. 4.719 g of lithium carbonate of sample 27 is slowly added to the above solution over 10 mins followed by continuous stirring for 3 hrs. The reaction mixture is then spray-dried with inlet temperature and outlet temperature of 220 C and 110 C, respectively. The spray dry feeding rate is 15-18%. The powder was then calcined in a tube furnace under a stream of argon gas. The calcination program was 2 hours at 500\u00b0 C. then 10 hours at 725\u00b0 C. with a 5\u00b0 C./min heating ramp. After the resulting lithium iron phosphate powder had cooled it was removed from the furnace. The LFP powder was then sieved through a \u2212325 mesh sieve. XRD was used to evaluate the phase purity and crystal quality."
+  },
+  {
+   "fact_id": "F_e6359de08264",
+   "publication_number": "US20250023040A1",
+   "passage_id": "US20250023040A1:claim5",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "The crystalline coating part is distributed in an island type on the outer surface of the one-body particle core.",
+   "quote": "5. The cathode active material according to claim 1, wherein the crystalline coating part is distributed in an island type on the outer surface of the one-body particle core.",
+   "passage_text": "5. The cathode active material according to claim 1, wherein the crystalline coating part is distributed in an island type on the outer surface of the one-body particle core."
+  },
+  {
+   "fact_id": "F_a008eecb6186",
+   "publication_number": "US20240417270A1",
+   "passage_id": "US20240417270A1:[0080]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "the electrode active material precursor may be heated (e.g., calcinated) at a peak temperature between 500 and 1200\u00b0 C.",
+   "quote": "In some embodiments, the electrode active material precursor may be heated (e.g., calcinated) at a peak temperature between 500 and 1200\u00b0 C.",
+   "passage_text": "In some embodiments, the electrode active material precursor may be heated (e.g., calcinated) at a peak temperature between 500 and 1200\u00b0 C., between 600\u00b0 C. and 1100\u00b0 C., between 750\u00b0 C. and 1000\u00b0 C., or between 600\u00b0 C. and 800\u00b0 C. In some embodiments, the electrode active material precursor may be heated at a peak temperature less than or equal to 1200\u00b0 C., less than or equal to 1100\u00b0 C., less than or equal to 1000\u00b0 C., less than or equal to 900\u00b0 C., less than or equal to 800\u00b0 C., less than or equal to 750\u00b0 C., less than or equal to 700\u00b0 C., or less than or equal to 650\u00b0 C. In some embodiments, electrode active material precursor may be heated at a peak temperature greater than or equal to 500\u00b0 C., greater than or equal to 600\u00b0 C., greater than or equal to 650\u00b0 C., greater than or equal to 700\u00b0 C., greater than or equal to 750\u00b0 C., greater than or equal to 800\u00b0 C., greater than or equal to 900\u00b0 C., greater than or equal to 1000\u00b0 C., or greater than or equal to 1100\u00b0 C. These temperature ranges can also encompass circumstances where the heating step (e.g., calcining step) is conducted at a series of different temperatures (e.g., an initial calcining temperature, a peak calcining temperature, and/or a gradient of temperatures between initial and peak that change with time), instead of a single fixed temperature, falling within the respective ranges. For example, the heating step can start at an initial temperature, and subsequently, the temperature of the heating step can be increased to the peak heating temperature."
+  },
+  {
+   "fact_id": "F_83ab5a470f09",
+   "publication_number": "US20240417270A1",
+   "passage_id": "US20240417270A1:[0080]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "electrode active material precursor may be heated at a peak temperature greater than or equal to 650\u00b0 C.",
+   "quote": "In some embodiments, electrode active material precursor may be heated at a peak temperature greater than or equal to 650\u00b0 C.",
+   "passage_text": "In some embodiments, the electrode active material precursor may be heated (e.g., calcinated) at a peak temperature between 500 and 1200\u00b0 C., between 600\u00b0 C. and 1100\u00b0 C., between 750\u00b0 C. and 1000\u00b0 C., or between 600\u00b0 C. and 800\u00b0 C. In some embodiments, the electrode active material precursor may be heated at a peak temperature less than or equal to 1200\u00b0 C., less than or equal to 1100\u00b0 C., less than or equal to 1000\u00b0 C., less than or equal to 900\u00b0 C., less than or equal to 800\u00b0 C., less than or equal to 750\u00b0 C., less than or equal to 700\u00b0 C., or less than or equal to 650\u00b0 C. In some embodiments, electrode active material precursor may be heated at a peak temperature greater than or equal to 500\u00b0 C., greater than or equal to 600\u00b0 C., greater than or equal to 650\u00b0 C., greater than or equal to 700\u00b0 C., greater than or equal to 750\u00b0 C., greater than or equal to 800\u00b0 C., greater than or equal to 900\u00b0 C., greater than or equal to 1000\u00b0 C., or greater than or equal to 1100\u00b0 C. These temperature ranges can also encompass circumstances where the heating step (e.g., calcining step) is conducted at a series of different temperatures (e.g., an initial calcining temperature, a peak calcining temperature, and/or a gradient of temperatures between initial and peak that change with time), instead of a single fixed temperature, falling within the respective ranges. For example, the heating step can start at an initial temperature, and subsequently, the temperature of the heating step can be increased to the peak heating temperature."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 122.4,
+  "slow": false,
+  "other_processes_shader_pct": 1.9,
+  "samples": 72
+ }
+}

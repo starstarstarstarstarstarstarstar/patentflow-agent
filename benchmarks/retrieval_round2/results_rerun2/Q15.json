@@ -1,0 +1,115 @@
+{
+ "id": "Q15",
+ "tech": "Electrocatalysis",
+ "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+ "cpc": [
+  "C25B",
+  "B01J",
+  "C01B",
+  "H01M"
+ ],
+ "run_id": "run_9fbd1861f253",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 183.6,
+ "log_tail": "rial, electrolyte, her, hydrogen production, metal catalyst. Check relevance.\n  warning: US20240410064A1: available text does not mention electrolysis, hydrogen; kept because it matches anode, cathode, electrode material, electrolyte, her, hydrogen evolution reaction, hydrogen production, oer, oxygen evolution reaction. Check relevance.\n  warning: US20240426008A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 135  verification: {'supported': 127, 'unsupported': 6, 'partial': 2}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9fbd1861f253.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9fbd1861f253.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9fbd1861f253.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9fbd1861f253.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9fbd1861f253_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_9fbd1861f253\n2026-11-27 23:38:27,834 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240426008A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='proton-conductive fluori...or combinations thereof', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 135,
+ "verification": {
+  "supported": 127,
+  "unsupported": 6,
+  "partial": 2
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 131,
+ "quote_accuracy": 0.97,
+ "report_facts": 127,
+ "unsupported_claims": 6,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Catalyst material",
+  "Hydrogen production",
+  "Water electrolysis",
+  "Anode",
+  "Oxygen evolution reaction",
+  "Structures and devices",
+  "Processes and methods",
+  "Process conditions"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 46003,
+ "completion_tokens": 21800,
+ "stage_seconds": {
+  "plan": 5.0,
+  "retrieve": 1.1,
+  "extract": 147.2,
+  "verify": 0.0,
+  "synthesize": 29.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_d7f2be0cc996",
+   "publication_number": "US20250027212A1",
+   "passage_id": "US20250027212A1:abs1",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "a second auxiliary electrode material (20) arranged on a current collector (21)",
+   "quote": "a second auxiliary electrode material (20) arranged on a current collector (21)",
+   "passage_text": "An electrochemical system comprising at least one half-cell (1, 100) adapted for holding a first electrolyte, a first electrocatalyst (10) arranged on a current collector (11) forming a first working electrode, and a first auxiliary electrode material (12) arranged on a second current collector (13), and optionally a second half-cell (2, 200) adapted for holding a second electrolyte, a second electrocatalyst (20) arranged on a current collector (21) forming a second working electrode, and a second auxiliary electrode material (20) arranged on a current collector (21), wherein the working electrode and the auxiliary electrode are connected to an external circuit including a power supply (300) and a control unit (400), and wherein the polarity of the power supply determines whether the working electrode acts as a cathode or an anode, thus creating a cathodic or an anodic half-cell. A method for electrochemical production of chemicals and gases, in particular hydrogen, using said cell or system of cells."
+  },
+  {
+   "fact_id": "F_a2ac71ac0285",
+   "publication_number": "US20250034734A1",
+   "passage_id": "US20250034734A1:claim5",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the coating comprises a nitride selected from the group comprising TiNx. TaNx and ZrNx",
+   "quote": "wherein the coating comprises a nitride selected from the group comprising TiNx. TaNx and ZrNx",
+   "passage_text": "5. The Porous Transport Layer according to claim 1, wherein the coating comprises a nitride selected from the group comprising TiNx. TaNx and ZrNx."
+  },
+  {
+   "fact_id": "F_7d1e928f1e37",
+   "publication_number": "US20250027212A1",
+   "passage_id": "US20250027212A1:abs1",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "a first electrocatalyst (10) arranged on a current collector (11) forming a first working electrode",
+   "quote": "a first electrocatalyst (10) arranged on a current collector (11) forming a first working electrode",
+   "passage_text": "An electrochemical system comprising at least one half-cell (1, 100) adapted for holding a first electrolyte, a first electrocatalyst (10) arranged on a current collector (11) forming a first working electrode, and a first auxiliary electrode material (12) arranged on a second current collector (13), and optionally a second half-cell (2, 200) adapted for holding a second electrolyte, a second electrocatalyst (20) arranged on a current collector (21) forming a second working electrode, and a second auxiliary electrode material (20) arranged on a current collector (21), wherein the working electrode and the auxiliary electrode are connected to an external circuit including a power supply (300) and a control unit (400), and wherein the polarity of the power supply determines whether the working electrode acts as a cathode or an anode, thus creating a cathodic or an anodic half-cell. A method for electrochemical production of chemicals and gases, in particular hydrogen, using said cell or system of cells."
+  },
+  {
+   "fact_id": "F_69aba5ff21fd",
+   "publication_number": "US20250019833A1",
+   "passage_id": "US20250019833A1:[0005]",
+   "verifier": "partial",
+   "category": "material",
+   "statement": "High surface area supports (TiO2, TiC, TaC) are used to maximize Ir dispersion",
+   "quote": "high surface area supports (TiO2, TiC, TaC)",
+   "passage_text": "Significant developments have been made lately in relation to cathodic electrocatalysts. In particular, developments have been made lately in reducing the platinum group metals (PGM) dependence in relation to cathodic electrocatalysis for PEM water electrolysis. Studies have shown that either by implementing noble-metal-free electrocatalysts (e.g. MoS2, CoP, FeP, NiP2-catalysts) or by decreasing the Pt loadings by a factor of ten, the performance of PEM water electrolysers can still be sufficiently high. However, enabling similar success stories in relation to anodic electrocatalysts remains the main challenge for PEM water electrolysers. To reduce Ir loadings and thus to reduce the Ir-specific power density, literature studies have been mainly focused on maximizing the Ir dispersion by using high surface area supports (TiO2, TiC, TaC)."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 123.2,
+  "slow": false,
+  "other_processes_shader_pct": 2.0,
+  "samples": 37
+ }
+}

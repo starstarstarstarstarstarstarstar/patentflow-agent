@@ -1,0 +1,50 @@
+[22:27:41] GPU check passed: 122.9 tok/s
+[22:27:41] Q01 What ALD precursors and temperatures are disclosed for high-k dielectric films?
+  -> awaiting_review 116.0s facts=62 verif={'supported': 54, 'unsupported': 8} on_class=9/10
+  -> 118.8 tok/s; other GPU users: firefox (pid 1906399) 2.0%, ptyxis (pid 2805930) 0.7%, gnome-shell (pid 1901644) 0.4%
+[22:29:38] Q02 What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?
+  -> awaiting_review 307.3s facts=207 verif={'supported': 192, 'unsupported': 11, 'partial': 4} on_class=10/10
+  -> 121.3 tok/s; other GPU users: gnome-shell (pid 1901644) 1.7%, firefox (pid 1906399) 0.9%, steam (pid 506724) 0.0%
+[22:34:45] Q03 What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?
+  -> awaiting_review 147.1s facts=80 verif={'supported': 74, 'unsupported': 6} on_class=10/10
+  -> 117.8 tok/s; other GPU users: firefox (pid 1906399) 2.1%, gnome-shell (pid 1901644) 0.4%, gnome-system-mo (pid 3583011) 0.3%
+[22:37:12] Q04 What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?
+  -> awaiting_review 360.3s facts=216 verif={'supported': 177, 'unsupported': 38, 'partial': 1} on_class=10/10
+  -> 122.4 tok/s; other GPU users: gnome-shell (pid 1901644) 1.3%, firefox (pid 1906399) 0.5%, gnome-system-mo (pid 3583011) 0.1%
+[22:43:12] Q05 What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?
+  -> awaiting_review 283.7s facts=152 verif={'supported': 108, 'unsupported': 42, 'partial': 2} on_class=10/10
+  -> 121.0 tok/s; other GPU users: firefox (pid 1906399) 1.6%, LearnHarness -- (pid 2663845) 1.2%, gnome-shell (pid 1901644) 0.8%
+[22:47:56] Q06 What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?
+  -> awaiting_review 373.8s facts=148 verif={'supported': 142, 'unsupported': 5, 'partial': 1} on_class=10/10
+  -> 120.9 tok/s; other GPU users: firefox (pid 1906399) 1.4%, gnome-shell (pid 1901644) 0.7%, LearnHarness -- (pid 2663845) 0.5%
+[22:54:10] Q07 What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?
+  -> awaiting_review 213.4s facts=162 verif={'supported': 145, 'partial': 1, 'unsupported': 16} on_class=9/10
+  -> 121.2 tok/s; other GPU users: LearnHarness -- (pid 2663845) 1.7%, gnome-shell (pid 1901644) 1.3%, firefox (pid 1906399) 0.8%
+[22:57:43] Q08 What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?
+  -> awaiting_review 237.6s facts=135 verif={'supported': 130, 'unsupported': 5} on_class=10/10
+  -> 123.8 tok/s; other GPU users: LearnHarness -- (pid 2663845) 1.9%, gnome-shell (pid 1901644) 0.3%, steam (pid 506724) 0.0%
+[23:01:41] Q09 What aluminium or steel alloy compositions and heat treatment temperatures are disclosed?
+  -> awaiting_review 395.1s facts=167 verif={'supported': 166, 'unsupported': 1} on_class=9/10
+  -> 121.3 tok/s; other GPU users: LearnHarness -- (pid 2663845) 1.6%, firefox (pid 1906399) 1.1%, gnome-shell (pid 1901644) 0.8%
+[23:08:16] Q10 What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?
+  -> awaiting_review 310.2s facts=222 verif={'supported': 204, 'unsupported': 17, 'partial': 1} on_class=9/10
+  -> 124.8 tok/s; other GPU users: LearnHarness -- (pid 2663845) 1.5%, firefox (pid 1906399) 0.5%, gnome-shell (pid 1901644) 0.2%
+[23:13:26] Q11 What ceramic compositions and sintering temperatures are disclosed?
+  -> awaiting_review 243.1s facts=165 verif={'supported': 154, 'partial': 3, 'unsupported': 8} on_class=9/10
+  -> 124.2 tok/s; other GPU users: LearnHarness -- (pid 2663845) 0.8%, steam (pid 506724) 0.0%, steamwebhelper (pid 506807) 0.0%
+[23:17:29] Q12 What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?
+  -> awaiting_review 285.3s facts=218 verif={'supported': 193, 'unsupported': 25} on_class=9/10
+  -> 122.1 tok/s; other GPU users: firefox (pid 1906399) 1.6%, LearnHarness -- (pid 2663845) 1.4%, gnome-shell (pid 1901644) 1.0%
+[23:22:15] Q13 What perovskite or silicon solar cell layer materials and fabrication steps are disclosed?
+  -> awaiting_review 419.8s facts=274 verif={'supported': 260, 'unsupported': 13, 'partial': 1} on_class=10/10
+  -> 119.0 tok/s; other GPU users: LearnHarness -- (pid 2663845) 2.4%, firefox (pid 1906399) 1.0%, gnome-shell (pid 1901644) 0.9%
+[23:29:15] Q14 What organic light-emitting materials and device layer structures are disclosed for OLED displays?
+  -> awaiting_review 432.3s facts=208 verif={'supported': 194, 'unsupported': 14} on_class=10/10
+  -> 122.2 tok/s; other GPU users: firefox (pid 1906399) 0.9%, gnome-shell (pid 1901644) 0.7%, LearnHarness -- (pid 2663845) 0.7%
+[23:36:27] Q15 What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?
+  -> awaiting_review 183.6s facts=135 verif={'supported': 127, 'unsupported': 6, 'partial': 2} on_class=10/10
+  -> 123.2 tok/s; other GPU users: firefox (pid 1906399) 1.0%, LearnHarness -- (pid 2663845) 0.4%, gnome-shell (pid 1901644) 0.3%
+[23:39:31] Q16 What carbon nanotube or graphene materials and synthesis methods are disclosed?
+  -> awaiting_review 272.8s facts=212 verif={'supported': 176, 'unsupported': 35, 'partial': 1} on_class=7/10
+  -> 126.2 tok/s; other GPU users: gnome-shell (pid 1901644) 0.7%, firefox (pid 1906399) 0.4%, steam (pid 506724) 0.0%
+RERUN_DONE

@@ -1,0 +1,113 @@
+{
+ "id": "Q11",
+ "tech": "Ceramics",
+ "question": "What ceramic compositions and sintering temperatures are disclosed?",
+ "cpc": [
+  "C04",
+  "C03",
+  "H01G"
+ ],
+ "run_id": "run_e47a679c7180",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 243.1,
+ "log_tail": "t that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 165  verification: {'supported': 154, 'partial': 3, 'unsupported': 8}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e47a679c7180.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e47a679c7180.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e47a679c7180.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e47a679c7180.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_e47a679c7180_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_e47a679c7180\n2026-11-27 23:15:06,555 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240399620A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The process of claim 2, ... in the ceramic matrix.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 23:15:06,556 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240399620A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A process for manufactur...material from the mold.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 165,
+ "verification": {
+  "supported": 154,
+  "partial": 3,
+  "unsupported": 8
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 157,
+ "quote_accuracy": 0.952,
+ "report_facts": 154,
+ "unsupported_claims": 8,
+ "partial_claims": 3,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Ceramic",
+  "Composition",
+  "Process conditions",
+  "Materials and compositions",
+  "Sintering",
+  "Processes and methods",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 66338,
+ "completion_tokens": 29464,
+ "stage_seconds": {
+  "plan": 4.3,
+  "retrieve": 0.9,
+  "extract": 198.6,
+  "verify": 0.0,
+  "synthesize": 38.7
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_fb5e7f38d2b8",
+   "publication_number": "US20250002418A1",
+   "passage_id": "US20250002418A1:[0073]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "Exemplary curing conditions are: a temperature range of from 40\u00b0 C. to 200\u00b0 C. for 10 minutes to 48 hours.",
+   "quote": "Exemplary curing conditions are: a temperature range of from 40\u00b0 C. to 200\u00b0 C. for 10 minutes to 48 hours.",
+   "passage_text": "Depending on the binder composition, the curing conditions are varied. According to some embodiments, a low temperature cure reaction is utilized, for example, at a temperature of \u2264100\u00b0 C. In some embodiments, the curing can be completed in the vehicle exhaust gas with a temperature \u2264950\u00b0 C. A calcination treatment is optional, which can be performed at a temperature \u2264650\u00b0 C. Exemplary curing conditions are: a temperature range of from 40\u00b0 C. to 200\u00b0 C. for 10 minutes to 48 hours."
+  },
+  {
+   "fact_id": "F_12fe830d285e",
+   "publication_number": "US20240400465A1",
+   "passage_id": "US20240400465A1:[0337]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "net total drop by 5.9% for 650\u00b0 C.-treated sample, after completion of a two-stage nebulization test and full water immersion test",
+   "quote": "net total drop by 5.9% for 650\u00b0 C.-treated sample, after completion of a two-stage nebulization test and full water immersion test",
+   "passage_text": "FIGS. 17A and 17B show the impact of thermal treatment temperature on water resistance. The samples were made with the same 5 wt % alumina suspension with 20 wt % sodium silicate binder except for one sample, L-0411-02 as shown in Table 8. It can be seen that thermal treatment at temperature of 600\u00b0 C. or higher, preferably 650\u00b0 C. or higher, significantly improves the water resistance of FE performance, preferably with FE drop less than 6% after exposure to one of the water resistance tests (Neb-1, Neb-2, Water Immersion). Higher temperature thermal treatments resulted in less reduction in FE after being exposed to a water test. For example, there was no FE drop for 1100\u00b0 C.-treated filter, and net total drop by 5.9% for 650\u00b0 C.-treated sample, after completion of a two-stage nebulization test and full water immersion test. The 425\u00b0 C.-treated filter lost 36% in net FE after exposure to water immersion. In some embodiments, the porous ceramic honeycomb body comprising agglomerates comprised of 1-15 wt % alumina nanoparticles and 5-25 wt % binder is heat treated by raising the temperature of the honeycomb body comprising alumina nanoparticles to a maximum temperature of 600 to 1200\u00b0 C., for example 650 to 1100\u00b0 C. for a period of 1 to 24 hours."
+  },
+  {
+   "fact_id": "F_65715347242d",
+   "publication_number": "US20240391836A1",
+   "passage_id": "US20240391836A1:claim8",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "The polycrystalline yttrium aluminum garnet comprises pores having a pore size not exceeding 1.75 \u03bcm for at least 97% or more of all pores",
+   "quote": "comprises pores having a pore size not exceeding 1.75 \u03bcm for at least 97% or more of all pores",
+   "passage_text": "8. The sintered ceramic body as in claim 1, wherein the polycrystalline yttrium aluminum garnet comprises pores having a pore size not exceeding 1.75 \u03bcm for at least 97% or more of all pores and wherein the polycrystalline yttrium aluminum garnet has a volumetric porosity of from 0.1 to 3%."
+  },
+  {
+   "fact_id": "F_721bacdd0b15",
+   "publication_number": "US20240409472A1",
+   "passage_id": "US20240409472A1:[0003]",
+   "verifier": "unsupported",
+   "category": "performance",
+   "statement": "ceramic filters are able to operate at temperatures of greater than 1000\u00b0 C.",
+   "quote": "ceramic filters are able to operate at temperatures of greater than 1000\u00b0 C.",
+   "passage_text": "For certain high-temperature operations, ceramic filters may be used to clean gaseous byproducts. For example, ceramic filters may be used as diesel particulate filters or gas particulate filters to remove particulates from exhaust gas. The ceramic filters are advantageous because they are able to operate at temperatures of greater than 1000\u00b0 C. while also resisting thermal shock caused by rapid heating from extremely cold ambient temperatures."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 124.2,
+  "slow": false,
+  "other_processes_shader_pct": 0.8,
+  "samples": 49
+ }
+}

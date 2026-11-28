@@ -1,0 +1,113 @@
+{
+ "id": "Q08",
+ "tech": "CMP",
+ "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+ "cpc": [
+  "C09G",
+  "C09K",
+  "H01L",
+  "B24B"
+ ],
+ "run_id": "run_ae1a2dac4f1d",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 237.6,
+ "log_tail": "ects/patentflow-agent/var/reports/patentflow_run_ae1a2dac4f1d.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ae1a2dac4f1d.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_ae1a2dac4f1d_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_ae1a2dac4f1d\n2026-11-27 22:58:09,084 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250019568A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the soluble activator co...te, KClO4, KBrO4, KMnO4', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:58:48,234 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240395558A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The organic polymer cont...hem are hydrogen atoms.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 23:00:23,926 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250026960A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The organic acid compris..., and an ascorbic acid.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 135,
+ "verification": {
+  "supported": 130,
+  "unsupported": 5
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 129,
+ "quote_accuracy": 0.956,
+ "report_facts": 130,
+ "unsupported_claims": 5,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 3,
+ "themes": [
+  "Chemical mechanical polishing",
+  "Materials and compositions",
+  "Slurry",
+  "Abrasive",
+  "Process conditions",
+  "PH",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 60389,
+ "completion_tokens": 28852,
+ "stage_seconds": {
+  "plan": 3.4,
+  "retrieve": 0.6,
+  "extract": 197.3,
+  "verify": 0.0,
+  "synthesize": 35.7
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_2d1b56058168",
+   "publication_number": "US20250019568A1",
+   "passage_id": "US20250019568A1:[0149]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %.",
+   "quote": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %.",
+   "passage_text": "The particles comprising the activator compound may be used in CMP slurry in a concentration range of 0.01 wt. % to 2 wt. %, or preferably between 0.05 wt. % to 1 wt. %, or most preferably between 0.07 wt. % and 0.5 wt. %."
+  },
+  {
+   "fact_id": "F_87a96327696a",
+   "publication_number": "US20250019567A1",
+   "passage_id": "US20250019567A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %",
+   "quote": "wherein the amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %",
+   "passage_text": "6. The chemical mechanical polishing composition of claim 1, wherein the amount of polyvinyl alcohol 80% to less than or equal to 90% hydrolyzed is from 0.001-0.01 wt %."
+  },
+  {
+   "fact_id": "F_98ccebc227b6",
+   "publication_number": "US20250019567A1",
+   "passage_id": "US20250019567A1:claim9",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm",
+   "quote": "wherein the bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm",
+   "passage_text": "9. The chemical mechanical polishing composition of claim 1, wherein the bimodal distributed elongated colloidal silica particles have a first mode with a first particle size maximum of 50-100 nm and a second mode with a second particle size maximum of 100-200 nm."
+  },
+  {
+   "fact_id": "F_c98ef81194ab",
+   "publication_number": "US20240417593A1",
+   "passage_id": "US20240417593A1:claim8",
+   "verifier": "unsupported",
+   "category": "structure",
+   "statement": "The two or more building blocks self-assemble to form a micelle structure.",
+   "quote": "8. The slurry composition of claim 4, wherein the two or more building blocks self-assemble to form a micelle structure.",
+   "passage_text": "8. The slurry composition of claim 4, wherein the two or more building blocks have the chemical structure of the polyethylene glycol, and wherein the two or more building blocks self-assemble to form a micelle structure."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 123.8,
+  "slow": false,
+  "other_processes_shader_pct": 2.2,
+  "samples": 48
+ }
+}

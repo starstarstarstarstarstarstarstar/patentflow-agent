@@ -1,0 +1,111 @@
+{
+ "id": "Q05",
+ "tech": "Solid electrolytes",
+ "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_d1c380a014b0",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 283.7,
+ "log_tail": "opped extracted item from US20240405296A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The polymer hybrid separ... a combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:45:41,118 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240387942A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the composite separator ...r a combination thereof', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:47:04,476 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405368A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The separator further co... a combination thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:47:04,476 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240405368A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The lithium salt is sele...on group, x=0-1, y=1-4.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 152,
+ "verification": {
+  "supported": 108,
+  "unsupported": 42,
+  "partial": 2
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 134,
+ "quote_accuracy": 0.882,
+ "report_facts": 108,
+ "unsupported_claims": 42,
+ "partial_claims": 2,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Solid electrolyte",
+  "Lithium battery",
+  "Properties and performance",
+  "Ionic conductivity",
+  "Structures and devices",
+  "Process conditions"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 58119,
+ "completion_tokens": 33627,
+ "stage_seconds": {
+  "plan": 4.5,
+  "retrieve": 1.0,
+  "extract": 240.6,
+  "verify": 0.0,
+  "synthesize": 37.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_f1bd34af54cc",
+   "publication_number": "US20240429435A1",
+   "passage_id": "US20240429435A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the composite particulates comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte",
+   "quote": "comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte",
+   "passage_text": "1. Multi-functional composite particulates for a lithium battery, wherein at least one of said composite particulates has a diameter from 100 nm to 50 \u03bcm and comprises (a) a polymer electrolyte, comprising from 0% to 50% by weight of a lithium salt dissolved or dispersed in said polymer electrolyte; (b) a plurality of primary particles of an anode or cathode active material that are embedded or dispersed in or bonded by said polymer electrolyte, wherein said polymer electrolyte has a lithium ion conductivity from 10\u22128 to 5\u00d710\u22122 S/cm and wherein said active material primary particles have a diameter or thickness from 1 nm to 20 \u03bcm and occupy a weight fraction from 5% to 98% based on the total weight of the composite particulate; (c) particles of an inorganic material having a diameter or thickness from 2 nm to 20 \u03bcm and occupying a weight fraction from 0% to 30% based on the total weight of the composite particulate; and (d) an electron-conducting additive having a weight fraction of 0% to 30% based on the total weight of the composite particulate."
+  },
+  {
+   "fact_id": "F_070850287852",
+   "publication_number": "US20240405265A1",
+   "passage_id": "US20240405265A1:abs1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "solid-state battery architectures that include an oxide electrolyte in contact with the anode of an electrochemical cell and a sulfide electrolyte in contact with the cathode of an electrochemical cell",
+   "quote": "Provided herein solid-state battery architectures that include an oxide electrolyte in contact with the anode of an electrochemical cell and a sulfide electrolyte in contact with the cathode of an electrochemical cell.",
+   "passage_text": "Provided herein solid-state battery architectures that include an oxide electrolyte in contact with the anode of an electrochemical cell and a sulfide electrolyte in contact with the cathode of an electrochemical cell."
+  },
+  {
+   "fact_id": "F_191099215f01",
+   "publication_number": "US20240405368A1",
+   "passage_id": "US20240405368A1:claim4",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The ceramic is selected from silicon dioxide, aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof.",
+   "quote": "wherein said ceramic is selected from silicon dioxide, aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof",
+   "passage_text": "4. The hybrid separator of claim 1, wherein said ceramic is selected from silicon dioxide, aluminum oxide, titanium oxide, cerium oxide, zirconium oxide, boehmite, or a combination thereof and the first thermally stable polymer is selected from the group consisting of poly (acrylonitrile), poly(amide imide), polyamic acid, thermoplastic polyimide, aromatic polyamide, polysulfone, polyether sulfone, poly(phenylene sulfide), poly(phenylene sulfide sulfone), phenolic resin, polyacrylonitrile, polyoxadiazole, poly benzoxazole, polybenzobisoxazole, polythiazole, polybenzothiazole, polybenzobisthiazole, poly(p-phenylene vinylene), polybenzimidazole, polybenzobisimidazole, polysuccinonitrile, polyquinolines, poly[2,2\u2032-(m-phenylene)-5,5\u2032-bibenzinidazole], poly(arylene ethers), polycarboranes, poly (p-xylylene), poly(phenylene ether), polymers from 1,4,5,8-naphthalenetetracarboxylic acid and aromatic tetraamines, poly(1)3,4-oxadiazoles), poly(1,2,4-oxa-diazoles), poly(1,2,4- and 1,2,5-oxadiazole-N-oxides), polythiadiazoles, polypyromellitimidlnes, poly-1,3,4-thiazidazoie, poly(benzimidazobenzo-phenanthroline) ladders (BBL), poly(imidazoisoquinoline) ladders, polydicyclopentadiene (pDCPD), polyether ether ketone (PEEK), rigid-rod and ladder polymers, sulfonated versions thereof, combinations thereof, and combinations thereof with thermoset polyimide or poly(ether imide)."
+  },
+  {
+   "fact_id": "F_0d28236c1bea",
+   "publication_number": "US20240405296A1",
+   "passage_id": "US20240405296A1:abs1",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "The thermally stable polymer fibers preferably have a melting point or thermal decomposition temperature higher than 300\u00b0 C.",
+   "quote": "preferably >300\u00b0 C.",
+   "passage_text": "Provided is a polymer hybrid separator for use in a battery, the separator comprising multiple fibers of a first thermally stable polymer (first fibers) and multiple fibers of a second thermally stable polymer (second fibers), which are different in chemical composition or diameter than the first fibers, wherein the first fibers intersect with the second fibers and are bonded by the second fibers at the points of intersection. The thermally stable polymer fibers preferably have a melting point or thermal decomposition temperature higher than 250\u00b0 C. (preferably >300\u00b0 C., further preferably >400\u00b0 C., still further preferably >500\u00b0 C., and most preferably >600\u00b0 C.). Also provided are a process for producing such a separator and a lithium or sodium secondary battery comprising a cathode, an anode, such a separator disposed between the cathode and the anode, and an electrolyte."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 121.0,
+  "slow": false,
+  "other_processes_shader_pct": 3.8,
+  "samples": 57
+ }
+}

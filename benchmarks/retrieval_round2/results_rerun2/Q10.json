@@ -1,0 +1,113 @@
+{
+ "id": "Q10",
+ "tech": "Additive manufacturing",
+ "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+ "cpc": [
+  "B22F",
+  "B33Y",
+  "C22"
+ ],
+ "run_id": "run_891cf2f88385",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 310.2,
+ "log_tail": "ss, oxygen content, powder bed fusion, scan speed. Check relevance.\n  documents: 10  facts: 222  verification: {'supported': 204, 'unsupported': 17, 'partial': 1}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_891cf2f88385.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_891cf2f88385.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_891cf2f88385.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_891cf2f88385.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_891cf2f88385_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_891cf2f88385\n2026-11-27 23:10:56,000 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250010372A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method for manufacturi...e orthopedic component.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 23:11:32,158 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250018467A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The method suggested as ... of the shaped article.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 222,
+ "verification": {
+  "supported": 204,
+  "unsupported": 17,
+  "partial": 1
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 219,
+ "quote_accuracy": 0.986,
+ "report_facts": 204,
+ "unsupported_claims": 17,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 1,
+ "themes": [
+  "Materials and compositions",
+  "Metal powder",
+  "Additive manufacturing",
+  "Processes and methods",
+  "Process conditions",
+  "Structures and devices",
+  "Properties and performance",
+  "Process parameters"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 59079,
+ "completion_tokens": 38016,
+ "stage_seconds": {
+  "plan": 4.0,
+  "retrieve": 1.2,
+  "extract": 257.5,
+  "verify": 0.0,
+  "synthesize": 47.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_3d25f24b233b",
+   "publication_number": "US20240393773A1",
+   "passage_id": "US20240393773A1:[0034]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "Beam power, scan speed, hatch spacing 134, and layer thickness 136 affect the energy density (e.g., average applied energy per volume of material, J/mm3).",
+   "quote": "For example, beam power, scan speed, hatch spacing 134, and layer thickness 136 affect the energy density (e.g., average applied energy per volume of material, J/mm3).",
+   "passage_text": "A number of process parameters affect the microstructure and mechanical properties of a 3D printed object using the powder bed fusion process, including scanning speed (mm/s) (e.g., example scanning speed 140), beam speed/speed function, beam current (beam power, W), layer thickness (mm) (e.g., layer thickness 136), and line offset (e.g., hatch spacing 134). Such parameters can be adjusted to result in desired 3D printed object properties. For example, beam power, scan speed, hatch spacing 134, and layer thickness 136 affect the energy density (e.g., average applied energy per volume of material, J/mm3). In some examples, the beam speed 140 can be adjusted near an edge of the object to prevent overheating. In some examples, the melt pool 132A, 134B overlap can be varied to control surface roughness, determine the level of porosity and/or vary the layer thickness. In some examples, an overlap of melt pools 132A, 132B that is too small results in metal particles that are not fully fused together (e.g., causing an increase in the number and size of defects). In some examples, an overlap of melt pools 132A, 132B that is too large results in an accumulation of heat and thermal deformation of the part layers, also resulting in defect formations. Layer thickness 136 (e.g., 50-150 um) affects the geometric accuracy of a fabricated object and can be varied depending on the type of 3D printer used, as well as other process parameters such as material powder particle size. Additionally, the scanning pattern and scanning speed 140 also affect the final 3D printed object microstructure and porosity. For example, a scanning pattern (e.g., cross-section of layer) represents the geometric track of the electron beam and/or laser beam 110 used to melt the metal powder to form a cross-section on the powder bed 118. Such geometries can include outer contours, inner contours, and/or the hatch pattern (e.g., formed based on the hatch spacing 134). The size of the area of the print bed 118 exposed to the laser beam 110 also affect material properties, given than heat conduction in larger melt pools 132A, 132B is slower compared to smaller melt spots. For example, material melted on the print bed 118 using a larger melt pool allows a more homogenous formation of the material with increased connection of the melted material with underlying layers 138 of a given build."
+  },
+  {
+   "fact_id": "F_01227be5e8cd",
+   "publication_number": "US20250010363A1",
+   "passage_id": "US20250010363A1:claim1",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "some spherical or near-spherical iron alloy powder particles exhibiting certain dendritic features",
+   "quote": "some spherical or near-spherical iron alloy powder particles exhibiting certain dendritic features",
+   "passage_text": "1. A method for preparing spherical iron alloy powder material, comprising the following steps: Step 1: select the initial alloy raw materials, melt the initial alloy raw materials according to the initial alloy composition ratio to obtain a uniform initial alloy melt; the main components of the initial alloy melt are LaxFeyTzMaDb, where T includes at least one of Cr or V, M includes at least one of Al, Ni, Co, or Si, and D includes at least one of Mo, W, or Ti; x, y, z, a, and b represent the atomic percentage content of the corresponding element respectively, and 18%\u2264x\u226495.8%, 4%\u2264y\u226481.8%, 0.1%\u2264z\u226435%, 0\u2264a\u226440%, and 0\u2264b\u226415%; Step 2: solidify the initial alloy melt into an initial alloy solid using rapid solidification technology; the solidified structure of the initial alloy solid includes a matrix phase and a dispersed particle phase; the melting point of the matrix phase is lower than that of the dispersed particle phase, and the dispersed particle phase is encapsulated within the matrix phase; the volume percentage of the matrix phase in the solidified structure is not less than 40%; the average composition of the matrix phase mainly consists of Lax1Ma1; the composition of the dispersed particle phase mainly consists of Fey2Tz2Ma2Db2Lax2, where x1, a1, x2, y2, z2, a2, and b2 represent the atomic percentage content of the corresponding constituent elements respectively, and 45%\u2264x1\u2264100%, 0%\u2264a1\u226455%, 50%\u2264y2\u226498%, 0.2%\u2264z2<50%, 0%\u2264a2\u226430%, 0%\u2264b2\u226435%, and 0<x2\u22645%; the dispersed particle phase includes a significant amount of spherical or near-spherical dispersed particles, with some spherical or near-spherical dispersed particles exhibiting certain dendritic features; the particle size of the dispersed particle phase ranges from 5 nm to 50 \u03bcm; Step 3: remove the matrix phase from the initial alloy solid, retaining mainly the dispersed particle phase to obtain an iron alloy powder material with the main composition of Fey2Tz2Ma2Db2Lax2, where 50%\u2264y2\u226498%, 0.2%\u2264z2<50%, 0%\u2264a2\u226430%, 0%\u2264b2\u226435%, and 0<x2\u22645%; the iron alloy powder particles include a significant amount of spherical or near-spherical particles, with some spherical or near-spherical iron alloy powder particles exhibiting certain dendritic features; the particle size of the iron alloy powder particles ranges from 5 nm to 50 \u03bcm."
+  },
+  {
+   "fact_id": "F_68c85834d60c",
+   "publication_number": "US20250018467A1",
+   "passage_id": "US20250018467A1:claim5",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "The alloy powder material for additive manufacturing according to claim 1, wherein an additive amount of the oxide nanoparticles is 0.1 mass % or more and 1.5 mass % or less, based on a mass of the alloy powder.",
+   "quote": "The alloy powder material for additive manufacturing according to claim 1, wherein an additive amount of the oxide nanoparticles is 0.1 mass % or more and 1.5 mass % or less, based on a mass of the alloy powder.",
+   "passage_text": "5. The alloy powder material for additive manufacturing according to claim 1, wherein an additive amount of the oxide nanoparticles is 0.1 mass % or more and 1.5 mass % or less, based on a mass of the alloy powder."
+  },
+  {
+   "fact_id": "F_50a652eff976",
+   "publication_number": "US20240392420A1",
+   "passage_id": "US20240392420A1:claim2",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "The Fe-based alloy as a whole comprises, by mass, 1.0% or more and 8.0% or less of V.",
+   "quote": "1.0% or more and 8.0% or less of V",
+   "passage_text": "2. The Fe-based alloy according to claim 1, wherein the Fe-based alloy as a whole comprises, by mass: 0.3% or more and 2.8% or less of C; 3.0% or more and 10.0% or less of Cr; 1.5% or more and 10.5% or less of W; 2.0% or more and 9.0% or less of Mo; 1.0% or more and 8.0% or less of V; and the remainder made up of Fe and unavoidable impurities."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 124.8,
+  "slow": false,
+  "other_processes_shader_pct": 2.2,
+  "samples": 62
+ }
+}

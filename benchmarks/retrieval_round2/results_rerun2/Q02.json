@@ -1,0 +1,115 @@
+{
+ "id": "Q02",
+ "tech": "Semiconductor fab",
+ "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_105ed0539373",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 307.3,
+ "log_tail": "dropped extracted item from US20240395541A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method of depositing a...out 25\u00b0 C. to 600\u00b0 C.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:33:13,115 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250011924A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method for depositing ... to C described herein.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:33:49,267 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250003067A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='step i) of vaporizing th...amber using a purge gas', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-27 22:33:49,267 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250003067A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='step i) of vaporizing a ...amber using a purge gas', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 207,
+ "verification": {
+  "supported": 192,
+  "unsupported": 11,
+  "partial": 4
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 201,
+ "quote_accuracy": 0.971,
+ "report_facts": 192,
+ "unsupported_claims": 11,
+ "partial_claims": 4,
+ "summary_sentences_dropped": 2,
+ "themes": [
+  "Processes and methods",
+  "Semiconductor substrate",
+  "Process conditions",
+  "Materials and compositions",
+  "Process temperature",
+  "Precursor",
+  "Dielectric thin film",
+  "Deposition method",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 64837,
+ "completion_tokens": 36504,
+ "stage_seconds": {
+  "plan": 4.6,
+  "retrieve": 1.2,
+  "extract": 255.4,
+  "verify": 0.1,
+  "synthesize": 45.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_768643a797c8",
+   "publication_number": "US20250034705A1",
+   "passage_id": "US20250034705A1:claim16",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "in Chemical Formula 1, the n is 5 or 6",
+   "quote": "in Chemical Formula 1, the n is 5 or 6",
+   "passage_text": "16. The method for forming a thin film of claim 7, wherein in Chemical Formula 1, the n is 5 or 6."
+  },
+  {
+   "fact_id": "F_7a39ccc95ca5",
+   "publication_number": "US20250003067A1",
+   "passage_id": "US20250003067A1:[0069]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "the deposition temperature may be 50 to 800\u00b0 C., preferably 300 to 700\u00b0 C., more preferably 400 to 650\u00b0 C., still more preferably 400 to 600\u00b0 C., still more preferably 450 to 600\u00b0 C.",
+   "quote": "the deposition temperature may be 50 to 800\u00b0 C., preferably 300 to 700\u00b0 C., more preferably 400 to 650\u00b0 C., still more preferably 400 to 600\u00b0 C., still more preferably 450 to 600\u00b0 C.",
+   "passage_text": "For example, in the method of forming a thin film, the deposition temperature may be 50 to 800\u00b0 C., preferably 300 to 700\u00b0 C., more preferably 400 to 650\u00b0 C., still more preferably 400 to 600\u00b0 C., still more preferably 450 to 600\u00b0 C. Within this range, an effect of growing a thin film having excellent film quality may be obtained while implementing ALD process characteristics."
+  },
+  {
+   "fact_id": "F_65d38d6c4088",
+   "publication_number": "US20240387653A1",
+   "passage_id": "US20240387653A1:claim9",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "forming the liner layer comprises depositing the liner layer at a temperature below about 500\u00b0 C.",
+   "quote": "depositing the liner layer at a temperature below about 500\u00b0 C.",
+   "passage_text": "9. The method of claim 6, wherein forming the liner layer comprises depositing the liner layer at a temperature below about 500\u00b0 C."
+  },
+  {
+   "fact_id": "F_ffecd7b6d14c",
+   "publication_number": "US20250006826A1",
+   "passage_id": "US20250006826A1:[0028]",
+   "verifier": "partial",
+   "category": "process",
+   "statement": "The gate electrode material is deposited on top of the gate dielectric layer using techniques such as physical vapor deposition (PVD), chemical vapor deposition (CVD), or sputtering.",
+   "quote": "This can be done using techniques such as physical vapor deposition (PVD), chemical vapor deposition (CVD), or sputtering.",
+   "passage_text": "The gate electrode 110 is typically made of a highly conductive material that allows efficient control of the channel current. Commonly used materials for gate electrodes include doped polysilicon, metal films (such as aluminum or tungsten), or metal silicides (such as titanium silicide or tungsten silicide). In some embodiments of the present disclosure, the gate electrode 110 is formed to be embedded in the semiconductor substrate 102. The materials of the gate electrode 110 is chosen based on its conductivity and compatibility with the fabrication process, is deposited on top of the gate dielectric layer. This can be done using techniques such as physical vapor deposition (PVD), chemical vapor deposition (CVD), or sputtering. Photolithography techniques are employed to define the shape and dimensions of the gate electrode. A photoresist material is applied to the gate electrode layer, exposed to ultraviolet light through a mask, and subsequently developed. The developed photoresist acts as a protective layer for the regions that will remain as the gate electrode. The gate electrode material that is not protected by the developed photoresist is selectively removed using plasma etching or other etching techniques. This step creates the desired gate electrode structure with precise dimensions and alignment. In some cases, the gate electrode material may be doped to enhance its conductivity. Dopants are introduced into the gate electrode layer through ion implantation or diffusion processes. Doping can help improve the overall performance of the transistor. After the gate electrode is formed, contact structures are created to establish electrical connections with the source and drain regions of the transistor. These contacts enable the flow of current through the channel when appropriate voltages are applied."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 121.3,
+  "slow": false,
+  "other_processes_shader_pct": 2.6,
+  "samples": 61
+ }
+}

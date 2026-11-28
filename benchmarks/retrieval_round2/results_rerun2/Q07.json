@@ -1,0 +1,110 @@
+{
+ "id": "Q07",
+ "tech": "Lithography",
+ "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+ "cpc": [
+  "G03F"
+ ],
+ "run_id": "run_08bbea4e2ab1",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 213.4,
+ "log_tail": "oes not mention photoresist, EUV; kept because it matches acid generator, exposure dose, exposure wavelength, line width roughness, pag, photoacid generator, resolution, sensitivity, solvent. Check relevance.\n  warning: US20250028243A1: available text does not mention photoresist, EUV; kept because it matches acid generator, additive, base polymer, euv lithography, exposure dose, pag, photoacid generator, resolution, sensitivity, solvent. Check relevance.\n  documents: 10  facts: 162  verification: {'supported': 145, 'partial': 1, 'unsupported': 16}\n  model calls: 18  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_08bbea4e2ab1.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_08bbea4e2ab1.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_08bbea4e2ab1.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_08bbea4e2ab1.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_08bbea4e2ab1_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_08bbea4e2ab1\n2026-11-27 22:56:03,997 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20240387173A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The first precursor is a...orane, and a phosphine.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 162,
+ "verification": {
+  "supported": 145,
+  "partial": 1,
+  "unsupported": 16
+ },
+ "verifier_version": 6,
+ "quote_in_cited_passage": 154,
+ "quote_accuracy": 0.951,
+ "report_facts": 145,
+ "unsupported_claims": 16,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Photoresist",
+  "Materials and compositions",
+  "Processes and methods",
+  "Process conditions",
+  "EUV",
+  "Properties and performance",
+  "ArF"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 49932,
+ "completion_tokens": 25068,
+ "stage_seconds": {
+  "plan": 4.2,
+  "retrieve": 1.9,
+  "extract": 176.0,
+  "verify": 0.0,
+  "synthesize": 30.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_7cb280745933",
+   "publication_number": "US20240387173A1",
+   "passage_id": "US20240387173A1:claim9",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The first precursor is an organometallic having a formula: MR2X2\u2014NH\u2014MR2X2 where M is one or more selected from the group consisting of Sn, Bi, Sb, In, and Te, R is an alkyl group that is substituted by one or more of electron-donating groups (EDG) or electron-withdrawing groups (EWG), X is a halide or sulfonate group, and the second precursor is one or more selected from the group consisting of water, an amine, a borane, and a phosphine.",
+   "quote": "9. A method of manufacturing a semiconductor device, comprising: forming a resist layer over a substrate, wherein the forming the resist layer comprises a reaction product of a first precursor and a second precursor, wherein the first precursor is an organometallic having a formula: MR2X2\u2014NH\u2014MR2X2 where M is one or more selected from the group consisting of Sn, Bi, Sb, In, and Te, R is an alkyl group that is substituted by one or more of electron-donating groups (EDG) or electron-withdrawing groups (EWG), X is a halide or sulfonate group, and the second precursor is one or more selected from the group consisting of water, an amine, a borane, and a phosphine; and patterning the resist layer to selectively expose portions of the substrate.",
+   "passage_text": "9. A method of manufacturing a semiconductor device, comprising: forming a resist layer over a substrate, wherein the forming the resist layer comprises a reaction product of a first precursor and a second precursor, wherein the first precursor is an organometallic having a formula: MR2X2\u2014NH\u2014MR2X2 where M is one or more selected from the group consisting of Sn, Bi, Sb, In, and Te, R is an alkyl group that is substituted by one or more of electron-donating groups (EDG) or electron-withdrawing groups (EWG), X is a halide or sulfonate group, and the second precursor is one or more selected from the group consisting of water, an amine, a borane, and a phosphine; and patterning the resist layer to selectively expose portions of the substrate."
+  },
+  {
+   "fact_id": "F_9529193cf8e6",
+   "publication_number": "US20240387173A1",
+   "passage_id": "US20240387173A1:abs1",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The photoresist material is deposited over the substrate, and selectively exposed to actinic radiation to form a latent pattern, and the latent pattern is developed by applying a developer to the selectively exposed photoresist layer to form a pattern.",
+   "quote": "The photoresist material is deposited over the substrate, and selectively exposed to actinic radiation to form a latent pattern, and the latent pattern is developed by applying a developer to the selectively exposed photoresist layer to form a pattern.",
+   "passage_text": "In a pattern formation method, a photoresist layer is formed over a substrate by combining a first precursor and a second precursor in a vapor state to form a photoresist material. The first precursor is an organometallic having a formula MaRbXc, where M is one or more selected from the group consisting of Sn, Bi, Sb, In, and Te, R is an alkyl group that is substituted by different EDG and/or EWG, X is a halide or sulfonate group, and 1\u2264a\u22642, b\u22651, c\u22651, and b+c\u22644. The second precursor is water, an amine, a borane, and/or a phosphine. The photoresist material is deposited over the substrate, and selectively exposed to actinic radiation to form a latent pattern, and the latent pattern is developed by applying a developer to the selectively exposed photoresist layer to form a pattern."
+  },
+  {
+   "fact_id": "F_51810f7fd34f",
+   "publication_number": "US20240393689A1",
+   "passage_id": "US20240393689A1:[0000]",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The inventive photoresist compositions PR-1B, PR-2B, and PR-3B achieved improved (lower) LWR and improved (lower) pseudo-Z factor relative to the comparative photoresist compositions CPR-1B and CPR-2B.",
+   "quote": "As shown in Table 3, the inventive photoresist compositions PR-1B, PR-2B, and PR-3B achieved improved (lower) LWR and improved (lower) pseudo-Z factor relative to the comparative photoresist compositions CPR-1B and CPR-2B.",
+   "passage_text": "TABLE 3 Photoresist Esize LWR Pseudo-Z factor Example Composition (mJ/cm2) (nm) (mJ E\u221211) 22 PR-1 64.652 6.205 2.48 23 PR-2 86.63 5.234 2.37 24 PR-3 78.00 4.962 1.92 25 (Comp) CPR-1 57.769 9.339 5.03 26 (Comp) CPR-2 60.308 9.317 5.23 As shown in Table 3, the inventive photoresist compositions PR-1B, PR-2B, and PR-3B achieved improved (lower) LWR and improved (lower) pseudo-Z factor relative to the comparative photoresist compositions CPR-1B and CPR-2B."
+  },
+  {
+   "fact_id": "F_64025d0743ab",
+   "publication_number": "US20240419079A1",
+   "passage_id": "US20240419079A1:[0070]",
+   "verifier": "unsupported",
+   "category": "condition",
+   "statement": "the substrate temperature may be from ambient temperature (e.g., 23\u00b0 C.) to 150\u00b0 C.",
+   "quote": "For example, the substrate temperature may be from ambient temperature (e.g., 23\u00b0 C.) to 150\u00b0 C.",
+   "passage_text": "The CVD process is generally conducted at reduced pressures, such as from 10 milliTorr to 10 Torr. In some embodiments, the process is conducted at from 0.5 to 2 Torr. The temperature of the substrate is preferably at or below the temperature of the reactant streams. For example, the substrate temperature may be from 0\u00b0 C. to 250\u00b0 C., or from ambient temperature (e.g., 23\u00b0 C.) to 150\u00b0 C. In various processes, deposition of the polymerized organometallic material on the substrate occurs at rates inversely proportional to surface temperature."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r2.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 122.9,
+  "effective_tok_s": 121.2,
+  "slow": false,
+  "other_processes_shader_pct": 3.8,
+  "samples": 43
+ }
+}
