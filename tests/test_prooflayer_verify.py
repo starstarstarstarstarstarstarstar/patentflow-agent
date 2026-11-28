@@ -58,7 +58,7 @@ def check(claim: Claim, name: str):
 def test_it_fits_the_verifier_interface_and_names_its_version():
     verifier = RuleVerifier()
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/7"
+    assert verifier.name == "rules/8"
 
 
 def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page():
@@ -69,7 +69,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
     )
     checked = RuleVerifier().verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/7"
+    assert checked.verifier == "rules/8"
     (span,) = checked.evidence[0].spans
     # The span points at the ORIGINAL characters, line break and extra spaces included.
     assert document.span_text(span) == "stirred for 2 hours\nand   filtered"
@@ -83,6 +83,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
         "negation_consistent",
         "names_supported",  # version 5, rule E: last, so the older checks keep their places
         "earlier_work_named",  # version 7, rule P: after it, for the same reason
+        "no_words_added_before_quote",  # version 8, rule A: last, for the same reason
     ]
 
 
@@ -179,7 +180,8 @@ def test_with_two_quotes_the_best_single_quote_decides_and_the_check_says_which(
         claim(
             "The slurry was stirred for 2 hours.",
             (chunks[1], "white powder"),
-            (chunks[0], "stirred for 2 hours"),
+            # The quote holds the subject: version 8 rule A holds back a quote without it.
+            (chunks[0], "The slurry was stirred for 2 hours"),
         ),
         known,
     )
@@ -215,7 +217,11 @@ def test_numbers_are_not_added_up_across_quotes():
 
 def test_extra_label_words_are_the_applications_to_add():
     _, known, chunks = parsed()
-    draft = claim("The examiner noted the slurry was stirred.", (chunks[0], "slurry was stirred"))
+    # The label words stand AFTER the quote: in front of it, version 8 rule A gives `partial`
+    # whatever the label words are ("The examiner noted the slurry was stirred." is partial).
+    draft = claim(
+        "The slurry was stirred, the examiner noted.", (chunks[0], "The slurry was stirred")
+    )
     plain = RuleVerifier().verify(draft, known)
     told = RuleVerifier(extra_label_words=frozenset({"examiner", "noted"})).verify(draft, known)
     assert plain.support is not SupportStatus.supported
@@ -283,8 +289,10 @@ def test_when_the_place_cannot_be_worked_out_the_whole_chunk_is_marked_and_it_sa
         chunker="test/1",
     )
     # Lower-case "sugar" is not in the text as written, so the second chance fails too.
+    # The statement is the quote itself: version 8 rule A holds back added words in front.
     checked = RuleVerifier().verify(
-        claim("It served 5 g of sugar.", (chunk, "served 5 g of sugar")), {chunk.chunk_id: chunk}
+        claim("The café served 5 g of sugar.", (chunk, "The café served 5 g of sugar")),
+        {chunk.chunk_id: chunk},
     )
     assert checked.support is SupportStatus.supported
     assert checked.evidence[0].spans == chunk.spans

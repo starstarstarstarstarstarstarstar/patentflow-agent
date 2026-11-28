@@ -29,6 +29,12 @@ FURNACE = (
     b"No lead was added to the catalyst."
 )
 QUESTION = "At what temperature were the pellets calcined and what did the catalyst contain?"
+# A claim the checker passes. The quote holds the statement's subject ("The pellets"): version 8
+# rule A holds back a statement that puts words in front of its whole quote.
+FURNACE_QUOTE = (
+    "The pellets were dried at 120 C for 2 hours and then calcined at 800 C for 4 hours in air"
+)
+FURNACE_STATEMENT = FURNACE_QUOTE + "."
 
 
 class ScriptedClient:
@@ -115,8 +121,8 @@ def test_a_supported_answer_keeps_its_claims_and_places_each_quote(parts):
         parts,
         drafted(
             claim(
-                "The pellets were calcined at 800 C for 4 hours in air.",
-                "calcined at 800 C for 4 hours in air",
+                FURNACE_STATEMENT,
+                FURNACE_QUOTE,
                 furnace,
             ),
             claim(
@@ -137,7 +143,7 @@ def test_a_supported_answer_keeps_its_claims_and_places_each_quote(parts):
         assert evidence.located
         document = store.get_document(evidence.document_id)
         assert document.span_text(evidence.spans[0]) == evidence.quote
-        assert kept.verifier == "rules/7"
+        assert kept.verifier == "rules/8"
     # The text is put together from the kept claims, each with the number of its source.
     assert "calcined at 800 C" in answer.text and "[1]" in answer.text and "[2]" in answer.text
     assert answer.usage.model == "scripted" and answer.usage.model_calls == 1
@@ -152,8 +158,8 @@ def test_a_quote_the_model_made_up_is_caught_and_the_claim_is_dropped(parts):
         parts,
         drafted(
             claim(
-                "The pellets were calcined at 800 C for 4 hours in air.",
-                "calcined at 800 C for 4 hours in air",
+                FURNACE_STATEMENT,
+                FURNACE_QUOTE,
                 furnace,
             ),
             # Nothing like this sentence is in the document.
@@ -164,9 +170,7 @@ def test_a_quote_the_model_made_up_is_caught_and_the_claim_is_dropped(parts):
             ),
         ),
     )
-    assert [c.statement for c in answer.claims] == [
-        "The pellets were calcined at 800 C for 4 hours in air."
-    ]
+    assert [c.statement for c in answer.claims] == [FURNACE_STATEMENT]
     assert len(answer.dropped) == 1
     made_up = answer.dropped[0]
     assert made_up.support is SupportStatus.unsupported
@@ -280,8 +284,8 @@ def test_the_answer_can_be_saved_and_shown(parts):
         parts,
         drafted(
             claim(
-                "The pellets were calcined at 800 C for 4 hours in air.",
-                "calcined at 800 C for 4 hours in air",
+                FURNACE_STATEMENT,
+                FURNACE_QUOTE,
                 furnace,
             ),
             claim("The pellets were calcined at 850 C.", "calcined at 800 C", furnace),

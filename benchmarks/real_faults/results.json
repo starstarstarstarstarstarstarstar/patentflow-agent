@@ -30,7 +30,7 @@
       ]
      }
     },
-    "v7": {
+    "v8": {
      "by_fault_kind": {
       "overclaim": {
        "hits": 0,
@@ -42,11 +42,11 @@
       }
      },
      "correct_passed": {
-      "hits": 28,
+      "hits": 27,
       "n": 28,
       "wilson_95": [
-       0.879,
-       1.0
+       0.823,
+       0.994
       ]
      },
      "faults_caught": {
@@ -104,7 +104,7 @@
       ]
      }
     },
-    "v7": {
+    "v8": {
      "by_fault_kind": {
       "entity_not_carried": {
        "hits": 3,
@@ -195,7 +195,7 @@
      ]
     }
    },
-   "v7": {
+   "v8": {
     "by_fault_kind": {
      "entity_not_carried": {
       "hits": 3,
@@ -223,11 +223,11 @@
      }
     },
     "correct_passed": {
-     "hits": 29,
+     "hits": 28,
      "n": 53,
      "wilson_95": [
-      0.415,
-      0.673
+      0.397,
+      0.656
      ]
     },
     "faults_caught": {
@@ -250,16 +250,16 @@
     "estimated_faults_in_frame": 159.4,
     "estimated_pass_rate_on_correct": 0.971
    },
-   "v7": {
+   "v8": {
     "estimated_catch_rate": 0.076,
     "estimated_faults_in_frame": 159.4,
-    "estimated_pass_rate_on_correct": 0.972
+    "estimated_pass_rate_on_correct": 0.938
    }
   }
  },
  "checkers": [
   "v5",
-  "v7"
+  "v8"
  ],
  "expert": {
   "ai_led_count": 4,
@@ -300,7 +300,7 @@
      ]
     }
    },
-   "v7": {
+   "v8": {
     "by_fault_kind": {
      "invalid_citation": {
       "hits": 1,
@@ -311,28 +311,28 @@
       ]
      },
      "partial": {
-      "hits": 3,
+      "hits": 4,
       "n": 4,
       "wilson_95": [
-       0.301,
-       0.954
+       0.51,
+       1.0
       ]
      }
     },
     "correct_passed": {
-     "hits": 18,
+     "hits": 13,
      "n": 25,
      "wilson_95": [
-      0.524,
-      0.857
+      0.335,
+      0.7
      ]
     },
     "faults_caught": {
-     "hits": 4,
+     "hits": 5,
      "n": 7,
      "wilson_95": [
-      0.25,
-      0.842
+      0.359,
+      0.918
      ]
     }
    }
@@ -374,7 +374,7 @@
      ]
     }
    },
-   "v7": {
+   "v8": {
     "by_fault_kind": {
      "invalid_citation": {
       "hits": 1,
@@ -385,28 +385,28 @@
       ]
      },
      "partial": {
-      "hits": 3,
+      "hits": 4,
       "n": 4,
       "wilson_95": [
-       0.301,
-       0.954
+       0.51,
+       1.0
       ]
      }
     },
     "correct_passed": {
-     "hits": 16,
+     "hits": 11,
      "n": 23,
      "wilson_95": [
-      0.491,
-      0.844
+      0.292,
+      0.67
      ]
     },
     "faults_caught": {
-     "hits": 4,
+     "hits": 5,
      "n": 5,
      "wilson_95": [
-      0.376,
-      0.964
+      0.566,
+      1.0
      ]
     }
    }
@@ -451,7 +451,7 @@
     ]
    }
   },
-  "v7": {
+  "v8": {
    "by_fault_kind": {
     "quote_not_in_passage": {
      "hits": 50,
@@ -519,7 +519,7 @@
     ]
    }
   },
-  "v7": {
+  "v8": {
    "by_fault_kind": {
     "quote_not_in_passage": {
      "hits": 12,
@@ -587,7 +587,7 @@
     ]
    }
   },
-  "v7": {
+  "v8": {
    "by_fault_kind": {
     "quote_not_in_passage": {
      "hits": 38,
@@ -624,6 +624,7 @@
  "verdict_changes_v5_to_disk": [
   "sys-00602060df70",
   "sys-0087438bd63f",
+  "sys-01f158ebbcdc",
   "sys-02b1ef84e325",
   "sys-02e97c50ec3d",
   "sys-04869399a305",
@@ -636,6 +637,7 @@
   "sys-193762c68e55",
   "sys-1c3ec0876e64",
   "sys-1ff6b691a2cb",
+  "sys-23f685864c8f",
   "sys-274c69449d73",
   "sys-2b380416c5b7",
   "sys-2be08d18bd20",
@@ -694,6 +696,7 @@
   "sys-a31720779b29",
   "sys-a460970257f2",
   "sys-a70cab889583",
+  "sys-a7cbfdd36680",
   "sys-a99fc728b778",
   "sys-aad2097aa344",
   "sys-aaf76825c81d",
@@ -706,6 +709,7 @@
   "sys-b4f57266a928",
   "sys-b57eaf6e3530",
   "sys-b6fe22ff4fa4",
+  "sys-b7bd0b2b4b63",
   "sys-ba9215acc3dc",
   "sys-bda8f74e9d42",
   "sys-c4e2cbabc5e9",
@@ -730,13 +734,16 @@
   "sys-e09d6a9d562e",
   "sys-e2f178a1e2cb",
   "sys-e532cda0d074",
+  "sys-e69555e34c8a",
   "sys-e9ea36b3eaf0",
   "sys-e9ecd899c3c2",
   "sys-ea34ed6cf919",
   "sys-eb09e8641f12",
+  "sys-ebf72440972b",
   "sys-edb01e2595b2",
   "sys-ee0568ff3549",
   "sys-ef62911ba4b3",
+  "sys-ef6d611d8581",
   "sys-effeb0655934",
   "sys-f0321d45a185",
   "sys-f12af7c9e066",

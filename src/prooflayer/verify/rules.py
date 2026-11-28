@@ -328,7 +328,12 @@ def formulas(text: str) -> list[str]:
 #    ruling 2026-11-28, datasets/patent-gate-v1/GUIDE.md 1.1). See `splice_pieces`. (P) earlier
 #    work named in the passage before the quote and not in the statement gives `partial`.
 #    Measured old against new in docs/evalbench/CHECKER-V7.md.
-VERIFIER_VERSION = 7
+# 8: (A) the statement is the whole quote with more words in front of it ("the TiCl4 was" +
+#    quote): `partial` at best, because the added words name a subject the quote does not
+#    contain. Words that are only an article do not count. Gate 1 found the shape in all 6 of
+#    the owner's wrong releases and in none of the 106 correct ones; docs/evalbench/GATE-V2.md
+#    scores it on new runs. See `words_added_before_quote` and docs/evalbench/CHECKER-V8.md.
+VERIFIER_VERSION = 8
 CONTEXT_CHARS = 600
 _SENTENCE_END = re.compile(r"[.!?]\s+")
 # Abbreviations that end in a full stop without ending a sentence. The text is already lower
@@ -665,6 +670,25 @@ _ATTRIBUTED = re.compile(
 )
 
 
+_ARTICLES = frozenset({"the", "a", "an"})
+_WORD_CHARS = re.compile(r"\w+")
+
+
+def words_added_before_quote(statement: str, quote_norm: str) -> list[str]:
+    """Rule A (version 8): the words the statement puts in front of the whole quote.
+
+    Empty when the statement does not end with the whole quote, or when what stands in front of
+    it is only an article. Both sides are compared normalised and without their last `.`, `;`,
+    `,` or `:`, so a full stop on one side only does not matter.
+    """
+    s = normalize(statement).strip().rstrip(" " + _END_MARKS).strip()
+    q = quote_norm.strip().rstrip(" " + _END_MARKS).strip()
+    if not q or len(s) <= len(q) or not s.endswith(q):
+        return []
+    words = _WORD_CHARS.findall(s[: -len(q)])
+    return [] if all(w in _ARTICLES for w in words) else words
+
+
 def splice_pieces(quote_norm: str, passage_norm: str) -> list[tuple[int, int]] | None:
     """Rule S: the quote as 2 to 3 verbatim pieces of the passage, or None.
 
@@ -959,6 +983,22 @@ def check_support(
     if earlier:
         warnings.append("the quote may describe earlier work; read the passage")
 
+    # Rule A (version 8). Last in the list so that the older checks keep their places.
+    added = words_added_before_quote(statement, q_norm) if quote_ok else []
+    checks.append(
+        CheckResult(
+            name="no_words_added_before_quote",
+            passed=not added,
+            detail=f"the statement puts {' '.join(added)!r} in front of the whole quote"
+            if added
+            else "the statement does not put words in front of the whole quote",
+        )
+    )
+    if added:
+        warnings.append(
+            "the statement adds words in front of the quote; check that the quote is about them"
+        )
+
     # A changed unit or name is `unsupported`, like a changed number: the quote says something
     # about one thing and the statement says it about another.
     if (
@@ -970,7 +1010,7 @@ def check_support(
         or negation_added
     ):
         status = SupportStatus.unsupported
-    elif ratio < 0.8 or stmt_neg != quote_neg or earlier:
+    elif ratio < 0.8 or stmt_neg != quote_neg or earlier or added:
         status = SupportStatus.partial
     else:
         status = SupportStatus.supported

@@ -157,21 +157,24 @@ Qwen 3.5 9B). So the effect can be worked out without calling a model:
 .venv/bin/python benchmarks/evalbench/second_opinion_effect.py
 ```
 
-Output on 2026-11-28 under rules version 7. Under version 5 `all 200 items: verdict supported`
+Output on 2026-11-28 under rules version 8. Under version 5 `all 200 items: verdict supported`
 read 121 and 104; version 6 passed two more (`benchmarks/VERIFIER-V6.md`), 123 and 106, the
 judge keeping both. Version 7 passes ten more, each a quote joined from two pieces of its passage
 (`docs/evalbench/CHECKER-V7.md`); the judge drops all ten, so only the first column moves. Two of
 the ten carry an expert label made under guide 1.0, which counted every splice as wrong; the
-owner's ruling of 2026-11-28 (guide 1.1) accepts both, so "right drops" below counts them under
-the old guide:
+owner's ruling of 2026-11-28 (guide 1.1) accepts both, so "right drops" counts them under
+the old guide. Under version 7 the first row read 133 and 106 and the judge dropped 27.
+Version 8 (rule A, `docs/evalbench/GATE-V2.md` section 2) holds back 22 of the 133 as
+`partial`, each a statement that puts words in front of its whole quote; six carry an expert
+label (one `partial`, five `supported`):
 
 ```
 The second-opinion judge: rules alone against rules + judge
-  checker version 7; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
+  checker version 8; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
 
                                                  rules alone                  rules + judge
-  all 200 items: verdict `supported`             133                          106
-    dropped to `partial` by the judge                                         27
+  all 200 items: verdict `supported`             111                          93
+    dropped to `partial` by the judge                                         18
 
 By construction (the 40 constructed items; no human label involved)
   clean items passed                             20 of 20                     18 of 20
@@ -180,14 +183,14 @@ By construction (the 40 constructed items; no human label involved)
   planted faults only the judge catches: con-E036
 
 Against the 72 expert labels (limits: docs/evalbench/LABEL-LOG.md); intervals are Wilson 95%
-  passes the labeller also calls supported       40 of 43 (0.814 to 0.976)    35 of 35 (0.901 to 1.000)
-  labeller-supported items that pass             40 of 50 (0.670 to 0.888)    35 of 50 (0.562 to 0.809)
-  same label as the labeller (four labels)       47 of 72 (0.538 to 0.752)    43 of 72 (0.482 to 0.703)
+  passes the labeller also calls supported       35 of 37 (0.823 to 0.985)    32 of 32 (0.893 to 1.000)
+  labeller-supported items that pass             35 of 50 (0.562 to 0.809)    32 of 50 (0.501 to 0.759)
+  same label as the labeller (four labels)       43 of 72 (0.482 to 0.703)    40 of 72 (0.441 to 0.665)
 
-The 27 items the judge drops, one by one where an answer is known
-  right drops (the statement is NOT backed): 4: con-E036 (by construction), sys-01f158ebbcdc (expert label), sys-3ad01ac67860 (expert label), sys-484dc4041dea (expert label)
-  wrong drops (the statement IS backed): 4: con-E001 (by construction), con-E006 (by construction), sys-23f685864c8f (expert label), sys-a7cbfdd36680 (expert label)
-  no answer known (nobody has labelled them): 19
+The 18 items the judge drops, one by one where an answer is known
+  right drops (the statement is NOT backed): 3: con-E036 (by construction), sys-3ad01ac67860 (expert label), sys-484dc4041dea (expert label)
+  wrong drops (the statement IS backed): 2: con-E001 (by construction), con-E006 (by construction)
+  no answer known (nobody has labelled them): 13
   note: the labeller called these planted faults `supported`, so the expert rows above count their drop as a loss: con-E036
 ```
 

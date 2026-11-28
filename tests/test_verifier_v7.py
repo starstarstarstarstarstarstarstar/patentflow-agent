@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks" / "eva
 from checker_versions import frozen_source, module_from_source  # noqa: E402
 
 V6 = module_from_source("rules_v6_for_v7_test", frozen_source(6))
+V7 = module_from_source("rules_v7_for_v7_test", frozen_source(7))
 
 
 def status(statement, quote, passage):
@@ -26,8 +27,11 @@ def v6_status(statement, quote, passage):
     return V6.check_support(statement, quote, passage).status.value
 
 
-def test_version_is_7():
-    assert VERIFIER_VERSION == 7
+def test_live_version_is_8_and_the_frozen_copy_is_7():
+    # Version 7 itself is pinned in its frozen copy; the live file is version 8 (rule A,
+    # tests/test_verifier_v8.py).
+    assert VERIFIER_VERSION == 8
+    assert V7.VERIFIER_VERSION == 7
 
 
 # --- T: a last full stop or semicolon the model added is not content
@@ -138,10 +142,16 @@ def test_p_earlier_work_before_the_quote_holds_the_fact_back():
     assert next(c for c in r.checks if c.name == "earlier_work_named").passed is False
 
 
-def test_p_a_statement_that_names_the_earlier_work_passes():
+def test_p_a_statement_that_names_the_earlier_work_is_not_held_back_by_rule_p():
     quote = "the powder is calcined at 900 °C for 5 hours in air"
     statement = "Conventionally, the powder is calcined at 900 °C for 5 hours in air."
-    assert status(statement, quote, PRIOR) == "supported"
+    assert V7.check_support(statement, quote, PRIOR).status.value == "supported"
+    # Version 8 rule A: "Conventionally" stands in front of the whole quote, so `partial`.
+    # Rule P itself still gives no warning: the statement names the earlier work.
+    v = check_support(statement, quote, PRIOR)
+    assert v.status.value == "partial"
+    assert not next(c for c in v.checks if c.name == "no_words_added_before_quote").passed
+    assert "the quote may describe earlier work; read the passage" not in v.warnings
 
 
 def test_p_earlier_work_named_only_after_the_quote_does_not_hold_it_back():

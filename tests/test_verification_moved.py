@@ -151,12 +151,72 @@ def test_version_6_moved_two_unlabelled_items_to_supported_and_nothing_else():
     ]
 
 
-def test_version_7_moves_on_the_200_patent_items():
+def test_version_7_moved_on_the_200_patent_items():
     # Version 6 beside version 7 (docs/evalbench/CHECKER-V7.md), item by item.
-    old = {r["id"]: r["status"] for r in _rows(load_script("checker_versions").frozen(6))}
-    new = {r["id"]: r["status"] for r in _rows()}
+    versions = load_script("checker_versions")
+    old = {r["id"]: r["status"] for r in _rows(versions.frozen(6))}
+    new = {r["id"]: r["status"] for r in _rows(versions.frozen(7))}
     moved = sorted((i, old[i], new[i]) for i in old if old[i] != new[i])
     assert moved == MOVED_V7
+
+
+# Version 7 beside version 8 (rule A, docs/evalbench/GATE-V2.md section 2). 22 system outputs
+# move from `supported` to `partial`, each a statement that puts words in front of its whole
+# quote. Six carry an expert label (guide 1.0): sys-01f158ebbcdc `partial` (a right hold),
+# sys-23f685864c8f, sys-a7cbfdd36680, sys-b7bd0b2b4b63, sys-e69555e34c8a, sys-ef6d611d8581
+# `supported` (five wrong holds). The other 16 nobody has labelled.
+MOVED_V8 = [
+    (i, "supported", "partial")
+    for i in (
+        "sys-01f158ebbcdc",
+        "sys-23f685864c8f",
+        "sys-28205f1e986f",
+        "sys-50ea0a4a05f8",
+        "sys-52c4ce842c12",
+        "sys-63d47b4d8be5",
+        "sys-6de56f03b78f",
+        "sys-729329e6d3c1",
+        "sys-7ea044f8fdec",
+        "sys-97664d8ed163",
+        "sys-98bb0a095290",
+        "sys-9b5882d8cfce",
+        "sys-a73132e6a02a",
+        "sys-a7cbfdd36680",
+        "sys-b010869a96c4",
+        "sys-b7bd0b2b4b63",
+        "sys-b8e90b255116",
+        "sys-d15a765c25ba",
+        "sys-e69555e34c8a",
+        "sys-ec0548e6983e",
+        "sys-ef6d611d8581",
+        "sys-fa8326c20eb4",
+    )
+]
+RULE_A = "no_words_added_before_quote"
+RULE_A_WARNING = (
+    "the statement adds words in front of the quote; check that the quote is about them"
+)
+
+
+def test_version_8_moves_on_the_200_patent_items_and_only_by_rule_a():
+    old = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(7))}
+    new = {r["id"]: r for r in _rows()}
+    moved = sorted(
+        (i, old[i]["status"], new[i]["status"]) for i in old if old[i]["status"] != new[i]["status"]
+    )
+    assert moved == MOVED_V8
+    for i in old:
+        rule_a = [c for c in new[i]["checks"] if c[0] == RULE_A]
+        # Take rule A's row and warning away and every item says what version 7 said.
+        assert [c for c in new[i]["checks"] if c[0] != RULE_A] == old[i]["checks"], i
+        assert [w for w in new[i]["warnings"] if w != RULE_A_WARNING] == old[i]["warnings"], i
+        if (i, "supported", "partial") in MOVED_V8:
+            assert rule_a and not rule_a[0][1], i
+    # Rule A also fails on 9 items that were held back already (5 partial, 4 unsupported);
+    # 3 items stop before the checks run and have no rule A row.
+    fails = [i for i in new if any(c[0] == RULE_A and not c[1] for c in new[i]["checks"])]
+    assert len(fails) == 22 + 9
+    assert sum(1 for i in new if not any(c[0] == RULE_A for c in new[i]["checks"])) == 3
 
 
 def test_version_5_moved_no_verdict_on_the_200_patent_items_and_this_is_all_it_changed():

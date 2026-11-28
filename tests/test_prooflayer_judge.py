@@ -134,7 +134,8 @@ def setup(statement: str, *quotes: tuple[int, str]):
     return draft, {c.chunk_id: c for c in chunks}
 
 
-GOOD = ("The slurry was stirred for 2 hours.", (0, "stirred for 2 hours"))
+# The quote holds the statement's subject: version 8 rule A holds back a quote without it.
+GOOD = ("The slurry was stirred for 2 hours.", (0, "The slurry was stirred for 2 hours"))
 
 
 def judge_with(answers: list) -> tuple[JudgeVerifier, ScriptedClient]:
@@ -145,7 +146,7 @@ def judge_with(answers: list) -> tuple[JudgeVerifier, ScriptedClient]:
 def test_it_is_a_verifier_and_its_name_says_both_parts():
     verifier, _ = judge_with([])
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/7+judge/1"
+    assert verifier.name == "rules/8+judge/1"
 
 
 def test_it_refuses_to_run_without_a_guide():
@@ -158,7 +159,7 @@ def test_when_the_judge_agrees_the_claim_stays_supported_and_says_who_looked():
     draft, known = setup(*GOOD)
     checked = verifier.verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/7+judge/1"
+    assert checked.verifier == "rules/8+judge/1"
     last = checked.checks[-1]
     assert (last.name, last.passed) == ("model_judge", True)
     assert last.detail == "scripted/fake 1: compared the hours"
@@ -219,11 +220,13 @@ def test_with_two_quotes_the_judge_is_shown_the_one_the_rules_accepted():
     # quote 2 and nothing else: liking quote 1 must not be able to keep the claim supported.
     verifier, client = judge_with([says("unsupported")])
     draft, known = setup(
-        "The slurry was stirred for 2 hours.", (1, "white powder"), (0, "stirred for 2 hours")
+        "The slurry was stirred for 2 hours.",
+        (1, "white powder"),
+        (0, "The slurry was stirred for 2 hours"),
     )
     checked = verifier.verify(draft, known)
     assert len(client.asked) == 1
-    assert "QUOTE:\nstirred for 2 hours\n" in client.asked[0][1]
+    assert "QUOTE:\nThe slurry was stirred for 2 hours\n" in client.asked[0][1]
     assert checked.support is SupportStatus.partial
 
 
@@ -299,17 +302,14 @@ def test_the_figures_in_the_docs_are_what_the_script_prints(capsys):
         "47 of 72 (0.538 to 0.752) | 43 of 72 (0.482 to 0.703)",
     ):
         assert figure in eval_md, figure
-        if figure == "| 121 | 104 |":
-            # A version 4 figure. Versions 6 and 7 pass more items (EVAL.md says so under the
-            # table); the script now prints the version 7 ones, and the note must carry them.
-            assert "133" in printed[3] and "106" in printed[3], printed[3]
-            assert "reads 123 and 106" in eval_md and "reads 133 and 106" in eval_md
-            continue
-        if figure.startswith("40 of 41"):
-            # Version 4 and 6; version 7 passes two more (EVAL.md note under the table).
-            assert any("40 of 43 (0.814 to 0.976)" in line for line in printed)
-            assert "40 of 43 (0.814 to 0.976)" in eval_md
-            continue
-        # ... and each of those figures is in the script's output, cell by cell.
-        for cell in (c.strip() for c in figure.strip("| ").split("|")):
-            assert any(cell in line for line in printed), cell
+    # The table holds version 4 figures; the notes under it carry each later version. The
+    # script prints version 8 now (rule A), and every figure it prints is in the version 8 note.
+    assert "reads 123 and 106" in eval_md and "reads 133 and 106" in eval_md
+    assert "40 of 43 (0.814 to 0.976)" in eval_md
+    assert "111" in printed[3] and "93" in printed[3], printed[3]
+    note = eval_md[eval_md.index("Under rules version 8") :]
+    note = " ".join(note[: note.index("\n\n")].split())
+    for row in printed[3:4] + printed[6:8] + printed[11:14]:
+        cells = [c.strip() for c in row.split("  ") if c.strip()][1:]
+        assert len(cells) == 2, row  # after the label: rules alone, then rules + judge
+        assert f"{cells[0]} and {cells[1]}" in note, row

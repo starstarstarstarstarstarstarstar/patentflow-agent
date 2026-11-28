@@ -46,7 +46,7 @@ def test_it_is_an_adapter_and_names_the_three_planned_retrievers(adapter):
     assert all(why.startswith("skipped: ") for why in adapter.retrievers_not_built().values())
     with pytest.raises(AdapterError, match="no retriever 'nonsense'"):
         adapter.retrieve(tiny_questions()[0], "nonsense", 10)
-    assert adapter.describe()["verifier_version"] == 7
+    assert adapter.describe()["verifier_version"] == 8
 
 
 def test_question_terms_by_hand():
@@ -161,10 +161,12 @@ def test_real_items_reproduce_the_verdict_counts_measured_when_the_draw_was_made
     # the 160 moved (docs/evalbench/CHECKER-V5.md). From version 5 to 6, 2 moved from `partial`
     # to `supported` (benchmarks/VERIFIER-V6.md). From version 6 to 7, 10 moved from
     # `unsupported` to `supported`, each a quote joined from two pieces of its passage
-    # (docs/evalbench/CHECKER-V7.md; tests/test_verification_moved.py lists them). If the
-    # checker changes again they may move.
-    assert now.get("supported") == 111
-    assert now.get("partial") == 16
+    # (docs/evalbench/CHECKER-V7.md; tests/test_verification_moved.py lists them). From
+    # version 7 to 8, 22 moved from `supported` to `partial` by rule A, each a statement that
+    # puts words in front of its whole quote (docs/evalbench/GATE-V2.md section 2;
+    # tests/test_verification_moved.py, MOVED_V8). If the checker changes again they may move.
+    assert now.get("supported") == 89
+    assert now.get("partial") == 38
     assert now.get("unsupported", 0) + now.get("invalid_citation", 0) == 33
 
 

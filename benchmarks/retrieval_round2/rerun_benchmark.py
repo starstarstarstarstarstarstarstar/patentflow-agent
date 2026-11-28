@@ -102,6 +102,12 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=OUT, help="folder for the result files")
     ap.add_argument("--wait-gpu", type=float, default=0, help="minutes to wait for a free card")
     ap.add_argument(
+        "--index",
+        type=Path,
+        default=None,
+        help="bulk index file (default: the round 2 index; gate 2 uses var/bulk_index_r3.sqlite3)",
+    )
+    ap.add_argument(
         "--allow-slow-gpu", action="store_true", help="run anyway; results are marked slow"
     )
     # Speed options (2026-11-27, docs/patentflow/BENCHMARK-SPEED.md). Each is off unless given,
@@ -126,6 +132,8 @@ def main() -> int:
     a = ap.parse_args()
     # Set before importing anything from patentflow: settings are read once and cached, and
     # `measure` reads the run back through the same settings (same run database).
+    if a.index is not None:
+        ROUND2["PATENTFLOW_BULK_INDEX_PATH"] = str(a.index.resolve())
     os.environ.update(ROUND2)
     sys.path.insert(0, str(ROOT / "benchmarks"))
     import run_benchmark as rb

@@ -380,15 +380,17 @@ def cmd_top_up_pools(args: argparse.Namespace) -> int:
 
 
 def cmd_gate(args: argparse.Namespace) -> int:
-    from evalbench.gate import DEFAULT_GATE_DATASET, GateRefused, run_gate
+    from evalbench.gate import DEFAULT_GATE_DATASET, GateRefused, run_gate, scored_name
 
+    dataset = args.gate_dataset or DEFAULT_GATE_DATASET
     try:
-        text, result, _ = run_gate(args.gate_dataset or DEFAULT_GATE_DATASET)
+        text, result, _ = run_gate(dataset)
     except GateRefused as e:
         print(f"REFUSED: {e}")
         return 1
     print(text)
-    return 0 if result["v7"]["verdict"].startswith("PASS") else 3
+    lock = json.loads((dataset / "sampling" / "gate_lock.json").read_text())
+    return 0 if result[scored_name(lock)]["verdict"].startswith("PASS") else 3
 
 
 def build_parser() -> argparse.ArgumentParser:

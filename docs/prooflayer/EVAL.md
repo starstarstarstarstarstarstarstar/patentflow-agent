@@ -67,6 +67,13 @@ their passage move to `supported`. Two of them carry an expert label made under 
 counted every splice as `invalid_citation`; the owner's ruling of 2026-11-28 (guide 1.1) accepts
 both kinds of splice. The judge drops all ten. Every other row is unchanged.
 
+Under rules version 8 (rule A, `docs/evalbench/GATE-V2.md` section 2) 22 statements that put
+words in front of their whole quote move from `supported` to `partial`. Rules alone, then rules
++ judge, the rows read: 111 and 93; 20 of 20 and 18 of 20; 18 of 20 and 19 of 20;
+35 of 37 (0.823 to 0.985) and 32 of 32 (0.893 to 1.000); 35 of 50 (0.562 to 0.809) and
+32 of 50 (0.501 to 0.759); 43 of 72 (0.482 to 0.703) and 40 of 72 (0.441 to 0.665). Of the six
+moved statements with an expert label, one is `partial` and five are `supported`.
+
 Of the 17 statements the judge would drop, the answer is known for 6: 2 right drops, 4 wrong
 drops. 11 are unlabelled.
 

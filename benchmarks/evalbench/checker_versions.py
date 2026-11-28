@@ -23,6 +23,10 @@ day instead, and that checker is kept here as a file:
     frozen/rules_v6.py          an exact copy of src/prooflayer/verify/rules.py as it was in
                                 git commit f1aaf7d (verifier version 6), kept so that version 6
                                 can be run beside version 7 (docs/evalbench/GATE-V1.md)
+    frozen/rules_v7.py          an exact copy of src/prooflayer/verify/rules.py as it was in
+                                git commit 6570f50 (verifier version 7, the file gate 1 locked),
+                                kept so that version 7 can be run beside version 8
+                                (docs/evalbench/GATE-V2.md)
 
 The two copies are not the same kind of file. Version 3 is a whole PatentFlow module: it has
 its own `check_fact`. Version 4 is the engine's rule file, which works on plain strings
@@ -70,6 +74,11 @@ FROZEN = {
     6: (
         HERE / "frozen" / "rules_v6.py",
         "92286cdb3af240de250f14d8009f2c66034d92164f7c55219714e3895665bc54",
+        "rules",
+    ),
+    7: (
+        HERE / "frozen" / "rules_v7.py",
+        "0bd6ed23e30083d059c78e1ee0c815f716b094239e971d04ce0c834f4f234639",
         "rules",
     ),
 }

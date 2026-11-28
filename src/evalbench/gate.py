@@ -1,20 +1,22 @@
-"""Gate version 1: score the fact checker once against the owner's blind labels.
+"""Gates 1 and 2: score the fact checker once against the owner's blind labels.
 
-The rule is `docs/evalbench/GATE-V1.md`, committed before the sample was drawn. This module only
-carries it out; nothing here may loosen it.
+The rules are `docs/evalbench/GATE-V1.md` and `GATE-V2.md`, each committed before its sample was
+drawn. This module only carries them out; nothing here may loosen them. The lock file says which
+gate it is (`gate_version`, absent = 1), which checker is scored and which rules file it locked.
 
-    evalbench gate                       # score versions 5, 6 and 7; verdict on version 7
-    evalbench gate --dataset PATH        # another gate dataset folder
+    evalbench gate                                     # gate 1: versions 5, 6, 7 (7 from its frozen copy)
+    evalbench gate --dataset datasets/patent-gate-v2   # gate 2: versions 7 and 8; verdict on 8
 
 Refuses (and scores nothing) when:
-- the lock file has no version 7 rules hash, or `src/prooflayer/verify/rules.py` has another hash;
+- the lock file has no rules hash, or the locked rules file has another hash (gate 1: the frozen
+  copy of version 7, byte-identical to the file it locked; gate 2: `src/prooflayer/verify/rules.py`);
 - the commit of the rule (`rule_commit`) is not an ancestor of HEAD;
 - the item file's hash differs from the lock, or the test pool differs from the locked sizes;
 - a label record is an AI label, or names an item outside the 150;
 - an item of the 150 has no usable expert label (none yet, or first and retest disagree).
 
 Labels whose item is listed in `labels/ai_led.json` (the owner asked an AI before answering) are
-left out of every figure and counted separately (GATE-V1 section 2).
+left out of every figure and counted separately (GATE-V1 section 2, GATE-V2 section 1).
 
 Every scoring is appended to `gate_ledger.jsonl`. Attempt 1 is THE result; later attempts are
 printed with their number and never replace it (section 7).
@@ -39,7 +41,13 @@ LIMIT = 0.02
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GATE_DATASET = ROOT / "datasets" / "patent-gate-v1"
 RULES_FILE = ROOT / "src" / "prooflayer" / "verify" / "rules.py"
+FROZEN_V7 = ROOT / "benchmarks" / "evalbench" / "frozen" / "rules_v7.py"
 TEST_POOL = ROOT / "benchmarks" / "verifier_v7" / "test_pool.jsonl"
+LIMITS_V2 = (
+    "One labeller (the owner), 150 facts of 16 materials and chemistry questions over applications "
+    "published February to April 2025; no second expert, so no agreement figure exists; summary "
+    "sentences, retrieval and relevance are not measured by this gate."
+)
 LIMITS = (
     "One labeller (the owner), 150 facts of 2024 materials and chemistry applications, split by "
     "document; no second expert, so no agreement figure exists; summary sentences, retrieval and "
@@ -182,19 +190,43 @@ def git_head(repo: Path = ROOT) -> str:
     return r.stdout.strip() or "unknown"
 
 
+def gate_version(lock: Mapping) -> int:
+    return int(lock.get("gate_version", 1))
+
+
+def scored_name(lock: Mapping) -> str:
+    """The checker the verdict is on: `v7` for gate 1, the lock's `scored` for later gates."""
+    return lock.get("scored", "v7")
+
+
+def locked_rules_file(lock: Mapping) -> Path:
+    """Gate 1 locked version 7; since version 8 it lives in its frozen copy (same bytes)."""
+    return FROZEN_V7 if gate_version(lock) == 1 else RULES_FILE
+
+
+def locked_hash(lock: Mapping) -> str | None:
+    return lock.get("rules_sha256") if gate_version(lock) >= 2 else lock.get("rules_v7_sha256")
+
+
+def pool_sizes_of(lock: Mapping) -> dict:
+    return lock["test_pool_sizes"] if gate_version(lock) >= 2 else lock["test_pool_sizes_v6"]
+
+
 def load_and_check(
     dataset: Path,
     *,
-    rules_file: Path = RULES_FILE,
+    rules_file: Path | None = None,
     is_ancestor: Callable[[str], bool] = git_is_ancestor,
 ) -> dict:
     """Every refusal of the module docstring. Returns what scoring needs."""
     lock_path = dataset / "sampling" / "gate_lock.json"
     lock = json.loads(lock_path.read_text())
-    if not lock.get("rules_v7_sha256"):
-        raise GateRefused("the lock file has no version 7 rules hash: lock the checker first")
-    if sha256_file(rules_file) != lock["rules_v7_sha256"]:
-        raise GateRefused(f"{rules_file.name} is not the locked version 7 file (hash differs)")
+    name = scored_name(lock)
+    rules_file = rules_file or locked_rules_file(lock)
+    if not locked_hash(lock):
+        raise GateRefused(f"the lock file has no {name} rules hash: lock the checker first")
+    if sha256_file(rules_file) != locked_hash(lock):
+        raise GateRefused(f"{rules_file.name} is not the locked {name} file (hash differs)")
     if not is_ancestor(lock["rule_commit"]):
         raise GateRefused(f"the rule's commit {lock['rule_commit']} is not an ancestor of HEAD")
     items_text = (dataset / "support_items.jsonl").read_text()
@@ -202,7 +234,7 @@ def load_and_check(
         raise GateRefused("support_items.jsonl differs from the locked sample")
     items = {i.item_id: i for i in read_jsonl(dataset / "support_items.jsonl", SupportItem)}
     if sorted(items) != sorted(lock["item_ids"]):
-        raise GateRefused("the items are not the locked 150")
+        raise GateRefused(f"the items are not the locked {len(lock['item_ids'])}")
     strata = json.loads((dataset / "sampling" / "gate_strata.json").read_text())
 
     labels_path = dataset / "labels" / "support.jsonl"
@@ -242,11 +274,15 @@ def load_and_check(
 # ------------------------------------------------------------------------------- scoring
 
 
-def default_checkers() -> dict[str, Callable[[SupportItem], bool]]:
-    """Versions 5 and 6 from their frozen copies, version 7 from the locked rules file."""
-    from evalbench.adapters.gate_checkers import checkers  # noqa: PLC0415
+def default_checkers(lock: Mapping | None = None) -> dict[str, Callable[[SupportItem], bool]]:
+    """Gate 1: versions 5, 6 and 7 from frozen copies. Gate 2: frozen 7 and the live rules (8)."""
+    from evalbench.adapters.gate_checkers import checkers, checkers_v2  # noqa: PLC0415
 
-    return checkers()
+    return checkers_v2() if lock is not None and gate_version(lock) >= 2 else checkers()
+
+
+def pool_path(lock: Mapping) -> Path:
+    return ROOT / lock["test_pool"] if gate_version(lock) >= 2 else TEST_POOL
 
 
 def load_pool(path: Path = TEST_POOL) -> list[tuple[str, SupportItem]]:
@@ -264,7 +300,7 @@ def score(
     checkers: Mapping[str, Callable[[SupportItem], bool]],
     pool: Sequence[tuple[str, SupportItem]],
 ) -> dict:
-    sizes = checked["lock"]["test_pool_sizes_v6"]
+    sizes = pool_sizes_of(checked["lock"])
     have = {s: sum(1 for st, _ in pool if st == s) for s in sizes}
     if have != sizes:
         raise GateRefused(f"the test pool has {have}, the lock says {sizes}")
@@ -300,9 +336,20 @@ def _pct(x: float | None) -> str:
     return "n/a" if x is None else f"{100 * x:.1f}%"
 
 
+def held_back_by_new_rule(checked: dict) -> dict | None:
+    """Gate 2 only: what the new rule stopped, unweighted (GATE-V2 section 5)."""
+    if gate_version(checked["lock"]) < 2:
+        return None
+    x = [i for i in checked["items"] if checked["strata"][i] == "X" and i not in checked["ai_led"]]
+    wrong = sum(checked["labels"][i] != "supported" for i in x)
+    return {"labelled": len(x), "wrong": wrong, "correct": len(x) - wrong}
+
+
 def render(result: dict, attempt: int, checked: dict) -> str:
+    lock = checked["lock"]
+    name = scored_name(lock)
     lines = [
-        f"Gate version 1 ({checked['lock']['rule']}, rule commit {checked['lock']['rule_commit']})",
+        f"Gate version {gate_version(lock)} ({lock['rule']}, rule commit {lock['rule_commit']})",
         f"Attempt {attempt}"
         + (
             " - THE result"
@@ -324,18 +371,26 @@ def render(result: dict, attempt: int, checked: dict) -> str:
             f"{u['released']:>8} ({u['wrong_released']:>3})    "
             f"{_pct(tr['rate']):>7} of {u['correct']:>3} correct  {r['verdict']}"
         )
-    v7 = result.get("v7")
-    if v7:
+    x = held_back_by_new_rule(checked)
+    if x is not None:
         lines += [
             "",
-            f"VERDICT (version 7, the scored checker): {v7['verdict']}, wrong-pass "
-            f"{_pct(v7['wrong_pass_rate'])}, upper bound {_pct(v7['wrong_pass_upper'])}, "
-            f"limit {_pct(LIMIT)}",
+            f"Stratum X (version 7 releases, version 8 holds back): {x['labelled']} labelled, "
+            f"{x['wrong']} wrong, {x['correct']} correct",
         ]
+    scored = result.get(name)
+    if scored:
+        lines += [
+            "",
+            f"VERDICT (version {name.removeprefix('v')}, the scored checker): {scored['verdict']}, "
+            f"wrong-pass {_pct(scored['wrong_pass_rate'])}, upper bound "
+            f"{_pct(scored['wrong_pass_upper'])}, limit {_pct(LIMIT)}",
+        ]
+    gv = gate_version(lock)
     lines += [
         "",
-        "Weighted by stratum size in the test pool (GATE-V1 section 5); counts unweighted.",
-        f"Limits: {LIMITS}",
+        f"Weighted by stratum size in the test pool (GATE-V{gv} section 5); counts unweighted.",
+        f"Limits: {LIMITS if gv == 1 else LIMITS_V2}",
     ]
     return "\n".join(lines)
 
@@ -345,13 +400,16 @@ def run_gate(
     *,
     checkers=None,
     pool=None,
-    rules_file: Path = RULES_FILE,
+    rules_file: Path | None = None,
     is_ancestor=git_is_ancestor,
     head: str | None = None,
 ) -> tuple[str, dict, int]:
     checked = load_and_check(dataset, rules_file=rules_file, is_ancestor=is_ancestor)
+    lock = checked["lock"]
     result = score(
-        checked, checkers or default_checkers(), pool if pool is not None else load_pool()
+        checked,
+        checkers or default_checkers(lock),
+        pool if pool is not None else load_pool(pool_path(lock)),
     )
     attempt = append_ledger(
         dataset,

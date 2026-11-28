@@ -214,7 +214,7 @@ def _check(v, name):
     return next(c for c in v.checks if c.name == name)
 
 
-# The version itself is pinned once, further down: `test_verifier_version_is_6`.
+# The version itself is pinned once, further down: `test_verifier_version_is_8`.
 
 # ---- B: the sentence around the quote
 
@@ -241,7 +241,10 @@ def test_b_the_subject_before_an_abbreviation_reaches_the_verdict():
         "The cobalt based filler alloy comprises in weight percentage (wt. %) of (1.5-2.5)% Ti.",
         "(1.5-2.5)% Ti",
     )
-    assert v.status == SupportStatus.supported
+    # Version 8 rule A: the statement is the whole quote with a subject put in front of it,
+    # so the best verdict is `partial`. The sentence rule still reaches the verdict's warnings.
+    assert v.status == SupportStatus.partial
+    assert not _check(v, "no_words_added_before_quote").passed
     assert any("sentence around the quote" in w for w in v.warnings)
 
 
@@ -395,7 +398,9 @@ def test_d_a_formula_that_is_the_subject_of_the_sentence_passes_with_a_warning()
     v = _judge(TITANATE, "Na2Ti3O7 showed a reversible discharge capacity of 180 mAh/g.", SHOWED)
     assert _check(v, "formulas_supported").passed
     assert FORMULA_WARNING in v.warnings
-    assert v.status == SupportStatus.supported
+    # Version 8 rule A: "Na2Ti3O7" stands in front of the whole quote, so `partial` at best.
+    assert v.status == SupportStatus.partial
+    assert not _check(v, "no_words_added_before_quote").passed
 
 
 def test_d_a_changed_formula_is_still_unsupported():
@@ -444,18 +449,20 @@ def test_d_a_formula_swapped_for_its_neighbour_in_the_same_place_is_caught_since
     assert not _check(v, "names_supported").passed
 
 
-def test_d_known_cost_a_formula_from_the_sentence_put_in_as_the_subject_still_passes():
-    # What is left of the cost of rule D after version 5. Here the wrong formula is not put in
+def test_d_former_cost_a_formula_put_in_front_as_the_subject_is_held_back_by_rule_a():
+    # What was left of the cost of rule D after version 5. Here the wrong formula is not put in
     # the place of the right one. It is put in FRONT, as a subject the quote does not have.
     # Nothing is exchanged, so rule E has nothing to see, and rule D finds Al2O3 in the
-    # sentence. The statement is wrong (the quote's range belongs to SiO2) and it passes.
+    # sentence. The statement is wrong (the quote's range belongs to SiO2); versions 5 to 7
+    # passed it. Version 8 rule A: words in front of the whole quote give `partial`.
     passage = (
         "The frit contains Al2O3 as a second oxide, and SiO2 is present in the milled frit "
         "powder at 5 to 10% by mass. It is sieved for 2 h."
     )
     quote = "is present in the milled frit powder at 5 to 10% by mass"
     v = _judge(passage, "Al2O3 is present in the milled frit powder at 5 to 10% by mass.", quote)
-    assert v.status == SupportStatus.supported
+    assert v.status == SupportStatus.partial
+    assert not _check(v, "no_words_added_before_quote").passed
     assert FORMULA_WARNING in v.warnings
 
 
@@ -481,10 +488,10 @@ PURITY = (
 )
 
 
-def test_verifier_version_is_7():
+def test_verifier_version_is_8():
     from patentflow.pipeline import verification
 
-    assert verification.VERIFIER_VERSION == 7
+    assert verification.VERIFIER_VERSION == 8
 
 
 def test_e_a_swapped_name_in_a_long_statement_is_unsupported():
@@ -528,7 +535,9 @@ def test_e_a_name_the_statement_adds_as_its_subject_is_not_an_exchange():
         "kept a capacity of 180 mAh/g after 100 cycles",
     )
     assert _check(v, "names_supported").passed
-    assert v.status == SupportStatus.supported
+    # Version 8 rule A: "The NMC cathode" stands in front of the whole quote, so `partial`.
+    assert v.status == SupportStatus.partial
+    assert not _check(v, "no_words_added_before_quote").passed
 
 
 def test_e_two_names_in_another_order_are_not_an_exchange():

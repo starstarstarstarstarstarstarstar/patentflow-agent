@@ -28,6 +28,7 @@ def v5_status(statement, quote, passage, labels=frozenset()):
 
 
 V6 = module_from_source("rules_v6_for_test", frozen_source(6))
+V7 = module_from_source("rules_v7_for_v6_test", frozen_source(7))
 
 
 def test_version_is_at_least_6():
@@ -71,7 +72,11 @@ def test_h_claim_element_with_its_preamble():
     statement = "A method of manufacturing a glazed ceramic floor tile comprises pressing the mixture into a mould"
     quote = "pressing the mixture into a mould"
     assert v5_status(statement, quote, CLAIM) != "supported"
-    assert status(statement, quote, CLAIM) == "supported"
+    assert V7.check_support(statement, quote, CLAIM).status.value == "supported"
+    # Version 8 rule A: the preamble stands in front of the whole quote, so `partial` at best.
+    v = check_support(statement, quote, CLAIM)
+    assert v.status.value == "partial"
+    assert not next(c for c in v.checks if c.name == "no_words_added_before_quote").passed
 
 
 def test_h_part_of_an_element_is_not_enough():

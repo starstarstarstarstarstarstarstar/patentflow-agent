@@ -50,10 +50,12 @@ FURNACE = (
 QUESTION = "At what temperature were the pellets calcined?"
 
 # One good claim per sentence of the document, and one the checker must refuse.
+# The quote holds the statement's subject ("The pellets"): version 8 rule A holds back a
+# statement that puts words in front of its whole quote.
 CALCINED = {
-    "statement": "The pellets were calcined at 800 C for 4 hours.",
+    "statement": "The pellets were dried at 120 C for 2 hours and then calcined at 800 C for 4 hours.",
     "passage": 1,
-    "quote": "calcined at 800 C for 4 hours",
+    "quote": "The pellets were dried at 120 C for 2 hours and then calcined at 800 C for 4 hours",
 }
 NICKEL = {
     "statement": "The catalyst contained 5 wt% nickel on alumina.",
@@ -146,7 +148,7 @@ def test_first_pass_enough_goes_straight_to_the_draft(furnace):
     assert result.trace.path == ["plan", "retrieve", "extract", "verify", "decide", "draft"]
     assert not result.answer.abstained
     assert [c.support for c in result.answer.claims] == [SupportStatus.supported]
-    assert result.answer.text.startswith("The pellets were calcined at 800 C for 4 hours. [1]")
+    assert result.answer.text.startswith(CALCINED["statement"] + " [1]")
     # One plan call and one draft call. No rewrite was asked for.
     assert (model.count(PlanDraft), model.count(DraftAnswer), model.count(RewriteDraft)) == (
         1,

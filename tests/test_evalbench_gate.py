@@ -127,7 +127,7 @@ def test_refuses_an_unlocked_checker(gate):
     d, rules, lock = gate
     lock["rules_v7_sha256"] = None
     (d / "sampling" / "gate_lock.json").write_text(json.dumps(lock))
-    with pytest.raises(GateRefused, match="no version 7 rules hash"):
+    with pytest.raises(GateRefused, match="no v7 rules hash"):
         check(d, rules)
 
 
@@ -211,8 +211,17 @@ def test_ledger_is_append_only_and_attempt_1_stays(gate):
     assert [json.loads(x)["attempt"] for x in lines] == [1, 2]
 
 
-def test_the_real_dataset_has_no_labels_yet_and_is_refused():
-    # Nothing is scored before the owner labels; the real ledger must not exist.
-    assert not (REAL / "gate_ledger.jsonl").exists()
-    with pytest.raises(GateRefused):
-        load_and_check(REAL)
+def test_gate_1_attempt_1_is_on_record_and_the_frozen_v7_reproduces_it(tmp_path):
+    # Gate 1 was scored once (2026-11-28): checker version 7 FAILED. Since version 8, version 7
+    # is scored from its frozen copy; on a copy of the dataset that copy must give the same figure.
+    rows = [json.loads(x) for x in (REAL / "gate_ledger.jsonl").read_text().splitlines()]
+    first = rows[0]
+    assert first["attempt"] == 1 and first["result"]["v7"]["verdict"] == "FAIL"
+    d = tmp_path / "gate1"
+    shutil.copytree(REAL, d)
+    _, result, attempt = run_gate(d, is_ancestor=lambda c: True, head="test")
+    assert attempt == len(rows) + 1
+    for name in ("v5", "v6", "v7"):
+        assert result[name]["wrong_pass_rate"] == first["result"][name]["wrong_pass_rate"]
+        assert result[name]["verdict"] == first["result"][name]["verdict"]
+    assert (REAL / "gate_ledger.jsonl").read_text().count("\n") == len(rows)
