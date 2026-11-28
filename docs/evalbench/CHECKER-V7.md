@@ -53,8 +53,9 @@ different checker, so it needs `GATE-V2.md` and a new sample. Gate 1 scores vers
   - 10 move from `unsupported` to `supported`. All are 2-piece splices, listed in `tests/test_verification_moved.py`.
   - Clean constructed controls 20 of 20 and planted faults 18 of 20, both unchanged.
 - **The 160 adapter items:** supported 101 → 111, unsupported 43 → 33, partial 16.
-- **Papers, development half:** version 7 matches version 6, 67 of 67 clean passed and 66 of 67 planted rejected. The
-  held-out half is scored once, after this commit (`benchmarks/papers/results/held_out_v7.json`).
+- **Papers:** development half, version 7 equals version 6 (67 of 67 clean passed, 66 of 67 planted rejected).
+  Held-out half scored once after the version 7 commit (`benchmarks/papers/results/held_out_v7.json`): 58 of 58
+  clean, 54 of 58 planted, the same as version 6. Name and unit swaps: 12 of 12 and 6 of 6.
 - **Real faults** (`benchmarks/real_faults/results.json`):
   - Expert labels that were not AI-led: 4 of 5 caught, unchanged.
   - With AI-led labels counted: 6 of 7 under version 5, 4 of 7 under version 7. The 2 it now accepts are splices
