@@ -184,9 +184,10 @@ def main() -> None:
         for path, text in files.items():
             old = path.read_text() if path.is_file() else None
             if path == lock_path and old is not None:
-                # The v7 hash is added after the draw; compare everything else.
+                # The v7 hash and its commit are added after the draw; compare everything else.
                 a, b = json.loads(old), json.loads(text)
-                a.pop("rules_v7_sha256", None), b.pop("rules_v7_sha256", None)
+                for k in ("rules_v7_sha256", "rules_v7_commit"):
+                    a.pop(k, None), b.pop(k, None)
                 if a != b:
                     bad.append(path)
             elif old != text:

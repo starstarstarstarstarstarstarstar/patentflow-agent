@@ -305,5 +305,6 @@
   "US20250037943A1",
   "US20250040257A1"
  ],
- "rules_v7_sha256": null
+ "rules_v7_sha256": "0bd6ed23e30083d059c78e1ee0c815f716b094239e971d04ce0c834f4f234639",
+ "rules_v7_commit": "11b5e18"
 }
