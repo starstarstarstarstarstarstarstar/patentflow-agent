@@ -1,0 +1,57 @@
+{
+ "ipa250206": {
+  "bytes": 183084766,
+  "listed_bytes": 183084766,
+  "status": "ok"
+ },
+ "ipa250213": {
+  "bytes": 182530369,
+  "listed_bytes": 182530369,
+  "status": "ok"
+ },
+ "ipa250220": {
+  "bytes": 155885243,
+  "listed_bytes": 155885243,
+  "status": "ok"
+ },
+ "ipa250227": {
+  "bytes": 188014455,
+  "listed_bytes": 188014455,
+  "status": "ok"
+ },
+ "ipa250306": {
+  "bytes": 190317472,
+  "listed_bytes": 190317472,
+  "status": "ok"
+ },
+ "ipa250313": {
+  "bytes": 168340831,
+  "listed_bytes": 168340831,
+  "status": "ok"
+ },
+ "ipa250320": {
+  "bytes": 202309906,
+  "listed_bytes": 202309906,
+  "status": "ok"
+ },
+ "ipa250327": {
+  "bytes": 194076771,
+  "listed_bytes": 194076771,
+  "status": "ok"
+ },
+ "ipa250403": {
+  "bytes": 134076168,
+  "listed_bytes": 134076168,
+  "status": "ok"
+ },
+ "ipa250410": {
+  "bytes": 145294404,
+  "listed_bytes": 145294404,
+  "status": "ok"
+ },
+ "ipa250417": {
+  "bytes": 152054560,
+  "listed_bytes": 152054560,
+  "status": "ok"
+ }
+}
