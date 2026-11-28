@@ -379,6 +379,18 @@ def cmd_top_up_pools(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_gate(args: argparse.Namespace) -> int:
+    from evalbench.gate import DEFAULT_GATE_DATASET, GateRefused, run_gate
+
+    try:
+        text, result, _ = run_gate(args.gate_dataset or DEFAULT_GATE_DATASET)
+    except GateRefused as e:
+        print(f"REFUSED: {e}")
+        return 1
+    print(text)
+    return 0 if result["v7"]["verdict"].startswith("PASS") else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         prog="evalbench", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -425,6 +437,10 @@ def build_parser() -> argparse.ArgumentParser:
         "freeze-questions", cmd_freeze, "copy the reviewed drafts to questions.jsonl and pin them"
     )
     f.add_argument("--confirm", action="store_true", help="really write the frozen file")
+
+    g = sub.add_parser("gate", help="score the fact checker once against the owner's blind labels")
+    g.add_argument("--dataset", dest="gate_dataset", type=Path, help="gate dataset folder")
+    g.set_defaults(run=cmd_gate)
 
     h = sub.add_parser("report", help="write one self-contained HTML page from result files")
     h.add_argument("result", type=Path, help="a result JSON written by `evalbench run`")
