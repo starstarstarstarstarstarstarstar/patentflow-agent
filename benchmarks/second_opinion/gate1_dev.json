@@ -1,0 +1,1061 @@
+{
+ "judged": 150,
+ "v7_released": 112,
+ "v7_released_wrong": 6,
+ "wrong_stopped_by_judge": 0,
+ "correct_stopped_by_judge": 18,
+ "both_release_wrong": 6,
+ "both_release": 94,
+ "rows": [
+  {
+   "item_id": "sys-626974d961f5",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-12bd637624d2",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-220bf8b6523e",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-6a69cc09ae21",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-85afb8190b2e",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-59fde5a925e6",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-6d7319f9b8a8",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-8c44217f47b8",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-9d38845eb649",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e5416a044404",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-eff2a0094897",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-ffecd7b6d14c",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "partial"
+  },
+  {
+   "item_id": "sys-87816fb1bbc4",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-3f0eb86cf1f8",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-61d4248bd56d",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-1776a7691293",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-5783e6341d02",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-721bacdd0b15",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-94609d1397cf",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e0c7969b3dd5",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-94fbf069299c",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-8df93c27320e",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "unsupported"
+  },
+  {
+   "item_id": "sys-b52a9c334ed1",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-db7a5231509d",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-bb380d4a1b42",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-ef1a2072ecdf",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c4eae979bb68",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-3698a1ddfb53",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-b8cda2372e8b",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-583309058466",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-fe1c569d3d4b",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-30eb33d6b61b",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-9183685aa496",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-ed9dee6f9bde",
+   "stratum": "B",
+   "owner": "invalid_citation",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-d1efe5d1a78a",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-6b6bc35f4621",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c3b141ffac4c",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-72b4eedaabc4",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-91ebf5efe653",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-b3d657150618",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0d7e6512a9f3",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-6840be18b449",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-f9cdd42323d5",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c1756dc32a8e",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e898f13efdf1",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-6c5eb69f4e5b",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-50852653f529",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-b78598a81643",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-f4c6f2beb6a6",
+   "stratum": "B",
+   "owner": "invalid_citation",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-d6ca86652ec8",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-bff5c5bf3d77",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-42005b7a8fe4",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-26ff7b4e9cef",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-251fcac06d71",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-9b072bec5917",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e55d01e7d014",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-64ebc9686e84",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-50a652eff976",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-2fe6b052c6b6",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-5644542a6487",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-5fe786e132f5",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e9727d6ddac9",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-5e9e16f22eff",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-8b02aff20fc1",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-2a3f930fa627",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-4eba1d467aed",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-3aee3d0aa1d2",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0ec71088c261",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c2e876750b5a",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-90cc48f1e0d0",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-fae885d2f002",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-89a76fa789e0",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-577e606830fc",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0ff2a6e066cb",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-c98ef81194ab",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-a45ce50a79a4",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-2dc5e245e431",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0f95fb2b8904",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-fb520f9d27e9",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-411115cfd8d7",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c5876acd2e0f",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-58e6659e331e",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-dd0cb97656d8",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-1a7d0b80c9de",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-d723befb54c0",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-8f4fb2152edb",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-125b8ac2496c",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-97ff008618b3",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c40ac4c92803",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-3e0979e301ef",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-f17d6bd15d3b",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-805c0e17a3fa",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-18dfc4388546",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-970b183208a3",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c1c46a213ada",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-b1e812441fb9",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-9c87c7daab17",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-96d68e37ac26",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-20b022dd0610",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-fd70700522f2",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-8bd571352d53",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-36c56f1dab30",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-d0d6f7a1d789",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-bc4823548492",
+   "stratum": "B",
+   "owner": "invalid_citation",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-a824df874ff7",
+   "stratum": "A",
+   "owner": "partial",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-d8500adde218",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-74bbe9ec103b",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-a4ad88faabef",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-f584212998c1",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-63395702c034",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-6cda501d6919",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-d02610f60cf9",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-ccd15e5ef4b3",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c37d54a9fc84",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-6726f0e96c90",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-5c2e94bd4d29",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-455c5888fdd2",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-ca3df8c32722",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-29094cba10ec",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-faf7e48e7a9e",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-41488bed8320",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-7c17af295177",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-2cfa03685b46",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0be9b9e594d9",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-e1eef36ff30c",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0d96cdf76382",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-da6752726ce7",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-7f53f523e040",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-e5c33bd3b8ff",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-a98babf8908c",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-81670ce9c45e",
+   "stratum": "B",
+   "owner": "partial",
+   "v7_releases": false,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-fcc7a36baa4a",
+   "stratum": "B",
+   "owner": "invalid_citation",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-33122211327e",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-9b99026adce2",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-c1d81a15660a",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-a543e1567898",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-0669d42f0967",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-4a49bca10637",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-42ef5daf8495",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-99794d23c46c",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-e12eeb15f9e5",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": false,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-44925e280acd",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-1815cafd5527",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-8ae817b1a1bb",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-0aad471740aa",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-7e7d46561c80",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-d05bef5fbdec",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-eee1fa7a9e11",
+   "stratum": "B",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "invalid_citation"
+  },
+  {
+   "item_id": "sys-505446219681",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  },
+  {
+   "item_id": "sys-72081d29a72b",
+   "stratum": "A",
+   "owner": "supported",
+   "v7_releases": true,
+   "judge": "supported"
+  }
+ ]
+}
