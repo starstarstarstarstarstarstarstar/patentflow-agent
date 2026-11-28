@@ -1,0 +1,29 @@
+{
+  "description": "150 facts of benchmark rerun 2 for the fact-checker gate (docs/evalbench/GATE-V1.md).",
+  "files": {
+    "GUIDE.md": {
+      "records": null,
+      "sha256": "dc92a5ad81218d728374821e91ce99db4dd3fc730602b96468069adb8507a2ab"
+    },
+    "README.md": {
+      "records": null,
+      "sha256": "18672de9b5927995c1dfaedd8f001e312e32a27c168c342d246197a4c1e3195b"
+    },
+    "sampling/gate_strata.json": {
+      "records": null,
+      "sha256": "8fd9327a4cf40f9e88da205e9e6c03702affb32d7678982c87e299b64d027b55"
+    },
+    "sampling/support_draw.json": {
+      "records": null,
+      "sha256": "5a34df9c3aa9e5454fc0c52da36bb247ef8efd4ca14ee174c8c9d36ef367b0b0"
+    },
+    "support_items.jsonl": {
+      "records": 150,
+      "sha256": "390e0f4fce3e06f6bcce4b8a14b26c782e4224410a77a002eb2d143f19d3753c"
+    }
+  },
+  "guide_version": "1.1",
+  "name": "patent-gate-v1",
+  "schema_version": 1,
+  "version": "1.0.0"
+}
