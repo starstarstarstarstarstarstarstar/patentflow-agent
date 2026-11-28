@@ -22,6 +22,16 @@ DISCLAIMER = (
 )
 
 
+def _withheld_union(stored, now):
+    """Sentences withheld when the run was synthesized, plus any withheld now; each once."""
+    out, seen = [], set()
+    for w in [*stored, *now]:
+        if (w.theme, w.text) not in seen:
+            seen.add((w.theme, w.text))
+            out.append(w)
+    return out
+
+
 def build_report(run: ResearchRun) -> dict[str, Any]:
     allowed = run.report_fact_ids()
     quotes = {fid: run.fact(fid).quote for fid in allowed}
@@ -34,7 +44,8 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
         nums = sorted({ref_no[i] for i in ids if i in ref_no})
         return "".join(f"[F{n}]" for n in nums)
 
-    exec_sents, themes, dropped = [], [], 0
+    pub_of = {fid: run.fact(fid).publication_number for fid in allowed}
+    exec_sents, themes, dropped, withheld = [], [], 0, []
     if syn:
         for s in syn.executive_summary:
             if not s.fact_ids:
@@ -47,8 +58,9 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
             ids = [i for i in t.fact_ids if i in ref_no]
             if not ids:
                 continue
-            sents, d = validate_sentences(t.summary, quotes)
+            sents, d, held = validate_sentences(t.summary, quotes, names=pub_of, theme=t.theme)
             dropped += d
+            withheld += held
             themes.append(
                 {
                     "theme": t.theme,
@@ -201,6 +213,10 @@ def build_report(run: ResearchRun) -> dict[str, Any]:
             "by_status": statuses,
             "in_report": len(allowed),
             "summary_sentences_dropped": dropped + (syn.uncited_sentences_dropped if syn else 0),
+            "summary_sentences_withheld": [
+                {"theme": w.theme, "text": w.text, "cite": cite(w.fact_ids), "reasons": w.reasons}
+                for w in _withheld_union(syn.withheld_sentences if syn else [], withheld)
+            ],
         },
         "review": review_counts(run),
         "limitations": limitations,
@@ -340,6 +356,15 @@ def to_markdown(run: ResearchRun) -> str:
         f"- Included in this report: {v['in_report']}",
         f"- Summary sentences dropped for missing or invalid citations: "
         f"{v['summary_sentences_dropped']}",
+        f"- Summary sentences withheld because a cited quote does not say it: "
+        f"{len(v['summary_sentences_withheld'])}",
+    ]
+    for w in v["summary_sentences_withheld"]:
+        out.append(
+            f"  - WITHHELD ({_md_escape(w['theme'])}): {_md_escape(w['text'])} {w['cite']}"
+            f" — {_md_escape('; '.join(w['reasons']))}"
+        )
+    out += [
         "",
         "## 10. Limitations and human-review status",
         "",
@@ -487,6 +512,19 @@ def to_html(run: ResearchRun) -> str:
         f"<h2>9. Verification results</h2><p>{v['extracted']} extracted; "
         + e(", ".join(f"{k} {n}" for k, n in sorted(v["by_status"].items())))
         + f"; {v['in_report']} in report.</p>"
+        + f"<p>Summary sentences withheld because a cited quote does not say it: "
+        f"{len(v['summary_sentences_withheld'])}</p>"
+        + (
+            '<ul class="withheld">'
+            + "".join(
+                f"<li><strong>WITHHELD</strong> ({e(w['theme'])}): <del>{e(w['text'])}</del> "
+                f"{e(w['cite'])} — {e('; '.join(w['reasons']))}</li>"
+                for w in v["summary_sentences_withheld"]
+            )
+            + "</ul>"
+            if v["summary_sentences_withheld"]
+            else ""
+        )
     )
     rv = r["review"]
     parts.append(

@@ -8,14 +8,15 @@ from collections import Counter
 
 from patentflow.llm.base import LLMClient, LLMError
 from patentflow.llm.prompts import SummaryOutput, summary_prompt
-from patentflow.pipeline.verification import numbers
 from patentflow.schemas import (
     CitedSentence,
     FactCategory,
     ResearchRun,
     Synthesis,
     Theme,
+    WithheldSentence,
 )
+from prooflayer.verify.sentences import check_sentence
 
 log = logging.getLogger(__name__)
 
@@ -79,24 +80,40 @@ def assign_themes(facts, docs, plan) -> dict[str, list[str]]:
 
 
 def validate_sentences(
-    sentences: list[CitedSentence], allowed: dict[str, str]
-) -> tuple[list[CitedSentence], int]:
-    """Keep sentences that cite only allowed facts and whose numbers appear in those quotes."""
-    kept, dropped = [], 0
+    sentences: list[CitedSentence],
+    allowed: dict[str, str],
+    *,
+    names: dict[str, str] | None = None,
+    theme: str = "",
+) -> tuple[list[CitedSentence], int, list[WithheldSentence]]:
+    """Split summary sentences into kept, dropped and withheld.
+
+    `allowed` maps each fact id the sentence may cite to its quote; `names` maps a fact id to its
+    publication number. A sentence citing no allowed fact, or any fact outside `allowed`, is
+    DROPPED (counted): it has no evidence to show. A sentence with valid citations is checked
+    against the quotes it cites (`prooflayer.verify.sentences.check_sentence`); one that fails is
+    WITHHELD and returned with the reasons, so the report can show it as withheld.
+    """
+    names = names or {}
+    kept: list[CitedSentence] = []
+    withheld: list[WithheldSentence] = []
+    dropped = 0
     for s in sentences:
         ids = [i for i in s.fact_ids if i in allowed]
         if not ids or len(ids) != len(s.fact_ids):
             dropped += 1
             continue
-        cited_nums = set()
-        for i in ids:
-            cited_nums.update(numbers(allowed[i]))
-        stray = [n for n in numbers(s.text) if n not in cited_nums and not _is_count(n, s.text)]
-        if stray:
-            dropped += 1
-            continue
-        kept.append(CitedSentence(text=s.text, fact_ids=ids))
-    return kept, dropped
+        vouched = set(ids) | {names[i] for i in ids if i in names}
+        r = check_sentence(
+            s.text, [allowed[i] for i in ids], allowed_names=vouched, number_ok=_is_count
+        )
+        if r.passed:
+            kept.append(CitedSentence(text=s.text, fact_ids=ids))
+        else:
+            withheld.append(
+                WithheldSentence(theme=theme, text=s.text, fact_ids=ids, reasons=r.reasons)
+            )
+    return kept, dropped, withheld
 
 
 def _is_count(n: str, text: str) -> bool:
@@ -112,8 +129,10 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
     theme_map = assign_themes(facts, docs, run.plan)
 
     quotes = {f.fact_id: f.quote for f in facts}
+    pub_of = {f.fact_id: f.publication_number for f in facts}
     themes: list[Theme] = []
     dropped_total = 0
+    withheld_all: list[WithheldSentence] = []
     for name, ids in sorted(theme_map.items(), key=lambda kv: -len(kv[1])):
         fs = [f for f in facts if f.fact_id in ids]
         pubs = sorted({f.publication_number for f in fs})
@@ -131,8 +150,11 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
         try:
             out = llm.complete_json(system, user, SummaryOutput, retries=retries)
             raw = [CitedSentence(text=s.text, fact_ids=s.fact_ids) for s in out.sentences]
-            sentences, dropped = validate_sentences(raw, {i: quotes[i] for i in ids})
+            sentences, dropped, held = validate_sentences(
+                raw, {i: quotes[i] for i in ids}, names=pub_of, theme=name
+            )
             dropped_total += dropped
+            withheld_all += held
         except LLMError as e:
             log.warning("summary for theme %r failed: %s", name, e)
         themes.append(Theme(theme=name, publication_numbers=pubs, fact_ids=ids, summary=sentences))
@@ -219,4 +241,5 @@ def synthesize(run: ResearchRun, llm: LLMClient, retries: int = 1) -> Synthesis:
         missing_information=missing,
         conflicts=conflicts,
         uncited_sentences_dropped=dropped_total,
+        withheld_sentences=withheld_all,
     )

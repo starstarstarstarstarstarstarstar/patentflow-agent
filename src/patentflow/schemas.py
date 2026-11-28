@@ -247,6 +247,15 @@ class Theme(BaseModel):
     summary: list[CitedSentence] = Field(default_factory=list)
 
 
+class WithheldSentence(BaseModel):
+    """A summary sentence the sentence check held back (`prooflayer.verify.sentences`), with why."""
+
+    theme: str
+    text: str
+    fact_ids: list[str] = Field(default_factory=list)
+    reasons: list[str] = Field(default_factory=list)
+
+
 class Conflict(BaseModel):
     publication_number: str
     category: FactCategory
@@ -261,6 +270,8 @@ class Synthesis(BaseModel):
     missing_information: list[str] = Field(default_factory=list)
     conflicts: list[Conflict] = Field(default_factory=list)
     uncited_sentences_dropped: int = 0
+    # Sentences that cite allowed facts but say something no cited quote says. Shown, never hidden.
+    withheld_sentences: list[WithheldSentence] = Field(default_factory=list)
 
 
 # --------------------------------------------------------------------------- run state
