@@ -49,6 +49,7 @@ from patentflow.schemas import (
     Stage,
     StageEvent,
     SupportStatus,
+    content_fact_id,
 )
 from patentflow.storage.db import RunStore
 
@@ -452,14 +453,17 @@ class ResearchOrchestrator:
                 self._add_facts(run, doc, value)
 
     def _add_facts(self, run: ResearchRun, doc: PatentDocument, out) -> None:
-        seen = {(f.passage_id, f.statement.lower()) for f in run.facts}
+        seen = {_fact_key(f.passage_id, f.statement) for f in run.facts}
         for item in out.facts:
-            key = (item.passage_id, item.statement.lower())
+            key = _fact_key(item.passage_id, item.statement)
             if key in seen:
                 continue
             seen.add(key)
             try:
                 fact = ExtractedFact(
+                    fact_id=content_fact_id(
+                        doc.publication_number, item.passage_id, item.statement
+                    ),
                     publication_number=doc.publication_number,
                     passage_id=item.passage_id,
                     category=item.category,
@@ -508,6 +512,11 @@ class ResearchOrchestrator:
     def stage_synthesize(self, run: ResearchRun) -> None:
         self._llm_guard()
         run.synthesis = synthesize(run, self.llm, retries=self.s.llm_json_retries)
+
+
+def _fact_key(passage_id: str, statement: str) -> tuple[str, str]:
+    # Must match content_fact_id's normalisation: equal keys <=> equal IDs.
+    return passage_id, statement.lower()
 
 
 def _batches(passages: list, budget_chars: int):

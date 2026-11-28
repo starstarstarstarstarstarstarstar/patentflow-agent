@@ -6,6 +6,7 @@ tested on its own by constructing its input directly.
 
 from __future__ import annotations
 
+import hashlib
 import uuid
 from datetime import UTC, date, datetime
 from enum import Enum
@@ -20,6 +21,18 @@ def utcnow() -> datetime:
 
 def new_id(prefix: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex[:12]}"
+
+
+def content_fact_id(publication_number: str, passage_id: str, statement: str) -> str:
+    """A fact ID that depends only on what the fact says and where it cites.
+
+    Built from the same three things the extract stage uses to drop duplicates
+    (document, passage, lowercased statement), so two facts of one
+    run never share an ID. The same fact gets the same ID on every run, which makes
+    the summarize prompts, which list facts by ID, repeatable and cacheable.
+    """
+    raw = "\x1f".join((publication_number, passage_id, statement.lower())).encode("utf-8")
+    return f"F_{hashlib.sha256(raw).hexdigest()[:12]}"
 
 
 # --------------------------------------------------------------------------- documents

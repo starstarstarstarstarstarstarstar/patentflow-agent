@@ -100,8 +100,16 @@ Measured on Q01 (16k load, one at a time): cold run 0 hits, 17 misses, 307.2 s. 
 59.1 s**. All 11 shared requests returned identical text, and the run had the same 86 facts and verification results as
 the cold run. The 6 misses are all summarize calls: each fact gets a random `fact_id` (`schemas.new_id`, uuid4) and the
 summarize prompt lists facts by that ID, so these requests differ on every run. **A repeat run therefore does not
-skip every call, and synthesis is not reproducible.** Stable IDs derived from fact content would be the fix
-(not done).
+skip every call, and synthesis is not reproducible.**
+
+Fixed 2026-11-27 (`schemas.content_fact_id`): a fact's ID is now a sha256 of its document, passage and
+lowercased statement, the same key the extract stage already drops duplicates by, so IDs stay unique within a
+run. Measured on Q01 again (16k load, one at a time, fresh cache): cold run 17 misses, 155.0 s wall;
+repeat run **17 hits, 0 misses, 16.2 s wall** (0.0 s of model time). Every field of the result file except
+run id, timings and GPU line was identical (86 facts, same themes and verification). One run of one question.
+Side effect: the benchmark's GPU speed check goes through the same client, so on a warm cache it is answered
+from the cache and reports no speed (`None tok/s`) instead of measuring the card; run the timed benchmark
+without `--llm-cache`.
 
 ## 4. Runaway replies and early stop
 
