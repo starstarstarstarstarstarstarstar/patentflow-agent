@@ -1,0 +1,40 @@
+{
+ "rule": "docs/evalbench/GATE-V3.md",
+ "labeller": "claude -p --model opus",
+ "calibration_items": 206,
+ "labelled": 206,
+ "missing": 0,
+ "kappa": 0.26719367588932824,
+ "agreement": 0.7815533980582524,
+ "sensitivity [k,n,lo,hi]": [
+  15,
+  35,
+  0.2798456807626357,
+  0.5914258897702688
+ ],
+ "specificity [k,n,lo,hi]": [
+  146,
+  171,
+  0.7930847601555899,
+  0.8989707784689749
+ ],
+ "hard wrong caught [k,n,lo,hi]": [
+  0,
+  7,
+  0.0,
+  0.35433043867586833
+ ],
+ "hard correct passed [k,n,lo,hi]": [
+  135,
+  142,
+  0.9017466538508463,
+  0.9759187300656873
+ ],
+ "bar": {
+  "kappa>=0.70": false,
+  "sensitivity>=0.85": false,
+  "hard wrong>=2/3": false,
+  "hard correct>=0.90": true
+ },
+ "verdict": "LABELLER REJECTED"
+}
