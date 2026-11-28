@@ -1,0 +1,114 @@
+{
+ "id": "Q14",
+ "tech": "OLED",
+ "question": "What organic light-emitting materials and device layer structures are disclosed for OLED displays?",
+ "cpc": [
+  "H10K",
+  "C09K",
+  "C07"
+ ],
+ "run_id": "run_7bb66a808292",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 858.9,
+ "log_tail": "ges from US20250092306A1 failed (output); splitting\n2026-11-28 18:34:58,635 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 18:35:46,057 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 18:35:46,057 WARNING patentflow.pipeline.orchestrator: extract batch of 7 passages from US20250092306A1 failed (output); splitting\n2026-11-28 18:36:38,739 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250092306A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the optoelectronic devic...er types defined above.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 18:36:38,739 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250092306A1: 2 validation errors for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='An organic molecule, com... R3, R4, R5, and/or R6.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\nquote\n  String should have at most 2000 characters [type=string_too_long, input_value='1. An organic molecule, ... R3, R4, R5, and/or R6.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 218,
+ "verification": {
+  "supported": 202,
+  "unsupported": 12,
+  "partial": 4
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 201,
+ "quote_accuracy": 0.922,
+ "report_facts": 202,
+ "unsupported_claims": 12,
+ "partial_claims": 4,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Structures and devices",
+  "Emissive layer",
+  "Properties and performance",
+  "Charge transport layer",
+  "Electron transport layer",
+  "Cathode material",
+  "Hole transport layer",
+  "Processes and methods"
+ ],
+ "llm_calls": 33,
+ "prompt_tokens": 106113,
+ "completion_tokens": 106256,
+ "stage_seconds": {
+  "plan": 5.6,
+  "retrieve": 2.2,
+  "extract": 808.9,
+  "verify": 0.1,
+  "synthesize": 41.5
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_c67c14652b31",
+   "publication_number": "US20250069551A1",
+   "passage_id": "US20250069551A1:claim4",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "the plurality of sub-pixels is three sub-pixels and wherein a first sub-pixel of the three sub-pixels comprises two or more regions each with their own drive control circuitry",
+   "quote": "wherein the plurality of sub-pixels is three sub-pixels and wherein a first sub-pixel of the three sub-pixels comprises two or more regions each with their own drive control circuitry",
+   "passage_text": "4. The device of claim 1, wherein the plurality of sub-pixels is three sub-pixels and wherein a first sub-pixel of the three sub-pixels comprises two or more regions each with their own drive control circuitry."
+  },
+  {
+   "fact_id": "F_2177f955d4a8",
+   "publication_number": "US20250063941A1",
+   "passage_id": "US20250063941A1:[0435]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "Examples of the host material are not particularly limited, and any metal complexes or organic compounds may be used as long as the host won't fully quench the emission of the dopant",
+   "quote": "Examples of the host material are not particularly limited, and any metal complexes or organic compounds may be used as long as the host won't fully quench the emission of the dopant",
+   "passage_text": "The light emitting layer of the organic EL device of the present disclosure preferably contains at least a light emitting material as the dopant, and a host material. Examples of the host material are not particularly limited, and any metal complexes or organic compounds may be used as long as the host won't fully quench the emission of the dopant."
+  },
+  {
+   "fact_id": "F_ffad5008f42c",
+   "publication_number": "US20250113734A1",
+   "passage_id": "US20250113734A1:claim28",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The composition further comprises a material selected from the group consisting of a thermally activated delayed fluorescence material and a phosphorescence material.",
+   "quote": "The composition according to claim 25, further comprising a material selected from the group consisting of a thermally activated delayed fluorescence material and a phosphorescence material.",
+   "passage_text": "28. The composition according to claim 25, further comprising a material selected from the group consisting of a thermally activated delayed fluorescence material and a phosphorescence material."
+  },
+  {
+   "fact_id": "F_0d429c2b8306",
+   "publication_number": "US20250124838A1",
+   "passage_id": "US20250124838A1:[0041]",
+   "verifier": "unsupported",
+   "category": "structure",
+   "statement": "In one embodiment, an OLED may be described as having an organic layer disposed between a cathode and an anode.",
+   "quote": "In one embodiment, an OLED may be described as having an organic layer disposed between a cathode and an anode.",
+   "passage_text": "The simple layered structure illustrated in FIGS. 1 and 2 is provided by way of non-limiting example, and it is understood that embodiments of the invention may be used in connection with a wide variety of other structures. The specific materials and structures described are exemplary in nature, and other materials and structures may be used. Functional OLEDs may be achieved by combining the various layers described in different ways, or layers may be omitted entirely, based on design, performance, and cost factors. Other layers not specifically described may also be included. Materials other than those specifically described may be used. Although many of the examples provided herein describe various layers as comprising a single material, it is understood that combinations of materials, such as a mixture of host and dopant, or more generally a mixture, may be used. Also, the layers may have various sublayers. The names given to the various layers herein are not intended to be strictly limiting. For example, in device 200, hole transport layer 225 transports holes and injects holes into emissive layer 220, and may be described as a hole transport layer or a hole injection layer. In one embodiment, an OLED may be described as having an \u201corganic layer\u201d disposed between a cathode and an anode. This organic layer may comprise a single layer, or may further comprise multiple layers of different organic materials as described, for example, with respect to FIGS. 1 and 2."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 124.9,
+  "slow": false,
+  "other_processes_shader_pct": 1.2,
+  "samples": 170
+ }
+}

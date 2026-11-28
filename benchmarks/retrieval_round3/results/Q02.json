@@ -1,0 +1,115 @@
+{
+ "id": "Q02",
+ "tech": "Semiconductor fab",
+ "question": "What deposition methods, precursors and process temperatures are disclosed for forming dielectric or metal thin films on semiconductor substrates?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_71f3b7e2a794",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 968.8,
+ "log_tail": ".base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:16:52,279 WARNING patentflow.pipeline.orchestrator: extract batch of 8 passages from US20250059643A1 failed (output); splitting\n2026-11-28 17:17:47,671 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:18:38,197 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:18:38,197 WARNING patentflow.pipeline.orchestrator: extract batch of 4 passages from US20250059643A1 failed (output); splitting\n2026-11-28 17:19:28,701 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:20:18,974 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:20:18,975 WARNING patentflow.pipeline.orchestrator: extract batch of 2 passages from US20250059643A1 failed (output); splitting\n2026-11-28 17:21:09,517 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:22:00,806 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:22:51,859 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 3): model output contained no JSON object\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 192,
+ "verification": {
+  "supported": 165,
+  "unsupported": 10,
+  "partial": 17
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 179,
+ "quote_accuracy": 0.932,
+ "report_facts": 165,
+ "unsupported_claims": 10,
+ "partial_claims": 17,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Processes and methods",
+  "Semiconductor substrate",
+  "Materials and compositions",
+  "Precursor",
+  "Process conditions",
+  "Dielectric thin film",
+  "Deposition method",
+  "Metal thin film",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 37,
+ "prompt_tokens": 155572,
+ "completion_tokens": 113790,
+ "stage_seconds": {
+  "plan": 4.6,
+  "retrieve": 1.7,
+  "extract": 902.8,
+  "verify": 0.1,
+  "synthesize": 59.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_f980ac077bc6",
+   "publication_number": "US20250063759A1",
+   "passage_id": "US20250063759A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The sixth precursor comprises TiCl4.",
+   "quote": "the sixth precursor comprises TiCl4.",
+   "passage_text": "6. The method of claim 1, wherein the forming the glue layer comprises: introducing a sixth precursor to the third chamber, wherein the sixth precursor comprises TiCl4; purging the sixth precursor in the third chamber; introducing a seventh precursor to the third chamber, wherein the seventh precursor comprises NH3; and purging the seventh precursor in the third chamber to form the glue layer, wherein the glue layer comprises TiN."
+  },
+  {
+   "fact_id": "F_2ec2c2953f86",
+   "publication_number": "US20250063759A1",
+   "passage_id": "US20250063759A1:[0028]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The dummy gate dielectric layer 112a may include silicon oxide, silicon nitride, or silicon oxy-nitride.",
+   "quote": "The dummy gate dielectric layer 112a may include silicon oxide, silicon nitride, or silicon oxy-nitride.",
+   "passage_text": "Specifically, the dummy gate structure 112 may include a dummy gate dielectric layer 112a and a dummy gate 112b disposed over the dummy gate dielectric layer 112a. In some embodiments, the dummy gate dielectric layer 112a is formed to separate the fins 108 and the dummy gate 112b and to function as an etch stop layer. The dummy gate dielectric layer 112a may include silicon oxide, silicon nitride, or silicon oxy-nitride. In some embodiments, the dummy gate dielectric layer 112a is formed by using a suitable process, such as atomic layer deposition (ALD), chemical vapor deposition (CVD), physical vapor deposition (PVD), thermal oxidation, UV-ozone oxidation, or combinations thereof. In some embodiments, the dummy gate 112b includes a silicon-containing material, such as poly-silicon, amorphous silicon, or a combination thereof. The dummy gate 112b may be formed by using a suitable process, such as ALD, CVD, PVD, plating, or combinations thereof. Although the dummy gate 112b illustrated in FIG. 1F is a single-layered structure, the embodiments of the present disclosure are not limited thereto. In other embodiments, the dummy gate 112b may be a multi-layered structure."
+  },
+  {
+   "fact_id": "F_3a0fa536cdb4",
+   "publication_number": "US20250063759A1",
+   "passage_id": "US20250063759A1:[0072]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The metal material 230\u2032 may be formed by using a suitable process, such as ALD, CVD, PVD, plating, or combinations thereof.",
+   "quote": "the metal material 230\u2032 may be formed by using a suitable process, such as ALD, CVD, PVD, plating, or combinations thereof.",
+   "passage_text": "Referring back to FIG. 3C and FIG. 3D, after depositing the cluster material 220\u2032, a metal material 230\u2032 is formed over the cluster material 220\u2032 to fill up the remaining hollow portion H. In some embodiments, the metal material 230\u2032 includes W, Cu, AlCu, or a combination thereof. The metal material 230\u2032 may be formed by using a suitable process, such as ALD, CVD, PVD, plating, or combinations thereof. When the metal material 230\u2032 is a tungsten metal material, a precursor for forming the tungsten metal material 230\u2032 may include tungsten hexafluoride (WF6) and hydrogen (H2). In some embodiments, the formation of the metal material 230\u2032 is conducted under a temperature of 250\u00b0 C. to 600\u00b0 C."
+  },
+  {
+   "fact_id": "F_c1c81b51e8f8",
+   "publication_number": "US20250053084A1",
+   "passage_id": "US20250053084A1:[0222]",
+   "verifier": "partial",
+   "category": "process",
+   "statement": "Exemplary deposition techniques include PVD including PVD co-sputtering",
+   "quote": "PVD including PVD co-sputtering",
+   "passage_text": "Exemplary deposition techniques (e.g., for a film or a capping layer) include any described herein, such as ALD (e.g., thermal ALD and plasma-enhanced ALD), spin-coat deposition, PVD including PVD co-sputtering, CVD (e.g., PE-CVD or LP-CVD), sputter deposition, e-beam deposition including e-beam co-evaporation, etc., or a combination thereof, such as ALD with a CVD component, such as a discontinuous, ALD-like process in which metal-containing precursors, organic co-reactants, and counter-reactants are separated in either time or space."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 118.3,
+  "slow": false,
+  "other_processes_shader_pct": 4.3,
+  "samples": 192
+ }
+}

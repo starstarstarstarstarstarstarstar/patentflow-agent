@@ -1,0 +1,115 @@
+{
+ "id": "Q12",
+ "tech": "Polymers",
+ "question": "What polymer resin compositions and curing or processing conditions are disclosed for films or coatings?",
+ "cpc": [
+  "C08",
+  "C09D",
+  "B32B"
+ ],
+ "run_id": "run_9d4e2cb250af",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 306.1,
+ "log_tail": "ects/patentflow-agent/var/reports/patentflow_run_9d4e2cb250af.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9d4e2cb250af.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_9d4e2cb250af_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_9d4e2cb250af\n2026-11-28 18:14:10,789 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250122411A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='An epoxy resin compositi...ining a maleimide group', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 18:14:10,789 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250122411A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='In the formula (1), Ar e...n the range of 2 to 30]', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 18:14:10,789 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250122411A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='R11 and R12 each indepen...1 and m2, respectively.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 6,
+ "retrieval_precision": 0.6,
+ "facts": 198,
+ "verification": {
+  "supported": 173,
+  "partial": 10,
+  "unsupported": 15
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 179,
+ "quote_accuracy": 0.904,
+ "report_facts": 173,
+ "unsupported_claims": 15,
+ "partial_claims": 10,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Film",
+  "Polymer resin composition",
+  "Processes and methods",
+  "Coating",
+  "Process conditions",
+  "Properties and performance",
+  "Curing conditions",
+  "Structures and devices",
+  "Processing conditions"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 64874,
+ "completion_tokens": 36506,
+ "stage_seconds": {
+  "plan": 3.9,
+  "retrieve": 1.4,
+  "extract": 249.5,
+  "verify": 0.1,
+  "synthesize": 50.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_6f7eb3270928",
+   "publication_number": "US20250123532A1",
+   "passage_id": "US20250123532A1:claim1",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The total surface energy of the polyurethane is determined using the Contact Angle Method by forming a polyurethane film by coating an aqueous polyurethane composition on a substrate at a dry thickness of 30 mm, heating at 100\u00b0 C. for 15 minutes, and conditioning the polyurethane film at 25\u00b0 C. and 55% relative humidity for 24 hours.",
+   "quote": "said total surface energy being determined using the Contact Angle Method by (a) forming a polyurethane film by coating an aqueous polyurethane composition on a substrate at a dry thickness of 30 mm, heating at 100\u00b0 C. for 15 minutes, and conditioning the polyurethane film at 25\u00b0 C. and 55% relative humidity for 24 hours",
+   "passage_text": "1. An electrophoretic display comprising: a first light-transmissive electrode layer; an electro-optic material layer comprising a sealing layer and a plurality of microcells, each of the plurality of microcells including a bottom, walls, and an opening, and containing an electrophoretic medium, said electrophoretic medium comprising at least one type of charged pigment particles dispersed in a non-polar fluid, the sealing layer spanning the openings of the plurality of microcells; a second electrode layer; the electro-optic material layer being disposed between the first light-transmissive electrode layer and the second electrode layer, wherein the sealing layer comprises: (i) from 30 to 70 weight % of a water soluble poly(vinyl alcohol) homopolymer or poly(vinyl alcohol-co-ethylene) copolymer by weight of the sealing layer excluding solvents, the poly(vinyl alcohol) having a degree of hydrolysis of from 90 to 99.9%, and the poly(vinyl alcohol-co-ethylene) copolymer having a degree of hydrolysis of from 90 to 99.9%; (ii) from 7 to 29 weight % of a polyurethane by weight of the sealing layer excluding solvents, the polyurethane having a total surface energy, said total surface energy being higher than 50 mN/m, said total surface energy of the polyurethane being determined using the Contact Angle Method by (a) forming a polyurethane film by coating an aqueous polyurethane composition on a substrate at a dry thickness of 30 mm, heating at 100\u00b0 C. for 15 minutes, and conditioning the polyurethane film at 25\u00b0 C. and 55% relative humidity for 24 hours, (b) measuring the contact angles of a water droplet and a diiodomethane droplet on the formed polyurethane film, and (c) calculating the total surface energy using the OWRK model; (iii) from 1 to 45 weight % of a conductive filler by weight of the sealing layer excluding solvents, the conductive filler being selected from the group consisting of carbon black, graphene, graphite, and carbon nanotubes, the conductive filler having a total surface energy, said total surface energy of the conductive filler being higher than 40 mN/m, said total surface energy being determined by the Washburn method using hexane as test liquid; the sealing layer having a total surface energy, the total surface energy of the sealing layer being higher than 55 mN/m, the total surface energy of the sealing layer being determined using the Contact Angle Method."
+  },
+  {
+   "fact_id": "F_4a18ea234a9d",
+   "publication_number": "US20250041793A1",
+   "passage_id": "US20250041793A1:abs1",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The present disclosure describes a process of obtaining a carbon membrane derived from polymer polybenzoxazine, for improved separation of gases with different kinetic diameters such as helium (2.60 \u212b), hydrogen (2.89 \u212b), carbon dioxide (3,30 \u212b), oxygen (3.46 \u212b), nitrogen (3.64 \u212b), carbon monoxide (3.70 \u212b), methane (3.80 \u212b), ethylene (4.23 \u212b) and ethane (4.42 \u212b) from the molecular sieving mechanism.",
+   "quote": "The present disclosure describes a process of obtaining a carbon membrane derived from polymer polybenzoxazine, for improved separation of gases with different kinetic diameters such as helium (2.60 \u212b), hydrogen (2.89 \u212b), carbon dioxide (3,30 \u212b), oxygen (3.46 \u212b), nitrogen (3.64 \u212b), carbon monoxide (3.70 \u212b), methane (3.80 \u212b), ethylene (4.23 \u212b) and ethane (4.42 \u212b) from the molecular sieving mechanism.",
+   "passage_text": "The present disclosure describes a process of obtaining a carbon membrane derived from polymer polybenzoxazine, for improved separation of gases with different kinetic diameters such as helium (2.60 \u212b), hydrogen (2.89 \u212b), carbon dioxide (3,30 \u212b), oxygen (3.46 \u212b), nitrogen (3.64 \u212b), carbon monoxide (3.70 \u212b), methane (3.80 \u212b), ethylene (4.23 \u212b) and ethane (4.42 \u212b) from the molecular sieving mechanism."
+  },
+  {
+   "fact_id": "F_b15c3e3ca2bf",
+   "publication_number": "US20250093697A1",
+   "passage_id": "US20250093697A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the stabilization layer is a cured product of an ionizing radiation curable resin composition",
+   "quote": "the stabilization layer is a cured product of an ionizing radiation curable resin composition",
+   "passage_text": "6. The optical laminate according to claim 5, wherein the stabilization layer is a cured product of an ionizing radiation curable resin composition, and the ionizing radiation curable resin of the ionizing radiation curable resin composition for the conductive layer is a same type of ionizing radiation curable resin as that of the ionizing radiation curable resin composition for the stabilization layer."
+  },
+  {
+   "fact_id": "F_4fb0a4925797",
+   "publication_number": "US20250093697A1",
+   "passage_id": "US20250093697A1:[0279]",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "the content of the thermoplastic resin is preferably 10% by mass or more in the resin components in the ionizing radiation curable resin composition",
+   "quote": "the content of the thermoplastic resin is preferably 10% by mass or more in the resin components in the ionizing radiation curable resin composition",
+   "passage_text": "When the ionizing radiation curable resin composition comprises the thermoplastic resin, the content is preferably 10% by mass or more in the resin components in the ionizing radiation curable resin composition. The content is preferably 80% by mass or less, more preferably 50% by mass or less from the viewpoint of the close contact property of the resulting stabilization layer with the substrate film. The ionizing radiation curable resin composition for stabilization layer formation preferably comprises no thermoplastic resin from the viewpoint that penetration of the material for conductive layer formation into the cellulose-based substrate film is effectively suppressed."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 121.6,
+  "slow": false,
+  "other_processes_shader_pct": 1.6,
+  "samples": 61
+ }
+}

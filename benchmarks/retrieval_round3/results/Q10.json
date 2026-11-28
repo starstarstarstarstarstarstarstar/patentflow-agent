@@ -1,0 +1,113 @@
+{
+ "id": "Q10",
+ "tech": "Additive manufacturing",
+ "question": "What metal powders and process parameters are disclosed for additive manufacturing or powder metallurgy?",
+ "cpc": [
+  "B22F",
+  "B33Y",
+  "C22"
+ ],
+ "run_id": "run_328b8b7c158c",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 303.8,
+ "log_tail": " size, powder bed fusion, selective laser melting. Check relevance.\n  documents: 10  facts: 228  verification: {'supported': 187, 'unsupported': 3, 'partial': 38}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_328b8b7c158c.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_328b8b7c158c.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_328b8b7c158c.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_328b8b7c158c.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_328b8b7c158c_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_328b8b7c158c\n2026-11-28 18:04:04,251 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250042083A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A process for producing ...art of sintered powder.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 18:04:04,251 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250042083A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A method consisting of: ...internal complex parts.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 228,
+ "verification": {
+  "supported": 187,
+  "unsupported": 3,
+  "partial": 38
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 214,
+ "quote_accuracy": 0.939,
+ "report_facts": 187,
+ "unsupported_claims": 3,
+ "partial_claims": 38,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Additive manufacturing",
+  "Metal powder",
+  "Processes and methods",
+  "Materials and compositions",
+  "Process conditions",
+  "Structures and devices",
+  "Powder metallurgy",
+  "Properties and performance"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 53959,
+ "completion_tokens": 35998,
+ "stage_seconds": {
+  "plan": 4.1,
+  "retrieve": 1.5,
+  "extract": 248.0,
+  "verify": 0.0,
+  "synthesize": 49.7
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_b3979e64f815",
+   "publication_number": "US20250042083A1",
+   "passage_id": "US20250042083A1:[0127]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "A 3D printed polymer skeleton (polymer shell model) is prepared using an organic material having a particle size of 20-200 micron (um). The polymer shell model is placed in a die chamber having a tool punch. A metal powder material having a particle size from 20-100 micron (um) is used to fill the interior of the polymer shell model and the same metal powder material is used to pack around the outside of the polymer shell model, exterior powder, within the die chamber.",
+   "quote": "A 3D printed polymer skeleton (polymer shell model) is prepared using an organic material having a particle size of 20-200 micron (um). The polymer shell model is placed in a die chamber having a tool punch. A metal powder material having a particle size from 20-100 micron (um) is used to fill the interior of the polymer shell model and the same metal powder material is used to pack around the outside of the polymer shell model, exterior powder, within the die chamber.",
+   "passage_text": "A 3D printed polymer skeleton (polymer shell model) is prepared using an organic material having a particle size of 20-200 micron (um). The polymer shell model is placed in a die chamber having a tool punch. A metal powder material having a particle size from 20-100 micron (um) is used to fill the interior of the polymer shell model and the same metal powder material is used to pack around the outside of the polymer shell model, exterior powder, within the die chamber. The loaded die chamber is heated under vacuum or under oxygen/hydrogen free atmosphere conditions at a temperature, e.g. 600-1000 degrees Celsius, to decompose the organic material and create a graphite interface layer in the shape of the 3D printed polymer shell model. The powder assembly is sintered by applying appropriate technique(s), e.g. SLS (laser), to densify the interior powder into the sinter-powder cast manufactured item, and to densify the exterior powder into a sacrificial part. The cast item is released from the sacrificial part since the cast item and the sacrificial part are separatable because of the graphite interface layer in the shape of the 3D printed polymer shell model."
+  },
+  {
+   "fact_id": "F_24764c1e0635",
+   "publication_number": "US20250065414A1",
+   "passage_id": "US20250065414A1:claim10",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "monolithic multi-optics scanner head housing is further configured to receive a sensor",
+   "quote": "wherein the monolithic multi-optics scanner head housing is further configured to receive a sensor",
+   "passage_text": "10. The apparatus of claim 1, wherein the monolithic multi-optics scanner head housing is further configured to receive a sensor."
+  },
+  {
+   "fact_id": "F_3ac0425cd149",
+   "publication_number": "US20250065414A1",
+   "passage_id": "US20250065414A1:[0033]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "additive manufacturing technologies include directed energy deposition (DED), selective laser melting (SLM), selective laser sintering (SLS), direct metal laser sintering (DMLS), electron beam melting (EBM), powder bed fusion (PBF), and/or other AM processes involving melting or fusion of metallic powders",
+   "quote": "Such 3-D printing techniques may include, for example, directed energy deposition (DED), selective laser melting (SLM), selective laser sintering (SLS), direct metal laser sintering (DMLS), electron beam melting (EBM), powder bed fusion (PBF), and/or other AM processes involving melting or fusion of metallic powders.",
+   "passage_text": "A number of different AM technologies may be well-suited for construction of components in a transport structure or other mechanized assembly. Such 3-D printing techniques may include, for example, directed energy deposition (DED), selective laser melting (SLM), selective laser sintering (SLS), direct metal laser sintering (DMLS), electron beam melting (EBM), powder bed fusion (PBF), and/or other AM processes involving melting or fusion of metallic powders."
+  },
+  {
+   "fact_id": "F_48a9f8d94da3",
+   "publication_number": "US20250101559A1",
+   "passage_id": "US20250101559A1:claim4",
+   "verifier": "partial",
+   "category": "material",
+   "statement": "steel comprises 0.15 to less than 0.25 wt.-% of V",
+   "quote": "0.15 to less than 0.25 wt.-% of V",
+   "passage_text": "4. Steel powder according to claim 1, wherein the steel comprises 0.15 to 0.20 wt.-% or 0.25 to 0.35 wt.-% of C, 5.5 to 7.0 wt.-% of Ni; 0.7 to 1.0 wt.-% of Mo, 2.2 to 2.5 wt.-% of Al; 5.5 to 7.0 wt.-% of Cr; 0.15 to less than 0.25 wt.-% of V; up to 0.01 wt.-% of Co; 0.15 to 0.4 wt. % of Mn; up to 0.15 wt.-% of Si, up to 0.10 wt.-% of Cu up to 0.035 wt. % of O and 0.01 wt.-% of S."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 120.9,
+  "slow": false,
+  "other_processes_shader_pct": 3.8,
+  "samples": 61
+ }
+}

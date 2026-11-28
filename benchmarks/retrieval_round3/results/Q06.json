@@ -1,0 +1,112 @@
+{
+ "id": "Q06",
+ "tech": "Battery anodes",
+ "question": "What silicon or graphite anode materials and binders are disclosed for lithium-ion batteries?",
+ "cpc": [
+  "H01M",
+  "C01",
+  "C08"
+ ],
+ "run_id": "run_517beb710e7e",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 181.7,
+ "log_tail": "ne extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 96  verification: {'supported': 94, 'unsupported': 2}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_517beb710e7e.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_517beb710e7e.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_517beb710e7e.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_517beb710e7e.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_517beb710e7e_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_517beb710e7e\n2026-11-28 17:41:21,376 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250105255A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the acidic functional gr... acid, and Fuconic acid', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 17:41:21,376 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250105255A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the acidic functional gr... acid, and Fuconic acid', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 96,
+ "verification": {
+  "supported": 94,
+  "unsupported": 2
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 92,
+ "quote_accuracy": 0.958,
+ "report_facts": 94,
+ "unsupported_claims": 2,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Silicon anode",
+  "Anode material",
+  "Lithium-ion battery",
+  "Properties and performance",
+  "Structures and devices",
+  "Processes and methods",
+  "Process conditions"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 38396,
+ "completion_tokens": 21305,
+ "stage_seconds": {
+  "plan": 3.7,
+  "retrieve": 1.4,
+  "extract": 151.7,
+  "verify": 0.0,
+  "synthesize": 24.3
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_412b937a24f1",
+   "publication_number": "US20250096242A1",
+   "passage_id": "US20250096242A1:claim59",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "surface area of less than 30 m2/g",
+   "quote": "surface area of less than 30 m2/g",
+   "passage_text": "59. A hydrosilylation passivated silicon-carbon composite material, comprising: a. a porous carbon scaffold comprising a pore volume, wherein the pore volume comprises greater than 70% microporosity; b. nano-sized silicon domains disposed within pores of the porous carbon scaffold, wherein a surface of the nano-sized silicon domains comprises Si\u2014R bonds, wherein R comprises: i. an organic functional group comprising one or more of carbon, oxygen, nitrogen, and hydrogen; and, ii. one or more optional halogen element; c. a silicon content of 30% to 60% by weight; d. a surface area of less than 30 m2/g; e. a Z of less than 10, wherein Z=1.875\u00d7[(M1100\u2212M)/M1100]\u00d7100, wherein M1100 is a mass of the passivated silicon-carbon composite material at 1100\u00b0 C. and M is the minimum mass of the passivated silicon-carbon composite material between 800\u00b0 C. and 1100\u00b0 C. when the passivated silicon-carbon composite material is heated under air from about 25\u00b0 C. to about 1100\u00b0 C., as determined by thermogravimetric analysis; and f. a \u03c6 of greater than or equal to 0.1, wherein \u03c6=(Max peak height dQ/dV in Regime I)/(Max peak height dQ/dV in Regime III), wherein dQ/dV is measured in a half-cell coin cell, and Regime I is 0.8V-0.4V and Regime III is 0.15V-0V."
+  },
+  {
+   "fact_id": "F_b77c87b70bff",
+   "publication_number": "US20250105255A1",
+   "passage_id": "US20250105255A1:[0030]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "State-of-the-art lithium-ion batteries typically employ a graphite-dominant anode as an intercalation material for lithium",
+   "quote": "State-of-the-art lithium-ion batteries typically employ a graphite-dominant anode as an intercalation material for lithium",
+   "passage_text": "State-of-the-art lithium-ion batteries typically employ a graphite-dominant anode as an intercalation material for lithium. With demand for lithium-ion battery performance improvements such as higher energy density and fast-charging, silicon is being added as an electrode coating layer or even completely replacing graphite as a dominant anode material. Most electrodes that are considered \u201csilicon anodes\u201d in the industry are graphite anodes with silicon added in small quantities (typically <20%). These graphite-silicon mixture anodes must utilize the graphite, which has a lower lithiation voltage compared to silicon; the silicon has to be nearly fully lithiated in order to utilize the graphite. Therefore, these electrodes do not have the advantage of a silicon or silicon composite anode where the voltage of the electrode is substantially above 0V vs Li/Li+ and thus are less susceptible to lithium plating. Furthermore, these electrodes can have significantly higher excess capacity on the silicon versus the opposite electrode to further increase the robustness to high rates."
+  },
+  {
+   "fact_id": "F_41508e9a4c36",
+   "publication_number": "US20250054983A1",
+   "passage_id": "US20250054983A1:[0027]",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "In comparison, silicon has a high theoretical capacity of 4200 mAh/g.",
+   "quote": "In comparison, silicon has a high theoretical capacity of 4200 mAh/g.",
+   "passage_text": "The anode 101 and cathode 105 comprise electrodes for the battery 100, providing electrical connections to the device for transfer of electrical charge in charge and discharge states. The anode 101 may comprise silicon, carbon, or combinations of these materials, for example. Typical anode electrodes comprise a carbon material that includes a current collector such as a copper sheet. Carbon is often used because it has excellent electrochemical properties and is also electrically conductive. Anode electrodes currently used in rechargeable lithium-ion cells typically have a specific capacity of approximately 200 milliamp hours per gram. Graphite, the active material used in most lithium ion battery anodes, has a theoretical energy density of 372 milliamp hours per gram (mAh/g). In comparison, silicon has a high theoretical capacity of 4200 mAh/g. In order to increase volumetric and gravimetric energy density of lithium-ion batteries, silicon may be used as the active material for the cathode or anode. Silicon anodes may be formed from silicon composites, with more than 50% silicon, for example."
+  },
+  {
+   "fact_id": "F_a8babf6d1b41",
+   "publication_number": "US20250054983A1",
+   "passage_id": "US20250054983A1:claim7",
+   "verifier": "unsupported",
+   "category": "material",
+   "statement": "The battery comprises an anode with high Si content.",
+   "quote": "The battery comprises an anode with high Si content.",
+   "passage_text": "7. The battery of claim 1, wherein said battery comprises an anode with high Si content."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 121.1,
+  "slow": false,
+  "other_processes_shader_pct": 4.2,
+  "samples": 36
+ }
+}

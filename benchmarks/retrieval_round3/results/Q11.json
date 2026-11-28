@@ -1,0 +1,112 @@
+{
+ "id": "Q11",
+ "tech": "Ceramics",
+ "question": "What ceramic compositions and sintering temperatures are disclosed?",
+ "cpc": [
+  "C04",
+  "C03",
+  "H01G"
+ ],
+ "run_id": "run_5e4d8180ae0b",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 251.2,
+ "log_tail": "ble text does not mention ceramic, composition; kept because it matches ceramic material, ceramic powder, firing temperature, sintering temperature. Check relevance.\n  warning: US20250125094A1: available text does not mention ceramic, composition; kept because it matches ceramic body, ceramic material, ceramic powder. Check relevance.\n  warning: US20250118494A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 181  verification: {'supported': 110, 'partial': 52, 'unsupported': 19}\n  model calls: 18  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5e4d8180ae0b.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5e4d8180ae0b.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5e4d8180ae0b.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5e4d8180ae0b.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5e4d8180ae0b_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5e4d8180ae0b\n2026-11-28 18:10:22,136 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250118494A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='the abundance ratio (%) ...her accounting for 100%', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 6,
+ "retrieval_precision": 0.6,
+ "facts": 181,
+ "verification": {
+  "supported": 110,
+  "partial": 52,
+  "unsupported": 19
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 175,
+ "quote_accuracy": 0.967,
+ "report_facts": 110,
+ "unsupported_claims": 19,
+ "partial_claims": 52,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Composition",
+  "Process conditions",
+  "Sintering",
+  "Processes and methods",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 46062,
+ "completion_tokens": 29761,
+ "stage_seconds": {
+  "plan": 4.4,
+  "retrieve": 0.7,
+  "extract": 210.0,
+  "verify": 0.1,
+  "synthesize": 35.6
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_b9de79253a95",
+   "publication_number": "US20250109072A1",
+   "passage_id": "US20250109072A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The body comprises an amorphous phase of at least 6.7 vol % for a volume of the body.",
+   "quote": "wherein the body comprises an amorphous phase of at least 6.7 vol % for a volume of the body.",
+   "passage_text": "1. A ceramic article, comprising a body comprising: at least 83 wt. % of alumina (Al2O3) for a weight of the body; a content of CaO, CbCaO, for the weight of the body; and a content of MgO, CbMgO, for the weight of the body, wherein a ratio, CbCa/Mg, of CbCaO to CbMgo, is greater than 1, wherein the body comprises an amorphous phase of at least 6.7 vol % for a volume of the body."
+  },
+  {
+   "fact_id": "F_2134c503f1c8",
+   "publication_number": "US20250118494A1",
+   "passage_id": "US20250118494A1:abs1",
+   "verifier": "supported",
+   "category": "structure",
+   "statement": "The average grain size of the grains that form the dielectric layers sandwiched by the internal electrode layers is 30 nm or larger but no larger than 70 nm",
+   "quote": "the average grain size of the grains that form the dielectric layers sandwiched by the internal electrode layers is 30 nm or larger but no larger than 70 nm",
+   "passage_text": "A multilayer ceramic electronic component includes an element body formed by alternately stacked internal electrode layers and dielectric layers. The abundance ratio of crystals of the cubic crystal system in grains that form the dielectric layers sandwiched by the internal electrode layers is 25% by mass or higher but no higher than 75% by mass, and the average grain size of the grains that form the dielectric layers sandwiched by the internal electrode layers is 30 nm or larger but no larger than 70 nm. The multilayer ceramic component is intended to maintain a high dielectric constant while offering good DC bias properties."
+  },
+  {
+   "fact_id": "F_28d672082e53",
+   "publication_number": "US20250118494A1",
+   "passage_id": "US20250118494A1:claim6",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "the grains constituting the dielectric layers contain at least one type of element selected from Ba, Sr, and Ca, as well as at least one type of element selected from Ti, Zr, and Hf, where an atomic ratio (at %) of the Ba, Sr, and Ca combined is equal to or higher than 1.020 times, or equal to or lower than 0.96 times, an atomic ratio (at %) of the Ti, Zr, and Hf combined",
+   "quote": "wherein the grains constituting the dielectric layers contain at least one type of element selected from Ba, Sr, and Ca, as well as at least one type of element selected from Ti, Zr, and Hf, where an atomic ratio (at %) of the Ba, Sr, and Ca combined is equal to or higher than 1.020 times, or equal to or lower than 0.96 times, an atomic ratio (at %) of the Ti, Zr, and Hf combined",
+   "passage_text": "6. The multilayer ceramic electronic component according to claim 1, wherein the grains constituting the dielectric layers contain at least one type of element selected from Ba, Sr, and Ca, as well as at least one type of element selected from Ti, Zr, and Hf, where an atomic ratio (at %) of the Ba, Sr, and Ca combined is equal to or higher than 1.020 times, or equal to or lower than 0.96 times, an atomic ratio (at %) of the Ti, Zr, and Hf combined."
+  },
+  {
+   "fact_id": "F_c7e673ff1483",
+   "publication_number": "US20250109072A1",
+   "passage_id": "US20250109072A1:claim7",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "The secondary phase comprises a content of Al2O3, CP2Al2O3, of at least 5 wt. % and not greater than 22 wt. %.",
+   "quote": "a content of Al2O3, CP2Al2O3, of at least 5 wt. % and not greater than 22 wt. %;",
+   "passage_text": "7. The ceramic article of claim 1, wherein the body comprises a secondary phase comprising the amorphous phase, and wherein the secondary phase comprises for a total weight of the secondary phase: a content of MgO, CP2MgO, of greater than 5 wt. % and less than 15 wt. %; a content of CaO, CP2CaO, of at least 6 wt. % and not greater than 41 wt. %; a content of SiO2, CP2SiO2, of at least 35 wt. % and not greater than 70 wt. %; a content of Al2O3, CP2Al2O3, of at least 5 wt. % and not greater than 22 wt. %; or any combination thereof."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 121.2,
+  "slow": false,
+  "other_processes_shader_pct": 3.5,
+  "samples": 50
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "id": "Q07",
+ "tech": "Lithography",
+ "question": "What photoresist compositions and exposure conditions are disclosed for EUV or ArF lithography?",
+ "cpc": [
+  "G03F"
+ ],
+ "run_id": "run_281701045204",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 240.9,
+ "log_tail": "opped extracted item from US20250068079A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='A pattern forming method...io-based ethyl acetate.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 17:45:17,245 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250093775A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Photoresist composition ...)<1, and 0<z/(x+y+z)<1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 17:45:17,245 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250093775A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Photoresist compositions...t of the first solvent.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 17:45:17,245 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250093775A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='Photoresist layer compri...)<1, and 0<z/(x+y+z)<1.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 141,
+ "verification": {
+  "supported": 119,
+  "unsupported": 9,
+  "partial": 13
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 128,
+ "quote_accuracy": 0.908,
+ "report_facts": 119,
+ "unsupported_claims": 9,
+ "partial_claims": 13,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Photoresist",
+  "EUV",
+  "Processes and methods",
+  "Process conditions",
+  "Properties and performance",
+  "ArF",
+  "Exposure condition"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 48492,
+ "completion_tokens": 28337,
+ "stage_seconds": {
+  "plan": 4.3,
+  "retrieve": 2.2,
+  "extract": 194.0,
+  "verify": 0.0,
+  "synthesize": 39.8
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_08c6b02f2b0b",
+   "publication_number": "US20250116927A1",
+   "passage_id": "US20250116927A1:abs2",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The photoacid generator compounds find particular use in photoresist compositions that can be used to form lithographic patterns for the formation of electronic devices.",
+   "quote": "The photoacid generator compounds find particular use in photoresist compositions that can be used to form lithographic patterns for the formation of electronic devices.",
+   "passage_text": "wherein: Ar1 is a substituted or unsubstituted aryl group; R1 is an alkyl or aryl group, each of which may be substituted or unsubstituted, wherein Ar1 and R1 are optionally connected together by a single bond or a divalent linking group to form a ring; Y is a single bond or a divalent group; and * is the point of attachment of the moiety to another atom of the photoacid generator. The photoacid generator compounds find particular use in photoresist compositions that can be used to form lithographic patterns for the formation of electronic devices."
+  },
+  {
+   "fact_id": "F_11f25d6f240f",
+   "publication_number": "US20250116932A1",
+   "passage_id": "US20250116932A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "R3 is, at each occurrence, independently a C1-C20 alkyl, C1-C20 heteroalkyl, C4-C20 cycloalkyl, C2-C30 heterocycloalkyl, C5-C20 aryl, C5-C20 heteroaryl or Rs1 group.",
+   "quote": "R3 is, at each occurrence, independently a C1-C20 alkyl, C1-C20 heteroalkyl, C4-C20 cycloalkyl, C2-C30 heterocycloalkyl, C5-C20 aryl, C5-C20 heteroaryl or Rs1 group;",
+   "passage_text": "1. A photoresist composition, comprising: a photoactive compound; and a thiol-containing polymer having the following structure (I): wherein: L1, L2 and L3 are, at each occurrence, independently a direct bond or oxy (\u2014O\u2014), carbonyl (\u2014C(\u2550O)\u2014), carbonyloxy (\u2014C(\u2550O)\u2014O\u2014), oxycarbonyl (\u2014O\u2014C(\u2550O)\u2014), carbonate (\u2014O\u2014C(\u2550O)\u2014O\u2014), C1-C20 alkylene, C1-C20 heteroalkylene, C4-C20 cycloalkylene, C4-C20 heterocycloalkylene, C5-C20 arylene or C5-C20 heteroarylene linkers; R1 is, at each occurrence, independently a C5-C20 aryl group, wherein the aryl is unsubstituted or substituted with a halogen, a carbonyl group, a hydroxyl group or Rs1; R2 is, at each occurrence, independently an acid liable group, wherein the acid liable group is unsubstituted or substituted with Rs1; R3 is, at each occurrence, independently a C1-C20 alkyl, C1-C20 heteroalkyl, C4-C20 cycloalkyl, C2-C30 heterocycloalkyl, C5-C20 aryl, C5-C20 heteroaryl or Rs1 group; Rs1 is SH, a C1-C20 thioalkyl, C3-C20 thiocycloalkyl, C1-C20 thiohydroxylalkyl, C2-C20 thioalkoxy, C3-C20 thioalkoxyl alkyl, C1-C20 thioacetyl, C2-C20 thioacetylalkyl, thiocarboxyl, C2-C20 thioalkyl carboxyl, C4-C20 thiocycloalkyl carboxyl, C3-C20 thiocarbocyclic or C3-C20 heterothiocyclic group; Ra, Rb and Rc are, at each occurrence, independently H or a C1-C3 alkyl group; and 0<x\u22641, 0<y\u22641, and 0\u2264z\u22641, provided that one or more of R1, R2 and R3 comprise Rs1 such that the compound of structure (I) comprises at least one Rs1."
+  },
+  {
+   "fact_id": "F_f8a782864e4b",
+   "publication_number": "US20250068075A1",
+   "passage_id": "US20250068075A1:claim2",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The photoresist layer includes a metal.",
+   "quote": "the photoresist layer includes a metal.",
+   "passage_text": "2. The method according to claim 1, wherein the photoresist layer includes a metal."
+  },
+  {
+   "fact_id": "F_db6012fe0f57",
+   "publication_number": "US20250116932A1",
+   "passage_id": "US20250116932A1:claim10",
+   "verifier": "unsupported",
+   "category": "composition",
+   "statement": "The photoresist composition further comprises a crosslinker, wherein the crosslinker has one of the following structures.",
+   "quote": "The photoresist composition further comprises a crosslinker, wherein the crosslinker has one of the following structures.",
+   "passage_text": "10. The photoresist composition of claim 1, further comprising a crosslinker, wherein the crosslinker has one of the following structures:"
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 121.2,
+  "slow": false,
+  "other_processes_shader_pct": 5.4,
+  "samples": 48
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "id": "Q04",
+ "tech": "Li-ion cathodes",
+ "question": "What cathode active materials for lithium-ion batteries are disclosed, and what calcination or synthesis conditions are used?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_5a947e36b854",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 323.2,
+ "log_tail": "esis. Check relevance.\n  warning: US20250122096A1: available text does not mention cathode, lithium; kept because it matches calcination, calcination temperature, calcination time, positive electrode material, preparation method. Check relevance.\n  warning: US20250059097A1: available text does not mention cathode, lithium; kept because it matches calcination, calcination temperature, calcination time, heat treatment, sintering, synthesis. Check relevance.\n  warning: US20250070157A1: available text does not mention cathode, lithium; kept because it matches calcination, heat treatment, lithium metal oxide, positive electrode material, preparation method, sintering. Check relevance.\n  warning: US20250091867A1: available text does not mention cathode, lithium; kept because it matches calcination, preparation method, synthesis. Check relevance.\n  documents: 10  facts: 247  verification: {'supported': 217, 'partial': 23, 'unsupported': 7}\n  model calls: 19  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5a947e36b854.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5a947e36b854.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5a947e36b854.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5a947e36b854.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5a947e36b854_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5a947e36b854\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 247,
+ "verification": {
+  "supported": 217,
+  "partial": 23,
+  "unsupported": 7
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 240,
+ "quote_accuracy": 0.972,
+ "report_facts": 217,
+ "unsupported_claims": 7,
+ "partial_claims": 23,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Cathode active material",
+  "Materials and compositions",
+  "Process conditions",
+  "Processes and methods",
+  "Synthesis",
+  "Calcination",
+  "Structures and devices",
+  "Properties and performance"
+ ],
+ "llm_calls": 19,
+ "prompt_tokens": 51619,
+ "completion_tokens": 38458,
+ "stage_seconds": {
+  "plan": 3.2,
+  "retrieve": 1.1,
+  "extract": 271.9,
+  "verify": 0.0,
+  "synthesize": 46.3
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_3f5a44888d6a",
+   "publication_number": "US20250070151A1",
+   "passage_id": "US20250070151A1:[0063]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The coating layer can be formed by adding the secondary particles to a solution containing lithium salt and zirconium or niobium salt and reacting",
+   "quote": "The coating layer can be formed by adding the secondary particles to a solution containing lithium salt and zirconium or niobium salt and reacting",
+   "passage_text": "It may further include forming a coating layer on the secondary particle, which is a composite material of this positive active material precursor and lithium raw material. The coating layer can be formed by adding the secondary particles to a solution containing lithium salt and zirconium or niobium salt and reacting. At this time, the reaction may include a heat treatment step, for example, a heat treatment step at a temperature of about 200 to 400\u00b0 C. for 1 hour to 5 hours."
+  },
+  {
+   "fact_id": "F_d9c0b28e8342",
+   "publication_number": "US20250046805A1",
+   "passage_id": "US20250046805A1:claim21",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The cathode active material has a peak at an angle 2\u03b8 in a range of about 20\u00b0 to about 25\u00b0 of an X-ray diffraction (XRD) spectrum obtained from XRD analysis using a CuK\u03b1 ray",
+   "quote": "21. The cathode active material of claim 17, wherein the cathode active material has a peak at an angle 2\u03b8 in a range of about 20\u00b0 to about 25\u00b0 of an X-ray diffraction (XRD) spectrum obtained from XRD analysis using a CuK\u03b1 ray.",
+   "passage_text": "21. The cathode active material of claim 17, wherein the cathode active material has a peak at an angle 2\u03b8 in a range of about 20\u00b0 to about 25\u00b0 of an X-ray diffraction (XRD) spectrum obtained from XRD analysis using a CuK\u03b1 ray."
+  },
+  {
+   "fact_id": "F_0634b5530967",
+   "publication_number": "US20250122098A1",
+   "passage_id": "US20250122098A1:claim9",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "an ammonia concentration of 2.0 g/L to 5.0 g/L",
+   "quote": "an ammonia concentration of 2.0 g/L to 5.0 g/L",
+   "passage_text": "9. The preparation method according to claim 1, wherein in S1, the reaction is conducted at a temperature of 45\u00b0 C. to 65\u00b0 C., a pH of 8.1 to 8.3, and an ammonia concentration of 2.0 g/L to 5.0 g/L."
+  },
+  {
+   "fact_id": "F_ed2788e03d67",
+   "publication_number": "US20250054971A1",
+   "passage_id": "US20250054971A1:claim1",
+   "verifier": "partial",
+   "category": "composition",
+   "statement": "The compound has 0.97\u2264a\u22641.05.",
+   "quote": "0.97\u2264a\u22641.05",
+   "passage_text": "1. A slurry comprising a powder, the powder comprising a compound selected from Formula (I): Lia(CoxNiyMnz)1\u2212bMebOc (I) wherein Me is selected from Na, Si, S, Al, K, V, Cr, Fe, Cu, Zn, Mn, Ni, Zr, La, Ce, Y, Mo, Sn, Ag, Nb, Ca, Ti, Mg, and a combination thereof; (x+y+z) is (1\u2212b); 0.97\u2264a\u22641.05; 0<b\u22640.50; and 1.97\u2264c\u22642.05; and a binder."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 120.9,
+  "slow": false,
+  "other_processes_shader_pct": 3.9,
+  "samples": 64
+ }
+}

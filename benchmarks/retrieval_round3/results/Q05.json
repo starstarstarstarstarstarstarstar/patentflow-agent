@@ -1,0 +1,109 @@
+{
+ "id": "Q05",
+ "tech": "Solid electrolytes",
+ "question": "What solid electrolyte compositions are disclosed for lithium batteries, and what ionic conductivities are reported?",
+ "cpc": [
+  "H01M",
+  "C01"
+ ],
+ "run_id": "run_1aeca42ac488",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 477.9,
+ "log_tail": "ance.\n  documents: 10  facts: 192  verification: {'supported': 160, 'partial': 19, 'unsupported': 13}\n  model calls: 22  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1aeca42ac488.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1aeca42ac488.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1aeca42ac488.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1aeca42ac488.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_1aeca42ac488_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_1aeca42ac488\n2026-11-28 17:33:37,358 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:34:27,079 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:34:27,079 WARNING patentflow.pipeline.orchestrator: extract batch of 15 passages from US20250096276A1 failed (output); splitting\n2026-11-28 17:35:17,483 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:36:07,550 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:36:07,550 WARNING patentflow.pipeline.orchestrator: extract batch of 7 passages from US20250096276A1 failed (output); splitting\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 192,
+ "verification": {
+  "supported": 160,
+  "partial": 19,
+  "unsupported": 13
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 176,
+ "quote_accuracy": 0.917,
+ "report_facts": 160,
+ "unsupported_claims": 13,
+ "partial_claims": 19,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Solid electrolyte",
+  "Properties and performance",
+  "Processes and methods",
+  "Ionic conductivity"
+ ],
+ "llm_calls": 22,
+ "prompt_tokens": 76425,
+ "completion_tokens": 56725,
+ "stage_seconds": {
+  "plan": 4.5,
+  "retrieve": 0.8,
+  "extract": 448.3,
+  "verify": 0.1,
+  "synthesize": 23.5
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_ed4f2e1f2596",
+   "publication_number": "US20250118795A1",
+   "passage_id": "US20250118795A1:claim9",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "An average grain size of the crystal phase of the lithium ion conductor is 0.5 \u03bcm to 2.0 \u03bcm",
+   "quote": "wherein an average grain size of the crystal phase of the lithium ion conductor is 0.5 \u03bcm to 2.0 \u03bcm",
+   "passage_text": "9. The lithium ion conductor of claim 5, wherein an average grain size of the crystal phase of the lithium ion conductor is 0.5 \u03bcm to 2.0 \u03bcm."
+  },
+  {
+   "fact_id": "F_0205bb6c695e",
+   "publication_number": "US20250087741A1",
+   "passage_id": "US20250087741A1:claim9",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The Garnet-type solid electrolyte is included in an amount of 10 to 50 vol % based on the total volume of the composite solid electrolyte.",
+   "quote": "wherein the Garnet-type solid electrolyte is included in an amount of 10 to 50 vol % based on the total volume of the composite solid electrolyte.",
+   "passage_text": "9. The composite solid electrolyte of claim 1, wherein the Garnet-type solid electrolyte is included in an amount of 10 to 50 vol % based on the total volume of the composite solid electrolyte."
+  },
+  {
+   "fact_id": "F_88230ae7cd12",
+   "publication_number": "US20250046865A1",
+   "passage_id": "US20250046865A1:[0012]",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "dark features formed on the LLZO surface when the current density exceeded 0.1 mA/cm2 at room temperature and 20 mA/cm2 at 160\u00b0 C",
+   "quote": "dark features formed on the LLZO surface when the current density exceeded 0.1 mA/cm2 at room temperature and 20 mA/cm2 at 160\u00b0 C",
+   "passage_text": "Thus, one approach to mitigate the formation of dendrites involves the use of a solid electrolyte to physically stabilize the Li-electrolyte interface while allowing the facile transport of Li-ions. Though in principle this approach should work, it has been observed that at lithium deposition rates (comparable to what would be used in electric vehicles, microelectronics, and power tools), lithium metal can propagate through relatively hard ceramic electrolytes. Recent studies indicate that lithium filaments do indeed form in LLZO [Refs. 5-7]. For example, Sharafi et al. characterized the effect of current density and temperature on the formation of lithium filaments in solid-state Li-LLZO-Li cells [Ref. 7]. Macroscopically, dark features formed on the LLZO surface when the current density exceeded 0.1 mA/cm2 at room temperature and 20 mA/cm2 at 160\u00b0 C. Inductive behavior in the electrochemical impedance spectroscopy (EIS) spectra after cycling indicated metallic short-circuiting occurred. Similarly, Ren and Imanishi et al. confirmed the formation of dark features above comparable current densities at room temperature [Refs. 8-10]."
+  },
+  {
+   "fact_id": "F_29c74ac77906",
+   "publication_number": "US20250096276A1",
+   "passage_id": "US20250096276A1:[0084]",
+   "verifier": "unsupported",
+   "category": "material",
+   "statement": "LLZO electrolyte has a bulk modulus of 63 GPa",
+   "quote": "LLZO itself is stabilized at 7 GPa at 4V",
+   "passage_text": "A classic garnet type LLZO is used as an example of oxide electrolyte to explore the interface reaction by constrained ensemble (FIGS. 8(a)-8(d)). Note that we added an elemental screening to remove the expensive (>50 USD/lb) and toxic elements to narrow down the final list. The challenge for the garnet electrolyte-cathode interface lies in the good contact and low interfacial resistance within low thermal processing window.[51] Binding electrolyte and cathode together with a electrochemically stable coating material is a useful strategy.[52-54] When unconstrained, since LLZO itself is not stable at 4V, the interfaces with coating materials are mostly unstable with high interfacial reaction energies as indicated by the black grids. For the 4 non-black grids, it simply indicates that there is no interfacial reaction between LLZO and the particular coating, with the energy showing the 4V instability of the coating material itself. For the coating materials that have the same decomposition energies interfacing LCO and NMC (and LLZO if non-black), in most cases the decomposition is from the intrinsic 4V instability of the coating materials due to a lack of the interfacial mutual reaction. We use Keff=7 GPa in the screening here since LLZO itself is stabilized at 7 GPa at 4V. To achieve sufficient Keff, a dense contact is required. Softer coatings, such as Li2CO3 that is also included in the FIGS. 7(a)-7(f) prediction with lower bulk modulus of 63 GPa and shear modulus of 32 GPa (documented in Materials Project), may be a good candidate for minimizing the complexity of oxide processing (such as requirement for high temperature sintering) and working for high-voltage stability. Note that Li2CO3 itself is ionically insulating, which is one reason why the spontaneous forming of Li2CO3 conformal coating on LLZO in air needs certain engineering[55], and boron doping that enables Li conduction can make it a good coating material[53]. Another predicted Li3PO4 coating has also been experimentally examined between NMC811 and LLZTO to show high capacity and stable cycling.[54]"
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 120.2,
+  "slow": false,
+  "other_processes_shader_pct": 3.7,
+  "samples": 95
+ }
+}

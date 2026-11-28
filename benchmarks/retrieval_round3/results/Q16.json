@@ -1,0 +1,113 @@
+{
+ "id": "Q16",
+ "tech": "Nanomaterials",
+ "question": "What carbon nanotube or graphene materials and synthesis methods are disclosed?",
+ "cpc": [
+  "C01B",
+  "B82",
+  "C08K",
+  "H01M"
+ ],
+ "run_id": "run_cf8c2290e71f",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 273.6,
+ "log_tail": " that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 230  verification: {'supported': 183, 'partial': 44, 'unsupported': 3}\n  model calls: 18  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_cf8c2290e71f.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_cf8c2290e71f.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_cf8c2290e71f.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_cf8c2290e71f.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_cf8c2290e71f_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_cf8c2290e71f\n2026-11-28 18:43:14,605 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250070135A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The method for preparing...based cathode material.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n2026-11-28 18:44:12,227 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250122082A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='The conductive carbon so..., and mixtures thereof.', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 8,
+ "retrieval_precision": 0.8,
+ "facts": 230,
+ "verification": {
+  "supported": 183,
+  "partial": 44,
+  "unsupported": 3
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 220,
+ "quote_accuracy": 0.957,
+ "report_facts": 183,
+ "unsupported_claims": 3,
+ "partial_claims": 44,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Carbon nanotube",
+  "Materials and compositions",
+  "Graphene",
+  "Process conditions",
+  "Processes and methods",
+  "Properties and performance",
+  "Structures and devices"
+ ],
+ "llm_calls": 18,
+ "prompt_tokens": 51600,
+ "completion_tokens": 33511,
+ "stage_seconds": {
+  "plan": 3.9,
+  "retrieve": 1.5,
+  "extract": 228.4,
+  "verify": 0.1,
+  "synthesize": 39.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_88e0dba441ca",
+   "publication_number": "US20250066628A1",
+   "passage_id": "US20250066628A1:[0023]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The oxidized graphene has a particle size ranging from 100 to 3,000 nm",
+   "quote": "with a particle size ranging from 100 to 3,000 nm",
+   "passage_text": "The oxidized graphene used in the composition has an oxygen content of at least 4 atomic percent (at %) as measured by X-ray photoelectron spectroscopy (XPS), with a particle size ranging from 100 to 3,000 nm. In at least one preferred method of production include using plasma-enhanced chemical vapor deposition or thermal plasma methods, where carbon-containing gases and hydrogen-containing gases, including methane, ethylene, acetylene, hydrogen, argon, and oxygen, are used as raw materials. It should be appreciated that other methods include mechanical exfoliation, chemical vapor deposition, physical vapor deposition, liquid phase exfoliation, epitaxial growth on silicon carbide, reduction of graphene oxide, unzipping carbon nanotubes, molecular assembly, electrochemical exfoliation, are among other methods of synthesizing and producing graphene."
+  },
+  {
+   "fact_id": "F_c578cec7f595",
+   "publication_number": "US20250109023A1",
+   "passage_id": "US20250109023A1:claim16",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "An electrode comprises a carbon-based material having a carbon-based-material surface, nanoparticles on the carbon-based-material surface, and carbon nanotubes extending from the nanoparticles and away from the carbon-based-material surface.",
+   "quote": "An electrode comprising: (a) a carbon-based material having a carbon-based-material surface; (b) nanoparticles on the carbon-based-material surface, each nanoparticle including: (i) a metal component, and (ii) a buffer component surrounding the metal component; and (c) carbon nanotubes extending from the nanoparticles and away from the carbon-based-material surface.",
+   "passage_text": "16. An electrode comprising: (a) a carbon-based material having a carbon-based-material surface; (b) nanoparticles on the carbon-based-material surface, each nanoparticle including: (i) a metal component, and (ii) a buffer component surrounding the metal component; and (c) carbon nanotubes extending from the nanoparticles and away from the carbon-based-material surface."
+  },
+  {
+   "fact_id": "F_714e119c30db",
+   "publication_number": "US20250066628A1",
+   "passage_id": "US20250066628A1:[0059]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "Common reducing agents include hydrazine hydrate (N2H4), sodium borohydride (NaBH4), ascorbic acid (vitamin C), hydrochloric acid (HI), zinc powder (Zn), and hydroxylamine (NH2OH)",
+   "quote": "Common reducing agents include hydrazine hydrate (N2H4), sodium borohydride (NaBH4), ascorbic acid (vitamin C), hydrochloric acid (HI), zinc powder (Zn), and hydroxylamine (NH2OH)",
+   "passage_text": "In another embodiment, reduced graphene oxide (rGO) is used. Methods of reducing oxygen-containing functional groups and enhancing conductivity and mechanical properties include chemical reduction, thermal reduction, hydrothermal and solvothermal reduction, and electrochemical reduction. Chemical reduction uses reducing agents to remove oxygen-containing functional groups. Common reducing agents include hydrazine hydrate (N2H4), sodium borohydride (NaBH4), ascorbic acid (vitamin C), hydrochloric acid (HI), zinc powder (Zn), and hydroxylamine (NH2OH). Hydrazine hydrate reduces GO by donating electrons, which convert the oxygen functional groups back into carbon or hydrogen. GO is dispersed in water, and hydrazine hydrate is added. The mixture is heated to 80-100\u00b0 C. for several hours. Sodium borohydride (NaBH4) acts as a reducing agent by transferring hydride ions to the oxygen groups on GO. GO is dispersed in an aqueous or alcoholic solution, and NaBH4 is added at room temperature or with mild heating. Ascorbic acid reduces GO by donating electrons and converting oxygen functional groups to water, resulting in rGO. GO is dispersed in water, and ascorbic acid is added. The mixture is stirred at room temperature or slightly elevated temperatures. Hydroiodic acid (HI) reduces GO by donating protons and electrons, effectively removing oxygen groups. GO is treated with HI at elevated temperatures (e.g., 40-100\u00b0 C.) for a few hours. Zinc (Zn) powder reduces GO by acting as an electron donor in an acidic medium. GO is dispersed in water with zinc powder and an acid (e.g., hydrochloric acid). The mixture is stirred and heated. Hydroxylamine (NH2OH) reduces GO by donating electrons and converting oxygen groups into hydroxyl and amino groups. GO is dispersed in water, and hydroxylamine is added. The mixture is heated to around 90\u00b0 C. Thermal reduction involves heating GO to high temperatures to remove oxygen-containing groups. This process restores the graphene structure and improves its electrical conductivity and mechanical properties. Thermal annealing is done in a furnace at temperatures ranging from 200\u00b0 C. to 1100\u00b0 C. The annealing process can be carried in an inert atmosphere (e.g. argon, nitrogen) or a reducing atmosphere (e.g. hydrogen). The duration of the heating can vary from a few minutes to several hours, depending on the desired degree of reduction. Another method, rapid thermal annealing (RTA), involves rapidly heating GO to temperatures ranging from"
+  },
+  {
+   "fact_id": "F_06243949580c",
+   "publication_number": "US20250066628A1",
+   "passage_id": "US20250066628A1:[0059]",
+   "verifier": "partial",
+   "category": "condition",
+   "statement": "Reduction occurs within a few minutes for microwave-assisted thermal reduction",
+   "quote": "Reduction occurs within a few minutes",
+   "passage_text": "In another embodiment, reduced graphene oxide (rGO) is used. Methods of reducing oxygen-containing functional groups and enhancing conductivity and mechanical properties include chemical reduction, thermal reduction, hydrothermal and solvothermal reduction, and electrochemical reduction. Chemical reduction uses reducing agents to remove oxygen-containing functional groups. Common reducing agents include hydrazine hydrate (N2H4), sodium borohydride (NaBH4), ascorbic acid (vitamin C), hydrochloric acid (HI), zinc powder (Zn), and hydroxylamine (NH2OH). Hydrazine hydrate reduces GO by donating electrons, which convert the oxygen functional groups back into carbon or hydrogen. GO is dispersed in water, and hydrazine hydrate is added. The mixture is heated to 80-100\u00b0 C. for several hours. Sodium borohydride (NaBH4) acts as a reducing agent by transferring hydride ions to the oxygen groups on GO. GO is dispersed in an aqueous or alcoholic solution, and NaBH4 is added at room temperature or with mild heating. Ascorbic acid reduces GO by donating electrons and converting oxygen functional groups to water, resulting in rGO. GO is dispersed in water, and ascorbic acid is added. The mixture is stirred at room temperature or slightly elevated temperatures. Hydroiodic acid (HI) reduces GO by donating protons and electrons, effectively removing oxygen groups. GO is treated with HI at elevated temperatures (e.g., 40-100\u00b0 C.) for a few hours. Zinc (Zn) powder reduces GO by acting as an electron donor in an acidic medium. GO is dispersed in water with zinc powder and an acid (e.g., hydrochloric acid). The mixture is stirred and heated. Hydroxylamine (NH2OH) reduces GO by donating electrons and converting oxygen groups into hydroxyl and amino groups. GO is dispersed in water, and hydroxylamine is added. The mixture is heated to around 90\u00b0 C. Thermal reduction involves heating GO to high temperatures to remove oxygen-containing groups. This process restores the graphene structure and improves its electrical conductivity and mechanical properties. Thermal annealing is done in a furnace at temperatures ranging from 200\u00b0 C. to 1100\u00b0 C. The annealing process can be carried in an inert atmosphere (e.g. argon, nitrogen) or a reducing atmosphere (e.g. hydrogen). The duration of the heating can vary from a few minutes to several hours, depending on the desired degree of reduction. Another method, rapid thermal annealing (RTA), involves rapidly heating GO to temperatures ranging from"
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 125.3,
+  "slow": false,
+  "other_processes_shader_pct": 1.4,
+  "samples": 55
+ }
+}

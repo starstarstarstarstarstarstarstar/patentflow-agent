@@ -1,0 +1,109 @@
+{
+ "id": "Q01",
+ "tech": "Semiconductor fab",
+ "question": "What ALD precursors and temperatures are disclosed for high-k dielectric films?",
+ "cpc": [
+  "H01L",
+  "H10",
+  "C23C"
+ ],
+ "run_id": "run_5bfb8d11af2d",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 190.2,
+ "log_tail": "levance.\n  warning: US20250105064A1: available text does not mention high-k dielectric, ALD; kept because it matches high-k dielectric, high-k dielectric film, high-k dielectric layer, high-k material. Check relevance.\n  warning: US20250098187A1: dropped one extracted fact that failed validation (String should have at most 600 characters)\n  documents: 10  facts: 56  verification: {'supported': 55, 'partial': 1}\n  model calls: 17  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5bfb8d11af2d.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5bfb8d11af2d.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5bfb8d11af2d.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5bfb8d11af2d.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_5bfb8d11af2d_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_5bfb8d11af2d\n2026-11-28 17:05:40,555 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:07:12,122 WARNING patentflow.pipeline.orchestrator: dropped extracted item from US20250098187A1: 1 validation error for ExtractedFact\nstatement\n  String should have at most 600 characters [type=string_too_long, input_value='forming the bottom elect...high-k dielectric layer', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_too_long\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 56,
+ "verification": {
+  "supported": 55,
+  "partial": 1
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 54,
+ "quote_accuracy": 0.964,
+ "report_facts": 55,
+ "unsupported_claims": 0,
+ "partial_claims": 1,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "High-k dielectric",
+  "Processes and methods",
+  "ALD",
+  "Process conditions"
+ ],
+ "llm_calls": 17,
+ "prompt_tokens": 42605,
+ "completion_tokens": 19361,
+ "stage_seconds": {
+  "plan": 5.7,
+  "retrieve": 1.0,
+  "extract": 161.1,
+  "verify": 0.0,
+  "synthesize": 21.9
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_b327e179b92a",
+   "publication_number": "US20250072028A1",
+   "passage_id": "US20250072028A1:claim2",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "The forming the first or second portion of the trench dummy is conducted at a temperature of about 300 to 550\u00b0 C.",
+   "quote": "2. The method of claim 1, wherein the forming the first or second portion of the trench dummy is conducted at a temperature of about 300 to 550\u00b0 C.",
+   "passage_text": "2. The method of claim 1, wherein the forming the first or second portion of the trench dummy is conducted at a temperature of about 300 to 550\u00b0 C."
+  },
+  {
+   "fact_id": "F_8f190d439d57",
+   "publication_number": "US20250063812A1",
+   "passage_id": "US20250063812A1:[0024]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "The gate dielectric layer 44 includes one or more layers of metal oxides such as a high-k metal oxide.",
+   "quote": "The gate dielectric layer 44 includes one or more layers of metal oxides such as a high-k metal oxide.",
+   "passage_text": "A gate dielectric layer 44 is formed over the upper portion (channel region) of fin structure 20 after an interfacial layer 42 is formed over the fin structure 20. The gate dielectric layer 44 includes one or more layers of metal oxides such as a high-k metal oxide. Examples of metal oxides used for high-k dielectrics include oxides of Li, Be, Mg, Ca, Sr, Sc, Y, Zr, Hf, Al, La, Ce, Pr, Nd, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu, and/or mixtures thereof. The interfacial layer 42 is made of, for example, silicon dioxide. The gate dielectric layer 44 is formed by CVD, atomic layer deposition (ALD), or other suitable film formation methods."
+  },
+  {
+   "fact_id": "F_d202b530e627",
+   "publication_number": "US20250063790A1",
+   "passage_id": "US20250063790A1:[0053]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "The high-k dielectric layer may be formed by plating.",
+   "quote": "The high-k dielectric layer may be formed by any suitable process, such as atomic layer deposition (ALD), chemical vapor deposition (CVD), physical vapor deposition (PVD), remote plasma CVD (RPCVD), plasma enhanced CVD (PECVD), metal organic CVD (MOCVD), sputtering, plating, other suitable processes, and/or combinations thereof.",
+   "passage_text": "At block 130, the example method 100 includes forming high-K metal gate structures. Referring to the example of FIG. 22, in an embodiment of block 130, a gate structure 260 is formed. In various embodiments, the gate structure is the gate of a multi-gate transistor. In various embodiments, the gate structure is a high-K metal gate stack, however other compositions are possible. In various embodiments the high-K metal gate stack includes a gate dielectric layer that includes an interfacial layer 262 and a high-k dielectric layer 264. The high-k dielectric layer 264 wraps each of the nanosheets 216, and the interfacial layer 262 is interposed between the high-k dielectric layer and the nanosheets 216. The interfacial layer 262 may include a dielectric material such as silicon oxide (SiO2) or silicon oxynitride (SiON), and may be formed by chemical oxidation, thermal oxidation, atomic layer deposition (ALD), CVD, and/or other suitable methods. The high-k dielectric layer may include hafnium oxide (HfO2), hafnium silicon oxide (HfSiO), hafnium silicon oxynitride (HfSiON), hafnium tantalum oxide (HMO), hafnium titanium oxide (HfTiO), hafnium zirconium oxide (HfZrO), other suitable high-k dielectric materials, and/or combinations thereof. The high-k material may further be selected from metal oxides, metal nitrides, metal silicates, transition metal-oxides, transition metal-nitrides, transition metal-silicates, oxynitrides of metals, metal aluminates, zirconium silicate, zirconium aluminate, silicon oxide, silicon nitride, silicon oxynitride, zirconium oxide, titanium oxide, aluminum oxide, hafnium dioxide-alumina (HfO2\u2014Al2O3) alloy, other suitable materials, and/or combinations thereof. The high-k dielectric layer may be formed by any suitable process, such as atomic layer deposition (ALD), chemical vapor deposition (CVD), physical vapor deposition (PVD), remote plasma CVD (RPCVD), plasma enhanced CVD (PECVD), metal organic CVD (MOCVD), sputtering, plating, other suitable processes, and/or combinations thereof. In one embodiment, the gate dielectric layer is formed using a highly conformal deposition process such as ALD in order to ensure the formation of a gate dielectric layer having a uniform thickness around each channel layers. The high-K metal gate structures may include additional material layers."
+  },
+  {
+   "fact_id": "F_8748385a4814",
+   "publication_number": "US20250046677A1",
+   "passage_id": "US20250046677A1:[0020]",
+   "verifier": "partial",
+   "category": "material",
+   "statement": "The material of the high-k dielectric layer may be any suitable material. Examples of the material of the high-k dielectric layer include but are not limited to Al2O3, HfO2, ZrO2, La2O3, TiO2, SrTiO3, LaAlO3, Y2O3, Al2OxNy, HfOxNy, ZrOxNy, La2OxNy, TiOxNy, SrTiOxNy, LaAlOxNy, Y2OxNy, SiON, SiNx, SiON, SiCON, ZnO, a silicate thereof, or an alloy thereof.",
+   "quote": "Examples of the material of the high-k dielectric layer include but are not limited to Al2O3, HfO2, ZrO2, La2O3, TiO2, SrTiO3, LaAlO3, Y2O3, Al2OxNy, HfOxNy, ZrOxNy, La2OxNy, TiOxNy, SrTiOxNy, LaAlOxNy, Y2OxNy, SiON, SiNx, SiON, SiCON, ZnO, a silicate thereof, or an alloy thereof.",
+   "passage_text": "The gate structures 106 are formed in the gate cavity, including the intermediate cavities between the channel semiconductor layers 104. In some embodiments, the gate structures 106 comprise a gate dielectric layer 124, a work function material layer 126, and a gate electrode layer 128. The gate dielectric layer 124 may comprise SiO2, HfO, La, SiON, SiCON, Zn, Zr, or some other suitable material. The gate dielectric layer 124 may comprise a native oxide layer formed by exposure of the semiconductor structure 100 to oxygen at various points in the process flow, causing the formation of silicon dioxide on exposed surfaces of the channel semiconductor layers 104. An additional layer of dielectric material, such as a high-k dielectric material or other suitable material, is formed over the native oxide to form the gate dielectric layer 124. As used herein, the term \u201chigh-k dielectric\u201d refers to the material having a dielectric constant, k, greater than about 3.9, which is the k value of SiO2. The material of the high-k dielectric layer may be any suitable material. Examples of the material of the high-k dielectric layer include but are not limited to Al2O3, HfO2, ZrO2, La2O3, TiO2, SrTiO3, LaAlO3, Y2O3, Al2OxNy, HfOxNy, ZrOxNy, La2OxNy, TiOxNy, SrTiOxNy, LaAlOxNy, Y2OxNy, SiON, SiNx, SiON, SiCON, ZnO, a silicate thereof, or an alloy thereof. Each value of x is independently from 0.5 to 3, and each value of y is independently from 0 to 2. The work function material layer 126 may comprise TiN, TaN, WN, MON, or some other suitable material for a p-type device, or AlC, TiAlC, TaAlC, TiSi, TaSi, WSi, CoSi, NiSi, or some other suitable material for an n-type device. The gate electrode layer 128 may comprises a metal fill layer, such as W, Ti, Ta, Al, Zn, In, Ga, Ge, C or other suitable material. The gate dielectric layer 124, the work function material layer 126, and/or the gate electrode layer 128, and any other suitable layers of the gate structures 106 may be deposited by at least one of atomic layer deposition (ALD), physical vapor deposition (PVD), CVD, or other suitable processes. According to some embodiments, a planarization process is performed to remove portions of the material forming the gate structure 106 positioned over the dielectric layer 122."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 105.8,
+  "slow": false,
+  "other_processes_shader_pct": 11.4,
+  "samples": 38
+ }
+}

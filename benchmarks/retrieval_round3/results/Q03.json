@@ -1,0 +1,112 @@
+{
+ "id": "Q03",
+ "tech": "Oxide semiconductors",
+ "question": "What metal oxide semiconductor compositions such as IGZO are disclosed for thin-film transistor channels, and how are they deposited?",
+ "cpc": [
+  "H01L",
+  "H10"
+ ],
+ "run_id": "run_7c96f3ab5180",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 174.7,
+ "log_tail": "levance.\n  warning: US20250098279A1: available text does not mention thin film transistor, channel; kept because it matches ald, atomic layer deposition, channel layer, chemical vapor deposition, cvd, deposition, oxide semiconductor, sputtering. Check relevance.\n  warning: US20250081810A1: available text does not mention thin film transistor, channel; kept because it matches active layer, ald, atomic layer deposition, chemical vapor deposition, cvd, deposition, evaporation, indium gallium zinc oxide, oxide semiconductor, spin coating, sputtering. Check relevance.\n  warning: US20250076754A1: available text does not mention thin film transistor, channel; kept because it matches atomic layer deposition, channel layer, chemical vapor deposition, cvd, deposition, metal oxide semiconductor, oxide semiconductor, sol-gel, spin coating, sputtering. Check relevance.\n  documents: 10  facts: 88  verification: {'supported': 81, 'unsupported': 7}\n  model calls: 20  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_7c96f3ab5180.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_7c96f3ab5180.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_7c96f3ab5180.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_7c96f3ab5180.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_7c96f3ab5180_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_7c96f3ab5180\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 88,
+ "verification": {
+  "supported": 81,
+  "unsupported": 7
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 83,
+ "quote_accuracy": 0.943,
+ "report_facts": 81,
+ "unsupported_claims": 7,
+ "partial_claims": 0,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Deposition",
+  "Materials and compositions",
+  "Processes and methods",
+  "Channel",
+  "IGZO",
+  "Metal oxide semiconductor",
+  "Thin film transistor",
+  "Process conditions",
+  "Properties and performance"
+ ],
+ "llm_calls": 20,
+ "prompt_tokens": 58688,
+ "completion_tokens": 19634,
+ "stage_seconds": {
+  "plan": 4.1,
+  "retrieve": 1.9,
+  "extract": 114.1,
+  "verify": 0.0,
+  "synthesize": 54.0
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_38cf1b5592d1",
+   "publication_number": "US20250081805A1",
+   "passage_id": "US20250081805A1:[0115]",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "a semiconductor material layer is formed on the buffer layer BL by the physical vapor sputtering deposition manner",
+   "quote": "a semiconductor material layer is formed on the buffer layer BL by the physical vapor sputtering deposition manner",
+   "passage_text": "In the step 2031, a semiconductor material layer is formed on the buffer layer BL by the physical vapor sputtering deposition manner, The active layer CL pattern is formed by a photolithography process. The semiconductor material can be a metal oxide semiconductor such as indium tin oxide (ITO) or indium gallium zinc oxide (IGZO) or a silicon-based semiconductor. Optionally, the semiconductor material is IGZO, and an oxalic acid-based chemical solution can be used in the etching solution."
+  },
+  {
+   "fact_id": "F_c163f3372e05",
+   "publication_number": "US20250113493A1",
+   "passage_id": "US20250113493A1:[0091]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "repeated cycles of hafnium oxide depositions and zirconium oxide depositions (e.g., in a HfO2:ZrO2 ratio of 4:1)",
+   "quote": "repeated cycles of hafnium oxide depositions and zirconium oxide depositions (e.g., in a HfO2:ZrO2 ratio of 4:1)",
+   "passage_text": "Deposition of the ferroelectric material may be achieved, for example, using any suitable deposition technique (e.g., chemical or physical vapor deposition, ALD, or evaporation) repeated cycles of hafnium oxide depositions and zirconium oxide depositions (e.g., in a HfO2:ZrO2 ratio of 4:1). Polarization layer 264 may be, for example, 2.0 to 8.0 nm thick, preferably, 2.5-5.0 nm thick). For the thicker polarization layers (e.g., greater than 4.0 nm), additional SAM treatments between deposition cycles may be advisable. Post deposition annealing may be performed, for example, in a temperature of 400-1000\u00b0 C. to achieve a desired crystallization phase. Other suitable ferroelectric materials include aluminum zirconium-doped Hafnium oxide (HfZrAlO), aluminum-doped hafnium oxide (HfO2:Al), silicon-doped hafnium oxide (HfO2:Si) or lanthanum-doped hafnium oxide (HfO2:La). The term HZO may encompass hafnium zirconium oxide (HfZrO), hafnium zirconium oxynitride (HfZrON), hafnium zirconium aluminum oxide (HfZrAlO) or any hafnium oxide that includes zirconium impurities."
+  },
+  {
+   "fact_id": "F_9862ce84a125",
+   "publication_number": "US20250081805A1",
+   "passage_id": "US20250081805A1:claim10",
+   "verifier": "supported",
+   "category": "process",
+   "statement": "forming a cathode on the passivation layer, the cathode extends into the undercut structure and is connected to the auxiliary cathode",
+   "quote": "forming a cathode on the passivation layer, the cathode extends into the undercut structure and is connected to the auxiliary cathode",
+   "passage_text": "10. A manufacturing method of an organic light-emitting diode display panel, comprising following steps: providing a substrate; forming a thin film transistor layer on the substrate, wherein the thin film transistor layer comprises a source electrode, a drain electrode, and an auxiliary cathode, and the auxiliary cathode is disposed in a same layer with the source electrode and the drain electrode; forming a passivation layer on the thin film transistor layer, wherein the passivation layer comprises a first passivation layer and a second passivation layer, and the second passivation layer is located on a side of the first passivation layer away from the thin film transistor layer; and using an etching solution to etch the first passivation layer and the second passivation layer to respectively form a first through hole and a second through hole, wherein the first through hole and the second through hole are communicated and constitute an undercut structure, an etching rate of the etching solution to the first passivation layer is greater an etching rate of the etching solution to the second passivation layer, the undercut structure exposes the auxiliary cathode; and forming a cathode on the passivation layer, the cathode extends into the undercut structure and is connected to the auxiliary cathode."
+  },
+  {
+   "fact_id": "F_a562eb1337ea",
+   "publication_number": "US20250081805A1",
+   "passage_id": "US20250081805A1:[0109]",
+   "verifier": "unsupported",
+   "category": "process",
+   "statement": "the cathode 58 can extend along the lateral walls of the third through hole 40a, the second through hole 32a, and the first through hole 31a",
+   "quote": "the cathode 58 can extend along the lateral walls of the third through hole 40a, the second through hole 32a, and the first through hole 31a",
+   "passage_text": "The step 201 specifically includes: depositing a light-shielding metal layer on the glass substrate 10 by a physical vapor sputtering manner, then depositing a diffusion barrier layer and an etch barrier layer on the light-shielding metal layer by a physical vapor deposition (PVD) manner, and forming a patterned light-shielding layer LS by a photolithography process. A material of the light-shielding metal layer can be a laminated layer of Mo/Cu. A material of the diffusion barrier layer can be MoTi, Mo, Ta and other materials which work functions are similar to that of Cu. A material of the etch barrier layer can be metal oxides such as indium tin oxide (ITO), indium gallium zinc oxide (IGZO), etc. A H2O2-based chemical solution can be used as an etching solution in the light-shielding metal layer and the diffusion barrier layer. Oxalic acid chemical solution can be used as an etching solution in the etch barrier layer."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 116.8,
+  "slow": false,
+  "other_processes_shader_pct": 4.7,
+  "samples": 35
+ }
+}

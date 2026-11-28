@@ -1,0 +1,114 @@
+{
+ "id": "Q08",
+ "tech": "CMP",
+ "question": "What chemical mechanical polishing slurry compositions, abrasives and pH values are disclosed?",
+ "cpc": [
+  "C09G",
+  "C09K",
+  "H01L",
+  "B24B"
+ ],
+ "run_id": "run_de0599f544f3",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 369.8,
+ "log_tail": "ilable text does not mention slurry, polishing; kept because it matches ph level, slurry ph. Check relevance.\n  warning: US20250082366A1: available text does not mention slurry, polishing; kept because it matches abrasive material, abrasive particles. Check relevance.\n  warning: US20250050467A1: available text does not mention slurry, polishing; kept because it matches abrasive material, abrasive particles. Check relevance.\n  documents: 10  facts: 191  verification: {'supported': 161, 'partial': 19, 'unsupported': 11}\n  model calls: 22  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_de0599f544f3.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_de0599f544f3.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_de0599f544f3.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_de0599f544f3.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_de0599f544f3_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_de0599f544f3\n2026-11-28 17:48:31,272 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 1): model output contained no JSON object\n2026-11-28 17:49:20,460 WARNING patentflow.llm.base: invalid JSON from openai_compatible (attempt 2): model output contained no JSON object\n2026-11-28 17:49:20,461 WARNING patentflow.pipeline.orchestrator: extract batch of 15 passages from US20250115785A1 failed (output); splitting\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 9,
+ "retrieval_precision": 0.9,
+ "facts": 191,
+ "verification": {
+  "supported": 161,
+  "partial": 19,
+  "unsupported": 11
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 181,
+ "quote_accuracy": 0.948,
+ "report_facts": 161,
+ "unsupported_claims": 11,
+ "partial_claims": 19,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Abrasive",
+  "Process conditions",
+  "Slurry",
+  "Chemical mechanical polishing",
+  "Structures and devices",
+  "PH",
+  "Properties and performance"
+ ],
+ "llm_calls": 22,
+ "prompt_tokens": 64212,
+ "completion_tokens": 43862,
+ "stage_seconds": {
+  "plan": 3.6,
+  "retrieve": 0.8,
+  "extract": 316.5,
+  "verify": 0.1,
+  "synthesize": 48.2
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_bb4bc1bb0e38",
+   "publication_number": "US20250101261A1",
+   "passage_id": "US20250101261A1:[0114]",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "Another example slurry formulation may include an inhouse formulation including 1.0 mM Glutamic Acid and 1.0 wt % Calcined Ceria and having a pH of 4.0.",
+   "quote": "Another example slurry formulation may include an inhouse formulation including 1.0 mM Glutamic Acid and 1.0 wt % Calcined Ceria and having a pH of 4.0.",
+   "passage_text": "In one example, a wafer polishing apparatus, for example, shown in FIG. 1, has a concentrically grooved pad on which are positioned at least one 300-mm blanket tungsten wafer. The polishing time is configured to be 45 seconds. The slurry includes Versum DP1142-1 with 2% H2O2. Another example slurry formulation may include, but not limited to, 1.0 wt % Glycine, 0.5 wt % 60 nm SiO2 100 ppm BTA, 1.0wt % H2O2 and having a pH=5.8. Another example slurry formulation may include. but not limited to, 1.0 mM Hydroquinone and 1.0 wt % Calcined Ceria, and having a pH of 4.0. Another example slurry formulation may include an inhouse formulation including 1.0 mM Glutamic Acid and 1.0 wt % Calcined Ceria and having a pH of 4.0."
+  },
+  {
+   "fact_id": "F_5f0a0a834f31",
+   "publication_number": "US20250084280A1",
+   "passage_id": "US20250084280A1:[0058]",
+   "verifier": "supported",
+   "category": "condition",
+   "statement": "The value of ([B]\u2212[T]/[C]) desirably is less than or equal to 0.3.",
+   "quote": "The value of ([B]\u2212[T]/[C]) desirably is less than or equal to 0.3",
+   "passage_text": "In the context of this invention, an abrasive suspension is considered colloidally stable if, when the silica is placed into a 100-mL graduated cylinder and allowed to stand without agitation for a time of two hours, the difference between the concentration of particles in the bottom 50 mL of the graduated cylinder ([B] in terms of g/mL) and the concentration of particles in the top 50 mL of the graduated cylinder ([T] in terms of g/mL) divided by the total concentration of particles in the abrasive composition ([C] in terms of g/mL) is less than or equal to 0.5 (i.e., ([B]\u2212[T])/[C]\u22640.5). The value of ([B]\u2212[T]/[C]) desirably is less than or equal to 0.3, and preferably is less than or equal to 0.1."
+  },
+  {
+   "fact_id": "F_6f7dc7767a83",
+   "publication_number": "US20250084280A1",
+   "passage_id": "US20250084280A1:claim1",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The polishing composition comprises a phosphate-containing polyethylene surfactant as the first molybdenum static etching rate suppressor.",
+   "quote": "wherein the polishing composition comprises a phosphate-containing polyethylene surfactant as the first molybdenum static etching rate suppressor",
+   "passage_text": "1. A polishing composition comprising an anionic silica abrasive, a first molybdenum static etching rate suppressor, a second molybdenum static etching rate suppressor, and an oxidizer, wherein the polishing composition comprises a phosphate-containing polyethylene surfactant as the first molybdenum static etching rate suppressor, and a basic amino acid as the second molybdenum static etching rate suppressor."
+  },
+  {
+   "fact_id": "F_06a5b5e1435e",
+   "publication_number": "US20250041997A1",
+   "passage_id": "US20250041997A1:claim17",
+   "verifier": "partial",
+   "category": "process",
+   "statement": "The method comprises disposing an abrasive material precursor predominantly into a portion of the porous interior.",
+   "quote": "disposing an abrasive material precursor predominantly into a portion of the porous interior",
+   "passage_text": "17. A method of making a nonwoven abrasive article, the method comprising the steps: a) providing a lofty open nonwoven fiber web comprising entangled fibers, wherein the fibers have an average diameter, and wherein the lofty open nonwoven fiber web has first and second opposed major surfaces and a porous interior therebetween; b) disposing an abrasive material precursor predominantly into a portion of the porous interior, and wherein the abrasive material precursor comprises a curable binder precursor, abrasive particles, and magnetizable particles; c) applying a magnetic field to the abrasive material precursor; and d) at least partially curing the curable binder precursor to form an abrasive material predominantly disposed within the porous interior of the lofty open fiber web, wherein the abrasive material comprises the abrasive particles and the magnetizable particles at least partially retained in a binder material, wherein the abrasive material comprises elongated blobs, wherein each one of the elongated blobs is respectively bonded to at least one of the fibers, wherein the elongated blobs have a minimum width of at least two times the average diameter of the fibers, wherein a majority of the elongated blobs are longitudinally aligned within 40 degrees."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 120.3,
+  "slow": false,
+  "other_processes_shader_pct": 3.9,
+  "samples": 74
+ }
+}

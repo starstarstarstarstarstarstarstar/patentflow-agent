@@ -1,0 +1,116 @@
+{
+ "id": "Q15",
+ "tech": "Electrocatalysis",
+ "question": "What catalyst or electrode materials are disclosed for water electrolysis or hydrogen production?",
+ "cpc": [
+  "C25B",
+  "B01J",
+  "C01B",
+  "H01M"
+ ],
+ "run_id": "run_d7622950b07a",
+ "status": "awaiting_review",
+ "exit": 0,
+ "wall_s": 205.1,
+ "log_tail": "run run_d7622950b07a: awaiting_review\n  warning: US20250118772A1: available text does not mention electrolysis, hydrogen; kept because it matches alloy catalyst, anode, catalyst composition, cathode, electrocatalyst, electrolyte, her, metal catalyst, nanoparticle catalyst. Check relevance.\n  warning: US20250051945A1: available text does not mention electrolysis, hydrogen; kept because it matches anode, cathode, electrolyte, electrolyte composition, electrolyzer, her, hydrogen evolution reaction. Check relevance.\n  documents: 10  facts: 140  verification: {'supported': 115, 'unsupported': 18, 'partial': 7}\n  model calls: 21  steps: 5\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_d7622950b07a.md\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_d7622950b07a.html\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_d7622950b07a.json\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_d7622950b07a.csv\n  wrote /home/star/Projects/patentflow-agent/var/reports/patentflow_run_d7622950b07a_documents.csv\nReport is a DRAFT until reviewed: patentflow review run_d7622950b07a\n",
+ "error": null,
+ "documents": 10,
+ "documents_with_text": 10,
+ "documents_on_class": 10,
+ "retrieval_precision": 1.0,
+ "facts": 140,
+ "verification": {
+  "supported": 115,
+  "unsupported": 18,
+  "partial": 7
+ },
+ "verifier_version": 8,
+ "quote_in_cited_passage": 120,
+ "quote_accuracy": 0.857,
+ "report_facts": 115,
+ "unsupported_claims": 18,
+ "partial_claims": 7,
+ "summary_sentences_dropped": 0,
+ "themes": [
+  "Materials and compositions",
+  "Catalyst material",
+  "Oxygen evolution reaction",
+  "Processes and methods",
+  "Anode",
+  "Structures and devices",
+  "Process conditions",
+  "Cathode",
+  "Water electrolysis",
+  "Properties and performance"
+ ],
+ "llm_calls": 21,
+ "prompt_tokens": 48497,
+ "completion_tokens": 24834,
+ "stage_seconds": {
+  "plan": 5.0,
+  "retrieve": 1.2,
+  "extract": 160.5,
+  "verify": 0.1,
+  "synthesize": 37.7
+ },
+ "audit_sample": [
+  {
+   "fact_id": "F_6e95ca39099a",
+   "publication_number": "US20250109513A1",
+   "passage_id": "US20250109513A1:[0217]",
+   "verifier": "supported",
+   "category": "material",
+   "statement": "For composite catalysts such as Au/C, example metal nanoparticle sizes may range from about 1-100 nm, e.g., 2 nm-20 nm and the carbon size may be from about 20-200 nm as supporting materials.",
+   "quote": "For composite catalysts such as Au/C, example metal nanoparticle sizes may range from about 1-100 nm, e.g., 2 nm-20 nm and the carbon size may be from about 20-200 nm as supporting materials.",
+   "passage_text": "For composite catalysts such as Au/C, example metal nanoparticle sizes may range from about 1-100 nm, e.g., 2 nm-20 nm and the carbon size may be from about 20-200 nm as supporting materials. For pure metal catalyst such as Ag or Cu, the particles have a broad range from 2 nm to 500 nm in term of crystal grain size. The agglomeration could be even larger to micrometer range."
+  },
+  {
+   "fact_id": "F_f0ce13453c6e",
+   "publication_number": "US20250116021A1",
+   "passage_id": "US20250116021A1:claim10",
+   "verifier": "supported",
+   "category": "composition",
+   "statement": "The concentration of W relative to Ir, Ru and W is on average within a range from 6 to 11 at %.",
+   "quote": "the concentration of W relative to Ir, Ru and W is on average within a range from 6 to 11 at %.",
+   "passage_text": "10. The catalyst of claim 1, wherein the concentration of W relative to Ir, Ru and W is on average within a range from 6 to 11 at %."
+  },
+  {
+   "fact_id": "F_f3f6dac9ab2c",
+   "publication_number": "US20250092543A1",
+   "passage_id": "US20250092543A1:claim9",
+   "verifier": "supported",
+   "category": "performance",
+   "statement": "The pyrochlore compound at an overpotential equal to 1.53 V relative to a reversible hydrogen electrode exhibits a current density at least 25 mA/mg2 greater than a current density exhibited by Sm2Ru2O7 at the overpotential equal to 1.53 V relative to a reversible hydrogen electrode.",
+   "quote": "The pyrochlore compound at an overpotential equal to 1.53 V relative to a reversible hydrogen electrode exhibits a current density at least 25 mA/mg2 greater than a current density exhibited by Sm2Ru2O7 at the overpotential equal to 1.53 V relative to a reversible hydrogen electrode.",
+   "passage_text": "9. The electrocatalyst according to claim 3, wherein the pyrochlore compound at an overpotential equal to 1.53 V relative to a reversible hydrogen electrode exhibits a current density at least 25 mA/mg2 greater than a current density exhibited by Sm2Ru2O7 at the overpotential equal to 1.53 V relative to a reversible hydrogen electrode."
+  },
+  {
+   "fact_id": "F_d161b121f682",
+   "publication_number": "US20250101613A1",
+   "passage_id": "US20250101613A1:claim4",
+   "verifier": "unsupported",
+   "category": "material",
+   "statement": "The system of claim 1 wherein said at least one catalytic material comprises cobalt.",
+   "quote": "wherein said at least one catalytic material comprises cobalt.",
+   "passage_text": "4. The system of claim 1 wherein said at least one catalytic material comprises cobalt."
+  }
+ ],
+ "settings": {
+  "PATENTFLOW_PROVIDER": "uspto_bulk_xml",
+  "PATENTFLOW_LLM_BACKEND": "openai_compatible",
+  "PATENTFLOW_MAX_DOCUMENTS": "10",
+  "PATENTFLOW_PASSAGES_PER_DOCUMENT": "15",
+  "PATENTFLOW_LLM_MAX_TOKENS": "6000",
+  "PATENTFLOW_BULK_INDEX_PATH": "/home/star/Projects/patentflow-agent/var/bulk_index_r3.sqlite3",
+  "PATENTFLOW_ENGINE_RETRIEVAL": "off",
+  "PATENTFLOW_ENGINE_LLM": "off"
+ },
+ "cache": null,
+ "gpu": {
+  "probe_tok_s_before_run": 104.8,
+  "effective_tok_s": 125.3,
+  "slow": false,
+  "other_processes_shader_pct": 3.3,
+  "samples": 41
+ }
+}
