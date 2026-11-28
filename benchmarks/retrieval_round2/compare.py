@@ -36,14 +36,12 @@ def recheck(store, run_id: str, check_fact) -> Counter:
 
 
 def _checkers():
-    """Version 5 from its frozen copy, version 6 as the engine runs it now."""
+    """Versions 5 and 6 from their frozen copies (the engine runs version 7 since 2026-11-28;
+    `benchmarks/verifier_v7/recount.py` adds it beside them)."""
     sys.path.insert(0, str(ROOT / "benchmarks/evalbench"))
     from checker_versions import frozen
 
-    from patentflow.pipeline.verification import VERIFIER_VERSION, check_fact
-
-    assert VERIFIER_VERSION == 6, VERIFIER_VERSION  # the checker_v6 column is named for it
-    return {"v5": frozen(5).check_fact, "v6": check_fact}
+    return {"v5": frozen(5).check_fact, "v6": frozen(6).check_fact}
 
 
 CHECKERS: dict = {}

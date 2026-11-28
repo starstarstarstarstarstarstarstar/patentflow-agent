@@ -27,8 +27,12 @@ def v5_status(statement, quote, passage, labels=frozenset()):
     return V5.check_support(statement, quote, passage, labels).status.value
 
 
-def test_version_is_6():
-    assert VERIFIER_VERSION == 6
+V6 = module_from_source("rules_v6_for_test", frozen_source(6))
+
+
+def test_version_is_at_least_6():
+    # Version 7 keeps every version 6 rule; the one case it reverses is marked below.
+    assert VERIFIER_VERSION >= 6
 
 
 # --- G: a bracket the model left out of a copied sentence is not content
@@ -46,10 +50,14 @@ def test_g_dropped_bracket_is_found():
     assert status(quote, quote, BRACKET_PASSAGE) == "supported"
 
 
-def test_g_full_stop_where_the_source_goes_on_is_still_not_found():
+def test_g_full_stop_where_the_source_goes_on():
+    # Version 6 refused this. Version 7 (rule T) reverses it on purpose: the model's added last
+    # full stop is not content, and a quote may end before the source sentence does
+    # (docs/evalbench/CHECKER-V7.md). The text up to the mark must still be in the passage.
     passage = "A layer comprising: a core of silica; and a shell of alumina around the core."
     quote = "A layer comprising: a core of silica."
-    assert status(quote, quote, passage) == "unsupported"
+    assert V6.check_support(quote, quote, passage).status.value == "unsupported"
+    assert status(quote, quote, passage) == "supported"
 
 
 # --- H: a whole claim element, with the words of the claim's preamble

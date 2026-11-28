@@ -39,7 +39,9 @@ def sha(text: str) -> str:
 def excluded_documents() -> set[str]:
     out: set[str] = set()
     for name in ("tuning_set.json", "fresh_sample_ids.json"):
-        out |= {t["document"] for t in json.loads((ROOT / "benchmarks/verifier_v6" / name).read_text())}
+        out |= {
+            t["document"] for t in json.loads((ROOT / "benchmarks/verifier_v6" / name).read_text())
+        }
     files = [ROOT / "datasets/patent-chem-v1/support_items.jsonl"]
     files += sorted((ROOT / "datasets/real-faults-v0").glob("*.jsonl"))
     for f in files:
@@ -76,7 +78,7 @@ def item_of(run, fact, source: str) -> dict:
 
 
 def collect() -> tuple[list[dict], list[dict], dict]:
-    from checker_versions import judge, frozen
+    from checker_versions import frozen, judge
 
     from evalbench.schema import SupportItem
     from patentflow.cli import _service
@@ -108,8 +110,14 @@ def collect() -> tuple[list[dict], list[dict], dict]:
 
 
 def draw(test: list[dict]) -> list[dict]:
-    a = sorted((i for i in test if i["_stratum"] == "A"), key=lambda i: sha("patentflow-gate-v1-draw" + i["item_id"]))
-    b = sorted((i for i in test if i["_stratum"] == "B"), key=lambda i: sha("patentflow-gate-v1-draw" + i["item_id"]))
+    a = sorted(
+        (i for i in test if i["_stratum"] == "A"),
+        key=lambda i: sha("patentflow-gate-v1-draw" + i["item_id"]),
+    )
+    b = sorted(
+        (i for i in test if i["_stratum"] == "B"),
+        key=lambda i: sha("patentflow-gate-v1-draw" + i["item_id"]),
+    )
     take_b = b[:SIZE_B]
     take_a = a[: SIZE - len(take_b)]
     sample = take_a + take_b
@@ -183,7 +191,11 @@ def main() -> None:
                     bad.append(path)
             elif old != text:
                 bad.append(path)
-        print("same as the files" if not bad else "DIFFERENT: " + ", ".join(str(p.relative_to(ROOT)) for p in bad))
+        print(
+            "same as the files"
+            if not bad
+            else "DIFFERENT: " + ", ".join(str(p.relative_to(ROOT)) for p in bad)
+        )
         sys.exit(1 if bad else 0)
     if (DATASET / "labels" / "support.jsonl").is_file():
         raise SystemExit("labels exist: the sample must not be redrawn (GATE-V1.md section 7)")

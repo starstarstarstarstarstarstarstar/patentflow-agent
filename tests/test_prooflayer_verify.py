@@ -58,7 +58,7 @@ def check(claim: Claim, name: str):
 def test_it_fits_the_verifier_interface_and_names_its_version():
     verifier = RuleVerifier()
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/6"
+    assert verifier.name == "rules/7"
 
 
 def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page():
@@ -69,7 +69,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
     )
     checked = RuleVerifier().verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/6"
+    assert checked.verifier == "rules/7"
     (span,) = checked.evidence[0].spans
     # The span points at the ORIGINAL characters, line break and extra spaces included.
     assert document.span_text(span) == "stirred for 2 hours\nand   filtered"
@@ -82,6 +82,7 @@ def test_a_backed_statement_is_supported_and_its_quote_reads_back_from_the_page(
         "formulas_supported",
         "negation_consistent",
         "names_supported",  # version 5, rule E: last, so the older checks keep their places
+        "earlier_work_named",  # version 7, rule P: after it, for the same reason
     ]
 
 
@@ -316,9 +317,11 @@ def _as_claim_and_chunks(item: SupportItem) -> tuple[Claim, dict[str, Chunk]]:
     return Claim(claim_id=item.item_id, statement=item.statement, evidence=[evidence]), known
 
 
-# 200 items: 3 have no passage, 27 have a quote that is not in the passage, 170 have a quote
-# that is. All 170 are placed to the character; none needed the whole-chunk fallback.
+# 200 items. Version 6: 3 have no passage, 27 have a quote that is not in the passage, 170 have a
+# quote that is, all 170 placed to the character. Version 7 finds 10 more (rules T and S); each is
+# placed too, a spliced quote as one span per piece. None needs the whole-chunk fallback.
 PLACED_EXACTLY = 170
+PLACED_IN_PIECES = 10
 PLACED_AS_WHOLE_CHUNK = 0
 
 
@@ -328,7 +331,7 @@ def test_on_all_200_real_items_the_engine_verifier_agrees_with_patentflows_check
     verifier = RuleVerifier()
     items = read_jsonl(REAL / "support_items.jsonl", SupportItem)
     assert len(items) == 200
-    placed = whole_chunk = 0
+    placed = in_pieces = whole_chunk = 0
     for item in items:
         draft, known = _as_claim_and_chunks(item)
         checked = verifier.verify(draft, known)
@@ -339,12 +342,24 @@ def test_on_all_200_real_items_the_engine_verifier_agrees_with_patentflows_check
             if WHOLE_CHUNK_WARNING in checked.warnings:
                 whole_chunk += 1
                 continue
-            placed += 1
-            (span,) = evidence.spans
-            read_back = item.passage_text[span.char_start : span.char_end]
-            assert normalize(read_back) == normalize(item.quote), item.item_id
-    # Counted on 2026-11-26. A change detector: if a quote stops being placed exactly, look.
-    assert (placed, whole_chunk) == (PLACED_EXACTLY, PLACED_AS_WHOLE_CHUNK)
+            parts = [item.passage_text[s.char_start : s.char_end] for s in evidence.spans]
+            if len(parts) == 1:
+                placed += 1
+            else:
+                in_pieces += 1
+            # What is marked on the page is the quote: whole, without an added last mark
+            # (rule T), or its pieces joined (rule S). Never text the quote does not hold.
+            joined = normalize(" ".join(parts))
+            assert normalize(item.quote).rstrip(" .;,:").startswith(joined.rstrip(" .;,:")), (
+                item.item_id
+            )
+            assert len(joined) >= 0.8 * len(normalize(item.quote)), item.item_id
+    # Counted on 2026-11-28 (version 7). A change detector: if a quote stops being placed, look.
+    assert (placed, in_pieces, whole_chunk) == (
+        PLACED_EXACTLY,
+        PLACED_IN_PIECES,
+        PLACED_AS_WHOLE_CHUNK,
+    )
 
 
 def test_the_plain_string_entry_point_never_says_invalid_citation_or_unverified():

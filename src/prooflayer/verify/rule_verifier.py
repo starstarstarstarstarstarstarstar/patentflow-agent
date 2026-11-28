@@ -34,7 +34,7 @@ from prooflayer.models import (
     SourceSpan,
     SupportStatus,
 )
-from prooflayer.verify.locate import find_quote
+from prooflayer.verify.locate import find_quote_pieces
 from prooflayer.verify.rules import VERIFIER_VERSION, check_support
 
 WHOLE_CHUNK_WARNING = (
@@ -98,13 +98,15 @@ class RuleVerifier:
         if not result.quote_found:
             return EvidenceVerdict(result.status, checks, warnings, unplaced)
 
-        place = find_quote(chunk.text, evidence.quote)
+        places = find_quote_pieces(chunk.text, evidence.quote)
         spans: list[SourceSpan]
-        if place is None:
+        if places is None:
             spans = list(chunk.spans)
             warnings.append(WHOLE_CHUNK_WARNING)
         else:
-            spans = chunk.locate(*place)
+            # A quote joined from pieces (rule S) gets one span per piece, so the page marks
+            # exactly the words quoted and not the text left out between them.
+            spans = [span for place in places for span in chunk.locate(*place)]
         placed = Evidence(
             chunk_id=evidence.chunk_id,
             document_id=evidence.document_id,

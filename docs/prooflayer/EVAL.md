@@ -61,6 +61,12 @@ of the EvalBench judge (provisional AI, Qwen 3.5 9B, one run); no model was call
 Under rules version 6 (`benchmarks/VERIFIER-V6.md`) the first row reads 123 and 106: two
 unlabelled system outputs moved from `partial` to `supported`. Every other row is unchanged.
 
+Under rules version 7 (`docs/evalbench/CHECKER-V7.md`) the first row reads 133 and 106 and the
+fourth reads 40 of 43 (0.814 to 0.976) for the rules alone: ten quotes joined from two pieces of
+their passage move to `supported`. Two of them carry an expert label made under guide 1.0, which
+counted every splice as `invalid_citation`; the owner's ruling of 2026-11-28 (guide 1.1) accepts
+both kinds of splice. The judge drops all ten. Every other row is unchanged.
+
 Of the 17 statements the judge would drop, the answer is known for 6: 2 right drops, 4 wrong
 drops. 11 are unlabelled.
 

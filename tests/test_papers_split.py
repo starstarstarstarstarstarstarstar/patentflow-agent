@@ -113,7 +113,9 @@ def test_the_script_will_not_print_a_held_out_item_or_score_that_half_casually(
 def test_a_second_scoring_of_the_held_out_half_is_refused(monkeypatch, capsys):
     # Checked first, so that this test can never be the thing that scores the held-out half:
     # without the record the script would go ahead.
-    assert (SCRIPTS / "results" / "held_out_v5.json").is_file()
+    from prooflayer.verify.rules import VERIFIER_VERSION
+
+    assert (SCRIPTS / "results" / f"held_out_v{VERIFIER_VERSION}.json").is_file()
     score = load_script("score_split")
     monkeypatch.setattr(
         sys, "argv", ["score_split.py", "--checker", "live", "--half", "held", "--once"]

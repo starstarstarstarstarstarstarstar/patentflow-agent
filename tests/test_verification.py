@@ -481,10 +481,10 @@ PURITY = (
 )
 
 
-def test_verifier_version_is_6():
+def test_verifier_version_is_7():
     from patentflow.pipeline import verification
 
-    assert verification.VERIFIER_VERSION == 6
+    assert verification.VERIFIER_VERSION == 7
 
 
 def test_e_a_swapped_name_in_a_long_statement_is_unsupported():

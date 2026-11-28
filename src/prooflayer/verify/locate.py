@@ -21,7 +21,7 @@ wrong is never returned.
 
 from __future__ import annotations
 
-from prooflayer.verify.rules import normalize
+from prooflayer.verify.rules import _END_MARKS, normalize, splice_pieces
 
 # A character that normalising leaves alone and that joins with nothing. One is put on each
 # side of the character being normalised, because `normalize` strips spaces at the two ends and
@@ -75,3 +75,29 @@ def find_quote(text: str, quote: str) -> tuple[int, int] | None:
     first = origins[at]
     last = origins[at + len(quote_norm) - 1]
     return first, last + 1
+
+
+def find_quote_pieces(text: str, quote: str) -> list[tuple[int, int]] | None:
+    """The place of each part of the quote in `text`, as the rules found it (version 7).
+
+    One `(start, end)` for a quote found whole, or found once its last punctuation mark is
+    dropped (rule T); one per piece for a quote joined from pieces of the text (rule S). None
+    when the quote is not there or a place cannot be worked out safely (see `find_quote`).
+    """
+    whole = find_quote(text, quote)
+    if whole is not None:
+        return [whole]
+    mapped = normalized_with_origins(text)
+    if mapped is None:
+        return None
+    text_norm, origins = mapped
+    cut = normalize(quote).rstrip(" " + _END_MARKS)
+    if not cut:
+        return None
+    at = text_norm.find(cut)
+    if at >= 0 and len(cut) >= 20:
+        return [(origins[at], origins[at + len(cut) - 1] + 1)]
+    pieces = splice_pieces(cut, text_norm)
+    if pieces is None:
+        return None
+    return [(origins[a], origins[b - 1] + 1) for a, b in pieces]

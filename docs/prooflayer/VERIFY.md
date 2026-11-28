@@ -157,18 +157,21 @@ Qwen 3.5 9B). So the effect can be worked out without calling a model:
 .venv/bin/python benchmarks/evalbench/second_opinion_effect.py
 ```
 
-Output on 2026-11-27 under rules version 6. Under version 5 the block was the same except two
-lines: the first named version 5, and `all 200 items: verdict supported` read 121 and 104.
-Version 6 passes two more of the 200 items (two unlabelled system outputs,
-`benchmarks/VERIFIER-V6.md`); the judge keeps both, so both columns move by 2:
+Output on 2026-11-28 under rules version 7. Under version 5 `all 200 items: verdict supported`
+read 121 and 104; version 6 passed two more (`benchmarks/VERIFIER-V6.md`), 123 and 106, the
+judge keeping both. Version 7 passes ten more, each a quote joined from two pieces of its passage
+(`docs/evalbench/CHECKER-V7.md`); the judge drops all ten, so only the first column moves. Two of
+the ten carry an expert label made under guide 1.0, which counted every splice as wrong; the
+owner's ruling of 2026-11-28 (guide 1.1) accepts both, so "right drops" below counts them under
+the old guide:
 
 ```
 The second-opinion judge: rules alone against rules + judge
-  checker version 6; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
+  checker version 7; judge answers read from provisional/support_judge_labels.jsonl (200 items, provisional AI, one run); no model was called
 
                                                  rules alone                  rules + judge
-  all 200 items: verdict `supported`             123                          106
-    dropped to `partial` by the judge                                         17
+  all 200 items: verdict `supported`             133                          106
+    dropped to `partial` by the judge                                         27
 
 By construction (the 40 constructed items; no human label involved)
   clean items passed                             20 of 20                     18 of 20
@@ -177,21 +180,22 @@ By construction (the 40 constructed items; no human label involved)
   planted faults only the judge catches: con-E036
 
 Against the 72 expert labels (limits: docs/evalbench/LABEL-LOG.md); intervals are Wilson 95%
-  passes the labeller also calls supported       40 of 41 (0.874 to 0.996)    35 of 35 (0.901 to 1.000)
+  passes the labeller also calls supported       40 of 43 (0.814 to 0.976)    35 of 35 (0.901 to 1.000)
   labeller-supported items that pass             40 of 50 (0.670 to 0.888)    35 of 50 (0.562 to 0.809)
   same label as the labeller (four labels)       47 of 72 (0.538 to 0.752)    43 of 72 (0.482 to 0.703)
 
-The 17 items the judge drops, one by one where an answer is known
-  right drops (the statement is NOT backed): 2: con-E036 (by construction), sys-01f158ebbcdc (expert label)
+The 27 items the judge drops, one by one where an answer is known
+  right drops (the statement is NOT backed): 4: con-E036 (by construction), sys-01f158ebbcdc (expert label), sys-3ad01ac67860 (expert label), sys-484dc4041dea (expert label)
   wrong drops (the statement IS backed): 4: con-E001 (by construction), con-E006 (by construction), sys-23f685864c8f (expert label), sys-a7cbfdd36680 (expert label)
-  no answer known (nobody has labelled them): 11
+  no answer known (nobody has labelled them): 19
   note: the labeller called these planted faults `supported`, so the expert rows above count their drop as a loss: con-E036
 ```
 
 How to read it:
 
-- The judge would hold back 17 of the 121 statements the rules pass.
-- Where the answer is known (6 of the 17), 2 drops are right and 4 are wrong. It catches one
+- Under version 6 the judge would hold back 17 of the 123 statements the rules pass; under
+  version 7, 27 of 133 (the ten new splices among them).
+- Where the answer was known under version 6 (6 of the 17), 2 drops are right and 4 are wrong. It catches one
   planted fault the rules miss and takes away two clean items.
 - Every pair of intervals overlaps. This does not show the judge helps and does not show it
   hurts. The point estimates lean towards a loss: 5 fewer good statements pass, for 1 bad

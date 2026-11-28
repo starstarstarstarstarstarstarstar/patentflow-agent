@@ -141,13 +141,22 @@ def test_version_6_moved_two_unlabelled_items_to_supported_and_nothing_else():
     # Version 5 beside version 6 (benchmarks/VERIFIER-V6.md), item by item. Two system outputs
     # nobody has labelled move from `partial` to `supported`: one through rule K ("exposed"
     # matched by its verb form), one through rule J ("not limited to" is not a negation).
-    old = {r["id"]: r for r in _rows(load_script("checker_versions").frozen(5))}
-    new = {r["id"]: r for r in _rows()}
+    versions = load_script("checker_versions")
+    old = {r["id"]: r for r in _rows(versions.frozen(5))}
+    new = {r["id"]: r for r in _rows(versions.frozen(6))}
     moved = sorted((i, old[i]["status"], new[i]["status"]) for i in old if old[i] != new[i])
     assert moved == [
         ("sys-1ff6b691a2cb", "partial", "supported"),
         ("sys-569d367719b3", "partial", "supported"),
     ]
+
+
+def test_version_7_moves_on_the_200_patent_items():
+    # Version 6 beside version 7 (docs/evalbench/CHECKER-V7.md), item by item.
+    old = {r["id"]: r["status"] for r in _rows(load_script("checker_versions").frozen(6))}
+    new = {r["id"]: r["status"] for r in _rows()}
+    moved = sorted((i, old[i], new[i]) for i in old if old[i] != new[i])
+    assert moved == MOVED_V7
 
 
 def test_version_5_moved_no_verdict_on_the_200_patent_items_and_this_is_all_it_changed():
@@ -228,3 +237,25 @@ def test_a_constant_set_on_the_old_path_changes_nothing(monkeypatch):
     before = verification.quote_context(passage.lower(), "0.8% <=mg<=1.5%")
     monkeypatch.setattr(verification, "CONTEXT_CHARS", 10)
     assert verification.quote_context(passage.lower(), "0.8% <=mg<=1.5%") == before
+
+
+# Ten quotes, each joined from 2 pieces of its passage (rule S), move to `supported`. Two carry an
+# expert label made under guide 1.0, which counted any splice as `invalid_citation`:
+# sys-3ad01ac67860 (a broader range left out) and sys-484dc4041dea (another way of curing left
+# out). The owner's ruling of 2026-11-28 (guide 1.1) accepts both kinds. The two splices that cut a
+# closed group to one member (sys-0ac5b1c26efc, sys-256602db1132, labelled `partial`) stay held.
+MOVED_V7 = [
+    (i, "unsupported", "supported")
+    for i in (
+        "sys-3667bdd6006c",
+        "sys-3ad01ac67860",
+        "sys-484dc4041dea",
+        "sys-a31720779b29",
+        "sys-a460970257f2",
+        "sys-ca375026a047",
+        "sys-cc3b2cc75c97",
+        "sys-e9ea36b3eaf0",
+        "sys-ee0568ff3549",
+        "sys-f9bd42dd9628",
+    )
+]

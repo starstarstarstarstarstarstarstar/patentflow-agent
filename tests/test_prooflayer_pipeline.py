@@ -137,7 +137,7 @@ def test_a_supported_answer_keeps_its_claims_and_places_each_quote(parts):
         assert evidence.located
         document = store.get_document(evidence.document_id)
         assert document.span_text(evidence.spans[0]) == evidence.quote
-        assert kept.verifier == "rules/6"
+        assert kept.verifier == "rules/7"
     # The text is put together from the kept claims, each with the number of its source.
     assert "calcined at 800 C" in answer.text and "[1]" in answer.text and "[2]" in answer.text
     assert answer.usage.model == "scripted" and answer.usage.model_calls == 1

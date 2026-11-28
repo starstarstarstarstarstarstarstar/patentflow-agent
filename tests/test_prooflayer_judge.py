@@ -145,7 +145,7 @@ def judge_with(answers: list) -> tuple[JudgeVerifier, ScriptedClient]:
 def test_it_is_a_verifier_and_its_name_says_both_parts():
     verifier, _ = judge_with([])
     assert isinstance(verifier, Verifier)
-    assert verifier.name == "rules/6+judge/1"
+    assert verifier.name == "rules/7+judge/1"
 
 
 def test_it_refuses_to_run_without_a_guide():
@@ -158,7 +158,7 @@ def test_when_the_judge_agrees_the_claim_stays_supported_and_says_who_looked():
     draft, known = setup(*GOOD)
     checked = verifier.verify(draft, known)
     assert checked.support is SupportStatus.supported
-    assert checked.verifier == "rules/6+judge/1"
+    assert checked.verifier == "rules/7+judge/1"
     last = checked.checks[-1]
     assert (last.name, last.passed) == ("model_judge", True)
     assert last.detail == "scripted/fake 1: compared the hours"
@@ -300,10 +300,15 @@ def test_the_figures_in_the_docs_are_what_the_script_prints(capsys):
     ):
         assert figure in eval_md, figure
         if figure == "| 121 | 104 |":
-            # A version 4 figure. Version 6 passes two more items (EVAL.md says so under the
-            # table); the script now prints those, and the note must carry them.
-            assert "123" in printed[3] and "106" in printed[3], printed[3]
-            assert "reads 123 and 106" in eval_md
+            # A version 4 figure. Versions 6 and 7 pass more items (EVAL.md says so under the
+            # table); the script now prints the version 7 ones, and the note must carry them.
+            assert "133" in printed[3] and "106" in printed[3], printed[3]
+            assert "reads 123 and 106" in eval_md and "reads 133 and 106" in eval_md
+            continue
+        if figure.startswith("40 of 41"):
+            # Version 4 and 6; version 7 passes two more (EVAL.md note under the table).
+            assert any("40 of 43 (0.814 to 0.976)" in line for line in printed)
+            assert "40 of 43 (0.814 to 0.976)" in eval_md
             continue
         # ... and each of those figures is in the script's output, cell by cell.
         for cell in (c.strip() for c in figure.strip("| ").split("|")):

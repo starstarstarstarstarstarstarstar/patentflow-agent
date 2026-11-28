@@ -1,4 +1,4 @@
-"""The rule-based support checker, version 5: does a quote back a statement?
+"""The rule-based support checker, version 7: does a quote back a statement?
 
 Deterministic checks decide whether a statement may be shown as supported. The guarantee is
 simple on purpose: a supported statement has a quote that exists character for character in
@@ -7,6 +7,11 @@ formula of the statement appears in that quote or, for a formula, in the sentenc
 Since version 5 there is one more check: where the statement follows the quote word for word
 and exchanges exactly ONE word, that word may not be a name, and it may not be the word right
 after a number (see `exchanged_words`).
+Since version 7 (owner ruling 2026-11-28, guide 1.1) a quote may also be found once a last
+punctuation mark the model added is dropped (rule T), or as 2 to 3 verbatim pieces of the
+passage in its order, the text left out between them limiting nothing (rule S, `splice_pieces`).
+And a quote the passage introduces as earlier work, cited by a statement that names no source,
+is `partial` at best (rule P).
 
 WHERE THIS CODE COMES FROM. It was written for PatentFlow
 (`src/patentflow/pipeline/verification.py`) and moved here in build step 08. Everything from
@@ -25,7 +30,8 @@ statement without being content through `extra_label_words`.
 HOW TO CHANGE A RULE. Any change to a list, a pattern or a threshold in this file changes
 verdicts. It needs a `VERIFIER_VERSION` bump and old against new from
 `benchmarks/evalbench/compare_verifier.py` (CONTRACT rule 3). The numbers measured for version 4
-are in `docs/evalbench/CHECKER-V4.md`, those for version 5 in `docs/evalbench/CHECKER-V5.md`.
+are in `docs/evalbench/CHECKER-V4.md`, those for version 5 in `docs/evalbench/CHECKER-V5.md`,
+those for version 7 in `docs/evalbench/CHECKER-V7.md`.
 
 A warning about the constants: code elsewhere may import `CONTEXT_CHARS` or `FRAMING_WORDS`
 from here, but the functions below read THIS module's own names. Setting
@@ -314,7 +320,15 @@ def formulas(text: str) -> list[str]:
 #    different word right after the same number, which is how a changed unit looks when the
 #    unit is not in `UNITS` (see `exchanged_words`). Nothing else changed.
 #    Measured old against new in docs/evalbench/CHECKER-V5.md.
-VERIFIER_VERSION = 6
+# 6: (G) brackets ignored when matching the quote; (H) a claim element may take its words from
+#    the claim's preamble; (I) a formula the sentence names as its subject; (J) hedge phrases are
+#    not negations; (K) verb forms; (L) prosecution label words. benchmarks/VERIFIER-V6.md.
+# 7: (T) a last punctuation mark the model added is ignored; (S) a quote may be up to three
+#    verbatim pieces of the passage, in order, when the text left out limits nothing (owner
+#    ruling 2026-11-28, datasets/patent-gate-v1/GUIDE.md 1.1). See `splice_pieces`. (P) earlier
+#    work named in the passage before the quote and not in the statement gives `partial`.
+#    Measured old against new in docs/evalbench/CHECKER-V7.md.
+VERIFIER_VERSION = 7
 CONTEXT_CHARS = 600
 _SENTENCE_END = re.compile(r"[.!?]\s+")
 # Abbreviations that end in a full stop without ending a sentence. The text is already lower
@@ -621,6 +635,100 @@ def _symbols_named_in_sentence(statement: str, quote: str, context: str) -> set[
     return out
 
 
+# Version 7, rules T and S.
+_END_MARKS = ".;,:"
+_SPLICE_TOKEN = re.compile(r"\d+(?:[.,]\d+)*|\w+|[^\w\s]")
+_NUMBER_TOKEN = re.compile(r"\d+(?:[.,]\d+)*")
+SPLICE_MAX_PIECES = 3
+SPLICE_MIN_TOKENS = 3
+# Text that may not be in the part a splice leaves out: it would limit what the pieces say
+# (a negation, an exception, a restriction to an example or to the prior art, a comparison sign).
+_SPLICE_LIMIT = re.compile(
+    r"\b(?:not|no|without|free of|except|unless|only|never|examples?|comparative|conventional"
+    r"|prior art|related art|background)\b|[<>≤≥≦≧]"
+)
+# A closed group ("selected from the group consisting of: (a) ...; (b) ...") may not be cut to some
+# of its members: the joined quote would say the group is only those members.
+_SPLICE_GROUP = re.compile(r"(?:consisting of|selected from|chosen from|one of)\s*:?\s*\(?\s*$")
+
+# Rule P. Words that name earlier work.
+_EARLIER_WORK = re.compile(
+    r"\b(?:(?:kr|us|jp|cn|ep|wo|de|gb|fr)[ -]?\d{4,}|prior art|related art|conventional(?:ly)?"
+    r"|background|known in the art|ha(?:s|ve) been proposed"
+    r"|non-patent literature|patent literature|comparative example)\b"
+)
+
+# Rule P. A statement that names its source in other words ("In [47] ... is proposed",
+# "according to", "earlier") does not present the quote as the document's own teaching.
+_ATTRIBUTED = re.compile(
+    r"\[\d+(?:\s*[,–-]\s*\d+)*\]|\b(?:proposed|reported|according to|earlier)\b"
+)
+
+
+def splice_pieces(quote_norm: str, passage_norm: str) -> list[tuple[int, int]] | None:
+    """Rule S: the quote as 2 to 3 verbatim pieces of the passage, or None.
+
+    Both texts are already normalised. Matching is on whole tokens (a number is one token), so
+    "1000" can never be built from "1" and "000". A splice is accepted when:
+    - every piece is at least SPLICE_MIN_TOKENS tokens and the pieces are in the passage's order;
+    - there are at most SPLICE_MAX_PIECES pieces;
+    - no number stands at the inner edge of a piece, where its bound or its unit would come from
+      another place of the passage;
+    - the text left out between two pieces holds nothing of `_SPLICE_LIMIT`;
+    - no piece ends on the opener of a closed group (`_SPLICE_GROUP`).
+    Returns the character span (start, end) of each piece in the passage. The fewest pieces win.
+    """
+    qt = [m.group() for m in _SPLICE_TOKEN.finditer(quote_norm)]
+    pm = list(_SPLICE_TOKEN.finditer(passage_norm))
+    pw = [m.group() for m in pm]
+    if len(qt) < 2 * SPLICE_MIN_TOKENS:
+        return None
+    where: dict[str, list[int]] = {}
+    for j, w in enumerate(pw):
+        where.setdefault(w, []).append(j)
+
+    def run(i: int, j: int) -> int:
+        n = 0
+        while i + n < len(qt) and j + n < len(pw) and qt[i + n] == pw[j + n]:
+            n += 1
+        return n
+
+    def ok_piece(i: int, k: int, take: int) -> bool:
+        first, last = qt[i], qt[i + take - 1]
+        if i > 0 and _NUMBER_TOKEN.fullmatch(first):
+            return False
+        return not (i + take < len(qt) and _NUMBER_TOKEN.fullmatch(last))
+
+    def search(i: int, j: int, left: int) -> list[tuple[int, int]] | None:
+        if i == len(qt):
+            return []
+        if left == 0:
+            return None
+        best = None
+        for k in where.get(qt[i], ()):
+            if k < j:
+                continue
+            longest = run(i, k)
+            for take in range(longest, SPLICE_MIN_TOKENS - 1, -1):
+                if not ok_piece(i, k, take):
+                    continue
+                if i > 0 and _SPLICE_LIMIT.search(passage_norm[pm[j - 1].end() : pm[k].start()]):
+                    continue
+                if i > 0 and _SPLICE_GROUP.search(
+                    passage_norm[max(0, pm[j - 1].end() - 40) : pm[j - 1].end()]
+                ):
+                    continue
+                rest = search(i + take, k + take, left - 1)
+                if rest is not None and (best is None or len(rest) + 1 < len(best)):
+                    best = [(k, k + take)] + rest
+        return best
+
+    found = search(0, 0, SPLICE_MAX_PIECES)
+    if not found or len(found) < 2:
+        return None
+    return [(pm[a].start(), pm[b - 1].end()) for a, b in found]
+
+
 def check_support(
     statement: str,
     quote: str,
@@ -650,6 +758,27 @@ def check_support(
             quote_ok, p_norm, q_norm = True, p_bare, q_bare
             quote_detail = "found when brackets are ignored"
             warnings.append("the quote differs from the passage by a bracket; read the passage")
+    # Where the quote stands in the passage, for the sentence around it. A splice has no single
+    # place; its span runs from the first piece to the last.
+    span = q_norm
+    if not quote_ok:
+        # Rule T (version 7). A last full stop, semicolon, comma or colon the model put where the
+        # source goes on. Version 6 refused it ("a full stop can join two items") while it already
+        # accepted the same cut-off quote without the mark, so the mark was the only difference.
+        q_cut = q_norm.rstrip(" " + _END_MARKS)
+        if q_cut != q_norm and len(q_cut) >= 20 and q_cut in p_norm:
+            quote_ok, q_norm, span = True, q_cut, q_cut
+            quote_detail = "found when the quote's last punctuation mark is ignored"
+    if not quote_ok:
+        # Rule S (version 7, owner ruling 2026-11-28): pieces of this passage joined together.
+        pieces = splice_pieces(q_norm.rstrip(" " + _END_MARKS), p_norm)
+        if pieces is not None:
+            quote_ok, span = True, p_norm[pieces[0][0] : pieces[-1][1]]
+            quote_detail = f"found as {len(pieces)} pieces of the passage, in order"
+            warnings.append(
+                f"the quote joins {len(pieces)} pieces of the passage; the text left out between "
+                "them was checked for limiting words only; read the passage"
+            )
     checks.append(
         CheckResult(
             name="quote_in_passage",
@@ -660,7 +789,7 @@ def check_support(
 
     # The sentence that holds the quote. Empty when the quote is not in the passage, so no rule
     # below can take anything from the passage for a quote that was not found.
-    context = quote_context(p_norm, q_norm) if quote_ok else ""
+    context = quote_context(p_norm, span) if quote_ok else ""
 
     stmt_nums, quote_nums = numbers(statement), numbers(quote)
     missing_nums = [n for n in stmt_nums if n not in quote_nums]
@@ -806,6 +935,30 @@ def check_support(
         )
     )
 
+    # Rule P (version 7). The passage names earlier work (a publication number, "conventional",
+    # "prior art") BEFORE the quote, and the statement names none: the quote may describe that
+    # earlier work, which the statement then presents as the document's own teaching (guide
+    # reason `background_art`). A keyword test cannot tell, so the best verdict is `partial`.
+    earlier = None
+    if quote_ok:
+        start = p_norm.find(span)
+        earlier = _EARLIER_WORK.search(p_norm[: max(start, 0)])
+        stmt_n = normalize(statement)
+        if earlier and (_EARLIER_WORK.search(stmt_n) or _ATTRIBUTED.search(stmt_n)):
+            earlier = None
+    checks.append(
+        CheckResult(
+            name="earlier_work_named",
+            passed=earlier is None,
+            detail=f"the passage names earlier work before the quote ({earlier.group()!r}) and "
+            "the statement does not"
+            if earlier
+            else "no earlier work named before the quote, or the statement names it",
+        )
+    )
+    if earlier:
+        warnings.append("the quote may describe earlier work; read the passage")
+
     # A changed unit or name is `unsupported`, like a changed number: the quote says something
     # about one thing and the statement says it about another.
     if (
@@ -817,7 +970,7 @@ def check_support(
         or negation_added
     ):
         status = SupportStatus.unsupported
-    elif ratio < 0.8 or stmt_neg != quote_neg:
+    elif ratio < 0.8 or stmt_neg != quote_neg or earlier:
         status = SupportStatus.partial
     else:
         status = SupportStatus.supported
