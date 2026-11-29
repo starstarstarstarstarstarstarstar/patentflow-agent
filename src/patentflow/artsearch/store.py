@@ -254,13 +254,6 @@ class ArtStore:
         ]
         return out
 
-    def doc_by_key(self, key: str) -> list[sqlite3.Row]:
-        self.db.row_factory = sqlite3.Row
-        try:
-            return self.db.execute("SELECT * FROM docs WHERE key = ?", (key,)).fetchall()
-        finally:
-            self.db.row_factory = None
-
     def para_rows(self, ids: list[int]) -> dict[int, tuple]:
         """para id -> (doc_id, pub_no, doc_type, title, pub_date, section, num, text, cpc)."""
         out: dict[int, tuple] = {}
@@ -361,11 +354,6 @@ def _fts_token(t: str) -> str:
 def fts_or(terms: list[str]) -> str | None:
     toks = [_fts_token(t) for t in terms]
     return " OR ".join(toks) if toks else None
-
-
-def fts_and(terms: list[str]) -> str | None:
-    toks = [_fts_token(t) for t in terms]
-    return " AND ".join(toks) if toks else None
 
 
 def cpc_like(prefix: str) -> str:

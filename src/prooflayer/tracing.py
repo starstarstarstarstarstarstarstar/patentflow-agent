@@ -21,7 +21,7 @@ from contextlib import contextmanager
 from typing import Any
 
 from opentelemetry import trace
-from opentelemetry.trace import Span, Status, StatusCode
+from opentelemetry.trace import Span
 
 TRACER_NAME = "prooflayer"
 
@@ -67,12 +67,6 @@ def span(name: str, **attributes: Any) -> Iterator[Span]:
     tracer = trace.get_tracer(TRACER_NAME)
     with tracer.start_as_current_span(name, attributes=_clean(attributes)) as current:
         yield current
-
-
-def mark_failed(current: Span, reason: str) -> None:
-    """Mark a span as failed when no exception leaves it (the engine often returns an
-    abstention where another program would raise)."""
-    current.set_status(Status(StatusCode.ERROR, reason))
 
 
 def current_trace_id() -> str:

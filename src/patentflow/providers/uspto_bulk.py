@@ -106,10 +106,6 @@ def parse_any(xml: str, source: str = "") -> PatentDocument | None:
     return parse_redbook(root, source)
 
 
-def parse_document(xml: str, source: str = "") -> PatentDocument | None:
-    return parse_any(xml, source)
-
-
 def parse_redbook(root: ET.Element, source: str = "") -> PatentDocument | None:
     """Parse a Red Book document (us-patent-application-v4x / us-patent-grant-v4x DTDs)."""
     if root.tag == "us-patent-grant":

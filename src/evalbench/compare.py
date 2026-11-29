@@ -534,13 +534,6 @@ def name_of(side: Mapping) -> str:
     return side["id"] + (f"@{side['retriever']}" if side.get("retriever") else "")
 
 
-def what_the_brackets_are(row: Mapping) -> str:
-    side = row["a"] or row["b"]
-    if side.get("repeats") is not None:
-        return "lowest to highest repeat"
-    return "95% interval"
-
-
 def how_it_was_read(comparison: Mapping) -> list[tuple[str, list[str]]]:
     """Each rule that was used, once, with the keys of the rows it was used on."""
     by_basis: dict[str, list[str]] = {}

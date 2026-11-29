@@ -64,9 +64,3 @@ def raw_maybe_in_scope(raw: bytes) -> bool:
         if groups and int(m.group(4)) in groups:
             return True
     return False
-
-
-def cpc_matches_filter(codes: list[str], prefix: str) -> bool:
-    """`--cpc C02F` or `--cpc B01D69` or `--cpc C01B32/18`: prefix match ignoring spaces."""
-    want = re.sub(r"\s+", "", prefix.upper())
-    return any(re.sub(r"\s+", "", c.upper()).startswith(want) for c in codes)
