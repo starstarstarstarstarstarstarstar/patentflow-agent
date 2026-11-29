@@ -26,6 +26,16 @@ FRONT_PAGES = [
     "docs/patentflow/README.md",
 ]
 
+# The pages the one-page README must send a reader to.
+README_LINKS = [
+    "docs/ARCHITECTURE.md",
+    "docs/LIMITATIONS.md",
+    "docs/evalbench/README.md",
+    "docs/prooflayer/README.md",
+    "docs/cloud/README.md",
+    "docs/patentflow/README.md",
+]
+
 # [words](target) and ![picture](target). The target ends at the first ")" or space.
 LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)\)")
 
@@ -68,7 +78,7 @@ def test_the_front_pages_use_no_long_dashes():
 
 def test_the_front_page_sends_a_reader_to_every_project_page():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    for page in FRONT_PAGES[1:]:
+    for page in README_LINKS:
         assert f"]({page})" in text, f"README.md has no link to {page}"
 
 
