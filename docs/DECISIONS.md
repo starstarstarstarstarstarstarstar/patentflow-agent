@@ -944,3 +944,19 @@ would change what those figures describe without a new measurement. The simpler 
 prompt in one place, comes back when version 2 is tried as the engine's second opinion and
 measured. That has not been done.
 
+
+## 35. Checker version 8 is the official checker; its figure comes from the owner's existing labels (2026-11-28)
+
+**The decision.** `src/prooflayer/verify/rules.py` version 8 (version 7 plus rule A: a statement that
+adds words in front of the whole quote is `partial`) is the checker every run uses and every report
+quotes. Version 7 stays frozen in `benchmarks/evalbench/frozen/rules_v7.py` for comparison only.
+
+**Why.** On the owner's 150 gate 1 labels, with gate 1's formulas and test pool
+(`benchmarks/gate_v2/v8_on_owner_labels.py`): wrong facts let through 6.0% (upper 12.9%, FAIL) for
+version 7 and 0.0% (0 of 106, upper 4.3%, PASS PROVISIONAL) for version 8; true facts released 95.3%
+for both. Gate 2 cannot run: the owner labels no more, and the AI labeller failed calibration
+(kappa 0.27, `benchmarks/ai_labeler/calibration.json`).
+
+**What it costs.** Rule A was written after seeing gate 1's 6 wrong facts, so 0 of 6 is a best case.
+On the 72 patent-chem labels it never saw, it held back 1 wrong and 5 true facts. The bound (4.3%)
+is above the 2% limit. No later measurement will ask the owner for labels.

@@ -257,3 +257,11 @@ Every figure with its source: [CASE-STUDY.md](CASE-STUDY.md). The weak points, i
   [../benchmarks/prosecution/unseen-2/RESULTS.md](../benchmarks/prosecution/unseen-2/RESULTS.md).
 - History: the art unit number is in 92 of 108 commits and on two pushed branches; the tree is clean. Nothing was
   rewritten. [HISTORY-SCRUB-PLAN.md](HISTORY-SCRUB-PLAN.md).
+
+## 13. Checker version 8 (2026-11-28)
+
+- Official checker (DECISIONS 35). On the owner's gate 1 labels: 0 of 106 released facts wrong (upper bound 4.3%,
+  above the 2% limit, so PROVISIONAL); version 7 was 6 of 112 (6.0%, FAIL). True facts released 95.3% for both.
+- Best case: rule A was designed on those 6 wrong facts. On labels it never saw (patent-chem-v1) it held back
+  5 true facts for 1 wrong one. Not measured on new patents: the AI labeller failed calibration (kappa 0.27).
+  [evalbench/CHECKER-V8.md](evalbench/CHECKER-V8.md).
