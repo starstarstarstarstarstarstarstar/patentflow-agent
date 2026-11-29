@@ -340,7 +340,7 @@ fixed and the clone was made again; the table describes the second clone.
 | ...and writes valid JSON and HTML reports | MET | The JSON parses and names schema `evalbench.result/1`; `evalbench report` wrote one HTML file. The page itself was rendered in a browser and looked at (the two pictures above). |
 | CI passes schema, checksum, metric and integration tests | MET on 2026-11-25 | The branch `evalbench-mvp` was pushed to the private repository at commit 318de0e and the CI run finished with success on Python 3.11, 3.12 and 3.13 (checked again with `gh run list` on 2026-11-26). When this table was first written the line was NOT MET: the steps had only run locally on 3.13. |
 | The labelling page works and saves progress | MET | 24 tests, plus a browser script that presses the real keys, closes the page and reopens it (`label-resumed.png`). |
-| No unverified number appears as a headline result | MET | Result and report keep AI-label scores in a separate, flagged section; README, PROGRESS.md, TRANSFER-CHECK.md and VERIFIER-V3.md now call the old figure provisional; the CI step is named a change detector. |
+| No unverified number appears as a headline result | MET | Result and report keep AI-label scores in a separate, flagged section; README, docs/history/PROGRESS.md, docs/history/TRANSFER-CHECK.md and VERIFIER-V3.md now call the old figure provisional; the CI step is named a change detector. |
 | PatentFlow's behaviour is unchanged | MET | `git diff 83b46c3 HEAD -- src/patentflow` is empty; the eight PatentFlow test files are unchanged and pass. |
 
 All six lines are met since the push of 2026-11-25.

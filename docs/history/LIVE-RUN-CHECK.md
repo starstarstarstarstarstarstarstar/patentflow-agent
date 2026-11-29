@@ -3,7 +3,7 @@
 Run: 2026-11-18. All numbers come from commands run in this session.
 
 ## Setup
-- Data: archived USPTO weekly file `ipa241226.zip` (2024-12-26, 8,116 applications), see BULK-CHECK.md.
+- Data: archived USPTO weekly file `ipa241226.zip` (2024-12-26, 8,116 applications), see docs/history/BULK-CHECK.md.
   We indexed 2,123 materials/semiconductor docs into `var/bulk_index.sqlite3` (git-ignored).
 - Model: `qwen/qwen3.5-9b` in LM Studio, loaded at 16k context. **Unloaded afterwards** (`lms ps`: none loaded).
 - Settings (per-command env vars, no .env): `PATENTFLOW_PROVIDER=uspto_bulk_xml PATENTFLOW_LLM_BACKEND=openai_compatible

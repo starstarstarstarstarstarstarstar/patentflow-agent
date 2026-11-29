@@ -8,7 +8,7 @@ are `wc -l` of the file, comments included.
 
 This audit covers PatentFlow (`src/patentflow/`, `ui/streamlit_app.py`, `benchmarks/`).
 EvalBench, the evaluation package beside it, has its own description in
-[evalbench/README.md](evalbench/README.md).
+[evalbench/README.md](../evalbench/README.md).
 
 ## 1. Architecture
 
@@ -76,9 +76,9 @@ re-ranker. Vector search exists only in the separate art-search tool (`artsearch
 
 **Verification** (`check_fact`, verifier version 4 since 2026-11-25; this audit first described
 version 3, and what changed and what it cost is in
-[evalbench/CHECKER-V4.md](evalbench/CHECKER-V4.md); version 5 since 2026-11-26 also rejects a
+[evalbench/CHECKER-V4.md](../evalbench/CHECKER-V4.md); version 5 since 2026-11-26 also rejects a
 name or a unit put in the place of the quote's,
-[evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md)). Rules, no model:
+[evalbench/CHECKER-V5.md](../evalbench/CHECKER-V5.md)). Rules, no model:
 the quote must occur in the cited passage; every number, unit and chemical formula of the
 statement must be in the quote; the statement's other words must be in the quote or the
 sentence around it; negation must agree. In version 4 a formula that is the subject of the
@@ -101,7 +101,7 @@ attributed to the invention.
 
   | What | Where | Who judged | Standing |
   |---|---|---|---|
-  | 40-item verification set: precision 0.909, recall 1.000 | `eval/verification_set.jsonl`, `patentflow eval` | an AI wrote the labels; two verifier checks were added after seeing the set (`PROGRESS.md`) | provisional, pending expert verification; a change detector |
+  | 40-item verification set: precision 0.909, recall 1.000 | `eval/verification_set.jsonl`, `patentflow eval` | an AI wrote the labels; two verifier checks were added after seeing the set (`docs/history/PROGRESS.md`) | provisional, pending expert verification; a change detector |
   | Landscape benchmark, 16 questions | `benchmarks/RESULTS.md` | counts are mechanical (quote found, verifier verdict); the audit sample was graded by a second AI model | the counts are measurements of the pipeline's own behaviour; correctness rests on AI grading |
   | Prosecution test, 20 unseen applications | `benchmarks/prosecution/unseen/` | same pattern; selection rule and pass mark written first | as above; the 3-application figure was tuned on and overstates |
   | EvalBench | `datasets/patent-chem-v1/` | nobody yet | no number exists |
@@ -125,14 +125,14 @@ Issues:
    with the same report structure written twice. `cli.py`: `build_parser` about 164 lines for
    21 subcommands in one file. `pipeline/verification.py`: `check_fact` 147, `units` 106.
 2. **A default that is known not to work with the real model.** `passages_per_document`
-   defaults to 40 (`config.py` line 64) while the README and `LIVE-RUN-CHECK.md` tell the user
+   defaults to 40 (`config.py` line 64) while the README and `docs/history/LIVE-RUN-CHECK.md` tell the user
    to set 15 with 6,000 output tokens. The safe values live in documentation, not in code.
 3. **A run is stored as one JSON text.** `RunStore.save` rewrites the whole run
    (`storage/db.py` line 45) on every save. There is no migration code: tables are created
    with `CREATE TABLE IF NOT EXISTS`, so a change to the run schema has no upgrade path for
    stored runs.
 4. **Unfinished documentation.** `docs/ART-SEARCH.md` still holds three unfilled placeholders
-   (`@@TABLE@@`, `@@DISK@@`, `@@RESULTS@@`). `PROGRESS.md` reports 48 tests; there are 368.
+   (`@@TABLE@@`, `@@DISK@@`, `@@RESULTS@@`). `docs/history/PROGRESS.md` reports 48 tests; there are 368.
 5. **Undeclared dependencies** for one command (section 2).
 6. **Benchmark scripts are untested** (section 4), yet every published number comes from them.
 7. **Untracked work in the tree:** `benchmarks/finetune/` is not committed.
@@ -188,7 +188,7 @@ Each of these has a narrow interface and could be lifted into another project.
 7. **The privacy boundary is a scanner plus discipline.** The deny-list's private terms live
    outside the repository; a machine without that file checks only the generic rules.
 8. **One maintainer.** No second person has run the pipeline end to end; the only
-   clean-machine evidence is the transfer check in `TRANSFER-CHECK.md` and the clean-clone run
+   clean-machine evidence is the transfer check in `docs/history/TRANSFER-CHECK.md` and the clean-clone run
    recorded in `docs/evalbench/README.md`.
 
 ## Not checked in this audit

@@ -312,8 +312,8 @@ shuffled and graded blind at document level: 2 = discloses what was asked, 1 = o
 - 2026-11-25: CI wiring done (`.github/workflows/tests.yml`): `evalbench validate`, `evalbench run`
   and `evalbench report` run on every push with no gate on any score; the old precision step is
   now named "Change detector on AI-written labels (provisional, not validated performance)".
-  The places that presented its figure as a result were reworded (README, PROGRESS.md,
-  TRANSFER-CHECK.md, benchmarks/VERIFIER-V3.md). Reason: no expert label exists, so no gate is
+  The places that presented its figure as a result were reworded (README, docs/history/PROGRESS.md,
+  docs/history/TRANSFER-CHECK.md, benchmarks/VERIFIER-V3.md). Reason: no expert label exists, so no gate is
   defensible, and a figure on AI-written labels must not read as a result.
 - 2026-11-25: Stage A was checked line by line against a fresh clone; the table is in
   `docs/evalbench/README.md` ("Stage A check"). Five lines MET. One NOT MET as written: the CI

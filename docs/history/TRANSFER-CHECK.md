@@ -9,11 +9,11 @@ Run: 2026-11-17 (local time). All results below are from commands run in this se
 - `git bundle verify` (run in a throwaway empty repo, since verify needs one): **"is okay"**. It has 2 refs (`refs/heads/main`, `HEAD`) at `558a5c7515deadd35f1b619db18fc12b104b0e73`, a complete history and sha1 hashes.
 
 ## 2. Copy
-- Before copying, the folder held only `ENV-CHECK.md`, `BULK-CHECK.md`, and empty `data/raw` and `data/samples`.
+- Before copying, the folder held only `docs/history/ENV-CHECK.md`, `docs/history/BULK-CHECK.md`, and empty `data/raw` and `data/samples`.
 - Cloned to `~/.cache/patentflow-transfer/repo`, then copied with `rsync -a --ignore-existing`. The repo has no files with those names, so both notes are unchanged.
 - `git remote remove origin`: done, 0 remotes left.
-- Top commit: **`558a5c7` PROGRESS.md: first full build results**.
-- `git status`: only `?? BULK-CHECK.md` and `?? ENV-CHECK.md` (untracked, not committed).
+- Top commit: **`558a5c7` docs/history/PROGRESS.md: first full build results**.
+- `git status`: only `?? docs/history/BULK-CHECK.md` and `?? docs/history/ENV-CHECK.md` (untracked, not committed).
 - Nothing was added or committed to the outer `~/Projects` repo.
 - `~/.cache/patentflow-transfer` was **deleted** after the clone succeeded.
 

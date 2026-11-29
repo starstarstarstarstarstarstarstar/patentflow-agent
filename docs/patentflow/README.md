@@ -137,7 +137,7 @@ Example: for application 18/519,290 the report shows the rejection of claims 1-9
 35 U.S.C. 103 over Inagaki in view of Senzaki, the amendment that added "each of the plurality
 of plenums having uniform dimensions throughout" to claim 1, the applicant's argument that claim 1
 is then not obvious, and the examiner's withdrawal of the rejection "in light of the amendments".
-The whole report is in [examples/outputs/prosecution/](../../examples/outputs/prosecution/).
+The whole report is in [examples/outputs/prosecution/](../../examples/outputs/prosecution).
 
 ### What these numbers do not show
 
@@ -206,7 +206,7 @@ patentflow review RUN_ID F_xxxx excluded --note "background art"
 patentflow approve RUN_ID --out var/reports
 ```
 
-The finished example from exactly this flow is in [examples/outputs/](../../examples/outputs/).
+The finished example from exactly this flow is in [examples/outputs/](../../examples/outputs).
 
 ## Real data, start to finish
 
@@ -233,7 +233,7 @@ patentflow run "What ALD precursors and temperatures are disclosed for high-k di
 ```
 
 A report from this question on the benchmark corpus (10 documents, 54 facts, 49 verified, 115 s)
-is in [examples/outputs/live/](../../examples/outputs/live/). Leave out `--keep` to index a whole week
+is in [examples/outputs/live/](../../examples/outputs/live). Leave out `--keep` to index a whole week
 (about 8,000 applications and a 3 GB index).
 
 ## Prosecution history
@@ -295,5 +295,5 @@ Its figures (precision 0.909, recall 1.000) are provisional, pending expert veri
 show whether a code change altered the verifier's behaviour, not how good the verifier is.
 
 The audit sample hides the verifier's verdict from the grader; the grader's instructions and
-every grade with its reason are in [benchmarks/audit/](../../benchmarks/audit/).
+every grade with its reason are in [benchmarks/audit/](../../benchmarks/audit).
 

@@ -10,7 +10,7 @@ Back to the [front page](../README.md).
 
 - **An AI coding agent wrote almost all of the code and the documents**, under the owner's
   direction, most of it in one unattended run of 23 steps on 2026-11-26
-  ([BUILD-REPORT.md](BUILD-REPORT.md)). The owner is a patent expert who is learning Python.
+  ([BUILD-REPORT.md](history/BUILD-REPORT.md)). The owner is a patent expert who is learning Python.
 - **No person reviewed the code of the web service, its security, or any picture of a page.**
   Two parts of the service were read a second time by an AI, which found 15 faults; that is
   evidence that a first version has faults, not evidence that the second has none.
@@ -227,7 +227,7 @@ Detail: [cloud/DEPLOY.md](cloud/DEPLOY.md) sections 8 and 9.
 
 On 2026-11-26 the branch was cloned into an empty folder and run with an empty home folder:
 install, 1179 tests passed and 7 skipped, `evalbench validate`, `run`, `report`, the page's 57
-tests and build, the containers, the 11 browser tests ([BUILD-REPORT.md](BUILD-REPORT.md)).
+tests and build, the containers, the 11 browser tests ([BUILD-REPORT.md](history/BUILD-REPORT.md)).
 
 - It ran on the same machine that built everything: same operating system, same Docker, same
   Python 3.13, a warm package cache and already-built image layers. Python 3.11 and 3.12 are

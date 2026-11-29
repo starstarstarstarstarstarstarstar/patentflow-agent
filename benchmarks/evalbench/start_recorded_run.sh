@@ -30,7 +30,7 @@ if [ -e "$OUT" ]; then
     exit 1
 fi
 
-# The settings a real model needs here (LIVE-RUN-CHECK.md): 15 passages a document and 6000
+# The settings a real model needs here (docs/history/LIVE-RUN-CHECK.md): 15 passages a document and 6000
 # output tokens, or an extraction answer is cut off; 10 documents a question. They are
 # written into the manifest of every repeat under "settings".
 export PATENTFLOW_LLM_BACKEND=openai_compatible

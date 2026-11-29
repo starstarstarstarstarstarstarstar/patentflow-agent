@@ -43,7 +43,7 @@ name, and many units share those classes. The owner should decide whether that m
 - `scope.py` docstring now reads "a fixed set of inorganic chemistry and separation classes".
 - `cli.py` help now reads "keep the in-scope CPC classes".
 - `known_item.py` seed changed to `20261124`. Nothing depended on the old value: the known-item draw was never run
-  to completion (`docs/AUDIT.md` says so) and no `sentences.json`, `paraphrases.json` or results file was ever
+  to completion (`docs/history/AUDIT.md` says so) and no `sentences.json`, `paraphrases.json` or results file was ever
   committed (`git log --all` on those paths is empty). The next draw will pick different documents; that is all.
 - `python -m evalbench.denylist` on the tree: `findings: 0` after the fix, `findings: 2` before it (with the number
   in the private list, section 5).
@@ -60,7 +60,7 @@ keeps its whole history.
 
 What it breaks or loses:
 - Commit hashes cited in the tracked files: 42 distinct hashes are cited; 35 of them are commits at or after
-  `83b46c3` and none of the 42 exist in the new repository. Most citations are in docs (`docs/BUILD-REPORT.md` 11,
+  `83b46c3` and none of the 42 exist in the new repository. Most citations are in docs (`docs/history/BUILD-REPORT.md` 11,
   `docs/prooflayer/EVAL.md` 6, `docs/evalbench/JUDGE.md` 4, and about 25 other files). They become pointers to the
   private history. A one-line note in the public README says so.
 - Code that reads old commits: `tests/test_evalbench_adapter_patentflow.py` runs `git show 685a9c5:...` and

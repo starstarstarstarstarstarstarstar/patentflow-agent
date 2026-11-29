@@ -2,8 +2,8 @@
 
 Written by step 23, the last step, which built nothing new in the three projects. Its job was to
 check the other 22 and to say plainly what stands. Branch `portfolio-build`, local, **not
-pushed, nothing deployed**. Front page: [README.md](../README.md). Every weakness in one place:
-[LIMITATIONS.md](LIMITATIONS.md).
+pushed, nothing deployed**. Front page: [README.md](../../README.md). Every weakness in one place:
+[LIMITATIONS.md](../LIMITATIONS.md).
 
 ## 1. The short version
 
@@ -166,7 +166,7 @@ The pasted output is in section 10 of this report: 1192 passed, 0 skipped.
 
 ## 4. What does not work, or is weaker than it looks
 
-Measured, written up, not fixed. Detail and more in [LIMITATIONS.md](LIMITATIONS.md).
+Measured, written up, not fixed. Detail and more in [LIMITATIONS.md](../LIMITATIONS.md).
 
 1. **The checker misses swapped names and units**: 0 of 28 and 0 of 13 on the papers, by
    construction. The 20 patent controls could not show it (their statements are 2 or 3 words
@@ -178,7 +178,7 @@ Measured, written up, not fixed. Detail and more in [LIMITATIONS.md](LIMITATIONS
    200 patent items, 47 of 72 unchanged. Both halves were made by the same planting script,
    so the held-out figure shows the rule holds across papers, not across the mistakes a real
    model makes. An ordinary word swapped for another still passes, and 5 of 30 added
-   conditions still pass. [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).*
+   conditions still pass. [evalbench/CHECKER-V5.md](../evalbench/CHECKER-V5.md).*
 2. **The engine's answer pipeline has low recall**: 5 of 50 against PatentFlow's 15
    (provisional). More chunks did not help. The agent reached 9 for 5.8 times the model calls.
 3. **The LLM judge failed its calibration** (kappa 0.562, 0.70 needed). No model-graded figure
@@ -347,7 +347,7 @@ on one disk with no copy unless you make one.
 2. Decide the licence question for PyMuPDF.
 3. Put a spending limit on the model account at the provider, since the service has none.
 
-**Exact commands** (from [cloud/DEPLOY.md](cloud/DEPLOY.md) section 6; package names as on
+**Exact commands** (from [cloud/DEPLOY.md](../cloud/DEPLOY.md) section 6; package names as on
 Ubuntu 24.04; **never run by this project**):
 
 ```bash
@@ -391,7 +391,7 @@ is started by hand, needs four repository secrets, and has never run.
    needs no label and no model, and it is the finding a reader of this repository will care
    about most: the build found a real weakness in its own core, by construction, and the
    natural next commit closes it with a held-out number.
-   *Done 2026-11-26: [evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md). Read its "Limits"
+   *Done 2026-11-26: [evalbench/CHECKER-V5.md](../evalbench/CHECKER-V5.md). Read its "Limits"
    before quoting the held-out number.*
 3. **Put the real model behind the containers and through the page once, and record it.**
    Every browser test and every picture so far used a script in the model's place. One run
@@ -490,7 +490,7 @@ is given as `--dataset datasets/patent-chem-v1`.
 
 Commits da87302 (the split), a2ed54c, 8f64326 (the rule), 62ec101 (the one scoring and the
 write-up). Tests: 1231 pass with PostgreSQL up. Detail:
-[evalbench/CHECKER-V5.md](evalbench/CHECKER-V5.md).
+[evalbench/CHECKER-V5.md](../evalbench/CHECKER-V5.md).
 
 ## 12. After the report: the LLM judge, before and after (2026-11-26)
 
@@ -539,4 +539,4 @@ The judge's labels still score nothing: no expert figure contains them. The held
 and the counts of 152 and 130 were recomputed by the main session from the label files with
 separate code and match. `evalbench run` now prints a `judge v2  PASS (provisional AI, scores
 nothing)` line after the version 1 line. Commits 86ef12d (the split), 4235994 (version 2
-frozen with its rule), 210c631 (the one run). Detail: [evalbench/JUDGE.md](evalbench/JUDGE.md).
+frozen with its rule), 210c631 (the one run). Detail: [evalbench/JUDGE.md](../evalbench/JUDGE.md).

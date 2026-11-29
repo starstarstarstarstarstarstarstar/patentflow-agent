@@ -555,7 +555,7 @@ class PatentFlowAdapter(Adapter):
 
     def run_settings(self) -> dict[str, str | int | float | bool | None]:
         # Read from the same settings object the pipeline uses, so what is written down is
-        # what ran. These are the ones set by hand for a real model (see LIVE-RUN-CHECK.md).
+        # what ran. These are the ones set by hand for a real model (see docs/history/LIVE-RUN-CHECK.md).
         settings = self._settings or get_settings()
         return {
             "max_documents": settings.max_documents,

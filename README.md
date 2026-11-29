@@ -13,7 +13,7 @@ checkable, and measure honestly how well the checking works.**
 
 How the parts fit, with diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Every known weakness in one place: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
-What was built, step by step, and what was checked at the end: [docs/BUILD-REPORT.md](docs/BUILD-REPORT.md).
+What was built, step by step, and what was checked at the end: [docs/history/BUILD-REPORT.md](docs/history/BUILD-REPORT.md).
 Why each choice was made (33 entries): [docs/DECISIONS.md](docs/DECISIONS.md).
 
 > **Read this before quoting a number from this repository.** Almost all of it was written by an

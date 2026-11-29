@@ -18,7 +18,7 @@ still held back, mostly because the model's quote is not the passage's text word
 ## 1. The tuning set: the 16 audit facts
 
 The brief's "8 of 16 held-back facts were correct" is the audit of commit 195a71f
-(`docs/AUDIT.md`). Those 16 facts are the TUNING set (`benchmarks/verifier_v6/tuning_set.json`):
+(`docs/history/AUDIT.md`). Those 16 facts are the TUNING set (`benchmarks/verifier_v6/tuning_set.json`):
 every rule below was shaped on them, so the tuning figure shows the rules do what they were
 written for, and nothing more.
 

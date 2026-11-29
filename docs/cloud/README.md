@@ -114,4 +114,4 @@ The full list is in [LIMITATIONS.md](../LIMITATIONS.md). The ones a reader shoul
 ## The one step left for the owner
 
 Putting it on a server. What it costs, what it exposes and the exact commands are in
-[DEPLOY.md](DEPLOY.md) section 6 and in [BUILD-REPORT.md](../BUILD-REPORT.md).
+[DEPLOY.md](DEPLOY.md) section 6 and in [BUILD-REPORT.md](../history/BUILD-REPORT.md).
