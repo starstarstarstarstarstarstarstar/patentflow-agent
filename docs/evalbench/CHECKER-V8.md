@@ -64,3 +64,17 @@ even when the caller named those as label words.
 See the test changes made with this version (`tests/test_verifier_v8.py`, the updated count
 tests and `benchmarks/papers/results/held_out_v8.json`); each moved item fails
 `no_words_added_before_quote`.
+
+## Result on the owner's gate 1 labels (2026-11-28; the figure we report)
+
+Gate 2 has no labeller (GATE-V3 calibration rejected the AI, 98e28f2) and the owner labels no more,
+so this is v8's measured figure: gate 1's formulas, gate 1's 150 owner labels, gate 1's test pool
+(`benchmarks/gate_v2/v8_on_owner_labels.py`).
+
+| Checker | Wrong facts let through (weighted) | Upper bound | True facts released | Verdict (2% limit) |
+| --- | --- | --- | --- | --- |
+| v7 | 6.0% (6 of 112 released) | 12.9% | 95.3% | FAIL |
+| v8 | 0.0% (0 of 106 released) | 4.3% | 95.3% | PASS (PROVISIONAL) |
+
+Caveat, always beside it: rule A was written after seeing the 6 wrong facts, so 0 of 6 is a best case.
+Labels rule A did not see (patent-chem-v1) show its cost: of 6 moved facts, 1 wrong held back, 5 true held back.
