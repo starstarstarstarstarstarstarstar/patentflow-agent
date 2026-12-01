@@ -9,6 +9,7 @@ as it ran so its numbers can be re-derived. The `Qxx.json` files are the 16 rese
 | `gate_v2/v8_on_owner_labels.py` | **The headline:** checkers v7 and v8 on the owner's 150 gate labels | current |
 | `retrieval_round3/` | Latest full run: 11 more weeks indexed, 16 questions | current |
 | `ai_labeler/` | Can an AI grader stand in for the expert? (rejected, kappa 0.27) | done |
+| `minicheck/` | Open-source checker MiniCheck (7B and T5) on the same 150 labels: 8.0% wrong-pass, releases all 6 known-wrong | done |
 | `second_opinion/` | An LLM second opinion on released facts (stopped 0 of 6 wrong) | done |
 | `verifier_v7/`, `verifier_v6/`, `real_faults/`, `sentence_check/` | Earlier checker versions, each on a sample fixed before scoring | done |
 | `evalbench/` | Harness scripts; `frozen/` holds every old checker version byte for byte | current |

@@ -1,0 +1,9 @@
+{
+  "model": "flan-t5-large",
+  "facts": 1144,
+  "load_seconds": 35.7,
+  "score_seconds": 25.3,
+  "max_model_len": null,
+  "gpu_memory_utilization": null,
+  "max_num_seqs": null
+}

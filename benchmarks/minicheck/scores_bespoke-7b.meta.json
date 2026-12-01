@@ -1,0 +1,9 @@
+{
+  "model": "Bespoke-MiniCheck-7B",
+  "facts": 1144,
+  "load_seconds": 25.4,
+  "score_seconds": 39.9,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.75,
+  "max_num_seqs": 32
+}

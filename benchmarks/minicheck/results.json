@@ -1,0 +1,181 @@
+{
+  "known_wrong": {
+    "Bespoke-MiniCheck-7B": {
+      "sys-0d7e6512a9f3": {
+        "prob": 0.982,
+        "released_at_0.5": true
+      },
+      "sys-5e9e16f22eff": {
+        "prob": 0.977,
+        "released_at_0.5": true
+      },
+      "sys-8bd571352d53": {
+        "prob": 0.9578,
+        "released_at_0.5": true
+      },
+      "sys-970b183208a3": {
+        "prob": 0.9859,
+        "released_at_0.5": true
+      },
+      "sys-a824df874ff7": {
+        "prob": 0.9706,
+        "released_at_0.5": true
+      },
+      "sys-b78598a81643": {
+        "prob": 0.9322,
+        "released_at_0.5": true
+      }
+    },
+    "MiniCheck-Flan-T5-Large": {
+      "sys-0d7e6512a9f3": {
+        "prob": 0.9849,
+        "released_at_0.5": true
+      },
+      "sys-5e9e16f22eff": {
+        "prob": 0.9807,
+        "released_at_0.5": true
+      },
+      "sys-8bd571352d53": {
+        "prob": 0.9571,
+        "released_at_0.5": true
+      },
+      "sys-970b183208a3": {
+        "prob": 0.9749,
+        "released_at_0.5": true
+      },
+      "sys-a824df874ff7": {
+        "prob": 0.9756,
+        "released_at_0.5": true
+      },
+      "sys-b78598a81643": {
+        "prob": 0.9337,
+        "released_at_0.5": true
+      }
+    }
+  },
+  "rows": {
+    "Bespoke-MiniCheck-7B @0.5": {
+      "correct": 125,
+      "correct_held_back": 6,
+      "correct_released": 119,
+      "pool_released": {
+        "A": 1037,
+        "B": 71
+      },
+      "released": 140,
+      "threshold": 0.5,
+      "true_release": 0.9563824919932897,
+      "tuned_on_test": false,
+      "upper": 0.15270751425593274,
+      "verdict": "FAIL",
+      "wrong_pass": 0.08034029373153921,
+      "wrong_released": 21
+    },
+    "Bespoke-MiniCheck-7B @0.6220 (tuned on test)": {
+      "correct": 125,
+      "correct_held_back": 8,
+      "correct_released": 117,
+      "pool_released": {
+        "A": 1022,
+        "B": 66
+      },
+      "released": 137,
+      "threshold": 0.6220230582744064,
+      "true_release": 0.953256062223578,
+      "tuned_on_test": true,
+      "upper": 0.15183840254385778,
+      "verdict": "FAIL",
+      "wrong_pass": 0.07942241302008608,
+      "wrong_released": 20
+    },
+    "MiniCheck-Flan-T5-Large @0.4034 (tuned on test)": {
+      "correct": 125,
+      "correct_held_back": 6,
+      "correct_released": 119,
+      "pool_released": {
+        "A": 1042,
+        "B": 70
+      },
+      "released": 139,
+      "threshold": 0.40337812900543213,
+      "true_release": 0.9563824919932897,
+      "tuned_on_test": true,
+      "upper": 0.15143517600013984,
+      "verdict": "FAIL",
+      "wrong_pass": 0.07906087920361386,
+      "wrong_released": 20
+    },
+    "MiniCheck-Flan-T5-Large @0.5": {
+      "correct": 125,
+      "correct_held_back": 8,
+      "correct_released": 117,
+      "pool_released": {
+        "A": 1038,
+        "B": 68
+      },
+      "released": 136,
+      "threshold": 0.5,
+      "true_release": 0.9361369528747903,
+      "tuned_on_test": false,
+      "upper": 0.15249181025058914,
+      "verdict": "FAIL",
+      "wrong_pass": 0.0789357488214785,
+      "wrong_released": 19
+    },
+    "v7": {
+      "correct": 125,
+      "correct_held_back": 19,
+      "correct_released": 106,
+      "pool_released": {
+        "A": 1036,
+        "B": 21
+      },
+      "released": 112,
+      "threshold": null,
+      "true_release": 0.9531798078389508,
+      "tuned_on_test": false,
+      "upper": 0.12894159954568093,
+      "verdict": "FAIL",
+      "wrong_pass": 0.06000810920394648,
+      "wrong_released": 6
+    },
+    "v8": {
+      "correct": 125,
+      "correct_held_back": 19,
+      "correct_released": 106,
+      "pool_released": {
+        "A": 983,
+        "B": 19
+      },
+      "released": 106,
+      "threshold": null,
+      "true_release": 0.9531798078389508,
+      "tuned_on_test": false,
+      "upper": 0.04340410336035335,
+      "verdict": "PASS (PROVISIONAL)",
+      "wrong_pass": 0.0,
+      "wrong_released": 0
+    }
+  },
+  "runs": {
+    "Bespoke-MiniCheck-7B": {
+      "facts": 1144,
+      "gpu_memory_utilization": 0.75,
+      "load_seconds": 25.4,
+      "max_model_len": 8192,
+      "max_num_seqs": 32,
+      "model": "Bespoke-MiniCheck-7B",
+      "score_seconds": 39.9
+    },
+    "MiniCheck-Flan-T5-Large": {
+      "facts": 1144,
+      "gpu_memory_utilization": null,
+      "load_seconds": 35.7,
+      "max_model_len": null,
+      "max_num_seqs": null,
+      "model": "flan-t5-large",
+      "score_seconds": 25.3
+    }
+  },
+  "sanity": "v7 and v8 rows reproduce the README"
+}
